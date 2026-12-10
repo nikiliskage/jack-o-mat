@@ -3,7 +3,7 @@
 Animasyonlar SVG'nin kendi içindedir (SMIL), bu yüzden CSS arka planı olarak da oynar.
 Her biri için bir de "-durgun" sürüm üretilir (hareket azaltma tercihi için ilk kare).
 
-Kullanım: python araclar/arka-animasyon-svg.py   -> img/arka-{plazma,alev,tunel}[-durgun].svg
+Kullanım: python araclar/arka-animasyon-svg.py   -> img/arka-{plazma,alev,tunel,parazit}[-durgun].svg
 """
 import math
 import random
@@ -100,8 +100,29 @@ def tunel(durgun, tohum=8):
     return svg("".join(parcalar), "#05030f")
 
 
+def parazit(durgun, tohum=15):
+    """Sinyal yok: 2×2 piksellik gri hücreler rastgele yanıp söner (televizyon karlanması)."""
+    rnd = random.Random(tohum)
+    tonlar = ["#111", "#444", "#888", "#bbb", "#eee"]
+    parcalar = []
+    for y in range(0, YUK, 2):
+        for x in range(0, GEN, 2):
+            sira = [rnd.choice(tonlar) for _ in range(4)]
+            if durgun:
+                parcalar.append(f'<rect x="{x}" y="{y}" width="2" height="2" fill="{sira[0]}"/>')
+                continue
+            parcalar.append(
+                f'<rect x="{x}" y="{y}" width="2" height="2" fill="{sira[0]}">'
+                f'<animate attributeName="fill" values="{";".join(sira)}" dur="0.32s" calcMode="discrete" repeatCount="indefinite"/></rect>'
+            )
+    # Ekranın ortasında yanıp sönen "sinyal yok" şeridi
+    parcalar.append(f'<rect x="0" y="12" width="{GEN}" height="4" fill="#000"/>')
+    parcalar.append(f'<rect x="3" y="13" width="14" height="2" fill="#ff0040"/>')
+    return svg("".join(parcalar), "#000")
+
+
 if __name__ == "__main__":
-    for ad, uretici in (("plazma", plazma), ("alev", alev), ("tunel", tunel)):
+    for ad, uretici in (("plazma", plazma), ("alev", alev), ("tunel", tunel), ("parazit", parazit)):
         for durgun in (False, True):
             yol = f"img/arka-{ad}{'-durgun' if durgun else ''}.svg"
             with open(yol, "w", encoding="utf-8", newline="\n") as dosya:

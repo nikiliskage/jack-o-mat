@@ -3,7 +3,7 @@
 Animasyonlar SVG'nin kendi içindedir (SMIL), bu yüzden CSS arka planı olarak da oynar.
 Her biri için bir de "-durgun" sürüm üretilir (hareket azaltma tercihi için ilk kare).
 
-Kullanım: python araclar/cuha-animasyon-svg.py   -> img/cuha-{disko,okyanus,izgara}[-durgun].svg
+Kullanım: python araclar/cuha-animasyon-svg.py   -> img/cuha-{disko,okyanus,izgara,kar}[-durgun].svg
 """
 import math
 import random
@@ -92,8 +92,30 @@ def izgara(durgun):
     return svg("".join(parcalar), "#120a2e")
 
 
+def kar(durgun, tohum=21):
+    """Kar yağışı: beyaz pikseller farklı hızlarda düşer ve hafifçe yana salınır."""
+    rnd = random.Random(tohum)
+    parcalar = []
+    for _ in range(55):
+        x = rnd.randrange(GEN)
+        boy = rnd.choice([1, 1, 2])
+        renk = rnd.choice(["#ffffff", "#e1f5fe", "#cfd8dc"])
+        if durgun:
+            parcalar.append(f'<rect x="{x}" y="{rnd.randrange(YUK)}" width="{boy}" height="{boy}" fill="{renk}"/>')
+            continue
+        sure = rnd.uniform(3.0, 6.5)
+        salinim = rnd.choice([-3, -2, 2, 3])
+        parcalar.append(
+            f'<rect x="{x}" y="-2" width="{boy}" height="{boy}" fill="{renk}">'
+            f'<animateTransform attributeName="transform" type="translate" '
+            f'values="0 0;{salinim} {YUK * 0.5:.0f};0 {YUK + 4}" dur="{sure:.1f}s" begin="-{rnd.uniform(0, sure):.1f}s" '
+            f'repeatCount="indefinite"/></rect>'
+        )
+    return svg("".join(parcalar), "#22406b")
+
+
 if __name__ == "__main__":
-    for ad, uretici in (("disko", disko), ("okyanus", okyanus), ("izgara", izgara)):
+    for ad, uretici in (("disko", disko), ("okyanus", okyanus), ("izgara", izgara), ("kar", kar)):
         for durgun in (False, True):
             yol = f"img/cuha-{ad}{'-durgun' if durgun else ''}.svg"
             with open(yol, "w", encoding="utf-8", newline="\n") as dosya:

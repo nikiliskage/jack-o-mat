@@ -23,7 +23,7 @@ desteyle kesintisiz sürer.
 |---|---|
 | [index.html](index.html) | Atari açılış animasyonu, animasyonlu tanıtım sahnesi, oyuncu adı formu, istatistik özeti, `article` bölümleri hâlinde oyun kuralları |
 | [oyun.html](oyun.html) | Oyun masası: bahis (50'nin katları; sayı alanı + kaydırıcı + 50/100/250/MAX), Kart Çek / Dur / İkiye Katla, krupiye ve oyuncu elleri, toplamlar, sonuç mesajı, bakiyeyi sıfırlama, klavye kısayolları (A, S, D, Enter) |
-| [magaza.html](magaza.html) | Bilet mağazası: 6 kategoride 50 kozmetik (kart yüzü, kart arkası, çuha, kazanma efekti, salon, dağıtım stili) |
+| [magaza.html](magaza.html) | Bilet mağazası: 6 kategoride 72 kozmetik (her kategoride 12) (kart yüzü, kart arkası, çuha, kazanma efekti, salon, dağıtım stili) |
 | [skorlar.html](skorlar.html) | El geçmişi tablosu, sonuç filtresi, oyuncu adına göre arama, istatistikler (kazanma oranı yükseldikçe ısınan ve alev alan sayı), geçmişi temizleme |
 | [iletisim.html](iletisim.html) | Ad / e-posta / mesaj formu; JavaScript doğrulaması, alan yanında hata, başarı bildirimi, taslak saklama |
 | [404.html](404.html) | "GAME OVER" sayfası |
@@ -58,7 +58,7 @@ Görüntüler `node araclar/ekran-goruntusu.mjs` ile (Edge, görünmez mod) örn
   - VS Code **Live Server** eklentisi → `index.html` → "Open with Live Server", ya da
   - proje klasöründe `python -m http.server 8080` → http://localhost:8080
 - **Testler** (Node 22+): `npm test` — kurallar, bahis/bilet hesapları, localStorage, API ve oyun
-  akışı için 75 test. Kurulacak paket yoktur.
+  akışı için 79 test. Kurulacak paket yoktur.
 
 ## Gereksinimlerin karşılandığı yerler
 
@@ -79,18 +79,18 @@ satırın hâlâ doğru yeri gösterdiğini denetler.
 | CSS | Tek harici stil dosyası | [index.html:12](index.html#L12) | `<link rel="stylesheet" href="css/style.css">` |
 | CSS | CSS değişkenleri (:root) | [css/style.css:11](css/style.css#L11) | `:root {` |
 | CSS | Flexbox (menü) | [css/style.css:272](css/style.css#L272) | `display: flex;` |
-| CSS | CSS Grid (masa) | [css/style.css:892](css/style.css#L892) | `display: grid;` |
-| CSS | CSS Grid (skor/istatistik kartları) | [css/style.css:1238](css/style.css#L1238) | `grid-template-columns: repeat(4, 1fr);` |
-| CSS | Kırılma noktası: tablet (1024px) | [css/style.css:2785](css/style.css#L2785) | `@media (max-width: 1024px)` |
-| CSS | Kırılma noktası: telefon (600px) | [css/style.css:2825](css/style.css#L2825) | `@media (max-width: 600px)` |
-| CSS | Mobilde açılıp kapanan menü | [css/style.css:2856](css/style.css#L2856) | `.ana-menu.acik {` |
+| CSS | CSS Grid (masa) | [css/style.css:1035](css/style.css#L1035) | `display: grid;` |
+| CSS | CSS Grid (skor/istatistik kartları) | [css/style.css:1381](css/style.css#L1381) | `grid-template-columns: repeat(4, 1fr);` |
+| CSS | Kırılma noktası: tablet (1024px) | [css/style.css:3187](css/style.css#L3187) | `@media (max-width: 1024px)` |
+| CSS | Kırılma noktası: telefon (600px) | [css/style.css:3227](css/style.css#L3227) | `@media (max-width: 600px)` |
+| CSS | Mobilde açılıp kapanan menü | [css/style.css:3258](css/style.css#L3258) | `.ana-menu.acik {` |
 | CSS | Geçiş (transition) | [css/style.css:453](css/style.css#L453) | `transition: transform var(--gecis-hizli), box-shadow var(--gecis-hizli), background` |
-| CSS | Animasyon: kart dağıtma @keyframes | [css/style.css:1933](css/style.css#L1933) | `@keyframes kart-dagit` |
+| CSS | Animasyon: kart dağıtma @keyframes | [css/style.css:2155](css/style.css#L2155) | `@keyframes kart-dagit` |
 | CSS | Animasyon: kapalı kartın çevrilmesi | [css/style.css:511](css/style.css#L511) | `.kart.kapali .kart-ic {` |
 | CSS | :hover durumu | [css/style.css:456](css/style.css#L456) | `.dugme:hover {` |
 | CSS | :focus-visible durumu | [css/style.css:219](css/style.css#L219) | `:focus-visible {` |
 | CSS | Karanlık/açık tema renkleri | [css/style.css:51](css/style.css#L51) | `.tema-acik {` |
-| CSS | prefers-reduced-motion | [css/style.css:2947](css/style.css#L2947) | `@media (prefers-reduced-motion: reduce)` |
+| CSS | prefers-reduced-motion | [css/style.css:3349](css/style.css#L3349) | `@media (prefers-reduced-motion: reduce)` |
 | JS: DOM | Harici .js, ES modülü (satır içi olay yok) | [oyun.html:15](oyun.html#L15) | `<script type="module" src="js/oyun.js">` |
 | JS: DOM | addEventListener: click | [js/oyun.js:234](js/oyun.js#L234) | `ogeler.dagit.addEventListener('click', dagit);` |
 | JS: DOM | addEventListener: submit | [js/iletisim.js:33](js/iletisim.js#L33) | `form.addEventListener('submit'` |
@@ -125,7 +125,7 @@ satırın hâlâ doğru yeri gösterdiğini denetler.
 | Erişilebilirlik | İçeriğe atla bağlantısı | [index.html:18](index.html#L18) | `<a class="icerige-atla" href="#ana">` |
 | Ekstra | Kazanma oranı seviyesi (soğuk/ılık/sıcak/ateş) | [js/istatistik.js:38](js/istatistik.js#L38) | `export function oranSeviyesi(` |
 | Ekstra | Ana sayfa açılış animasyonu | [js/acilis.js:35](js/acilis.js#L35) | `export function acilisOynat(` |
-| Ekstra | Dağıtım stili (kartların masaya geliş animasyonu) | [css/style.css:1698](css/style.css#L1698) | `.dagitim-firildak {` |
+| Ekstra | Dağıtım stili (kartların masaya geliş animasyonu) | [css/style.css:1841](css/style.css#L1841) | `.dagitim-firildak {` |
 | Erişilebilirlik | Hamburger menüde aria-expanded | [js/ortak.js:35](js/ortak.js#L35) | `dugme.setAttribute('aria-expanded', String(acikMi));` |
 
 Ek denetimler:
@@ -166,9 +166,15 @@ Ek denetimler:
 ## Şartname dışı ekstralar
 
 - **Bilet ekonomisi ve mağaza:** kazanılan ellerden bilet düşer (her 50 jeton bahis için 1,
-  blackjack'te iki katı); biletle 6 kategoride 50 kozmetik alınıp kuşanılır: animasyonlu hologram
-  kart yüzü, Matrix / plazma / alev / yıldız tüneli kart arkaları, Matrix, lav, disko, okyanus, neon ızgara ve kuzey ışıkları çuhaları, konfeti/yıldırım/patlama efektleri,
-  8 salon ve kartların masaya geliş stili (fırıldak, sekme, ışınlanma, rüzgâr, takla, pat, tarama, Matrix kod yağmurundan derlenme). Bakiye sıfırlama biletlere dokunmaz.
+  blackjack'te iki katı); biletle 6 kategoride 72 kozmetik (her kategoride 12) alınıp kuşanılır:
+  - *Kart yüzü:* klasik, piksel, neon, altın, Game Boy, hologram, sepya, kan kırmızısı, pastel, CGA, animasyonlu gökkuşağı ve glitch
+  - *Kart arkası:* dama, synthwave, uzaylı, ejderha, roket, zar, 21 amblemi; animasyonlu Matrix, plazma, alev, yıldız tüneli, sinyal yok
+  - *Çuha:* yeşil, kadife, gece mavisi, ahşap; animasyonlu galaksi, Matrix, lav, disko, okyanus, neon ızgara, kuzey ışıkları, kar
+  - *Kazanma efekti:* jeton yağmuru, havai fişek, JACKPOT, konfeti, patlama, yıldırım, kalpler, yıldız kayması, baloncuklar, gökkuşağı, elmas, lazer
+  - *Salon:* 12 farklı mekân (atari salonu, casino, uzay barı, sahil, çatı, mağara, deniz altı, dağ kulübesi, Vahşi Batı, Tokyo, Mısır, korsan gemisi)
+  - *Dağıtım stili:* klasik, fırıldak, sekme, ışınlanma, rüzgâr, takla, pat, tarama, Matrix, hayalet, şimşek, büyü
+
+  Bakiye sıfırlama biletlere dokunmaz.
 - **Ana sayfa açılışı:** atari makinesi gibi bir giriş: "INSERT COIN" ile jeton atılmasını, ardından
   "PRESS START" ile başlatılmasını bekler (tıklama ya da herhangi bir tuş; Esc geçer; oturumda bir kez).
 - **Kazanma oranı animasyonu:** oran yükseldikçe sayı dalgalanır, ısınır ve %70 üstünde alev alır
@@ -177,7 +183,7 @@ Ek denetimler:
   sayaç; sonucun büyüklüğüne göre şiddeti değişir. Hareket azaltma tercihinde kapanır.
 - **Karanlık/açık tema**, sistem temasına uyum, hatırlanan tercih.
 - **Yarım kalan el** kayıp sayılır (sayfa yenilenerek kaybeden el kaçırılamaz).
-- **Otomatik testler** (`node --test`, 75 test) ve denetim betikleri.
+- **Otomatik testler** (`node --test`, 79 test) ve denetim betikleri.
 
 ## Klasör yapısı
 

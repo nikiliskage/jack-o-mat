@@ -20,3 +20,12 @@ sonucEfektiOynat(document.querySelector('.masa-alani'), {
   bilet: tur === 'bj' ? 20 : 10,
   efekt: parametre.get('efekt') || 'efekt-jeton',
 });
+
+// ?an=700 ile bütün animasyonlar durdurulup o ana (ms) sarılır; ekran görüntüsü almak için
+const an = parametre.get('an');
+if (an !== null) {
+  for (const animasyon of document.getAnimations()) {
+    animasyon.pause();
+    animasyon.currentTime = Number(an);
+  }
+}

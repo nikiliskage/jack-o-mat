@@ -8,8 +8,8 @@ const katalog = JSON.parse(readFileSync(new URL('../data/magaza.json', import.me
 const KATEGORILER = ['kartYuzu', 'kartArkasi', 'cuha', 'efekt', 'salon', 'dagitim'];
 
 test('magaza_verisi_gecerli', () => {
-  assert.equal(katalog.length, 50);
-  assert.equal(new Set(katalog.map((u) => u.id)).size, 50);
+  assert.equal(katalog.length, 72);
+  assert.equal(new Set(katalog.map((u) => u.id)).size, 72);
   for (const urun of katalog) {
     assert.ok(KATEGORILER.includes(urun.kategori), urun.id);
     assert.equal(typeof urun.ad, 'string');
@@ -74,4 +74,30 @@ test('her_dagitim_stilinin_animasyonu_var', () => {
     assert.ok(eslesme, `${urun.id} için --dagitim-animasyonu yok`);
     assert.ok(css.includes(`@keyframes ${eslesme[1]} `), `@keyframes ${eslesme[1]} yok`);
   }
+});
+
+test('her_kategoride_12_urun', () => {
+  for (const kategori of KATEGORILER) {
+    assert.equal(katalog.filter((u) => u.kategori === kategori).length, 12, kategori);
+  }
+});
+
+// Her ürünün bir görünümü olmalı: CSS'te sınıfı ya da efektler.js'te dalı.
+// Yoksa ürün satılır ama kuşanınca hiçbir şey değişmez.
+test('her_urunun_gorunumu_var', () => {
+  const css = readFileSync(new URL('../css/style.css', import.meta.url), 'utf-8');
+  const efektKodu = readFileSync(new URL('../js/efektler.js', import.meta.url), 'utf-8');
+  const eksik = [];
+  for (const urun of katalog) {
+    if (urun.kategori === 'kartYuzu') {
+      if (!css.includes(`.kart-yuzu-${urun.id.replace(/^yuz-/, '')}`)) eksik.push(urun.id);
+    } else if (urun.kategori === 'kartArkasi') {
+      if (!css.includes(`.kart-arkasi-${urun.id.replace(/^arka-/, '')}`)) eksik.push(urun.id);
+    } else if (urun.kategori === 'efekt') {
+      if (urun.id !== 'efekt-jeton' && !efektKodu.includes(`'${urun.id}'`)) eksik.push(urun.id);
+    } else if (!css.includes(`.${urun.id}`)) {
+      eksik.push(urun.id);
+    }
+  }
+  assert.deepEqual(eksik, []);
 });

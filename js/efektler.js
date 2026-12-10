@@ -132,6 +132,72 @@ function patlamaHalkalari(katman, adet) {
   }
 }
 
+// Rastgele konum/gecikme verilen parçaları üreten ortak yardımcı
+function parcaSac(katman, sinif, adet, ayarla) {
+  for (let i = 0; i < adet; i++) {
+    const parca = olustur('span', sinif);
+    ayarla(parca, i);
+    katman.append(parca);
+  }
+}
+
+// Kalpler: masadan piksel kalpler sallanarak yükselir
+function kalplerUcur(katman, adet) {
+  parcaSac(katman, 'kalp-parcasi', adet, (parca, i) => {
+    parca.textContent = '♥';
+    parca.style.left = `${5 + Math.random() * 90}%`;
+    parca.style.setProperty('--renk', ['#ff3df2', '#fb7185', '#ff0040'][i % 3]);
+    parca.style.setProperty('--sure', `${1.4 + Math.random() * 1.2}s`);
+    parca.style.setProperty('--gecikme', `${Math.random() * 0.8}s`);
+    parca.style.setProperty('--kay', `${Math.round((Math.random() - 0.5) * 60)}px`);
+  });
+}
+
+// Yıldız kayması: kuyruklu yıldızlar ekranı çaprazlama geçer
+function yildizlarKaydir(katman, adet) {
+  parcaSac(katman, 'kayan-yildiz', adet, (parca) => {
+    parca.style.top = `${Math.random() * 45}%`;
+    parca.style.left = `${-20 + Math.random() * 50}%`;
+    parca.style.setProperty('--gecikme', `${Math.random() * 1.2}s`);
+  });
+}
+
+// Baloncuklar: renkli baloncuklar yükselir ve en üstte patlar
+function baloncuklarSal(katman, adet) {
+  parcaSac(katman, 'baloncuk-parcasi', adet, (parca, i) => {
+    parca.style.left = `${5 + Math.random() * 90}%`;
+    parca.style.setProperty('--boyut', `${10 + Math.round(Math.random() * 18)}px`);
+    parca.style.setProperty('--renk', ['#00e5ff', '#ff3df2', '#4ade80', '#ffe600'][i % 4]);
+    parca.style.setProperty('--sure', `${1.3 + Math.random() * 1.2}s`);
+    parca.style.setProperty('--gecikme', `${Math.random() * 0.9}s`);
+  });
+}
+
+// Gökkuşağı: masanın üstünde soldan sağa çizilen piksel bir yay
+function gokkusagiCiz(katman) {
+  katman.append(olustur('span', 'piksel-gokkusagi'));
+}
+
+// Elmas yağmuru: dönerek düşen, parıldayan elmaslar
+function elmasYagdir(katman, adet) {
+  parcaSac(katman, 'elmas-parcasi', adet, (parca, i) => {
+    parca.style.left = `${Math.random() * 96}%`;
+    parca.style.setProperty('--renk', ['#00e5ff', '#b3f5ff', '#ff3df2', '#fffaf0'][i % 4]);
+    parca.style.setProperty('--sure', `${1.2 + Math.random() * 1.1}s`);
+    parca.style.setProperty('--gecikme', `${Math.random() * 0.8}s`);
+  });
+}
+
+// Lazer şovu: masanın altından yükselen renkli ışınlar iki yana süpürür
+function lazerSovu(katman, adet) {
+  parcaSac(katman, 'lazer-isini', adet, (parca, i) => {
+    parca.style.left = `${15 + (i / Math.max(1, adet - 1)) * 70}%`;
+    parca.style.setProperty('--renk', ['#ff0040', '#4ade80', '#00e5ff', '#ff3df2', '#ffe600'][i % 5]);
+    parca.style.setProperty('--gecikme', `${i * 0.08}s`);
+    parca.style.setProperty('--yon', i % 2 === 0 ? '1' : '-1');
+  });
+}
+
 // Yıldırım: ekran aydınlanır, zikzak bir şimşek düşer, çarptığı yerden cam çatlar
 function yildirimCak(katman) {
   const x = 30 + Math.random() * 40;
@@ -175,7 +241,15 @@ export function sonucEfektiOynat(sahne, { sonuc, blackjackMi = false, net = 0, b
     else if (efekt === 'efekt-yildirim') {
       yildirimCak(katman);
       sahne.classList.add('efekt-sars');
-    } else paraYagdir(katman, blackjackMi ? 45 : 15);
+    } else if (efekt === 'efekt-kalpler') kalplerUcur(katman, blackjackMi ? 40 : 20);
+    else if (efekt === 'efekt-yildizkaymasi') yildizlarKaydir(katman, blackjackMi ? 10 : 5);
+    else if (efekt === 'efekt-baloncuk') baloncuklarSal(katman, blackjackMi ? 40 : 20);
+    else if (efekt === 'efekt-gokkusagi') {
+      gokkusagiCiz(katman);
+      if (blackjackMi) paraYagdir(katman, 20);
+    } else if (efekt === 'efekt-elmas') elmasYagdir(katman, blackjackMi ? 50 : 25);
+    else if (efekt === 'efekt-lazer') lazerSovu(katman, blackjackMi ? 9 : 5);
+    else paraYagdir(katman, blackjackMi ? 45 : 15);
 
     if (blackjackMi) {
       katman.append(olustur('div', 'efekt-flas'));

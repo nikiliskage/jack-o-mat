@@ -46,6 +46,10 @@ Ortak prompt kalıbı (salonlar):
 | salon-magara.webp | a dragon's treasure cave / piles of gold coins and gems, glowing lava cracks, a sleeping red dragon silhouette far in the background | salon-magara_00003 |
 | salon-denizalti.webp | an underwater coral reef deep under the sea / colorful coral, small fish, rising bubbles, blue light rays | salon-denizalti_00003 |
 | salon-dag.webp | a cozy wooden mountain cabin at night / stone fireplace, window showing snowy pine mountains and falling snow | salon-dag_00003 |
+| salon-bati.webp | a dusty wild west saloon interior / swinging wooden doors, long wooden bar with bottles, oil lamps | salon-bati_00003 |
+| salon-tokyo.webp | a narrow rainy Tokyo back alley at night / paper lanterns, neon signs with abstract shapes, wet street | salon-tokyo_00003 |
+| salon-misir.webp | an ancient Egyptian temple hall / huge stone columns, burning torches, golden cat statues | salon-misir_00003 |
+| salon-korsan.webp | the deck of a pirate ship at night on the sea / masts and ropes, lanterns, full moon, treasure chests | salon-korsan_00002 |
 
 404 görseli (`img/404.webp`) prompt'u: *pixel art, 16-bit retro video game background, a dark empty
 1980s arcade hall at night, a single old arcade cabinet in the center with a blank dark glowing screen,
@@ -60,9 +64,9 @@ CSS ile yavaşça kaydırılır.
 
 `img/arka-matrix.svg` ve `img/cuha-matrix.svg` (ve `-durgun` sürümleri) `araclar/matrix-svg.py` ile,
 `img/arka-plazma.svg`, `img/arka-alev.svg`, `img/arka-tunel.svg` (ve `-durgun` sürümleri)
-`araclar/arka-animasyon-svg.py` ile, `img/cuha-disko.svg`, `img/cuha-okyanus.svg`, `img/cuha-izgara.svg`
+`araclar/arka-animasyon-svg.py` ile (Sinyal yok: `img/arka-parazit.svg` dahil), `img/cuha-kar.svg`, `img/cuha-disko.svg`, `img/cuha-okyanus.svg`, `img/cuha-izgara.svg`
 (ve `-durgun` sürümleri) `araclar/cuha-animasyon-svg.py` ile koddan üretildi; AI görsel modeli kullanılmadı.
-Kuzey ışıkları çuhası yalnızca CSS gradyanıdır.
+Kuzey ışıkları ve ahşap çuhalar yalnızca CSS gradyanıdır.
 
 Galaksi çuhası prompt'u: *pixel art, flat top-down texture of a deep space galaxy, swirling purple
 and blue nebula clouds, scattered bright white and yellow stars, dark navy background, limited
