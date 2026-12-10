@@ -4,6 +4,7 @@ import { istatistikHesapla, oranSeviyesi } from './istatistik.js';
 import { kartElemaniOlustur, kartiAc } from './kart-cizim.js';
 import { sonucEfektiOynat, hareketAzMi, oranGoster } from './efektler.js';
 import { kusanilanKartYuzu } from './kozmetik.js';
+import { acilisOynat } from './acilis.js';
 
 const sayiBicimi = new Intl.NumberFormat('tr-TR');
 const $ = (id) => document.getElementById(id);
@@ -94,5 +95,8 @@ function ozetiYaz() {
 }
 
 adiGoster();
-ozetiYaz();
-heroBaslat();
+// Açılış animasyonu bitince istatistikler sayar ve hero sahnesi başlar
+acilisOynat().then(() => {
+  ozetiYaz();
+  heroBaslat();
+});
