@@ -1,0 +1,220 @@
+# Blackjack — Arcade '85
+
+- **Canlı site:** https://KULLANICI.github.io/blackjack-web/
+- **GitHub deposu:** https://github.com/KULLANICI/blackjack-web
+
+> **Sanal jetonla oynanır, gerçek para içermez.** Bu site bir okul projesidir; ödeme, para yatırma
+> ya da kumar yoktur. Jetonlar ve biletler yalnızca tarayıcında saklanan oyun puanlarıdır.
+
+CEN303 Web Mobil Programlama dersi final projesi. Yalnızca **HTML, CSS ve vanilla JavaScript** ile
+yazılmış, 1980'lerin atari salonlarından esinlenen, Türkçe, çok sayfalı ve duyarlı bir Blackjack
+oyunu. Hiçbir framework ya da kütüphane kullanılmadı (yalnızca Google Fonts).
+
+## Amaç
+
+Tarayıcıda, telefonda da rahat oynanabilen eğlenceli bir Blackjack masası yapmak ve dersin bütün
+teknik gereksinimlerini görünür ve kanıtlanabilir biçimde karşılamak. Kartlar
+[Deck of Cards API](https://deckofcardsapi.com/)'den çekilir; API'ye ulaşılamazsa oyun yerel bir
+desteyle kesintisiz sürer.
+
+## Sayfalar
+
+| Sayfa | Ne var? |
+|---|---|
+| [index.html](index.html) | Animasyonlu tanıtım sahnesi, oyuncu adı formu, istatistik özeti, `article` bölümleri hâlinde oyun kuralları |
+| [oyun.html](oyun.html) | Oyun masası: bahis (10'un katları; sayı alanı + kaydırıcı + 10/50/100/MAX), Kart Çek / Dur / İkiye Katla, krupiye ve oyuncu elleri, toplamlar, sonuç mesajı, bakiyeyi sıfırlama, klavye kısayolları (H, S, D, Enter) |
+| [magaza.html](magaza.html) | Bilet mağazası: kart yüzü, kart arkası, masa çuhası, kazanma efekti ve salon kozmetikleri |
+| [skorlar.html](skorlar.html) | El geçmişi tablosu, sonuç filtresi, oyuncu adına göre arama, istatistikler, geçmişi temizleme |
+| [iletisim.html](iletisim.html) | Ad / e-posta / mesaj formu; JavaScript doğrulaması, alan yanında hata, başarı bildirimi, taslak saklama |
+| [404.html](404.html) | "GAME OVER" sayfası |
+
+### Ekran görüntüleri
+
+| Sayfa | Masaüstü | Telefon |
+|---|---|---|
+| Ana sayfa | <img src="img/ekran/anasayfa-masaustu.png" width="420" alt="Ana sayfa masaüstü görünümü"> | <img src="img/ekran/anasayfa-telefon.png" width="160" alt="Ana sayfa telefon görünümü"> |
+| Oyun masası | <img src="img/ekran/oyun-masaustu.png" width="420" alt="Oyun masası masaüstü görünümü"> | <img src="img/ekran/oyun-telefon.png" width="160" alt="Oyun masası telefon görünümü"> |
+| Mağaza | <img src="img/ekran/magaza-masaustu.png" width="420" alt="Mağaza masaüstü görünümü"> | <img src="img/ekran/magaza-telefon.png" width="160" alt="Mağaza telefon görünümü"> |
+| Skorlar | <img src="img/ekran/skorlar-masaustu.png" width="420" alt="Skorlar masaüstü görünümü"> | <img src="img/ekran/skorlar-telefon.png" width="160" alt="Skorlar telefon görünümü"> |
+| İletişim | <img src="img/ekran/iletisim-masaustu.png" width="420" alt="İletişim masaüstü görünümü"> | <img src="img/ekran/iletisim-telefon.png" width="160" alt="İletişim telefon görünümü"> |
+| 404 | <img src="img/ekran/404-masaustu.png" width="420" alt="404 sayfası masaüstü görünümü"> | <img src="img/ekran/404-telefon.png" width="160" alt="404 sayfası telefon görünümü"> |
+
+Görüntüler `node araclar/ekran-goruntusu.mjs` ile (Edge, görünmez mod) örnek verilerle alındı.
+
+## Oyun kuralları
+
+- 6 desteli "ayakkabı". As 1 ya da 11 sayılır (eli en iyi yapacak şekilde); J, Q, K 10 sayılır.
+- Krupiye 16 ve altında kart çeker, 17 ve üstünde (yumuşak 17 dahil) durur. Açık kartı As ya da 10
+  ise blackjack'i hemen kontrol edilir.
+- Blackjack 3:2, normal kazanç 1:1 öder; beraberlikte bahis iade edilir.
+- Başlangıç bakiyesi 1000 sanal jeton; bahisler 10'un katlarıdır. Bakiye bitince "Bakiyeyi sıfırla" önerilir.
+- Oyun yarıda kalırsa (sayfa yenilenir ya da kapanırsa) o el kayıp sayılır.
+
+## Nasıl çalıştırılır?
+
+- **Canlı:** yukarıdaki site bağlantısı.
+- **Yerelde:** ES modülleri ve `fetch`, `index.html` çift tıklanarak (`file://`) açılınca tarayıcı
+  güvenliği nedeniyle çalışmaz. Bir yerel sunucu gerekir:
+  - VS Code **Live Server** eklentisi → `index.html` → "Open with Live Server", ya da
+  - proje klasöründe `python -m http.server 8080` → http://localhost:8080
+- **Testler** (Node 22+): `npm test` — kurallar, bahis/bilet hesapları, localStorage, API ve oyun
+  akışı için 71 test. Kurulacak paket yoktur.
+
+## Gereksinimlerin karşılandığı yerler
+
+Satır numaraları `python araclar/readme-tablo.py` ile koddan üretildi; `--kontrol` seçeneği her
+satırın hâlâ doğru yeri gösterdiğini denetler.
+
+| Bölüm | Gereksinim | Dosya:satır | Kodda |
+|---|---|---|---|
+| HTML | En az 3 sayfa ve ortak gezinme menüsü (6 sayfa) | [index.html:28](index.html#L28) | `<nav id="anaMenu"` |
+| HTML | Anlamsal etiketler: header | [oyun.html:20](oyun.html#L20) | `<header class="ust-bar">` |
+| HTML | Anlamsal etiketler: main / section / article | [index.html:96](index.html#L96) | `<section id="kurallar"` |
+| HTML | Anlamsal etiketler: footer | [skorlar.html:119](skorlar.html#L119) | `<footer class="alt-bilgi">` |
+| HTML | meta viewport (her sayfada) | [iletisim.html:5](iletisim.html#L5) | `<meta name="viewport"` |
+| HTML | Doğrulama nitelikli form: required + minlength | [iletisim.html:69](iletisim.html#L69) | `required minlength="2"` |
+| HTML | Doğrulama nitelikli form: type="email" | [iletisim.html:74](iletisim.html#L74) | `type="email"` |
+| HTML | Görsellerde anlamlı alt metin | [404.html:57](404.html#L57) | `alt="Karanlık bir atari salonunda` |
+| HTML | Kart görsellerinde alt metin ("Maça Ası", "Kupa 10") | [js/kart-cizim.js:52](js/kart-cizim.js#L52) | `gorsel.alt = kartAdi(kart);` |
+| CSS | Tek harici stil dosyası | [index.html:12](index.html#L12) | `<link rel="stylesheet" href="css/style.css">` |
+| CSS | CSS değişkenleri (:root) | [css/style.css:11](css/style.css#L11) | `:root {` |
+| CSS | Flexbox (menü) | [css/style.css:272](css/style.css#L272) | `display: flex;` |
+| CSS | CSS Grid (masa) | [css/style.css:711](css/style.css#L711) | `display: grid;` |
+| CSS | CSS Grid (skor/istatistik kartları) | [css/style.css:1057](css/style.css#L1057) | `grid-template-columns: repeat(4, 1fr);` |
+| CSS | Kırılma noktası: tablet (1024px) | [css/style.css:1852](css/style.css#L1852) | `@media (max-width: 1024px)` |
+| CSS | Kırılma noktası: telefon (600px) | [css/style.css:1892](css/style.css#L1892) | `@media (max-width: 600px)` |
+| CSS | Mobilde açılıp kapanan menü | [css/style.css:1923](css/style.css#L1923) | `.ana-menu.acik {` |
+| CSS | Geçiş (transition) | [css/style.css:453](css/style.css#L453) | `transition: transform var(--gecis-hizli), box-shadow var(--gecis-hizli), background` |
+| CSS | Animasyon: kart dağıtma @keyframes | [css/style.css:1512](css/style.css#L1512) | `@keyframes kart-dagit` |
+| CSS | Animasyon: kapalı kartın çevrilmesi | [css/style.css:511](css/style.css#L511) | `.kart.kapali .kart-ic {` |
+| CSS | :hover durumu | [css/style.css:456](css/style.css#L456) | `.dugme:hover {` |
+| CSS | :focus-visible durumu | [css/style.css:219](css/style.css#L219) | `:focus-visible {` |
+| CSS | Karanlık/açık tema renkleri | [css/style.css:51](css/style.css#L51) | `.tema-acik {` |
+| CSS | prefers-reduced-motion | [css/style.css:2014](css/style.css#L2014) | `@media (prefers-reduced-motion: reduce)` |
+| JS: DOM | Harici .js, ES modülü (satır içi olay yok) | [oyun.html:15](oyun.html#L15) | `<script type="module" src="js/oyun.js">` |
+| JS: DOM | addEventListener: click | [js/oyun.js:234](js/oyun.js#L234) | `ogeler.dagit.addEventListener('click', dagit);` |
+| JS: DOM | addEventListener: submit | [js/iletisim.js:33](js/iletisim.js#L33) | `form.addEventListener('submit'` |
+| JS: DOM | addEventListener: input | [js/skorlar.js:76](js/skorlar.js#L76) | `$('oyuncuArama').addEventListener('input'` |
+| JS: DOM | addEventListener: change | [js/skorlar.js:75](js/skorlar.js#L75) | `$('sonucFiltresi').addEventListener('change'` |
+| JS: DOM | addEventListener: keydown (H / S / D / Enter) | [js/oyun.js:255](js/oyun.js#L255) | `document.addEventListener('keydown'` |
+| JS: DOM | JSON verisinden createElement ile öğe (mağaza) | [js/magaza.js:72](js/magaza.js#L72) | `const kart = olustur('article', 'urun-karti');` |
+| JS: DOM | Diziden createElement ile tablo satırı (skorlar) | [js/skorlar.js:26](js/skorlar.js#L26) | `const satir = document.createElement('tr');` |
+| JS: DOM | Arama ve filtreleme | [js/istatistik.js:22](js/istatistik.js#L22) | `export function gecmisiSuz(` |
+| JS: DOM | classList ile görünüm (tema) | [js/ortak.js:65](js/ortak.js#L65) | `kok.classList.toggle('tema-acik', acikOlacak);` |
+| JS: DOM | classList ile görünüm (menü) | [js/ortak.js:34](js/ortak.js#L34) | `menu.classList.toggle('acik', acikMi);` |
+| JS: Veri | fetch + async/await (API) | [js/api.js:28](js/api.js#L28) | `const yanit = await fetch(adres, { signal: denetleyici.signal });` |
+| JS: Veri | fetch ile yerel JSON (çevrimdışı deste) | [js/api.js:57](js/api.js#L57) | `const yanit = await fetch('data/deste.json');` |
+| JS: Veri | Yükleniyor göstergesi | [js/oyun.js:171](js/oyun.js#L171) | `ogeler.yukleniyor.hidden = !olay.mesgul;` |
+| JS: Veri | Hata durumu ekranda | [js/oyun.js:178](js/oyun.js#L178) | `hataGoster('Kart çekilemedi.` |
+| JS: Veri | localStorage (tek modül) | [js/depo.js:49](js/depo.js#L49) | `depo.setItem(anahtar, metin);` |
+| JS: Form | Gönderimde preventDefault ile doğrulama | [js/iletisim.js:34](js/iletisim.js#L34) | `olay.preventDefault();` |
+| JS: Form | Hata mesajı ilgili alanın yanında | [js/iletisim.js:39](js/iletisim.js#L39) | `hataAlani(ad).textContent = hatalar[ad];` |
+| JS: Form | Başarılı gönderimde geri bildirim | [js/iletisim.js:53](js/iletisim.js#L53) | `basariAlani.textContent = `Teşekkürler` |
+| JS: Form | Form taslağı localStorage'da | [js/iletisim.js:28](js/iletisim.js#L28) | `taslakYaz(formVerisi());` |
+| Güvenli kod | Kullanıcı girdisi textContent ile (innerHTML yok) | [js/anasayfa.js:55](js/anasayfa.js#L55) | `$('selamAdi').textContent = ad;` |
+| Oyun | 6 desteli shoe | [js/api.js:8](js/api.js#L8) | `export const DESTE_SAYISI = 6;` |
+| Oyun | As 1 ya da 11 | [js/kurallar.js:46](js/kurallar.js#L46) | `export function elDegeri(` |
+| Oyun | Krupiye 17'de durur | [js/kurallar.js:67](js/kurallar.js#L67) | `return elDegeri(kartlar).toplam < 17;` |
+| Oyun | Blackjack 3:2, kazanç 1:1, beraberlik iade | [js/kurallar.js:96](js/kurallar.js#L96) | `if (sonuc === 'kazanc') return blackjackMi` |
+| Oyun | Fisher-Yates karıştırma | [js/kurallar.js:13](js/kurallar.js#L13) | `export function karistir(` |
+| Oyun | deck_id localStorage'da | [js/api.js:50](js/api.js#L50) | `deckIdYaz(deckId);` |
+| Oyun | Çevrimdışı bildirimi | [oyun.html:59](oyun.html#L59) | `Sunucuya ulaşılamadı, çevrimdışı desteyle oynanıyor` |
+| Oyun | Bakiye bitince sıfırlama önerisi | [js/oyun.js:197](js/oyun.js#L197) | `sonucYaz('Bakiyen bitti — Bakiyeyi sıfırla'` |
+| Oyun | Oyuncu adı formu (localStorage) | [js/anasayfa.js:68](js/anasayfa.js#L68) | `oyuncuAdiYaz(ad);` |
+| Erişilebilirlik | aria-live sonuç bölgesi | [oyun.html:72](oyun.html#L72) | `aria-live="polite">Masa hazırlanıyor` |
+| Erişilebilirlik | İçeriğe atla bağlantısı | [index.html:18](index.html#L18) | `<a class="icerige-atla" href="#ana">` |
+| Erişilebilirlik | Hamburger menüde aria-expanded | [js/ortak.js:35](js/ortak.js#L35) | `dugme.setAttribute('aria-expanded', String(acikMi));` |
+
+Ek denetimler:
+
+- `bash araclar/statik-kontrol.sh` — `innerHTML`, satır içi olay, `/` ile başlayan yol, satır içi stil,
+  zorunlu etiketler ve `fetch`'in yalnızca `js/api.js`'te olduğunu tarar.
+- `python araclar/kontrast.py` — iki temanın renk çiftleri WCAG 4.5:1 kontrastını sağlar.
+
+## Kullanılan API
+
+**Deck of Cards API** — https://deckofcardsapi.com/ (ücretsiz, anahtarsız). Bütün çağrılar
+[js/api.js](js/api.js)'tedir.
+
+| İşlem | Uç nokta |
+|---|---|
+| Yeni 6 desteli karışık deste | `GET /api/deck/new/shuffle/?deck_count=6` |
+| Kart çekme | `GET /api/deck/{deck_id}/draw/?count=N` |
+| Desteyi yeniden karıştırma (60 kartın altında, eller arasında) | `GET /api/deck/{deck_id}/shuffle/` |
+
+- `deck_id` localStorage'da saklanır; sayfa yenilenince aynı desteyle devam edilir.
+- API 6 saniyede yanıt vermezse ya da hata dönerse oyun [data/deste.json](data/deste.json)'daki
+  52 karttan 6 deste oluşturur, Fisher-Yates ile karıştırır ve kesintisiz sürer. Ekranda
+  "Sunucuya ulaşılamadı, çevrimdışı desteyle oynanıyor" yazar; kartlar CSS ile çizilir.
+
+## localStorage
+
+| Anahtar | İçerik |
+|---|---|
+| `bj_bakiye`, `bj_enYuksekBakiye` | Jeton bakiyesi ve en yüksek bakiye |
+| `bj_oyuncu` | Oyuncu adı |
+| `bj_deckId` | API deste kimliği |
+| `bj_gecmis` | El geçmişi (en çok 500 kayıt) |
+| `bj_tema` | Karanlık / açık tema tercihi |
+| `bj_formTaslak` | İletişim formu taslağı |
+| `bj_bilet`, `bj_envanter`, `bj_kusanilan` | Bilet, satın alınan ve kuşanılan kozmetikler |
+| `bj_sonBahis`, `bj_aktifEl` | Son bahis, yarım kalan el |
+
+## Şartname dışı ekstralar
+
+- **Bilet ekonomisi ve mağaza:** kazanılan ellerden bilet düşer (bahsin onda biri, blackjack'te
+  iki katı); biletle 20 kozmetik alınıp kuşanılır. Bakiye sıfırlama biletlere dokunmaz.
+- **Kazanma sahnesi:** flaş, sarsıntı, dönen ışık hüzmeleri, harf harf düşen yazı, para yağmuru,
+  sayaç; sonucun büyüklüğüne göre şiddeti değişir. Hareket azaltma tercihinde kapanır.
+- **Karanlık/açık tema**, sistem temasına uyum, hatırlanan tercih.
+- **Yarım kalan el** kayıp sayılır (sayfa yenilenerek kaybeden el kaçırılamaz).
+- **Otomatik testler** (`node --test`, 71 test) ve denetim betikleri.
+
+## Klasör yapısı
+
+```
+index.html  oyun.html  magaza.html  skorlar.html  iletisim.html  404.html
+css/style.css            tek stil dosyası
+js/                      ES modülleri (api, depo, kurallar, oyun-motoru, kart-cizim, efektler, ...)
+data/deste.json          çevrimdışı deste (52 kart)
+data/magaza.json         mağaza kataloğu
+img/                     logo, ikonlar, kart arkaları (SVG), salonlar (WebP), ekran görüntüleri
+tests/                   node --test testleri ve geliştirme önizleme sayfaları
+araclar/                 görsel üretim, ekran görüntüsü ve denetim betikleri
+docs/                    tasarım belgesi, uygulama planı, görsel üretim notları
+tasarim/                 ilk görsel taslaklar
+```
+
+## Yapay zekâ kullanımı
+
+Bu proje, dersin kurallarına uygun olarak yapay zekâ araçlarının yardımıyla geliştirildi.
+Nerede ve nasıl kullanıldığı:
+
+- **Claude Code (Anthropic, Claude Opus 5.5 modeli)** — geliştirmenin büyük kısmında bir kodlama
+  asistanı olarak kullanıldı:
+  - *Tasarım:* Şartname ve ders PDF'i birlikte okunarak tasarım belgesi
+    ([docs/tasarim](docs/tasarim/2026-12-10-blackjack-tasarim.md)) ve görsel taslaklar
+    ([tasarim/](tasarim/)) hazırlandı. Görsel yön (Arcade '85), bahis kaydırıcısı, bilet ekonomisi,
+    mağaza, bahislerin 10'un katı olması gibi kararları ben verdim; asistan seçenekleri ve
+    artı/eksilerini sundu.
+  - *Plan:* 9 adımlık uygulama planı ([docs/superpowers/plans](docs/superpowers/plans/2026-12-10-blackjack.md)).
+    Her adımın sonunda yapılanları inceleyip onayladım.
+  - *Kod ve testler:* HTML, CSS ve JavaScript dosyaları ile `tests/` altındaki testler asistanla
+    birlikte yazıldı. Oyun kuralları önce test yazılarak (TDD) geliştirildi.
+  - *Doğrulama:* Tarayıcıda oynanarak, telefon/tablet boyutlarında ve klavyeyle denendi; bulunan
+    hatalar düzeltildi.
+  - *README:* Bu belge ve gereksinim tablosunun üretim betiği.
+- **Yerel görsel üretimi — ComfyUI + Z-Image-Turbo** (kendi bilgisayarımda çalışan, Apache-2.0
+  lisanslı model): salon arka planları, galaksi çuhası ve 404 görseli. Prompt'lar ve seçilen
+  çıktılar [docs/gorsel-uretim.md](docs/gorsel-uretim.md)'de. Görseller `araclar/pikselle.py`
+  ile piksel sanata çevrildi; görsellerde kart ve yazı yoktur, bunlar CSS ile eklenir.
+- **Piksel sprite'lar** (logo, ikonlar, kart arkaları) asistanla birlikte metin ızgarası olarak
+  özgün biçimde çizildi ([araclar/sprite](araclar/sprite/)); bilinen bir oyunun karakteri kopyalanmadı.
+
+Kodun her bölümünü okudum ve açıklayabilirim; dosyaların başında ve karmaşık fonksiyonların
+üstünde Türkçe açıklamalar vardır.
+
+## Kaynaklar ve lisanslar
+
+- Kart verisi ve klasik kart görselleri: [Deck of Cards API](https://deckofcardsapi.com/)
+- Yazı tipleri (Google Fonts, SIL Open Font License): Press Start 2P, VT323, IBM Plex Mono
