@@ -1,0 +1,9 @@
+{
+  "name": "blackjack-web",
+  "private": true,
+  "description": "Testlerin ES modülü olarak çalışması için; bağımlılık yoktur.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/"
+  }
+}

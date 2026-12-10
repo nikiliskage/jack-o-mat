@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hero denemesi v3 – kazanma sahnesi</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style>
+  :root { --sari: #ffe600; --pembe: #ff3df2; --camgobegi: #00e5ff; --zemin: #07060f; --altin: #ffb800; --altin-koyu: #b86e00; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--zemin); color: #e8e6ff; font-family: "VT323", monospace; font-size: 22px; }
+
+  .sahne { position: relative; width: min(100%, 150vh); margin: 0 auto; aspect-ratio: 1216 / 832; overflow: hidden; isolation: isolate;
+    background: url("hero_yarimay_00003__px4_32r.webp") center / 100% 100% no-repeat; image-rendering: pixelated; }
+  .sahne::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 20;
+    background: repeating-linear-gradient(0deg, rgba(0,0,0,.22) 0 2px, transparent 2px 4px); }
+
+  /* --- Üst yazı --- */
+  .baslik { position: absolute; top: 7%; left: 0; right: 0; text-align: center; z-index: 5; transition: opacity .3s steps(3); }
+  h1 { margin: 0; font-family: "Press Start 2P", monospace; font-size: clamp(18px, 4.5vw, 52px); color: var(--sari); text-shadow: .08em .08em 0 var(--pembe); }
+  .alt { margin: .5em 0 0; font-size: clamp(15px, 2vw, 24px); text-shadow: 2px 2px 0 #000; }
+  .cta { display: inline-block; margin-top: .7em; padding: .8em 1.2em; font: clamp(10px, 1.2vw, 14px) "Press Start 2P", monospace; background: var(--sari); color: var(--zemin);
+    text-decoration: none; border: 4px solid #000; box-shadow: 6px 6px 0 #000; transition: transform .1s steps(2), box-shadow .1s steps(2); }
+  .cta:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 #000; }
+  .cta:focus-visible { outline: 4px solid var(--camgobegi); outline-offset: 4px; }
+  .sahne.kazandi .baslik { opacity: .15; }
+
+  /* --- Sarsıntı ve parlama --- */
+  .sahne.sars { animation: sars .45s steps(9); }
+  @keyframes sars {
+    0% { transform: translate(0,0); } 11% { transform: translate(-6px, 4px); } 22% { transform: translate(7px,-5px); }
+    33% { transform: translate(-5px,-6px); } 44% { transform: translate(6px, 5px); } 55% { transform: translate(-4px, 3px); }
+    66% { transform: translate(4px,-3px); } 77% { transform: translate(-2px, 2px); } 100% { transform: translate(0,0); } }
+  .flas { position: absolute; inset: 0; background: #fff; opacity: 0; z-index: 15; pointer-events: none; }
+  .sahne.sars .flas { animation: flas .3s steps(3); }
+  @keyframes flas { 0% { opacity: .9; } 34% { opacity: 0; } 67% { opacity: .5; } 100% { opacity: 0; } }
+
+  /* --- Neon pompası: duvardaki neonlar ritimle parlar --- */
+  .neon { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; mix-blend-mode: screen;
+    background: radial-gradient(18% 14% at 36% 25%, rgba(255,61,242,.75), transparent 70%),
+                radial-gradient(18% 14% at 52% 25%, rgba(0,229,255,.75), transparent 70%),
+                radial-gradient(14% 14% at 64% 25%, rgba(255,230,0,.75), transparent 70%); }
+  .sahne.kazandi .neon { animation: neon .5s steps(2) 6; }
+  @keyframes neon { 0% { opacity: 1; } 100% { opacity: .15; } }
+
+  /* --- Dönen ışık hüzmeleri --- */
+  .huzme { position: absolute; left: 50%; top: 46%; width: 120%; aspect-ratio: 1; translate: -50% -50%; z-index: 2; pointer-events: none; opacity: 0;
+    background: repeating-conic-gradient(rgba(255,230,0,.28) 0 10deg, transparent 10deg 30deg);
+    -webkit-mask: radial-gradient(circle, #000 0 15%, transparent 55%); mask: radial-gradient(circle, #000 0 15%, transparent 55%); }
+  .sahne.kazandi .huzme { opacity: 1; transition: opacity .2s steps(2); animation: don 6s linear infinite; }
+  @keyframes don { to { rotate: 360deg; } }
+
+  /* --- Kartlar --- */
+  .el { position: absolute; left: 50%; top: 62%; transform: translateX(-50%); display: flex; gap: 3%; width: 22%; justify-content: center; z-index: 6; }
+  .kart { width: 40%; aspect-ratio: 5 / 7; position: relative; perspective: 600px; opacity: 0; }
+  .kart-ic { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateY(180deg); transition: transform .35s steps(5); }
+  .kart.acik .kart-ic { transform: rotateY(0); }
+  .yuz { position: absolute; inset: 0; backface-visibility: hidden; border: 3px solid #000; box-shadow: 3px 3px 0 #000; display: grid; place-items: center; }
+  .on { background: #fffaf0; color: #111; font-family: "Press Start 2P", monospace; }
+  .on .ko { position: absolute; top: 6%; left: 8%; font-size: clamp(6px, .9vw, 11px); line-height: 1.2; text-align: center; }
+  .on .km { font-size: clamp(12px, 2.2vw, 28px); }
+  .kirmizi .on { color: #c1121f; }
+  .arka { transform: rotateY(180deg); background: conic-gradient(var(--camgobegi) 25%, #1d1a44 0 50%, var(--camgobegi) 0 75%, #1d1a44 0) 0 0 / 8px 8px; }
+  .kart.dagit { animation: dagit .45s steps(6) both; }
+  @keyframes dagit { from { opacity: 0; transform: translate(300%, -380%) rotate(40deg); } to { opacity: 1; transform: none; } }
+  .sahne.kazandi .kart { animation: zipla .6s steps(6) both, parla .4s steps(2) .6s infinite; opacity: 1; }
+  .sahne.kazandi .kart:nth-child(2) { animation-delay: .08s, .68s; }
+  @keyframes zipla { 0% { transform: none; } 40% { transform: translateY(-45%) rotate(-6deg) scale(1.15); } 70% { transform: translateY(-10%) scale(1.05); } 100% { transform: translateY(-14%) scale(1.08); } }
+  @keyframes parla { 0% { filter: drop-shadow(0 0 0 var(--sari)) drop-shadow(0 0 0 var(--sari)); } 100% { filter: drop-shadow(0 0 4px var(--sari)) drop-shadow(0 0 10px var(--pembe)); } }
+
+  /* --- BLACKJACK! harf harf düşer --- */
+  .afis { position: absolute; left: 0; right: 0; top: 30%; z-index: 8; text-align: center; pointer-events: none;
+    font: clamp(22px, 6vw, 72px) "Press Start 2P", monospace; letter-spacing: .02em; }
+  .afis span { display: inline-block; color: var(--sari); opacity: 0;
+    text-shadow: .06em .06em 0 var(--pembe), .12em .12em 0 #000, 0 0 .3em rgba(255,230,0,.6); }
+  .sahne.kazandi .afis span { animation: harf .5s cubic-bezier(.2,1.8,.4,1) both, renk .24s steps(1) .9s infinite; animation-delay: calc(var(--i) * 55ms), calc(.9s + var(--i) * 40ms); }
+  @keyframes harf { 0% { opacity: 0; transform: translateY(-260%) scale(.4) rotate(-20deg); } 100% { opacity: 1; transform: none; } }
+  @keyframes renk { 0% { color: var(--sari); } 50% { color: #fff; } }
+
+  /* --- Kazanç sayacı --- */
+  .kazanc { position: absolute; left: 50%; top: 48%; translate: -50% 0; z-index: 8; opacity: 0;
+    font: clamp(14px, 2.6vw, 30px) "Press Start 2P", monospace; color: #4ade80; text-shadow: 3px 3px 0 #000; white-space: nowrap; }
+  .sahne.kazandi .kazanc { animation: belir .3s steps(3) .6s both; }
+  @keyframes belir { from { opacity: 0; transform: scale(2.5); } to { opacity: 1; transform: none; } }
+
+  /* --- HUD: bakiye ve bilet --- */
+  .hud { position: absolute; right: 2%; top: 3%; z-index: 9; display: flex; gap: .6em; font: clamp(8px, 1vw, 12px) "Press Start 2P", monospace; }
+  .hud div { background: #000c; border: 3px solid var(--camgobegi); padding: .6em .8em; color: #fff; }
+  .hud .vurgu { animation: hud .15s steps(2) 8; border-color: #4ade80; color: #4ade80; }
+  @keyframes hud { 50% { transform: scale(1.15); } }
+
+  /* --- Para yağmuru (JS ile createElement) --- */
+  .para { position: absolute; top: -6%; width: 2.4%; aspect-ratio: 1; z-index: 7; pointer-events: none;
+    background: radial-gradient(circle, var(--sari) 0 30%, var(--altin) 31% 62%, var(--altin-koyu) 63% 100%);
+    border-radius: 50%; box-shadow: 2px 2px 0 #000;
+    animation: dus var(--sure) cubic-bezier(.4,0,1,1) var(--gecikme) both, cevrilen .4s steps(4) infinite; }
+  @keyframes dus { 0% { transform: translate(0, 0); opacity: 1; } 85% { opacity: 1; } 100% { transform: translate(var(--kay), 115vh); opacity: 0; } }
+  @keyframes cevrilen { 0%, 100% { scale: 1 1; } 50% { scale: .15 1; } }
+
+  /* --- Piksel yıldızlar --- */
+  .yildiz { position: absolute; width: 1%; aspect-ratio: 1; z-index: 9; pointer-events: none; background: #fff;
+    box-shadow: 0 -100% 0 #fff, 0 100% 0 #fff, -100% 0 0 #fff, 100% 0 0 #fff;
+    animation: parilti .6s steps(3) var(--gecikme) both; }
+  @keyframes parilti { 0% { transform: scale(0); } 50% { transform: scale(1.4); background: var(--sari); } 100% { transform: scale(0); } }
+
+  .kontroller { max-width: 900px; margin: 16px auto; padding: 0 16px; display: flex; gap: 12px; align-items: center; color: #9a95d8; }
+  .kontroller button { font: 11px "Press Start 2P", monospace; padding: 10px 14px; background: var(--camgobegi); color: #000; border: 3px solid #000; box-shadow: 4px 4px 0 #000; cursor: pointer; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .sahne.kazandi .afis span, .sahne.kazandi .kazanc, .kart { opacity: 1; }
+    .para, .yildiz { display: none; }
+  }
+</style>
+</head>
+<body>
+  <section class="sahne" id="sahne" aria-label="Tanıtım">
+    <div class="neon"></div>
+    <div class="huzme"></div>
+    <div class="hud" aria-hidden="true"><div id="bakiye">◉ 1000</div><div id="bilet">▣ 12</div></div>
+    <div class="baslik">
+      <h1>BLACKJACK</h1>
+      <p class="alt">21'e en yakın olan kazanır · sanal jeton, gerçek para yok</p>
+      <a class="cta" href="#">▶ OYNA</a>
+    </div>
+    <div class="afis" id="afis" aria-hidden="true"></div>
+    <div class="kazanc" id="kazanc" aria-hidden="true">+0 JETON · +20 BİLET</div>
+    <div class="el" aria-hidden="true">
+      <div class="kart" id="kart1"><div class="kart-ic"><div class="yuz on"><span class="ko">A<br>♠</span><span class="km">♠</span></div><div class="yuz arka"></div></div></div>
+      <div class="kart kirmizi" id="kart2"><div class="kart-ic"><div class="yuz on"><span class="ko">K<br>♥</span><span class="km">♥</span></div><div class="yuz arka"></div></div></div>
+    </div>
+    <div class="flas"></div>
+  </section>
+  <div class="kontroller">
+    <button type="button" id="tekrar">▶ TEKRAR OYNAT</button>
+    <span>Kazanma sahnesi otomatik döner (~8 sn). Hareket azaltma açıksa sade gösterilir.</span>
+  </div>
+
+<script>
+  const sahne = document.getElementById('sahne');
+  const afis = document.getElementById('afis');
+  const kazancYazisi = document.getElementById('kazanc');
+  const bakiyeYazisi = document.getElementById('bakiye');
+  const biletYazisi = document.getElementById('bilet');
+  const kartlar = [document.getElementById('kart1'), document.getElementById('kart2')];
+  const hareketAzMi = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let zamanlayicilar = [];
+  let donguZamanlayici;
+
+  // "BLACKJACK!" harflerini tek tek span olarak oluştur (textContent ile)
+  [...'BLACKJACK!'].forEach((harf, i) => {
+    const span = document.createElement('span');
+    span.textContent = harf;
+    span.style.setProperty('--i', i);
+    afis.append(span);
+  });
+
+  const sonra = (ms, is) => zamanlayicilar.push(setTimeout(is, ms));
+
+  function sayaciArtir(hedef, sure) {
+    const baslangic = performance.now();
+    function adim(simdi) {
+      const oran = Math.min(1, (simdi - baslangic) / sure);
+      const deger = Math.floor(hedef * oran);
+      kazancYazisi.textContent = `+${deger} JETON · +20 BİLET`;
+      bakiyeYazisi.textContent = `◉ ${1000 + deger}`;
+      biletYazisi.textContent = `▣ ${12 + Math.floor(20 * oran)}`;
+      if (oran < 1) requestAnimationFrame(adim);
+    }
+    requestAnimationFrame(adim);
+  }
+
+  function paraYagdir(adet) {
+    for (let i = 0; i < adet; i++) {
+      const para = document.createElement('span');
+      para.className = 'para';
+      para.style.left = `${Math.random() * 96}%`;
+      para.style.setProperty('--sure', `${1.2 + Math.random() * 1.2}s`);
+      para.style.setProperty('--gecikme', `${Math.random() * 0.9}s`);
+      para.style.setProperty('--kay', `${(Math.random() - 0.5) * 120}px`);
+      para.addEventListener('animationend', (olay) => { if (olay.animationName === 'dus') para.remove(); });
+      sahne.append(para);
+    }
+  }
+
+  function yildizSac(adet) {
+    for (let i = 0; i < adet; i++) {
+      const yildiz = document.createElement('span');
+      yildiz.className = 'yildiz';
+      yildiz.style.left = `${20 + Math.random() * 60}%`;
+      yildiz.style.top = `${20 + Math.random() * 35}%`;
+      yildiz.style.setProperty('--gecikme', `${Math.random() * 1.5}s`);
+      yildiz.addEventListener('animationend', () => yildiz.remove());
+      sahne.append(yildiz);
+    }
+  }
+
+  function sifirla() {
+    zamanlayicilar.forEach(clearTimeout);
+    zamanlayicilar = [];
+    sahne.classList.remove('kazandi', 'sars');
+    bakiyeYazisi.classList.remove('vurgu');
+    biletYazisi.classList.remove('vurgu');
+    biletYazisi.textContent = '▣ 12';
+    kartlar.forEach((kart) => kart.classList.remove('dagit', 'acik'));
+    sahne.querySelectorAll('.para, .yildiz').forEach((el) => el.remove());
+    bakiyeYazisi.textContent = '◉ 1000';
+    void sahne.offsetWidth; // animasyonları yeniden başlatmak için yeniden akış
+  }
+
+  function sahneyiOynat() {
+    sifirla();
+    kartlar.forEach((kart, i) => sonra(i * 250, () => kart.classList.add('dagit')));
+    sonra(900, () => kartlar[0].classList.add('acik'));
+    sonra(1150, () => kartlar[1].classList.add('acik'));
+    sonra(1600, () => {
+      sahne.classList.add('kazandi');
+      if (hareketAzMi) { kazancYazisi.textContent = '+150 JETON · +20 BİLET'; bakiyeYazisi.textContent = '◉ 1150'; biletYazisi.textContent = '▣ 32'; return; }
+      sahne.classList.add('sars');
+      paraYagdir(45);
+      yildizSac(14);
+      bakiyeYazisi.classList.add('vurgu');
+      biletYazisi.classList.add('vurgu');
+      sonra(600, () => sayaciArtir(150, 900));
+    });
+    sonra(2100, () => sahne.classList.remove('sars'));
+    clearTimeout(donguZamanlayici);
+    donguZamanlayici = setTimeout(sahneyiOynat, 8000);
+  }
+
+  document.getElementById('tekrar').addEventListener('click', sahneyiOynat);
+  sahneyiOynat();
+</script>
+</body>
+</html>

@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blackjack – Retro Taslak</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Righteous&family=Rubik:wght@400;500;700&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style>
+/* ===== C: VEGAS '70 — ampullü tabela, sıcak neon, kadife ===== */
+.yon-c {
+  --zemin: #1a0b12; --yuzey: #2a1220; --yuzey-2: #3a1a2c; --cizgi: rgba(255,200,120,.18);
+  --metin: #fff3dc; --soluk: #d9b99a;
+  --cuha: #0f6b3a; --cuha-acik: #1d9a55; --cuha-koyu: #063a1f;
+  --vurgu: #ffb703; --vurgu-2: #ff4d6d; --neon: #ff2e88; --ampul: #ffe08a;
+  --vurgu-metin: #2a1205;
+  --baslik-font: "Righteous", cursive; --govde-font: "Rubik", system-ui, sans-serif;
+  --radius: 18px; --geçiş: cubic-bezier(.34,1.56,.64,1);
+}
+.yon-c.acik { --zemin: #fff1dc; --yuzey: #fffaf1; --yuzey-2: #ffe3c2; --cizgi: rgba(120,40,20,.2); --metin: #3a1208; --soluk: #7a4a32; --vurgu: #d9480f; --vurgu-metin: #fff; --neon: #c2185b; }
+
+/* ===== D: ARCADE '85 — 8-bit, CRT, piksel ===== */
+.yon-d {
+  --zemin: #07060f; --yuzey: #12102a; --yuzey-2: #1d1a44; --cizgi: #3b35a0;
+  --metin: #e8e6ff; --soluk: #9a95d8;
+  --cuha: #0a7a3a; --cuha-acik: #12a650; --cuha-koyu: #05451f;
+  --vurgu: #ffe600; --vurgu-2: #00e5ff; --neon: #ff3df2; --ampul: #ffe600;
+  --vurgu-metin: #07060f;
+  --baslik-font: "Press Start 2P", monospace; --govde-font: "VT323", monospace;
+  --radius: 0px; --geçiş: steps(4);
+}
+.yon-d.acik { --zemin: #e9e4d4; --yuzey: #f7f3e6; --yuzey-2: #ddd6bf; --cizgi: #2b2b2b; --metin: #1b1b1b; --soluk: #4a4a4a; --vurgu: #d62828; --vurgu-metin: #fff; --vurgu-2: #1d4ed8; --neon: #7b2cbf; }
+
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #111; color: #eee; }
+.kontrol { position: sticky; top: 0; z-index: 20; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; padding: 10px 16px; background: #000; border-bottom: 1px solid #333; font-size: 14px; }
+.kontrol button { font: inherit; padding: 6px 12px; border-radius: 8px; border: 1px solid #444; background: #222; color: #eee; cursor: pointer; }
+.kontrol button[aria-pressed="true"] { background: #ffb703; color: #111; border-color: #ffb703; }
+.kontrol .not { margin-left: auto; color: #888; }
+
+.sahne { position: relative; font-family: var(--govde-font); background: var(--zemin); color: var(--metin); min-height: 100vh; overflow: hidden; }
+.yon-c .sahne-ic { background: radial-gradient(ellipse at 50% -10%, color-mix(in srgb, var(--neon) 25%, transparent), transparent 60%); }
+.yon-d { font-size: 22px; }
+/* CRT tarama çizgileri + titreşim (sadece D) */
+.yon-d::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 10;
+  background: repeating-linear-gradient(0deg, rgba(0,0,0,.22) 0 2px, transparent 2px 4px);
+  animation: crt 6s infinite; }
+.yon-d.acik::after { background: repeating-linear-gradient(0deg, rgba(0,0,0,.06) 0 2px, transparent 2px 4px); }
+@keyframes crt { 0%, 96%, 100% { opacity: 1; } 97% { opacity: .6; } 98% { opacity: 1; } 99% { opacity: .75; } }
+
+/* Üst bar */
+.ust { display: flex; align-items: center; gap: 20px; padding: 14px clamp(16px, 4vw, 48px); border-bottom: 2px solid var(--cizgi); }
+.yon-d .ust { border-bottom: 4px solid var(--cizgi); }
+.logo { font-family: var(--baslik-font); font-size: 26px; color: var(--vurgu); }
+.yon-c .logo { text-shadow: 0 0 6px var(--neon), 0 0 18px var(--neon); color: #fff; animation: neon 4s infinite; }
+.yon-c.acik .logo { color: var(--neon); text-shadow: none; animation: none; }
+.yon-d .logo { font-size: 14px; text-shadow: 3px 3px 0 var(--neon); }
+@keyframes neon { 0%, 18%, 22%, 25%, 53%, 57%, 100% { opacity: 1; } 20%, 24%, 55% { opacity: .35; } }
+.ust nav { display: flex; gap: 4px; }
+.ust nav a { color: var(--soluk); text-decoration: none; padding: 8px 12px; border-radius: var(--radius); }
+.yon-d .ust nav a { font-size: 22px; }
+.ust nav a.aktif { color: var(--vurgu-metin); background: var(--vurgu); }
+.ust .sag { margin-left: auto; display: flex; gap: 10px; align-items: center; }
+.bakiye { font-family: var(--baslik-font); color: var(--vurgu); font-variant-numeric: tabular-nums; }
+.yon-d .bakiye { font-size: 12px; }
+.bakiye.artis { animation: zipla .5s var(--geçiş); }
+@keyframes zipla { 40% { transform: scale(1.35); color: #4ade80; } }
+.ikon-btn { width: 40px; height: 40px; border-radius: var(--radius); border: 2px solid var(--cizgi); background: var(--yuzey); color: var(--metin); cursor: pointer; font-size: 18px; }
+
+main { padding: clamp(16px, 3vw, 32px); display: grid; gap: 20px; max-width: 1100px; margin: 0 auto; }
+
+/* Ampullü tabela (C) / Piksel tabela (D) */
+.tabela { justify-self: center; position: relative; padding: 18px 36px; text-align: center; }
+.tabela h1 { margin: 0; font-family: var(--baslik-font); font-weight: 400; font-size: clamp(30px, 6vw, 58px); letter-spacing: 2px; }
+.tabela p { margin: 4px 0 0; color: var(--soluk); letter-spacing: 3px; text-transform: uppercase; font-size: 13px; }
+.yon-c .tabela { background: linear-gradient(180deg, #5a1030, #2a0818); border-radius: 20px; border: 4px solid #8a5a1a; box-shadow: 0 0 40px color-mix(in srgb, var(--neon) 40%, transparent); }
+.yon-c .tabela h1 { color: #fff; text-shadow: 0 0 4px #fff, 0 0 12px var(--vurgu), 0 0 28px var(--vurgu-2); }
+.yon-c .tabela p { color: var(--ampul); }
+.ampuller { position: absolute; left: 10px; right: 10px; display: flex; justify-content: space-between; }
+.ampuller.ust-sira { top: 5px; } .ampuller.alt-sira { bottom: 5px; }
+.ampul { width: 8px; height: 8px; border-radius: 50%; background: var(--ampul); box-shadow: 0 0 6px var(--ampul), 0 0 12px var(--vurgu); animation: kovala 1.2s infinite; }
+.ampul:nth-child(3n+2) { animation-delay: .4s; } .ampul:nth-child(3n+3) { animation-delay: .8s; }
+@keyframes kovala { 0%, 60%, 100% { opacity: .25; box-shadow: none; } 20% { opacity: 1; } }
+.yon-d .ampuller { display: none; }
+.yon-d .tabela { background: var(--yuzey); border: 4px solid var(--vurgu); box-shadow: 8px 8px 0 var(--neon); padding: 22px 28px; }
+.yon-d .tabela h1 { font-size: clamp(18px, 4vw, 34px); color: var(--vurgu); text-shadow: 4px 4px 0 var(--neon); }
+.yon-d .tabela p { font-size: 22px; letter-spacing: 2px; }
+.yanip { animation: yanip 1s steps(1) infinite; }
+@keyframes yanip { 50% { opacity: 0; } }
+.yon-c .yanip { animation: none; }
+
+/* Masa */
+.masa { position: relative; padding: 28px clamp(12px, 4vw, 48px) 32px; display: grid; gap: 16px; color: #fff;
+  background: radial-gradient(ellipse at 50% 35%, var(--cuha-acik), var(--cuha) 55%, var(--cuha-koyu)); }
+.yon-c .masa { border-radius: 40px 40px 200px 200px / 40px 40px 110px 110px; box-shadow: inset 0 0 0 12px #6b1d3a, inset 0 0 0 14px var(--vurgu), inset 0 0 80px rgba(0,0,0,.5), 0 25px 60px rgba(0,0,0,.5); }
+.yon-c .masa::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: .15;
+  background-image: radial-gradient(circle, rgba(255,255,255,.5) 1px, transparent 1.5px); background-size: 6px 6px; }
+.yon-d .masa { background: var(--cuha); border: 4px solid #000; box-shadow: 0 0 0 4px var(--vurgu-2), 8px 8px 0 4px #000;
+  background-image: linear-gradient(rgba(255,255,255,.05) 2px, transparent 2px), linear-gradient(90deg, rgba(255,255,255,.05) 2px, transparent 2px); background-size: 16px 16px; }
+.el { display: grid; justify-items: center; gap: 10px; }
+.el-baslik { display: flex; align-items: center; gap: 10px; letter-spacing: 2px; text-transform: uppercase; font-size: 14px; }
+.yon-d .el-baslik { font-size: 22px; }
+.toplam { min-width: 38px; text-align: center; padding: 2px 10px; border-radius: 999px; background: rgba(0,0,0,.45); font-weight: 700; font-variant-numeric: tabular-nums; }
+.yon-d .toplam { border-radius: 0; background: #000; color: var(--vurgu); font-family: var(--baslik-font); font-size: 12px; padding: 6px 8px; }
+.kartlar { display: flex; justify-content: center; min-height: 128px; perspective: 800px; }
+
+/* Kart + çevrilme */
+.kart { width: clamp(66px, 9vw, 94px); aspect-ratio: 5/7; position: relative; margin-left: -16px; animation: dagit .55s var(--geçiş) both; }
+.kart:first-child { margin-left: 0; }
+.kart:nth-child(2) { animation-delay: .15s; } .kart:nth-child(3) { animation-delay: .3s; }
+@keyframes dagit { from { opacity: 0; transform: translate(60px, -120px) rotate(25deg) scale(.6); } }
+.yon-d .kart { animation-timing-function: steps(5); }
+.kart-ic { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .6s var(--geçiş); }
+.kart.kapali .kart-ic { transform: rotateY(180deg); }
+.yuz { position: absolute; inset: 0; border-radius: 8px; backface-visibility: hidden; display: grid; place-items: center; }
+.on { background: #fffaf0; color: #1b1b1b; box-shadow: 0 6px 14px rgba(0,0,0,.4); font-family: Georgia, serif; }
+.kirmizi .on { color: #c1121f; }
+.on .ko { position: absolute; top: 6px; left: 7px; font-weight: 700; line-height: 1; font-size: 15px; text-align: center; }
+.on .ka { position: absolute; bottom: 6px; right: 7px; font-weight: 700; line-height: 1; font-size: 15px; text-align: center; transform: rotate(180deg); }
+.on .km { font-size: clamp(26px, 3.5vw, 40px); }
+.arka { transform: rotateY(180deg); box-shadow: 0 6px 14px rgba(0,0,0,.4); border: 4px solid #fffaf0;
+  background: repeating-linear-gradient(45deg, #b5179e 0 5px, #7209b7 5px 10px); }
+.arka::after { content: "21"; font-family: var(--baslik-font); color: #ffe08a; font-size: 20px; text-shadow: 0 0 6px #ff2e88; }
+.yon-d .yuz { border-radius: 0; }
+.yon-d .on { font-family: "Press Start 2P", monospace; box-shadow: 4px 4px 0 #000; border: 3px solid #000; }
+.yon-d .on .ko, .yon-d .on .ka { font-size: 9px; } .yon-d .on .km { font-size: 22px; }
+.yon-d .arka { border: 3px solid #000; box-shadow: 4px 4px 0 #000;
+  background: conic-gradient(var(--vurgu-2) 25%, #1d1a44 0 50%, var(--vurgu-2) 0 75%, #1d1a44 0) 0 0/12px 12px; }
+.yon-d .arka::after { font-size: 12px; color: var(--vurgu); text-shadow: 2px 2px 0 #000; }
+
+/* Sonuç bandı */
+.sonuc { justify-self: center; padding: 10px 24px; font-family: var(--baslik-font); font-size: 20px; letter-spacing: 1px;
+  border-radius: 999px; background: rgba(0,0,0,.5); border: 2px solid var(--vurgu); color: var(--vurgu); min-height: 48px; }
+.yon-d .sonuc { border-radius: 0; font-size: 13px; padding: 12px 16px; border-width: 4px; }
+.sonuc.kazanc { animation: kazanc .8s var(--geçiş); color: #4ade80; border-color: #4ade80; box-shadow: 0 0 30px rgba(74,222,128,.5); }
+@keyframes kazanc { 0% { transform: scale(.3) rotate(-8deg); opacity: 0; } 60% { transform: scale(1.15) rotate(2deg); } }
+
+/* Uçuşan jetonlar */
+.ucan-jeton { position: absolute; width: 28px; height: 28px; border-radius: 50%; background: var(--vurgu); border: 4px dashed #fff; pointer-events: none; z-index: 5;
+  animation: uc 1s ease-in forwards; }
+.yon-d .ucan-jeton { border-radius: 0; border: 3px solid #000; }
+@keyframes uc { to { transform: translate(var(--dx), var(--dy)) rotate(540deg); opacity: 0; } }
+
+/* Panel */
+.panel { display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px; }
+.kutu { background: var(--yuzey); border: 2px solid var(--cizgi); border-radius: var(--radius); padding: 18px; display: grid; gap: 14px; }
+.yon-d .kutu { border-width: 4px; box-shadow: 6px 6px 0 var(--cizgi); }
+.kutu h2 { margin: 0; font-family: var(--baslik-font); font-weight: 400; font-size: 20px; color: var(--vurgu); }
+.yon-d .kutu h2 { font-size: 12px; }
+.bahis-satir { display: flex; align-items: center; gap: 12px; }
+.bahis-satir input[type=number] { width: 100px; font: 700 20px var(--govde-font); padding: 8px; border-radius: var(--radius); border: 2px solid var(--cizgi); background: var(--yuzey-2); color: var(--metin); }
+.yon-d .bahis-satir input[type=number] { font-size: 26px; }
+input[type=range] { flex: 1; accent-color: var(--vurgu); height: 30px; }
+.jetonlar { display: flex; gap: 12px; flex-wrap: wrap; }
+.jeton { width: 56px; height: 56px; border-radius: 50%; border: 5px dashed rgba(255,255,255,.85); color: #fff; font: 700 15px var(--govde-font); cursor: pointer;
+  background: var(--j); box-shadow: 0 0 0 3px var(--j), 0 5px 0 #000a; transition: transform .2s var(--geçiş), box-shadow .2s; }
+.jeton:hover { transform: translateY(-5px) rotate(-12deg); box-shadow: 0 0 0 3px var(--j), 0 10px 0 #0006; }
+.jeton:active { transform: translateY(2px); }
+.yon-d .jeton { border-radius: 0; border: 4px solid #000; box-shadow: 4px 4px 0 #000; font: 10px "Press Start 2P", monospace; }
+.yon-d .jeton:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 #000; }
+.j10 { --j: #1d4ed8; } .j50 { --j: #dc2626; } .j100 { --j: #111; } .jmax { --j: var(--vurgu); color: var(--vurgu-metin); }
+.eylemler { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.eylem { min-height: 54px; border-radius: var(--radius); border: 2px solid var(--cizgi); background: var(--yuzey-2); color: var(--metin); font: 700 15px var(--govde-font); cursor: pointer;
+  display: grid; place-items: center; transition: transform .15s var(--geçiş), background .2s; }
+.yon-d .eylem { font-size: 22px; border-width: 4px; box-shadow: 4px 4px 0 #000; }
+.eylem:hover { transform: translateY(-2px); background: color-mix(in srgb, var(--yuzey-2) 65%, var(--vurgu)); }
+.eylem:active { transform: translateY(2px); }
+.yon-d .eylem:active { box-shadow: 0 0 0 #000; transform: translate(4px, 4px); }
+.eylem.birincil { grid-column: 1 / -1; background: var(--vurgu); color: var(--vurgu-metin); border-color: transparent; font-family: var(--baslik-font); font-size: 18px; letter-spacing: 1px; }
+.yon-c .eylem.birincil { background: linear-gradient(180deg, #ffd166, var(--vurgu)); box-shadow: 0 0 20px color-mix(in srgb, var(--vurgu) 60%, transparent); }
+.yon-d .eylem.birincil { font-size: 13px; }
+.eylem small { display: block; font-size: 11px; opacity: .7; font-weight: 500; }
+.yon-d .eylem small { font-size: 16px; }
+.jeton:focus-visible, .eylem:focus-visible, .ikon-btn:focus-visible { outline: 3px solid var(--vurgu-2); outline-offset: 3px; }
+.ipucu { margin: 0; color: var(--soluk); font-size: 13px; }
+.yon-d .ipucu { font-size: 20px; }
+
+@media (max-width: 1024px) { .panel { grid-template-columns: 1fr; } }
+@media (max-width: 600px) {
+  .ust nav { display: none; } .hamburger { display: inline-block !important; }
+  .yon-c .masa { border-radius: 24px; }
+  .eylemler { grid-template-columns: repeat(3, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="kontrol" role="toolbar" aria-label="Taslak kontrolleri">
+  <strong>Yön:</strong>
+  <button type="button" data-yon="yon-c" aria-pressed="true">C · Vegas '70</button>
+  <button type="button" data-yon="yon-d" aria-pressed="false">D · Arcade '85</button>
+  <button type="button" id="temaDegis" aria-pressed="false">Açık mod</button>
+  <button type="button" id="demo">▶ Demo el oyna</button>
+  <span class="not">Taslak — "Demo el oyna" ile animasyonları gör.</span>
+</div>
+
+<div class="sahne yon-c" id="sahne">
+ <div class="sahne-ic">
+  <header class="ust">
+    <div class="logo">Blackjack</div>
+    <nav aria-label="Ana menü"><a href="#">Ana Sayfa</a><a href="#" class="aktif">Oyna</a><a href="#">Skorlar</a><a href="#">İletişim</a></nav>
+    <div class="sag">
+      <span class="bakiye" id="bakiye">◉ 1.250</span>
+      <button class="ikon-btn" aria-label="Temayı değiştir">◐</button>
+      <button class="ikon-btn hamburger" aria-label="Menü" style="display:none">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="tabela">
+      <div class="ampuller ust-sira" id="ampulUst"></div>
+      <h1>BLACKJACK</h1>
+      <p class="yanip">Bahsini koy · 3:2 öder</p>
+      <div class="ampuller alt-sira" id="ampulAlt"></div>
+    </div>
+
+    <section class="masa" id="masa" aria-label="Oyun masası">
+      <div class="el">
+        <div class="el-baslik">Krupiye <span class="toplam" id="krupiyeToplam">10</span></div>
+        <div class="kartlar" id="krupiyeKartlar"></div>
+      </div>
+      <div class="sonuc" id="sonuc" role="status" aria-live="polite">Senin sıran</div>
+      <div class="el">
+        <div class="kartlar" id="oyuncuKartlar"></div>
+        <div class="el-baslik">Ayşe <span class="toplam">20</span></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="kutu">
+        <h2>Bahis</h2>
+        <div class="bahis-satir">
+          <input type="number" value="100" min="1" max="1250" aria-label="Bahis miktarı">
+          <input type="range" min="1" max="1250" value="100" aria-label="Bahis kaydırıcı">
+        </div>
+        <div class="jetonlar">
+          <button class="jeton j10">10</button><button class="jeton j50">50</button><button class="jeton j100">100</button><button class="jeton jmax">MAX</button>
+        </div>
+      </div>
+      <div class="kutu">
+        <h2>Hamle</h2>
+        <div class="eylemler">
+          <button class="eylem">Kart Çek<small>H</small></button>
+          <button class="eylem">Dur<small>S</small></button>
+          <button class="eylem">İkiye Katla<small>D</small></button>
+          <button class="eylem birincil">DAĞIT<small>Enter</small></button>
+        </div>
+        <p class="ipucu">Sanal jeton · gerçek para yok</p>
+      </div>
+    </section>
+  </main>
+ </div>
+</div>
+
+<script>
+const sahne = document.getElementById('sahne');
+function kartOlustur(deger, sembol, kirmiziMi, kapaliMi) {
+  const kart = document.createElement('div');
+  kart.className = 'kart' + (kirmiziMi ? ' kirmizi' : '') + (kapaliMi ? ' kapali' : '');
+  const on = document.createElement('div'); on.className = 'yuz on';
+  for (const [sinif, metin] of [['ko', deger + '\n' + sembol], ['km', sembol], ['ka', deger + '\n' + sembol]]) {
+    const s = document.createElement('span'); s.className = sinif; s.textContent = metin; s.style.whiteSpace = 'pre'; on.append(s);
+  }
+  const arka = document.createElement('div'); arka.className = 'yuz arka';
+  const ic = document.createElement('div'); ic.className = 'kart-ic';
+  ic.append(on, arka); kart.append(ic);
+  return kart;
+}
+function eliKur() {
+  const k = document.getElementById('krupiyeKartlar'), o = document.getElementById('oyuncuKartlar');
+  k.replaceChildren(kartOlustur('K', '♠', false), kartOlustur('7', '♦', true, true));
+  o.replaceChildren(kartOlustur('A', '♥', true), kartOlustur('9', '♣', false));
+  document.getElementById('krupiyeToplam').textContent = '10';
+  const s = document.getElementById('sonuc'); s.className = 'sonuc'; s.textContent = 'Senin sıran — 20';
+}
+for (const id of ['ampulUst', 'ampulAlt']) {
+  const kap = document.getElementById(id);
+  for (let i = 0; i < 24; i++) { const a = document.createElement('span'); a.className = 'ampul'; kap.append(a); }
+}
+eliKur();
+
+document.querySelectorAll('[data-yon]').forEach(btn => btn.addEventListener('click', () => {
+  const acik = sahne.classList.contains('acik');
+  sahne.className = 'sahne ' + btn.dataset.yon + (acik ? ' acik' : '');
+  document.querySelectorAll('[data-yon]').forEach(b => b.setAttribute('aria-pressed', b === btn));
+  eliKur();
+}));
+document.getElementById('temaDegis').addEventListener('click', e => {
+  e.currentTarget.setAttribute('aria-pressed', sahne.classList.toggle('acik'));
+});
+document.getElementById('demo').addEventListener('click', () => {
+  eliKur();
+  setTimeout(() => {
+    document.querySelector('#krupiyeKartlar .kapali').classList.remove('kapali');
+    document.getElementById('krupiyeToplam').textContent = '17';
+  }, 900);
+  setTimeout(() => {
+    const s = document.getElementById('sonuc'); s.textContent = 'KAZANDIN! +100'; s.classList.add('kazanc');
+    const masa = document.getElementById('masa'), r = masa.getBoundingClientRect();
+    for (let i = 0; i < 8; i++) {
+      const j = document.createElement('span'); j.className = 'ucan-jeton';
+      j.style.left = (r.width / 2 - 14) + 'px'; j.style.top = (r.height / 2) + 'px';
+      j.style.setProperty('--dx', (Math.random() * 300 - 150) + 'px');
+      j.style.setProperty('--dy', (-200 - Math.random() * 150) + 'px');
+      j.style.animationDelay = (i * 60) + 'ms';
+      masa.append(j); j.addEventListener('animationend', () => j.remove());
+    }
+    const b = document.getElementById('bakiye'); b.textContent = '◉ 1.350';
+    b.classList.remove('artis'); void b.offsetWidth; b.classList.add('artis');
+  }, 1700);
+});
+</script>
+</body>
+</html>

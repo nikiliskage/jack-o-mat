@@ -1,0 +1,6 @@
+# Yerel ayarlar ve geçici dosyalar
+.claude/settings.local.json
+.superpowers/
+node_modules/
+*.zip
+tasarim/deneme/*_ham.webp

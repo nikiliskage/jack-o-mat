@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blackjack – UI Taslağı</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ===== YÖN A: Gece Salonu (koyu + çuha + altın, Playfair/Inter) ===== */
+.yon-a {
+  --zemin: #0b1220; --yuzey: #141d2f; --yuzey-2: #1c2740; --cizgi: rgba(255,255,255,.08);
+  --metin: #f4efe3; --soluk: #9aa6bd;
+  --cuha: #0f5a36; --cuha-acik: #17804d; --cuha-koyu: #083a23;
+  --altin: #d4a845; --altin-acik: #f0cf7a; --altin-metin: #1a1305;
+  --kazanc: #34d399; --kayip: #f87171; --berabere: #fbbf24;
+  --baslik-font: "Playfair Display", Georgia, serif; --govde-font: "Inter", system-ui, sans-serif;
+  --radius: 14px;
+}
+.yon-a.acik {
+  --zemin: #f6f1e7; --yuzey: #fffdf8; --yuzey-2: #efe7d6; --cizgi: rgba(0,0,0,.09);
+  --metin: #1d1a14; --soluk: #5d5648; --altin: #a87a12; --altin-acik: #c99a2e; --altin-metin: #fff;
+}
+/* ===== YÖN B: Modern Düz (zümrüt, DM Sans, sade) ===== */
+.yon-b {
+  --zemin: #0e1512; --yuzey: #16211c; --yuzey-2: #1e2c25; --cizgi: rgba(255,255,255,.07);
+  --metin: #ecf5ef; --soluk: #93a89c;
+  --cuha: #127a4a; --cuha-acik: #19a463; --cuha-koyu: #0b4f30;
+  --altin: #f5b941; --altin-acik: #ffd27a; --altin-metin: #1b1404;
+  --kazanc: #4ade80; --kayip: #fb7185; --berabere: #facc15;
+  --baslik-font: "DM Sans", system-ui, sans-serif; --govde-font: "DM Sans", system-ui, sans-serif;
+  --radius: 10px;
+}
+.yon-b.acik {
+  --zemin: #f3f7f4; --yuzey: #ffffff; --yuzey-2: #e5eee8; --cizgi: rgba(0,0,0,.08);
+  --metin: #0f1a14; --soluk: #4d6156; --altin: #b7791f; --altin-acik: #d69e2e; --altin-metin: #fff;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #222; color: #eee; }
+.kontrol { position: sticky; top: 0; z-index: 9; display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+  padding: 10px 16px; background: #111; border-bottom: 1px solid #333; font-size: 14px; }
+.kontrol button { font: inherit; padding: 6px 12px; border-radius: 8px; border: 1px solid #444; background: #222; color: #eee; cursor: pointer; }
+.kontrol button[aria-pressed="true"] { background: #d4a845; color: #111; border-color: #d4a845; }
+.kontrol .not { margin-left: auto; color: #888; }
+
+.sahne { font-family: var(--govde-font); background: var(--zemin); color: var(--metin); min-height: 100vh; transition: background .3s, color .3s; }
+
+/* Header / nav */
+.ust { display: flex; align-items: center; gap: 24px; padding: 14px clamp(16px, 4vw, 48px); border-bottom: 1px solid var(--cizgi); background: color-mix(in srgb, var(--yuzey) 80%, transparent); backdrop-filter: blur(8px); }
+.logo { font-family: var(--baslik-font); font-weight: 700; font-size: 22px; letter-spacing: .5px; display: flex; align-items: center; gap: 8px; }
+.logo .rozet { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 35% 30%, var(--altin-acik), var(--altin)); color: var(--altin-metin); font-size: 14px; font-family: var(--govde-font); font-weight: 700; box-shadow: 0 0 0 3px color-mix(in srgb, var(--altin) 30%, transparent); }
+.ust nav { display: flex; gap: 4px; }
+.ust nav a { color: var(--soluk); text-decoration: none; padding: 8px 12px; border-radius: 8px; font-weight: 500; font-size: 15px; }
+.ust nav a.aktif { color: var(--metin); background: var(--yuzey-2); }
+.ust .sag { margin-left: auto; display: flex; gap: 12px; align-items: center; }
+.bakiye-hap { display: flex; align-items: center; gap: 8px; padding: 6px 14px 6px 6px; border-radius: 999px; background: var(--yuzey-2); font-weight: 600; font-variant-numeric: tabular-nums; }
+.bakiye-hap .j { width: 24px; height: 24px; border-radius: 50%; background: repeating-conic-gradient(var(--altin) 0 30deg, var(--altin-acik) 30deg 60deg); border: 3px solid var(--altin); }
+.tema-btn { width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--cizgi); background: var(--yuzey); color: var(--metin); display: grid; place-items: center; cursor: pointer; }
+
+/* Masa */
+.masa-sayfa { padding: clamp(16px, 3vw, 32px); display: grid; gap: 20px; max-width: 1100px; margin: 0 auto; }
+.masa { position: relative; border-radius: 28px 28px 160px 160px / 28px 28px 90px 90px; padding: 28px clamp(16px, 4vw, 48px) 36px;
+  background: radial-gradient(ellipse at 50% 35%, var(--cuha-acik), var(--cuha) 55%, var(--cuha-koyu));
+  box-shadow: inset 0 0 0 10px #3a2414, inset 0 0 0 12px var(--altin), inset 0 0 60px rgba(0,0,0,.45), 0 20px 50px rgba(0,0,0,.35);
+  color: #f6f1e4; display: grid; gap: 18px; }
+.yon-b .masa { border-radius: 20px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.12), 0 12px 30px rgba(0,0,0,.25); background: radial-gradient(ellipse at 50% 20%, var(--cuha-acik), var(--cuha) 70%); }
+.masa::after { content: "BLACKJACK 3:2 ÖDER · KRUPİYE 17'DE DURUR"; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-family: var(--baslik-font); font-size: clamp(11px, 1.6vw, 15px); letter-spacing: 3px; color: rgba(255,255,255,.22); white-space: nowrap; pointer-events: none; }
+.el { display: grid; justify-items: center; gap: 10px; }
+.el-baslik { display: flex; align-items: center; gap: 10px; font-size: 14px; text-transform: uppercase; letter-spacing: 1.5px; color: rgba(255,255,255,.75); }
+.toplam { min-width: 36px; text-align: center; padding: 3px 10px; border-radius: 999px; background: rgba(0,0,0,.35); color: #fff; font-weight: 700; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+.kartlar { display: flex; justify-content: center; min-height: 120px; }
+.kart { width: clamp(64px, 9vw, 92px); aspect-ratio: 5/7; border-radius: 8px; background: #fffdf7; color: #1b1b1b; box-shadow: 0 6px 14px rgba(0,0,0,.35); position: relative; margin-left: -18px; display: grid; place-items: center; font-family: Georgia, serif; animation: dagit .45s cubic-bezier(.2,.8,.2,1) both; }
+.kart:first-child { margin-left: 0; }
+.kart.kirmizi { color: #c0262d; }
+.kart .k-ust, .kart .k-alt { position: absolute; font-size: clamp(12px, 1.6vw, 16px); line-height: 1; text-align: center; font-weight: 700; }
+.kart .k-ust { top: 6px; left: 6px; } .kart .k-alt { bottom: 6px; right: 6px; transform: rotate(180deg); }
+.kart .k-orta { font-size: clamp(24px, 3.5vw, 38px); }
+.kart.kapali { background: repeating-linear-gradient(45deg, #8c1c24 0 6px, #a3232c 6px 12px); border: 4px solid #fffdf7; }
+.yon-b .kart.kapali { background: repeating-linear-gradient(45deg, #1b3a8c 0 6px, #2447a8 6px 12px); }
+.kart:nth-child(2) { animation-delay: .12s; } .kart:nth-child(3) { animation-delay: .24s; }
+@keyframes dagit { from { opacity: 0; transform: translate(40px, -60px) rotate(8deg) scale(.9); } }
+.sonuc { justify-self: center; padding: 10px 22px; border-radius: 999px; font-weight: 700; font-size: 18px; background: rgba(0,0,0,.45); border: 1px solid var(--altin); color: var(--altin-acik); font-family: var(--baslik-font); }
+
+/* Kontrol paneli */
+.panel { display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px; }
+.kutu { background: var(--yuzey); border: 1px solid var(--cizgi); border-radius: var(--radius); padding: 18px; display: grid; gap: 14px; }
+.kutu h3 { margin: 0; font-family: var(--baslik-font); font-size: 18px; }
+.bahis-satir { display: flex; align-items: center; gap: 12px; }
+.bahis-satir input[type=number] { width: 96px; font: 600 18px var(--govde-font); padding: 8px 10px; border-radius: 8px; border: 1px solid var(--cizgi); background: var(--yuzey-2); color: var(--metin); font-variant-numeric: tabular-nums; }
+input[type=range] { flex: 1; accent-color: var(--altin); height: 28px; }
+.jetonlar { display: flex; gap: 10px; flex-wrap: wrap; }
+.jeton { width: 52px; height: 52px; border-radius: 50%; border: 4px dashed rgba(255,255,255,.8); font: 700 14px var(--govde-font); color: #fff; cursor: pointer; box-shadow: 0 0 0 3px var(--j), 0 4px 10px rgba(0,0,0,.3); background: var(--j); transition: transform .15s; }
+.jeton:hover { transform: translateY(-3px); }
+.jeton:focus-visible, .eylem:focus-visible { outline: 3px solid var(--altin-acik); outline-offset: 3px; }
+.jeton[disabled] { opacity: .35; cursor: not-allowed; transform: none; }
+.j10 { --j: #2563eb; } .j50 { --j: #dc2626; } .j100 { --j: #111827; } .jmax { --j: var(--altin); color: var(--altin-metin); }
+.yon-b .jeton { border-style: solid; border-width: 3px; }
+.eylemler { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.eylem { min-height: 52px; border-radius: 10px; border: 1px solid var(--cizgi); background: var(--yuzey-2); color: var(--metin); font: 600 15px var(--govde-font); cursor: pointer; display: grid; place-items: center; gap: 2px; transition: background .15s, transform .1s; }
+.eylem small { font-weight: 500; color: var(--soluk); font-size: 11px; }
+.eylem:hover { background: color-mix(in srgb, var(--yuzey-2) 70%, var(--altin)); }
+.eylem:active { transform: scale(.97); }
+.eylem.birincil { grid-column: 1 / -1; background: linear-gradient(180deg, var(--altin-acik), var(--altin)); color: var(--altin-metin); border: none; font-size: 17px; }
+.eylem.birincil small { color: inherit; opacity: .7; }
+.ipucu { font-size: 13px; color: var(--soluk); margin: 0; }
+kbd { font: 600 11px ui-monospace, monospace; padding: 1px 5px; border-radius: 4px; border: 1px solid var(--cizgi); background: var(--yuzey-2); }
+
+/* Ana sayfa hero */
+.hero { padding: clamp(32px, 6vw, 72px) clamp(16px, 4vw, 48px); display: grid; grid-template-columns: 1.1fr 1fr; gap: 32px; align-items: center; max-width: 1100px; margin: 0 auto; }
+.hero h1 { font-family: var(--baslik-font); font-size: clamp(36px, 5.5vw, 64px); line-height: 1.05; margin: 0 0 14px; }
+.hero h1 em { color: var(--altin); font-style: normal; }
+.hero p { color: var(--soluk); font-size: 18px; line-height: 1.6; margin: 0 0 24px; max-width: 46ch; }
+.hero .cta { display: inline-flex; padding: 14px 28px; border-radius: 999px; background: linear-gradient(180deg, var(--altin-acik), var(--altin)); color: var(--altin-metin); font-weight: 700; text-decoration: none; font-size: 17px; }
+.hero-kartlar { position: relative; height: 260px; }
+.hero-kartlar .kart { position: absolute; width: 130px; left: 50%; top: 20px; margin: 0; }
+.hero-kartlar .kart:nth-child(1) { transform: translateX(-110%) rotate(-12deg); }
+.hero-kartlar .kart:nth-child(2) { transform: translateX(-50%) rotate(0deg); top: 0; }
+.hero-kartlar .kart:nth-child(3) { transform: translateX(10%) rotate(12deg); }
+.hero-kartlar .kart .k-orta { font-size: 54px; }
+.ozet { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; max-width: 1100px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 48px) 32px; }
+.stat { background: var(--yuzey); border: 1px solid var(--cizgi); border-radius: var(--radius); padding: 16px; }
+.stat b { display: block; font-size: 26px; font-family: var(--baslik-font); font-variant-numeric: tabular-nums; }
+.stat span { color: var(--soluk); font-size: 13px; }
+
+.bolum-etiket { max-width: 1100px; margin: 24px auto 0; padding: 0 clamp(16px,4vw,48px); color: var(--soluk); font-size: 12px; letter-spacing: 2px; text-transform: uppercase; }
+
+@media (max-width: 1024px) { .panel { grid-template-columns: 1fr; } .hero { grid-template-columns: 1fr; } .ozet { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) {
+  .ust nav { display: none; } .ust .hamburger { display: grid !important; }
+  .masa { border-radius: 20px; padding: 20px 10px 26px; } .masa::after { display: none; }
+  .hero-kartlar { height: 200px; } .hero-kartlar .kart { width: 96px; }
+}
+@media (prefers-reduced-motion: reduce) { .kart { animation: none; } * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="kontrol" role="toolbar" aria-label="Taslak kontrolleri">
+  <strong>Yön:</strong>
+  <button type="button" data-yon="yon-a" aria-pressed="true">A · Gece Salonu</button>
+  <button type="button" data-yon="yon-b" aria-pressed="false">B · Modern Düz</button>
+  <strong style="margin-left:12px">Tema:</strong>
+  <button type="button" id="temaDegis" aria-pressed="false">Açık mod</button>
+  <span class="not">Taslak — gerçek kod değil. Pencereyi daraltarak mobili gör.</span>
+</div>
+
+<div class="sahne yon-a" id="sahne">
+  <header class="ust">
+    <div class="logo"><span class="rozet">21</span> Blackjack</div>
+    <nav aria-label="Ana menü">
+      <a href="#">Ana Sayfa</a><a href="#" class="aktif">Oyna</a><a href="#">Skorlar</a><a href="#">İletişim</a>
+    </nav>
+    <div class="sag">
+      <div class="bakiye-hap"><span class="j"></span>1.250</div>
+      <button class="tema-btn" aria-label="Temayı değiştir">◐</button>
+      <button class="tema-btn hamburger" aria-label="Menü" style="display:none">☰</button>
+    </div>
+  </header>
+
+  <p class="bolum-etiket">oyun.html — masa</p>
+  <main class="masa-sayfa">
+    <section class="masa" aria-label="Oyun masası">
+      <div class="el">
+        <div class="el-baslik">Krupiye <span class="toplam">10</span></div>
+        <div class="kartlar">
+          <div class="kart"><span class="k-ust">K<br>♠</span><span class="k-orta">♠</span><span class="k-alt">K<br>♠</span></div>
+          <div class="kart kapali" aria-label="Kapalı kart"></div>
+        </div>
+      </div>
+      <div class="sonuc" role="status">Senin sıran — 19</div>
+      <div class="el">
+        <div class="kartlar">
+          <div class="kart kirmizi"><span class="k-ust">A<br>♥</span><span class="k-orta">♥</span><span class="k-alt">A<br>♥</span></div>
+          <div class="kart"><span class="k-ust">8<br>♣</span><span class="k-orta">♣</span><span class="k-alt">8<br>♣</span></div>
+        </div>
+        <div class="el-baslik">Ayşe <span class="toplam">19</span></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="kutu">
+        <h3>Bahis</h3>
+        <div class="bahis-satir">
+          <input type="number" value="75" min="1" max="1250" aria-label="Bahis miktarı">
+          <input type="range" min="1" max="1250" value="75" aria-label="Bahis kaydırıcı">
+        </div>
+        <div class="jetonlar">
+          <button class="jeton j10">10</button><button class="jeton j50">50</button><button class="jeton j100">100</button><button class="jeton jmax">MAX</button>
+        </div>
+      </div>
+      <div class="kutu">
+        <h3>Hamle</h3>
+        <div class="eylemler">
+          <button class="eylem">Kart Çek<small><kbd>H</kbd></small></button>
+          <button class="eylem">Dur<small><kbd>S</kbd></small></button>
+          <button class="eylem">İkiye Katla<small><kbd>D</kbd></small></button>
+          <button class="eylem birincil">Dağıt<small><kbd>Enter</kbd></small></button>
+        </div>
+        <p class="ipucu">Bakiye: 1.250 jeton · Sanal jeton, gerçek para yok.</p>
+      </div>
+    </section>
+  </main>
+
+  <p class="bolum-etiket">index.html — giriş</p>
+  <section class="hero">
+    <div>
+      <h1>21'e en yakın olan <em>kazanır.</em></h1>
+      <p>Tarayıcında klasik Blackjack. 1000 sanal jetonla başla, krupiyeyi yen, skorunu takip et. Gerçek para yok, sadece oyun.</p>
+      <a class="cta" href="#">Oyna →</a>
+    </div>
+    <div class="hero-kartlar" aria-hidden="true">
+      <div class="kart"><span class="k-ust">J<br>♣</span><span class="k-orta">♣</span><span class="k-alt">J<br>♣</span></div>
+      <div class="kart kirmizi"><span class="k-ust">A<br>♥</span><span class="k-orta">♥</span><span class="k-alt">A<br>♥</span></div>
+      <div class="kart kirmizi"><span class="k-ust">10<br>♦</span><span class="k-orta">♦</span><span class="k-alt">10<br>♦</span></div>
+    </div>
+  </section>
+  <section class="ozet" aria-label="İstatistik özeti">
+    <div class="stat"><b>1.250</b><span>Bakiye</span></div>
+    <div class="stat"><b>%54</b><span>Kazanma oranı</span></div>
+    <div class="stat"><b>38</b><span>Oynanan el</span></div>
+    <div class="stat"><b>1.640</b><span>En yüksek bakiye</span></div>
+  </section>
+</div>
+
+<script>
+const sahne = document.getElementById('sahne');
+document.querySelectorAll('[data-yon]').forEach(btn => btn.addEventListener('click', () => {
+  const acikMi = sahne.classList.contains('acik');
+  sahne.className = 'sahne ' + btn.dataset.yon + (acikMi ? ' acik' : '');
+  document.querySelectorAll('[data-yon]').forEach(b => b.setAttribute('aria-pressed', b === btn));
+}));
+document.getElementById('temaDegis').addEventListener('click', e => {
+  const acik = sahne.classList.toggle('acik');
+  e.currentTarget.setAttribute('aria-pressed', acik);
+});
+</script>
+</body>
+</html>
