@@ -23,7 +23,7 @@ desteyle kesintisiz sürer.
 |---|---|
 | [index.html](index.html) | Atari açılış animasyonu, animasyonlu tanıtım sahnesi, oyuncu adı formu, istatistik özeti, `article` bölümleri hâlinde oyun kuralları |
 | [oyun.html](oyun.html) | Oyun masası: bahis (50'nin katları; sayı alanı + kaydırıcı + 50/100/250/MAX), Kart Çek / Dur / İkiye Katla, krupiye ve oyuncu elleri, toplamlar, sonuç mesajı, bakiyeyi sıfırlama, klavye kısayolları (A, S, D, Enter) |
-| [magaza.html](magaza.html) | Bilet mağazası: 6 kategoride 45 kozmetik (kart yüzü, kart arkası, çuha, kazanma efekti, salon, dağıtım stili) |
+| [magaza.html](magaza.html) | Bilet mağazası: 6 kategoride 49 kozmetik (kart yüzü, kart arkası, çuha, kazanma efekti, salon, dağıtım stili) |
 | [skorlar.html](skorlar.html) | El geçmişi tablosu, sonuç filtresi, oyuncu adına göre arama, istatistikler (kazanma oranı yükseldikçe ısınan ve alev alan sayı), geçmişi temizleme |
 | [iletisim.html](iletisim.html) | Ad / e-posta / mesaj formu; JavaScript doğrulaması, alan yanında hata, başarı bildirimi, taslak saklama |
 | [404.html](404.html) | "GAME OVER" sayfası |
@@ -81,16 +81,16 @@ satırın hâlâ doğru yeri gösterdiğini denetler.
 | CSS | Flexbox (menü) | [css/style.css:272](css/style.css#L272) | `display: flex;` |
 | CSS | CSS Grid (masa) | [css/style.css:892](css/style.css#L892) | `display: grid;` |
 | CSS | CSS Grid (skor/istatistik kartları) | [css/style.css:1238](css/style.css#L1238) | `grid-template-columns: repeat(4, 1fr);` |
-| CSS | Kırılma noktası: tablet (1024px) | [css/style.css:2624](css/style.css#L2624) | `@media (max-width: 1024px)` |
-| CSS | Kırılma noktası: telefon (600px) | [css/style.css:2664](css/style.css#L2664) | `@media (max-width: 600px)` |
-| CSS | Mobilde açılıp kapanan menü | [css/style.css:2695](css/style.css#L2695) | `.ana-menu.acik {` |
+| CSS | Kırılma noktası: tablet (1024px) | [css/style.css:2712](css/style.css#L2712) | `@media (max-width: 1024px)` |
+| CSS | Kırılma noktası: telefon (600px) | [css/style.css:2752](css/style.css#L2752) | `@media (max-width: 600px)` |
+| CSS | Mobilde açılıp kapanan menü | [css/style.css:2783](css/style.css#L2783) | `.ana-menu.acik {` |
 | CSS | Geçiş (transition) | [css/style.css:453](css/style.css#L453) | `transition: transform var(--gecis-hizli), box-shadow var(--gecis-hizli), background` |
-| CSS | Animasyon: kart dağıtma @keyframes | [css/style.css:1772](css/style.css#L1772) | `@keyframes kart-dagit` |
+| CSS | Animasyon: kart dağıtma @keyframes | [css/style.css:1860](css/style.css#L1860) | `@keyframes kart-dagit` |
 | CSS | Animasyon: kapalı kartın çevrilmesi | [css/style.css:511](css/style.css#L511) | `.kart.kapali .kart-ic {` |
 | CSS | :hover durumu | [css/style.css:456](css/style.css#L456) | `.dugme:hover {` |
 | CSS | :focus-visible durumu | [css/style.css:219](css/style.css#L219) | `:focus-visible {` |
 | CSS | Karanlık/açık tema renkleri | [css/style.css:51](css/style.css#L51) | `.tema-acik {` |
-| CSS | prefers-reduced-motion | [css/style.css:2786](css/style.css#L2786) | `@media (prefers-reduced-motion: reduce)` |
+| CSS | prefers-reduced-motion | [css/style.css:2874](css/style.css#L2874) | `@media (prefers-reduced-motion: reduce)` |
 | JS: DOM | Harici .js, ES modülü (satır içi olay yok) | [oyun.html:15](oyun.html#L15) | `<script type="module" src="js/oyun.js">` |
 | JS: DOM | addEventListener: click | [js/oyun.js:234](js/oyun.js#L234) | `ogeler.dagit.addEventListener('click', dagit);` |
 | JS: DOM | addEventListener: submit | [js/iletisim.js:33](js/iletisim.js#L33) | `form.addEventListener('submit'` |
@@ -166,9 +166,9 @@ Ek denetimler:
 ## Şartname dışı ekstralar
 
 - **Bilet ekonomisi ve mağaza:** kazanılan ellerden bilet düşer (her 50 jeton bahis için 1,
-  blackjack'te iki katı); biletle 6 kategoride 45 kozmetik alınıp kuşanılır: animasyonlu hologram
+  blackjack'te iki katı); biletle 6 kategoride 49 kozmetik alınıp kuşanılır: animasyonlu hologram
   kart yüzü, Matrix / plazma / alev / yıldız tüneli kart arkaları, Matrix, lav, disko, okyanus, neon ızgara ve kuzey ışıkları çuhaları, konfeti/yıldırım/patlama efektleri,
-  8 salon ve kartların masaya geliş stili (fırıldak, sekme, ışınlanma). Bakiye sıfırlama biletlere dokunmaz.
+  8 salon ve kartların masaya geliş stili (fırıldak, sekme, ışınlanma, rüzgâr, takla, pat, tarama). Bakiye sıfırlama biletlere dokunmaz.
 - **Ana sayfa açılışı:** atari makinesi gibi bir giriş: "INSERT COIN" ile jeton atılmasını, ardından
   "PRESS START" ile başlatılmasını bekler (tıklama ya da herhangi bir tuş; Esc geçer; oturumda bir kez).
 - **Kazanma oranı animasyonu:** oran yükseldikçe sayı dalgalanır, ısınır ve %70 üstünde alev alır

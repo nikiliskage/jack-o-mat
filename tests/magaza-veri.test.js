@@ -8,8 +8,8 @@ const katalog = JSON.parse(readFileSync(new URL('../data/magaza.json', import.me
 const KATEGORILER = ['kartYuzu', 'kartArkasi', 'cuha', 'efekt', 'salon', 'dagitim'];
 
 test('magaza_verisi_gecerli', () => {
-  assert.equal(katalog.length, 45);
-  assert.equal(new Set(katalog.map((u) => u.id)).size, 45);
+  assert.equal(katalog.length, 49);
+  assert.equal(new Set(katalog.map((u) => u.id)).size, 49);
   for (const urun of katalog) {
     assert.ok(KATEGORILER.includes(urun.kategori), urun.id);
     assert.equal(typeof urun.ad, 'string');
@@ -45,7 +45,8 @@ test('yeni_urunler_var', () => {
   for (const id of ['dagitim-klasik', 'dagitim-firildak', 'dagitim-sekme', 'dagitim-isinlanma', 'yuz-hologram',
     'yuz-gameboy', 'arka-matrix', 'arka-roket', 'arka-zar', 'arka-amblem', 'arka-plazma', 'arka-alev', 'arka-tunel', 'efekt-konfeti', 'efekt-yildirim', 'efekt-patlama',
     'salon-magara', 'salon-denizalti', 'salon-dag', 'cuha-lav', 'cuha-matrix',
-    'cuha-disko', 'cuha-okyanus', 'cuha-izgara', 'cuha-aurora']) {
+    'cuha-disko', 'cuha-okyanus', 'cuha-izgara', 'cuha-aurora',
+    'dagitim-ruzgar', 'dagitim-takla', 'dagitim-pat', 'dagitim-tarama']) {
     assert.ok(idler.includes(id), id);
   }
 });
@@ -62,4 +63,15 @@ test('efekt_kimlikleri_css_sinifiyla_cakismaz', () => {
 
 test('piksel_kedi_kaldirildi', () => {
   assert.ok(!katalog.some((u) => u.id === 'arka-kedi'));
+});
+
+// Her dağıtım stilinin CSS'te bir animasyonu olmalı; yoksa kuşanınca kartlar sessizce klasik uçar
+test('her_dagitim_stilinin_animasyonu_var', () => {
+  const css = readFileSync(new URL('../css/style.css', import.meta.url), 'utf-8');
+  for (const urun of katalog.filter((u) => u.kategori === 'dagitim')) {
+    const kural = new RegExp(`\\.${urun.id} \\{\\s*--dagitim-animasyonu: ([\\w-]+)`);
+    const eslesme = css.match(kural);
+    assert.ok(eslesme, `${urun.id} için --dagitim-animasyonu yok`);
+    assert.ok(css.includes(`@keyframes ${eslesme[1]} `), `@keyframes ${eslesme[1]} yok`);
+  }
 });

@@ -42,6 +42,10 @@
   {"id": "salon-dag", "kategori": "salon", "ad": "Karlı dağ kulübesi", "fiyat": 30, "ucretsizMi": false, "aciklama": "Dışarıda kar yağarken şömine başında bir masa."},
   {"id": "dagitim-klasik", "kategori": "dagitim", "ad": "Klasik uçuş", "fiyat": 0, "ucretsizMi": true, "aciklama": "Kartlar desteden masaya kayarak uçar."},
   {"id": "dagitim-firildak", "kategori": "dagitim", "ad": "Fırıldak", "fiyat": 10, "ucretsizMi": false, "aciklama": "Kartlar kendi etrafında dönerek gelir."},
+  {"id": "dagitim-ruzgar", "kategori": "dagitim", "ad": "Rüzgâr", "fiyat": 12, "ucretsizMi": false, "aciklama": "Kartlar soldan esintiyle süzülüp sallanarak yerine oturur."},
+  {"id": "dagitim-takla", "kategori": "dagitim", "ad": "Takla", "fiyat": 12, "ucretsizMi": false, "aciklama": "Kartlar yukarıdan öne doğru takla atarak gelir."},
   {"id": "dagitim-sekme", "kategori": "dagitim", "ad": "Sekme", "fiyat": 14, "ucretsizMi": false, "aciklama": "Kartlar masaya çarpıp zıplayarak yerine oturur."},
-  {"id": "dagitim-isinlanma", "kategori": "dagitim", "ad": "Işınlanma", "fiyat": 18, "ucretsizMi": false, "aciklama": "Kartlar piksel piksel belirerek ışınlanır."}
+  {"id": "dagitim-pat", "kategori": "dagitim", "ad": "Pat!", "fiyat": 16, "ucretsizMi": false, "aciklama": "Kartlar hiçten büyüyüp patlar gibi açılır."},
+  {"id": "dagitim-isinlanma", "kategori": "dagitim", "ad": "Işınlanma", "fiyat": 18, "ucretsizMi": false, "aciklama": "Kartlar piksel piksel belirerek ışınlanır."},
+  {"id": "dagitim-tarama", "kategori": "dagitim", "ad": "Tarama", "fiyat": 20, "ucretsizMi": false, "aciklama": "Kartlar eski bir ekran gibi satır satır çizilir."}
 ]
