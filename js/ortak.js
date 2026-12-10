@@ -1,0 +1,96 @@
+// ortak.js — Her sayfada çalışan ortak kod: menü (hamburger), tema düğmesi, aktif menü,
+// üst bardaki bakiye/bilet, bildirim alanı, footer yılı ve kuşanılan kozmetikler.
+import { temaAl, temaYaz, bakiyeAl, biletAl } from './depo.js';
+import { kozmetikleriUygula } from './kozmetik.js';
+
+const sayiBicimi = new Intl.NumberFormat('tr-TR');
+let bildirimZamanlayici;
+
+/** Üst bardaki bakiye ve bilet sayılarını depodan okuyup yazar. */
+export function ustBariGuncelle() {
+  const bakiyeAlani = document.getElementById('ustBakiye');
+  const biletAlani = document.getElementById('ustBilet');
+  if (bakiyeAlani) bakiyeAlani.textContent = sayiBicimi.format(bakiyeAl());
+  if (biletAlani) biletAlani.textContent = sayiBicimi.format(biletAl());
+}
+
+/** Sayfanın #bildirim alanında kısa bir mesaj gösterir (ekran okuyucular da duyar). */
+export function bildirimGoster(metin, tur = 'bilgi') {
+  const alan = document.getElementById('bildirim');
+  if (!alan) return;
+  alan.textContent = metin;
+  alan.dataset.tur = tur;
+  alan.classList.add('gorunur');
+  clearTimeout(bildirimZamanlayici);
+  bildirimZamanlayici = setTimeout(() => alan.classList.remove('gorunur'), 5000);
+}
+
+function menuyuKur() {
+  const dugme = document.querySelector('.menu-dugmesi');
+  const menu = document.getElementById('anaMenu');
+  if (!dugme || !menu) return;
+
+  function menuyuAyarla(acikMi) {
+    menu.classList.toggle('acik', acikMi);
+    dugme.setAttribute('aria-expanded', String(acikMi));
+    dugme.setAttribute('aria-label', acikMi ? 'Menüyü kapat' : 'Menüyü aç');
+  }
+
+  dugme.addEventListener('click', () => {
+    menuyuAyarla(dugme.getAttribute('aria-expanded') !== 'true');
+  });
+
+  // Escape menüyü kapatır ve odağı düğmeye geri verir
+  document.addEventListener('keydown', (olay) => {
+    if (olay.key === 'Escape' && menu.classList.contains('acik')) {
+      menuyuAyarla(false);
+      dugme.focus();
+    }
+  });
+}
+
+function temaDugmesiniKur() {
+  const dugme = document.getElementById('temaDugmesi');
+  if (!dugme) return;
+  const kok = document.documentElement;
+
+  function dugmeyiGuncelle() {
+    const acikMi = kok.classList.contains('tema-acik');
+    dugme.setAttribute('aria-pressed', String(acikMi));
+    dugme.title = acikMi ? 'Karanlık temaya geç' : 'Açık temaya geç';
+  }
+
+  dugme.addEventListener('click', () => {
+    const acikOlacak = !kok.classList.contains('tema-acik');
+    kok.classList.toggle('tema-acik', acikOlacak);
+    kok.classList.toggle('tema-koyu', !acikOlacak);
+    temaYaz(acikOlacak ? 'acik' : 'koyu');
+    dugmeyiGuncelle();
+  });
+
+  // tema-erken.js çalışmadıysa (ör. eski tarayıcı) tercihi burada uygula
+  if (!kok.classList.contains('tema-acik') && !kok.classList.contains('tema-koyu')) {
+    kok.classList.add(temaAl() === 'acik' ? 'tema-acik' : 'tema-koyu');
+  }
+  dugmeyiGuncelle();
+}
+
+// Menüde bulunulan sayfanın bağlantısını aria-current ile işaretler
+function aktifSayfayiIsaretle() {
+  const dosya = location.pathname.split('/').pop() || 'index.html';
+  for (const baglanti of document.querySelectorAll('#anaMenu a')) {
+    if (baglanti.getAttribute('href') === dosya) baglanti.setAttribute('aria-current', 'page');
+  }
+}
+
+function footerYiliniYaz() {
+  const alan = document.getElementById('footerYil');
+  if (alan) alan.textContent = String(new Date().getFullYear());
+}
+
+menuyuKur();
+temaDugmesiniKur();
+aktifSayfayiIsaretle();
+footerYiliniYaz();
+kozmetikleriUygula();
+ustBariGuncelle();

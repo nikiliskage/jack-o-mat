@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mağaza · Blackjack</title>
+  <meta name="description" content="Biletlerinle kart yüzü, kart arkası, masa çuhası, kazanma efekti ve salon al.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Press+Start+2P&family=VT323&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/tema-erken.js"></script>
+  <script type="module" src="js/ortak.js"></script>
+</head>
+<body>
+  <a class="icerige-atla" href="#ana">İçeriğe atla</a>
+
+  <header class="ust-bar">
+    <a class="logo" href="index.html">BLACKJACK</a>
+    <button class="menu-dugmesi" type="button" aria-expanded="false" aria-controls="anaMenu" aria-label="Menüyü aç">
+      <span class="menu-ikonu" aria-hidden="true"></span>
+    </button>
+    <nav id="anaMenu" class="ana-menu" aria-label="Ana menü">
+      <ul>
+        <li><a href="index.html">Ana Sayfa</a></li>
+        <li><a href="oyun.html">Oyna</a></li>
+        <li><a href="magaza.html">Mağaza</a></li>
+        <li><a href="skorlar.html">Skorlar</a></li>
+        <li><a href="iletisim.html">İletişim</a></li>
+      </ul>
+    </nav>
+    <div class="ust-bar-sag">
+      <p class="sayac" title="Jeton bakiyesi">
+        <span class="gorsel-gizli">Bakiye:</span>
+        <span id="ustBakiye">1.000</span>
+      </p>
+      <p class="sayac sayac-bilet" title="Bilet">
+        <span class="gorsel-gizli">Bilet:</span>
+        <span id="ustBilet">0</span>
+      </p>
+      <button id="temaDugmesi" class="ikon-dugme" type="button" aria-label="Temayı değiştir">
+        <span aria-hidden="true">◐</span>
+      </button>
+    </div>
+  </header>
+
+  <div id="bildirim" class="bildirim" role="status" aria-live="polite"></div>
+
+  <main id="ana" tabindex="-1">
+    <section class="sayfa-basligi" aria-labelledby="baslik">
+      <h1 id="baslik">Mağaza</h1>
+      <p>Kazandığın biletlerle kozmetik al.</p>
+    </section>
+    <section aria-label="Ürünler">
+      <article>
+        <h2>Ürünler</h2>
+        <p>Yer tutucu.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="alt-bilgi">
+    <p><strong>Sanal jeton · gerçek para yok.</strong> Bu site bir okul projesidir; kumar içermez.</p>
+    <p>CEN303 Web Mobil Programlama · <span id="footerYil">2026</span></p>
+  </footer>
+</body>
+</html>

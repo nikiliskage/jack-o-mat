@@ -1,0 +1,590 @@
+/* =========================================================================
+   Blackjack — Arcade '85 teması
+   Tek stil dosyası. Bölümler:
+   1 Değişkenler · 2 Temel · 3 Erişilebilirlik · 4 Üst bar ve menü
+   5 Butonlar · 6 Kartlar · 7 Masa · 8 Mağaza · 9 Skorlar · 10 Form
+   11 Efektler ve animasyonlar · 12 CRT katmanı · 13 Medya sorguları
+   14 Hareket azaltma
+   ========================================================================= */
+
+/* ---------- 1. Değişkenler ---------- */
+:root {
+  /* Renkler (karanlık tema varsayılan) */
+  --zemin: #07060f;
+  --yuzey: #12102a;
+  --yuzey-2: #1d1a44;
+  --cizgi: #3b35a0;
+  --metin: #e8e6ff;
+  --soluk: #9aa5d8;
+  --cuha: #0a7a3a;
+  --cuha-koyu: #05451f;
+  --vurgu: #ffe600;
+  --vurgu-metin: #07060f;
+  --vurgu-2: #00e5ff;
+  --neon: #ff3df2;
+  --kazanc: #4ade80;
+  --kayip: #fb7185;
+  --berabere: #facc15;
+  --golge: #000;
+
+  /* Boşluk ölçeği */
+  --bosluk-1: 4px;
+  --bosluk-2: 8px;
+  --bosluk-3: 12px;
+  --bosluk-4: 16px;
+  --bosluk-5: 24px;
+  --bosluk-6: 48px;
+
+  /* Yazı tipleri */
+  --font-baslik: "Press Start 2P", ui-monospace, monospace;
+  --font-arayuz: "VT323", ui-monospace, monospace;
+  --font-metin: "IBM Plex Mono", ui-monospace, monospace;
+
+  /* Biçim */
+  --kenar: 3px solid var(--golge);
+  --sert-golge: 4px 4px 0 var(--golge);
+  --icerik-genisligi: 1100px;
+  --gecis-hizli: 0.12s steps(2);
+}
+
+/* Açık tema: krem zemin, koyu metin. Masa yeşil kalır. */
+.tema-acik {
+  --zemin: #e9e4d4;
+  --yuzey: #f7f3e6;
+  --yuzey-2: #ddd6bf;
+  --cizgi: #2b2b2b;
+  --metin: #1b1b1b;
+  --soluk: #45434f;
+  --vurgu: #d62828;
+  --vurgu-metin: #ffffff;
+  --vurgu-2: #1d4ed8;
+  --neon: #7b2cbf;
+  --kazanc: #15803d;
+  --kayip: #be123c;
+  --berabere: #a16207;
+}
+
+/* ---------- 2. Temel ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: dark;
+}
+
+html.tema-acik {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--zemin);
+  color: var(--metin);
+  font-family: var(--font-metin);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+main {
+  flex: 1;
+  width: min(100%, var(--icerik-genisligi));
+  margin: 0 auto;
+  padding: var(--bosluk-5) var(--bosluk-4) var(--bosluk-6);
+  display: grid;
+  gap: var(--bosluk-5);
+  align-content: start;
+}
+
+main:focus {
+  outline: none;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-baslik);
+  font-weight: 400;
+  line-height: 1.4;
+  margin: 0 0 var(--bosluk-3);
+}
+
+h1 {
+  font-size: clamp(20px, 4vw, 36px);
+  color: var(--vurgu);
+  text-shadow: 3px 3px 0 var(--neon);
+}
+
+h2 {
+  font-size: clamp(14px, 2.2vw, 18px);
+  color: var(--vurgu-2);
+}
+
+h3 {
+  font-size: 13px;
+  color: var(--vurgu);
+}
+
+p {
+  margin: 0 0 var(--bosluk-3);
+}
+
+a {
+  color: var(--vurgu-2);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+section,
+article {
+  min-width: 0;
+}
+
+article {
+  background: var(--yuzey);
+  border: 3px solid var(--cizgi);
+  box-shadow: 6px 6px 0 var(--cizgi);
+  padding: var(--bosluk-4);
+}
+
+.sayfa-basligi {
+  text-align: center;
+}
+
+.sayfa-basligi p {
+  color: var(--soluk);
+}
+
+.bulunamadi .buyuk-kod {
+  font-family: var(--font-baslik);
+  font-size: clamp(48px, 12vw, 120px);
+  color: var(--neon);
+  text-shadow: 6px 6px 0 var(--golge);
+  margin: var(--bosluk-4) 0;
+}
+
+.alt-bilgi {
+  border-top: 3px solid var(--cizgi);
+  padding: var(--bosluk-4);
+  text-align: center;
+  color: var(--soluk);
+  font-size: 14px;
+}
+
+.alt-bilgi p {
+  margin: var(--bosluk-1) 0;
+}
+
+/* ---------- 3. Erişilebilirlik ---------- */
+.icerige-atla {
+  position: absolute;
+  left: var(--bosluk-2);
+  top: -100px;
+  z-index: 100;
+  padding: var(--bosluk-2) var(--bosluk-3);
+  background: var(--vurgu);
+  color: var(--vurgu-metin);
+  font-family: var(--font-baslik);
+  font-size: 12px;
+  border: var(--kenar);
+  text-decoration: none;
+}
+
+.icerige-atla:focus {
+  top: var(--bosluk-2);
+}
+
+:focus-visible {
+  outline: 3px solid var(--vurgu-2);
+  outline-offset: 3px;
+}
+
+/* Görsel olarak gizli, ekran okuyucuda okunur */
+.gorsel-gizli {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.bildirim {
+  position: fixed;
+  left: 50%;
+  bottom: var(--bosluk-5);
+  z-index: 60;
+  translate: -50% 0;
+  max-width: min(90vw, 480px);
+  padding: var(--bosluk-3) var(--bosluk-4);
+  background: var(--yuzey-2);
+  border: 3px solid var(--vurgu-2);
+  box-shadow: var(--sert-golge);
+  font-family: var(--font-arayuz);
+  font-size: 22px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s steps(3);
+}
+
+.bildirim.gorunur {
+  opacity: 1;
+}
+
+.bildirim[data-tur="hata"] {
+  border-color: var(--kayip);
+}
+
+.bildirim[data-tur="basari"] {
+  border-color: var(--kazanc);
+}
+
+/* ---------- 4. Üst bar ve menü ---------- */
+.ust-bar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--bosluk-3) var(--bosluk-5);
+  padding: var(--bosluk-3) var(--bosluk-4);
+  background: var(--yuzey);
+  border-bottom: 4px solid var(--cizgi);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: var(--bosluk-2);
+  font-family: var(--font-baslik);
+  font-size: 14px;
+  color: var(--vurgu);
+  text-decoration: none;
+  text-shadow: 2px 2px 0 var(--neon);
+  min-height: 44px;
+}
+
+.ana-menu ul {
+  display: flex;
+  gap: var(--bosluk-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ana-menu a {
+  display: block;
+  padding: var(--bosluk-2) var(--bosluk-3);
+  color: var(--soluk);
+  font-family: var(--font-arayuz);
+  font-size: 22px;
+  line-height: 1.2;
+  text-decoration: none;
+  border: 3px solid transparent;
+  transition: color var(--gecis-hizli), background var(--gecis-hizli);
+}
+
+.ana-menu a:hover {
+  color: var(--metin);
+  border-color: var(--cizgi);
+}
+
+.ana-menu a[aria-current="page"] {
+  background: var(--vurgu);
+  color: var(--vurgu-metin);
+  border-color: var(--golge);
+}
+
+.ust-bar-sag {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--bosluk-3);
+}
+
+.sayac {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--bosluk-2);
+  padding: var(--bosluk-1) var(--bosluk-3);
+  background: var(--zemin);
+  border: 3px solid var(--vurgu-2);
+  font-family: var(--font-baslik);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  line-height: 2;
+}
+
+.sayac-bilet {
+  border-color: var(--neon);
+}
+
+.sayac .ikon {
+  width: 16px;
+  height: 16px;
+  image-rendering: pixelated;
+}
+
+.ikon-dugme,
+.menu-dugmesi {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background: var(--yuzey-2);
+  color: var(--metin);
+  border: var(--kenar);
+  box-shadow: 3px 3px 0 var(--golge);
+  font-size: 20px;
+  cursor: pointer;
+  transition: transform var(--gecis-hizli), box-shadow var(--gecis-hizli);
+}
+
+.ikon-dugme:hover,
+.menu-dugmesi:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--golge);
+}
+
+.ikon-dugme:active,
+.menu-dugmesi:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 var(--golge);
+}
+
+/* Hamburger ikonu: üç piksel çizgi (masaüstünde gizli) */
+.menu-dugmesi {
+  display: none;
+}
+
+.menu-ikonu,
+.menu-ikonu::before,
+.menu-ikonu::after {
+  display: block;
+  width: 20px;
+  height: 4px;
+  background: currentColor;
+}
+
+.menu-ikonu {
+  position: relative;
+}
+
+.menu-ikonu::before,
+.menu-ikonu::after {
+  content: "";
+  position: absolute;
+  left: 0;
+}
+
+.menu-ikonu::before {
+  top: -7px;
+}
+
+.menu-ikonu::after {
+  top: 7px;
+}
+
+.menu-dugmesi[aria-expanded="true"] .menu-ikonu {
+  background: transparent;
+}
+
+.menu-dugmesi[aria-expanded="true"] .menu-ikonu::before {
+  top: 0;
+  rotate: 45deg;
+}
+
+.menu-dugmesi[aria-expanded="true"] .menu-ikonu::after {
+  top: 0;
+  rotate: -45deg;
+}
+
+/* ---------- 5. Butonlar ---------- */
+.dugme {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--bosluk-2);
+  min-height: 48px;
+  padding: var(--bosluk-3) var(--bosluk-4);
+  background: var(--yuzey-2);
+  color: var(--metin);
+  border: var(--kenar);
+  box-shadow: var(--sert-golge);
+  font-family: var(--font-baslik);
+  font-size: 12px;
+  line-height: 1.4;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform var(--gecis-hizli), box-shadow var(--gecis-hizli), background var(--gecis-hizli);
+}
+
+.dugme:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--golge);
+}
+
+.dugme:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 var(--golge);
+}
+
+.dugme:disabled,
+.dugme[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: var(--sert-golge);
+}
+
+.dugme-birincil {
+  background: var(--vurgu);
+  color: var(--vurgu-metin);
+}
+
+.dugme-tehlike {
+  background: var(--kayip);
+  color: #000;
+}
+
+.dugme kbd {
+  font-family: var(--font-arayuz);
+  font-size: 18px;
+  padding: 0 var(--bosluk-1);
+  border: 2px solid currentColor;
+  opacity: 0.8;
+}
+
+/* ---------- 6. Kartlar ---------- */
+
+/* ---------- 7. Masa ---------- */
+
+/* ---------- 8. Mağaza ---------- */
+
+/* ---------- 9. Skorlar ---------- */
+
+/* ---------- 10. Form ---------- */
+
+/* ---------- 11. Efektler ve animasyonlar ---------- */
+@keyframes yanip-son {
+  50% {
+    opacity: 0;
+  }
+}
+
+.yanip {
+  animation: yanip-son 1s steps(1) infinite;
+}
+
+/* ---------- 12. CRT katmanı ---------- */
+/* Eski tüplü ekranların yatay tarama çizgileri; tıklamaları engellemez. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.18) 0 2px, transparent 2px 4px);
+  animation: crt-titreme 7s infinite;
+}
+
+.tema-acik body::after {
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.05) 0 2px, transparent 2px 4px);
+}
+
+@keyframes crt-titreme {
+  0%,
+  96%,
+  100% {
+    opacity: 1;
+  }
+  97% {
+    opacity: 0.6;
+  }
+  99% {
+    opacity: 0.8;
+  }
+}
+
+/* ---------- 13. Medya sorguları ---------- */
+/* Tablet ve altı */
+@media (max-width: 1024px) {
+  .ust-bar {
+    gap: var(--bosluk-2) var(--bosluk-3);
+  }
+
+  .ana-menu a {
+    padding: var(--bosluk-2);
+  }
+}
+
+/* Telefon: hamburger menü */
+@media (max-width: 600px) {
+  .menu-dugmesi {
+    display: grid;
+    order: 3;
+  }
+
+  .ust-bar-sag {
+    order: 2;
+    gap: var(--bosluk-2);
+  }
+
+  .logo {
+    font-size: 11px;
+  }
+
+  .sayac {
+    font-size: 9px;
+    padding: var(--bosluk-1) var(--bosluk-2);
+  }
+
+  .ana-menu {
+    order: 4;
+    flex-basis: 100%;
+    display: none;
+  }
+
+  .ana-menu.acik {
+    display: block;
+  }
+
+  .ana-menu ul {
+    flex-direction: column;
+  }
+
+  .ana-menu a {
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+  }
+
+  main {
+    padding: var(--bosluk-4) var(--bosluk-3) var(--bosluk-6);
+  }
+}
+
+/* ---------- 14. Hareket azaltma ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
