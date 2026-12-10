@@ -103,14 +103,14 @@ function havaiFisekPatlat(katman, adet) {
 }
 
 function jackpotYazisi(katman) {
-  katman.append(olustur('p', 'efekt-jackpot', 'JACKPOT'));
+  katman.append(olustur('p', 'jackpot-yazisi', 'JACKPOT'));
 }
 
 // Piksel konfeti: renkli küçük dikdörtgenler sallanarak ve dönerek yağar
 function konfetiSac(katman, adet) {
   const renkler = ['#ffe600', '#ff3df2', '#00e5ff', '#4ade80', '#ff8a00', '#fffaf0'];
   for (let i = 0; i < adet; i++) {
-    const parca = olustur('span', 'efekt-konfeti');
+    const parca = olustur('span', 'konfeti-parcasi');
     parca.style.left = `${Math.random() * 98}%`;
     parca.style.setProperty('--renk', renkler[i % renkler.length]);
     parca.style.setProperty('--sure', `${1.4 + Math.random() * 1.2}s`);

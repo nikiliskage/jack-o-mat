@@ -1964,7 +1964,7 @@ article {
 }
 
 /* Mağaza efekti: kayan JACKPOT yazısı */
-.efekt-jackpot {
+.jackpot-yazisi {
   position: absolute;
   top: 8%;
   left: 0;
@@ -1987,7 +1987,7 @@ article {
 }
 
 /* Mağaza efekti: piksel konfeti */
-.efekt-konfeti {
+.konfeti-parcasi {
   position: absolute;
   top: -5%;
   width: 6px;

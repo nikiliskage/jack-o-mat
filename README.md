@@ -58,7 +58,7 @@ Görüntüler `node araclar/ekran-goruntusu.mjs` ile (Edge, görünmez mod) örn
   - VS Code **Live Server** eklentisi → `index.html` → "Open with Live Server", ya da
   - proje klasöründe `python -m http.server 8080` → http://localhost:8080
 - **Testler** (Node 22+): `npm test` — kurallar, bahis/bilet hesapları, localStorage, API ve oyun
-  akışı için 74 test. Kurulacak paket yoktur.
+  akışı için 75 test. Kurulacak paket yoktur.
 
 ## Gereksinimlerin karşılandığı yerler
 
@@ -177,7 +177,7 @@ Ek denetimler:
   sayaç; sonucun büyüklüğüne göre şiddeti değişir. Hareket azaltma tercihinde kapanır.
 - **Karanlık/açık tema**, sistem temasına uyum, hatırlanan tercih.
 - **Yarım kalan el** kayıp sayılır (sayfa yenilenerek kaybeden el kaçırılamaz).
-- **Otomatik testler** (`node --test`, 74 test) ve denetim betikleri.
+- **Otomatik testler** (`node --test`, 75 test) ve denetim betikleri.
 
 ## Klasör yapısı
 

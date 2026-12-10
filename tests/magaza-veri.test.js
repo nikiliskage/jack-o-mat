@@ -48,3 +48,13 @@ test('yeni_urunler_var', () => {
     assert.ok(idler.includes(id), id);
   }
 });
+
+// Efekt ürünlerinin kimlikleri <body>'ye ve önizleme kutusuna sınıf olarak eklenir.
+// Bu adlar animasyon parçalarının CSS sınıflarıyla çakışırsa sayfa düzeni bozulur.
+test('efekt_kimlikleri_css_sinifiyla_cakismaz', () => {
+  const css = readFileSync(new URL('../css/style.css', import.meta.url), 'utf-8');
+  for (const urun of katalog.filter((u) => u.kategori === 'efekt')) {
+    const secici = new RegExp(`\\.${urun.id}(?![\\w-])`);
+    assert.ok(!secici.test(css), `${urun.id} CSS'te seçici olarak kullanılmış`);
+  }
+});
