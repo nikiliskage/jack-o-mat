@@ -1090,15 +1090,17 @@ article {
   font-size: 18px;
 }
 
-.ad-formu {
+/* Giriş kutusu ve Kaydet düğmesi aynı satırda; hata mesajı ikisinin altında */
+.ad-satiri {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
+  align-items: stretch;
   gap: var(--bosluk-3);
 }
 
-.ad-formu .alan {
-  flex: 1 1 220px;
+.ad-satiri input {
+  flex: 1 1 200px;
+  width: auto;
 }
 
 /* ---------- 8. Mağaza ---------- */

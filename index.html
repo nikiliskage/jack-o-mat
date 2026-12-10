@@ -71,10 +71,12 @@
         <form id="adFormu" class="ad-formu" novalidate>
           <div class="alan">
             <label for="oyuncuAdi">Adın ne?</label>
-            <input id="oyuncuAdi" name="oyuncuAdi" type="text" required maxlength="20" autocomplete="nickname" aria-describedby="adHata">
+            <div class="ad-satiri">
+              <input id="oyuncuAdi" name="oyuncuAdi" type="text" required maxlength="20" autocomplete="nickname" aria-describedby="adHata">
+              <button class="dugme dugme-birincil" type="submit">Kaydet</button>
+            </div>
             <p id="adHata" class="alan-hatasi"></p>
           </div>
-          <button class="dugme dugme-birincil" type="submit">Kaydet</button>
         </form>
         <div id="selam" class="selam" hidden>
           <p>Merhaba, <strong id="selamAdi"></strong>! Masa seni bekliyor.</p>

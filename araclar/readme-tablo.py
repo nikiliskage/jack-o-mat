@@ -6,6 +6,7 @@ betik o parçanın geçtiği ilk satırı bulur.
   python araclar/readme-tablo.py            -> tabloyu Markdown olarak yazdırır
   python araclar/readme-tablo.py --kontrol  -> README.md'deki her satırın hâlâ doğru yeri
                                                gösterdiğini denetler (kod değişince çalıştır)
+  python araclar/readme-tablo.py --yaz      -> README.md'deki tabloyu yeniden üretip yerine yazar
 """
 import re
 import sys
@@ -110,8 +111,20 @@ def kontrol():
     return 1 if hatali else 0
 
 
+def yaz():
+    yol = KOK / "README.md"
+    readme = yol.read_text(encoding="utf-8")
+    bas = readme.index("| Bölüm | Gereksinim |")
+    son = readme.index("\n\n", bas)
+    yol.write_text(readme[:bas] + tablo() + readme[son:], encoding="utf-8", newline="\n")
+    print("README.md tablosu güncellendi")
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
+    if "--yaz" in sys.argv:
+        yaz()
+        raise SystemExit(kontrol())
     if "--kontrol" in sys.argv:
         raise SystemExit(kontrol())
     print(tablo())
