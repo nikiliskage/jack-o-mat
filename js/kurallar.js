@@ -97,3 +97,41 @@ export function odemeHesapla(bahis, sonuc, blackjackMi) {
   if (sonuc === 'berabere') return bahis;
   return 0;
 }
+
+// ---------------------------------------------------------------------------
+// Bahis, double, bilet ve mağaza
+// ---------------------------------------------------------------------------
+
+/** Kullanıcının yazdığı bahsi kurala oturtur: tam sayı, en az 1, en çok bakiye. Bakiye yoksa 0. */
+export function bahisiSinirla(girdi, bakiye) {
+  if (bakiye <= 0) return 0;
+  const sayi = Math.floor(Number(girdi));
+  if (!Number.isFinite(sayi) || sayi < 1) return 1;
+  return Math.min(sayi, bakiye);
+}
+
+/** İkiye katlama yalnızca ilk iki kartta ve kalan bakiye bahsi karşılıyorsa yapılabilir. */
+export function doubleYapilabilirMi(oyuncuKartSayisi, bahis, bakiye) {
+  return oyuncuKartSayisi === 2 && bakiye >= bahis;
+}
+
+/**
+ * Kazanılan elden düşen bilet: bahsin onda biri (en az 1), blackjack ise iki katı.
+ * Kayıp ve beraberlikte bilet yoktur.
+ */
+export function kazanilanBilet(bahis, sonuc, blackjackMi) {
+  if (sonuc !== 'kazanc') return 0;
+  const bilet = Math.max(1, Math.floor(bahis / 10));
+  return blackjackMi ? bilet * 2 : bilet;
+}
+
+/** Mağazada bir ürünü almaya çalışır; depoya yazmaz, yeni değerleri döndürür. */
+export function satinAlmaSonucu(urun, bilet, envanter) {
+  if (envanter.includes(urun.id)) {
+    return { basarili: false, yeniBilet: bilet, yeniEnvanter: envanter, hata: 'zaten-sahip' };
+  }
+  if (bilet < urun.fiyat) {
+    return { basarili: false, yeniBilet: bilet, yeniEnvanter: envanter, hata: 'yetersiz-bilet' };
+  }
+  return { basarili: true, yeniBilet: bilet - urun.fiyat, yeniEnvanter: [...envanter, urun.id], hata: '' };
+}
