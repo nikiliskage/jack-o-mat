@@ -824,6 +824,45 @@ article {
   --cuha-animasyonu: lav-ak 14s steps(56) infinite alternate;
 }
 
+/* Disko pisti, okyanus ve neon ızgara: SVG içinde oynar (araclar/cuha-animasyon-svg.py) */
+.cuha-disko {
+  --cuha-rengi: #120a2e;
+  --cuha-gorseli: url("../img/cuha-disko.svg");
+  --cuha-boyutu: cover;
+  --cuha-animasyonu: none;
+}
+
+.cuha-okyanus {
+  --cuha-rengi: #0b3d91;
+  --cuha-gorseli: url("../img/cuha-okyanus.svg");
+  --cuha-boyutu: cover;
+  --cuha-animasyonu: none;
+}
+
+.cuha-izgara {
+  --cuha-rengi: #120a2e;
+  --cuha-gorseli: url("../img/cuha-izgara.svg");
+  --cuha-boyutu: cover;
+  --cuha-animasyonu: none;
+}
+
+/* Kuzey ışıkları: yalnızca CSS; çapraz ışık şeritleri büyütülüp kare kare kaydırılır */
+.cuha-aurora {
+  --cuha-rengi: #050b1f;
+  --cuha-gorseli: linear-gradient(115deg, transparent 0 12%, rgba(0, 255, 163, 0.55) 22%, transparent 34%, rgba(123, 44, 191, 0.55) 46%, transparent 58%, rgba(0, 229, 255, 0.5) 70%, transparent 82%, rgba(0, 255, 163, 0.45) 92%, transparent 100%);
+  --cuha-boyutu: 300% 300%;
+  --cuha-animasyonu: aurora-dalga 9s steps(45) infinite alternate;
+}
+
+@keyframes aurora-dalga {
+  from {
+    background-position: 0% 40%;
+  }
+  to {
+    background-position: 100% 60%;
+  }
+}
+
 @keyframes lav-ak {
   from {
     background-position: 0% 0%;
@@ -2767,6 +2806,18 @@ body::after {
 
   .cuha-galaksi {
     --cuha-gorseli: url("../img/cuha-galaksi.webp");
+  }
+
+  .cuha-disko {
+    --cuha-gorseli: url("../img/cuha-disko-durgun.svg");
+  }
+
+  .cuha-okyanus {
+    --cuha-gorseli: url("../img/cuha-okyanus-durgun.svg");
+  }
+
+  .cuha-izgara {
+    --cuha-gorseli: url("../img/cuha-izgara-durgun.svg");
   }
 
   *,

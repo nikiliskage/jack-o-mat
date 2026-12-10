@@ -60,7 +60,9 @@ CSS ile yavaşça kaydırılır.
 
 `img/arka-matrix.svg` ve `img/cuha-matrix.svg` (ve `-durgun` sürümleri) `araclar/matrix-svg.py` ile,
 `img/arka-plazma.svg`, `img/arka-alev.svg`, `img/arka-tunel.svg` (ve `-durgun` sürümleri)
-`araclar/arka-animasyon-svg.py` ile koddan üretildi; AI görsel modeli kullanılmadı.
+`araclar/arka-animasyon-svg.py` ile, `img/cuha-disko.svg`, `img/cuha-okyanus.svg`, `img/cuha-izgara.svg`
+(ve `-durgun` sürümleri) `araclar/cuha-animasyon-svg.py` ile koddan üretildi; AI görsel modeli kullanılmadı.
+Kuzey ışıkları çuhası yalnızca CSS gradyanıdır.
 
 Galaksi çuhası prompt'u: *pixel art, flat top-down texture of a deep space galaxy, swirling purple
 and blue nebula clouds, scattered bright white and yellow stars, dark navy background, limited
