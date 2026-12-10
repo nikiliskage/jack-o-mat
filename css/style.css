@@ -71,6 +71,11 @@
   box-sizing: border-box;
 }
 
+/* hidden niteliği, display tanımlı sınıflarda da öğeyi gizlesin */
+[hidden] {
+  display: none !important;
+}
+
 html {
   color-scheme: dark;
 }
@@ -580,6 +585,304 @@ article {
 }
 
 /* ---------- 7. Masa ---------- */
+/* Salon arka planı mağazadan kuşanılır; varsayılan neon atari salonu. */
+body.salon-neon {
+  --salon-gorseli: url("../img/salon-neon.webp");
+}
+
+.oyun-sayfasi {
+  gap: var(--bosluk-4);
+}
+
+.masa-alani {
+  position: relative;
+  display: grid;
+  gap: var(--bosluk-3);
+  padding: var(--bosluk-4);
+  border: 4px solid var(--golge);
+  box-shadow: 0 0 0 4px var(--vurgu-2), 8px 8px 0 4px var(--golge);
+  background: linear-gradient(rgba(7, 6, 15, 0.45), rgba(7, 6, 15, 0.8)), var(--salon-gorseli, none) center / cover no-repeat, #07060f;
+  image-rendering: pixelated;
+}
+
+.masa {
+  --cuha-rengi: var(--cuha);
+  --kart-genislik: clamp(60px, 9vw, 92px);
+  display: grid;
+  gap: var(--bosluk-4);
+  padding: var(--bosluk-5) var(--bosluk-3);
+  color: #fff;
+  border: 4px solid var(--golge);
+  border-radius: 0 0 48% 48% / 0 0 14% 14%;
+  background-color: var(--cuha-rengi);
+  background-image:
+    radial-gradient(ellipse at 50% 30%, rgba(255, 255, 255, 0.14), transparent 65%),
+    linear-gradient(rgba(255, 255, 255, 0.05) 2px, transparent 2px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 2px, transparent 2px);
+  background-size: auto, 16px 16px, 16px 16px;
+  image-rendering: auto;
+}
+
+.masa-el {
+  display: grid;
+  justify-items: center;
+  gap: var(--bosluk-2);
+}
+
+.el-baslik {
+  display: flex;
+  align-items: center;
+  gap: var(--bosluk-2);
+  margin: 0;
+  font-family: var(--font-arayuz);
+  font-size: 22px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.toplam {
+  min-width: 40px;
+  padding: var(--bosluk-1) var(--bosluk-2);
+  background: #000;
+  color: #ffe600;
+  font-family: var(--font-baslik);
+  font-size: 12px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.masa-orta {
+  display: grid;
+  justify-items: center;
+  gap: var(--bosluk-2);
+  text-align: center;
+}
+
+.sonuc-bandi {
+  margin: 0;
+  min-height: 48px;
+  display: grid;
+  place-items: center;
+  padding: var(--bosluk-2) var(--bosluk-4);
+  background: #000;
+  color: #ffe600;
+  border: 3px solid #ffe600;
+  font-family: var(--font-baslik);
+  font-size: clamp(10px, 1.5vw, 13px);
+  line-height: 1.6;
+}
+
+.sonuc-bandi[data-tur="kazanc"] {
+  color: #4ade80;
+  border-color: #4ade80;
+}
+
+.sonuc-bandi[data-tur="kayip"] {
+  color: #fb7185;
+  border-color: #fb7185;
+}
+
+.sonuc-bandi[data-tur="berabere"] {
+  color: #facc15;
+  border-color: #facc15;
+}
+
+.masa-bahis {
+  margin: 0;
+  font-family: var(--font-arayuz);
+  font-size: 20px;
+}
+
+.yukleniyor {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--bosluk-2);
+  font-family: var(--font-arayuz);
+  font-size: 20px;
+  animation: gec-belir 0.4s steps(1) both;
+}
+
+/* Kısa beklemelerde göstergenin yanıp sönmemesi için 0,25 sn gecikmeyle görünür */
+@keyframes gec-belir {
+  0%,
+  60% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.yukleniyor-kart {
+  width: 14px;
+  height: 20px;
+  background: #00e5ff;
+  border: 2px solid #000;
+  animation: kart-don 0.6s steps(4) infinite;
+}
+
+@keyframes kart-don {
+  50% {
+    scale: 0.1 1;
+  }
+}
+
+.bant {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--bosluk-3);
+  padding: var(--bosluk-2) var(--bosluk-3);
+  border: 3px solid var(--golge);
+  font-family: var(--font-arayuz);
+  font-size: 20px;
+  text-align: center;
+}
+
+.bant-uyari {
+  background: #facc15;
+  color: #000;
+}
+
+.bant-hata {
+  background: #fb7185;
+  color: #000;
+}
+
+/* Kontrol paneli */
+.panel {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: var(--bosluk-4);
+}
+
+.kutu {
+  display: grid;
+  gap: var(--bosluk-3);
+  align-content: start;
+}
+
+.kutu h2 {
+  margin: 0;
+}
+
+.bahis-satiri {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: var(--bosluk-2) var(--bosluk-3);
+}
+
+.bahis-satiri label {
+  grid-column: 1 / -1;
+  font-family: var(--font-arayuz);
+  font-size: 20px;
+}
+
+.bahis-sayi {
+  width: 7.5em;
+  min-height: 44px;
+  padding: var(--bosluk-1) var(--bosluk-2);
+  background: var(--zemin);
+  color: var(--metin);
+  border: 3px solid var(--cizgi);
+  font-family: var(--font-baslik);
+  font-size: 14px;
+}
+
+.bahis-kaydirici {
+  width: 100%;
+  min-height: 44px;
+  accent-color: var(--vurgu);
+}
+
+.jetonlar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bosluk-3);
+}
+
+.jeton {
+  width: 56px;
+  height: 56px;
+  background: var(--jeton-rengi);
+  color: #fff;
+  border: 4px solid #000;
+  box-shadow: inset 0 0 0 4px rgba(255, 255, 255, 0.35), 4px 4px 0 #000;
+  font-family: var(--font-baslik);
+  font-size: 11px;
+  cursor: pointer;
+  transition: transform var(--gecis-hizli), box-shadow var(--gecis-hizli);
+}
+
+.jeton:hover {
+  transform: translate(-2px, -3px) rotate(-6deg);
+}
+
+.jeton:active {
+  transform: translate(4px, 4px);
+  box-shadow: inset 0 0 0 4px rgba(255, 255, 255, 0.35);
+}
+
+.jeton:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.jeton-10 {
+  --jeton-rengi: #1d4ed8;
+}
+
+.jeton-50 {
+  --jeton-rengi: #b91c1c;
+}
+
+.jeton-100 {
+  --jeton-rengi: #111;
+}
+
+.jeton-max {
+  --jeton-rengi: #ffe600;
+  color: #000;
+}
+
+.dugme-kucuk {
+  min-height: 44px;
+  justify-self: start;
+  font-size: 10px;
+}
+
+.dugme.dikkat {
+  background: var(--vurgu);
+  color: var(--vurgu-metin);
+}
+
+.hamleler {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--bosluk-3);
+}
+
+.hamleler .dugme {
+  flex-direction: column;
+  padding: var(--bosluk-2);
+  font-size: 10px;
+}
+
+.dugme-dagit {
+  grid-column: 1 / -1;
+  font-size: 13px;
+}
+
+.ipucu {
+  margin: 0;
+  color: var(--soluk);
+  font-size: 14px;
+}
 
 /* ---------- 8. Mağaza ---------- */
 
@@ -631,6 +934,10 @@ body::after {
 /* ---------- 13. Medya sorguları ---------- */
 /* Tablet ve altı */
 @media (max-width: 1024px) {
+  .panel {
+    grid-template-columns: 1fr;
+  }
+
   .ust-bar {
     gap: var(--bosluk-2) var(--bosluk-3);
   }
@@ -689,6 +996,37 @@ body::after {
 
   main {
     padding: var(--bosluk-4) var(--bosluk-3) var(--bosluk-6);
+  }
+
+  .masa-alani {
+    padding: var(--bosluk-2);
+  }
+
+  .masa {
+    --kart-genislik: 56px;
+    padding: var(--bosluk-4) var(--bosluk-2);
+    border-radius: 0;
+  }
+
+  /* Telefonda hamle butonları ekranın altında sabit durur */
+  .hamle-kutusu {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    padding: var(--bosluk-2);
+    box-shadow: 0 -4px 0 var(--cizgi);
+  }
+
+  /* Sabit hamle çubuğu içeriğin üstüne binmesin */
+  .oyun-sayfasi {
+    padding-bottom: 150px;
+  }
+
+  .hamle-kutusu h2,
+  .hamle-kutusu .ipucu {
+    display: none;
   }
 }
 

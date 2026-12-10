@@ -1,0 +1,301 @@
+// oyun.js — oyun.html masasının arayüzü. Oyun kurallarını oyun-motoru.js yürütür;
+// bu dosya yalnızca butonları, klavyeyi, bahis alanlarını ve ekrandaki kartları yönetir.
+import { desteHazirla, kartCek, gerekirseKaristir, cevrimdisiMi } from './api.js';
+import { oyunMotoruOlustur } from './oyun-motoru.js';
+import { kartElemaniOlustur, kartiAc } from './kart-cizim.js';
+import { elDegeri, bahisiSinirla, doubleYapilabilirMi } from './kurallar.js';
+import { bakiyeAl, sonBahisAl, oyuncuAdiAl, bakiyeyiSifirla } from './depo.js';
+import { ustBariGuncelle } from './ortak.js';
+import { kusanilanKartYuzu } from './kozmetik.js';
+
+const sayiBicimi = new Intl.NumberFormat('tr-TR');
+const $ = (id) => document.getElementById(id);
+
+const ogeler = {
+  masa: $('masa'),
+  krupiyeEli: $('krupiyeEli'),
+  oyuncuEli: $('oyuncuEli'),
+  krupiyeToplam: $('krupiyeToplam'),
+  oyuncuToplam: $('oyuncuToplam'),
+  sonucBandi: $('sonucBandi'),
+  masaBahis: $('masaBahisMiktari'),
+  yukleniyor: $('yukleniyor'),
+  cevrimdisiBandi: $('cevrimdisiBandi'),
+  hataBandi: $('hataBandi'),
+  hataMetni: $('hataMetni'),
+  tekrarDene: $('tekrarDeneDugmesi'),
+  bahisSayi: $('bahisSayi'),
+  bahisKaydirici: $('bahisKaydirici'),
+  hizliBahisler: [...document.querySelectorAll('[data-bahis]')],
+  bakiyeSifirla: $('bakiyeSifirlaDugmesi'),
+  kartCek: $('kartCekDugmesi'),
+  dur: $('durDugmesi'),
+  ikiyeKatla: $('ikiyeKatlaDugmesi'),
+  dagit: $('dagitDugmesi'),
+};
+
+const motor = oyunMotoruOlustur({ kartCek, gerekirseKaristir });
+let desteHazirMi = false;
+let kapaliKartElemani = null;
+const kartSirasi = { oyuncu: 0, krupiye: 0 };
+
+// ---------------------------------------------------------------------------
+// Ekranı güncelleyen yardımcılar
+// ---------------------------------------------------------------------------
+
+function sonucYaz(metin, { yanipSon = false, tur = '' } = {}) {
+  ogeler.sonucBandi.textContent = metin;
+  ogeler.sonucBandi.classList.toggle('yanip', yanipSon);
+  ogeler.sonucBandi.dataset.tur = tur;
+}
+
+function toplamlariGuncelle() {
+  ogeler.oyuncuToplam.textContent = String(elDegeri(motor.oyuncuKartlari).toplam);
+  // Krupiyenin kapalı kartı varken yalnızca açık kartının değeri gösterilir
+  const krupiyeKartlari = motor.krupiyeKapaliMi ? motor.krupiyeKartlari.slice(0, 1) : motor.krupiyeKartlari;
+  ogeler.krupiyeToplam.textContent = String(elDegeri(krupiyeKartlari).toplam);
+}
+
+function masayiTemizle() {
+  ogeler.krupiyeEli.replaceChildren();
+  ogeler.oyuncuEli.replaceChildren();
+  kapaliKartElemani = null;
+  kartSirasi.oyuncu = 0;
+  kartSirasi.krupiye = 0;
+  ogeler.masa.classList.remove('kayip-titreme');
+  toplamlariGuncelle();
+}
+
+function cevrimdisiBandiniGuncelle() {
+  ogeler.cevrimdisiBandi.hidden = !cevrimdisiMi();
+}
+
+function hataGoster(metin) {
+  ogeler.hataMetni.textContent = metin;
+  ogeler.hataBandi.hidden = false;
+}
+
+function hatayiGizle() {
+  ogeler.hataBandi.hidden = true;
+}
+
+// Bahis alanlarını bakiyeye göre ayarlar: kaydırıcının üst sınırı bakiyedir.
+function bahisAlanlariniGuncelle() {
+  const bakiye = bakiyeAl();
+  const bahis = bahisiSinirla(ogeler.bahisSayi.value || sonBahisAl(), bakiye);
+  ogeler.bahisKaydirici.max = String(Math.max(1, bakiye));
+  ogeler.bahisSayi.max = String(Math.max(1, bakiye));
+  ogeler.bahisSayi.value = String(bahis);
+  ogeler.bahisKaydirici.value = String(bahis);
+}
+
+function bahisAktifMi() {
+  return desteHazirMi && !motor.mesgulMu && ['BAHIS', 'SONUC'].includes(motor.durum) && bakiyeAl() > 0;
+}
+
+// Her durumda yalnızca geçerli butonlar aktiftir; kart beklenirken hepsi pasif.
+function butonlariGuncelle() {
+  const bakiye = bakiyeAl();
+  const bahisAcik = bahisAktifMi();
+  const oyuncuSirasi = !motor.mesgulMu && motor.durum === 'OYUNCU';
+
+  ogeler.bahisSayi.disabled = !bahisAcik;
+  ogeler.bahisKaydirici.disabled = !bahisAcik;
+  for (const dugme of ogeler.hizliBahisler) {
+    const deger = dugme.dataset.bahis === 'max' ? bakiye : Number(dugme.dataset.bahis);
+    dugme.disabled = !bahisAcik || deger > bakiye;
+  }
+  ogeler.dagit.disabled = !bahisAcik;
+  ogeler.kartCek.disabled = !oyuncuSirasi;
+  ogeler.dur.disabled = !oyuncuSirasi;
+  ogeler.ikiyeKatla.disabled =
+    !oyuncuSirasi || !doubleYapilabilirMi(motor.oyuncuKartlari.length, motor.bahis, bakiye);
+  ogeler.bakiyeSifirla.disabled = motor.mesgulMu || !['BAHIS', 'SONUC'].includes(motor.durum);
+  ogeler.bakiyeSifirla.classList.toggle('dikkat', bakiye === 0);
+}
+
+function sonucMetni({ sonuc, blackjackMi, net, bilet }) {
+  if (sonuc === 'kazanc') {
+    const baslik = blackjackMi ? 'BLACKJACK!' : 'Kazandın!';
+    return `${baslik} +${sayiBicimi.format(net)} jeton, +${bilet} bilet`;
+  }
+  if (sonuc === 'berabere') return 'Berabere — bahis iade edildi';
+  return `Kaybettin (−${sayiBicimi.format(-net)} jeton)`;
+}
+
+// ---------------------------------------------------------------------------
+// Motor olayları
+// ---------------------------------------------------------------------------
+
+motor.dinle((olay) => {
+  switch (olay.tur) {
+    case 'kart': {
+      const eleman = kartElemaniOlustur(olay.kart, { kapaliMi: olay.kapaliMi, kartYuzu: kusanilanKartYuzu() });
+      eleman.classList.add('dagit');
+      eleman.style.setProperty('--sira', String(kartSirasi[olay.kime]++));
+      if (olay.kapaliMi) kapaliKartElemani = eleman;
+      (olay.kime === 'oyuncu' ? ogeler.oyuncuEli : ogeler.krupiyeEli).append(eleman);
+      toplamlariGuncelle();
+      break;
+    }
+    case 'krupiyeAcildi':
+      if (kapaliKartElemani) kartiAc(kapaliKartElemani, olay.kart);
+      toplamlariGuncelle();
+      break;
+    case 'durum':
+      if (olay.durum === 'DAGITIM') {
+        hatayiGizle();
+        masayiTemizle();
+        sonucYaz('Kartlar dağıtılıyor…');
+        ogeler.masaBahis.textContent = sayiBicimi.format(motor.bahis);
+        ustBariGuncelle();
+      } else if (olay.durum === 'OYUNCU') {
+        sonucYaz('Senin sıran: kart çek (H) ya da dur (S)');
+      } else if (olay.durum === 'KRUPIYE') {
+        sonucYaz('Krupiye oynuyor…');
+      } else if (olay.durum === 'BAHIS') {
+        sonucYaz('BAHSİNİ KOY', { yanipSon: true });
+      }
+      butonlariGuncelle();
+      break;
+    case 'bahis':
+      ogeler.masaBahis.textContent = sayiBicimi.format(olay.bahis);
+      ustBariGuncelle();
+      break;
+    case 'mesgul':
+      ogeler.masa.setAttribute('aria-busy', String(olay.mesgul));
+      ogeler.yukleniyor.hidden = !olay.mesgul;
+      butonlariGuncelle();
+      break;
+    case 'sonuc':
+      sonucBittiginde(olay);
+      break;
+    case 'hata':
+      hataGoster('Kart çekilemedi. İnternet bağlantını kontrol edip tekrar dene.');
+      butonlariGuncelle();
+      break;
+    default:
+      break;
+  }
+  cevrimdisiBandiniGuncelle();
+});
+
+function sonucBittiginde(olay) {
+  ustBariGuncelle();
+  bahisAlanlariniGuncelle();
+  sonucYaz(sonucMetni(olay), { tur: olay.sonuc });
+  if (olay.sonuc === 'kayip') ogeler.masa.classList.add('kayip-titreme');
+  if (bakiyeAl() === 0) {
+    sonucYaz('Bakiyen bitti — Bakiyeyi sıfırla', { tur: 'kayip' });
+    // Odak, hamle bitip butonlar yeniden etkinleşince verilir
+    setTimeout(() => ogeler.bakiyeSifirla.focus(), 0);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Kullanıcı olayları
+// ---------------------------------------------------------------------------
+
+async function dagit() {
+  if (ogeler.dagit.disabled) return;
+  const bahis = bahisiSinirla(ogeler.bahisSayi.value, bakiyeAl());
+  if (motor.durum === 'SONUC') await motor.siradakiEl();
+  await motor.yeniEl(bahis);
+}
+
+// Sayı alanı ve kaydırıcı birbirini izler
+ogeler.bahisSayi.addEventListener('input', () => {
+  const deger = Number(ogeler.bahisSayi.value);
+  if (Number.isFinite(deger) && deger >= 1) ogeler.bahisKaydirici.value = String(Math.floor(deger));
+});
+ogeler.bahisSayi.addEventListener('change', () => {
+  ogeler.bahisSayi.value = String(bahisiSinirla(ogeler.bahisSayi.value, bakiyeAl()));
+  ogeler.bahisKaydirici.value = ogeler.bahisSayi.value;
+});
+ogeler.bahisKaydirici.addEventListener('input', () => {
+  ogeler.bahisSayi.value = ogeler.bahisKaydirici.value;
+});
+for (const dugme of ogeler.hizliBahisler) {
+  dugme.addEventListener('click', () => {
+    const deger = dugme.dataset.bahis === 'max' ? bakiyeAl() : Number(dugme.dataset.bahis);
+    ogeler.bahisSayi.value = String(bahisiSinirla(deger, bakiyeAl()));
+    ogeler.bahisKaydirici.value = ogeler.bahisSayi.value;
+  });
+}
+
+ogeler.dagit.addEventListener('click', dagit);
+ogeler.kartCek.addEventListener('click', () => motor.kartAl());
+ogeler.dur.addEventListener('click', () => motor.dur());
+ogeler.ikiyeKatla.addEventListener('click', () => motor.ikiyeKatla());
+ogeler.tekrarDene.addEventListener('click', () => {
+  hatayiGizle();
+  if (!desteHazirMi) masayiHazirla();
+  else if (motor.durum === 'KRUPIYE') motor.dur();
+});
+
+ogeler.bakiyeSifirla.addEventListener('click', () => {
+  const onay = window.confirm('Bakiyen 1000 jetona sıfırlanacak. Geçmiş ve biletler korunur. Devam?');
+  if (!onay) return;
+  bakiyeyiSifirla();
+  ustBariGuncelle();
+  bahisAlanlariniGuncelle();
+  butonlariGuncelle();
+  sonucYaz('Bakiyen 1000 jetona sıfırlandı. BAHSİNİ KOY', { yanipSon: true });
+});
+
+// Klavye kısayolları: H = kart çek, S = dur, D = ikiye katla, Enter = dağıt
+document.addEventListener('keydown', (olay) => {
+  if (olay.repeat || olay.ctrlKey || olay.metaKey || olay.altKey) return;
+  const hedef = olay.target;
+  const yaziAlaniMi = ['INPUT', 'TEXTAREA', 'SELECT'].includes(hedef.tagName);
+  const tus = olay.key.toLocaleLowerCase('tr');
+
+  const harfDugmeleri = { h: ogeler.kartCek, s: ogeler.dur, d: ogeler.ikiyeKatla };
+  if (!yaziAlaniMi && harfDugmeleri[tus]) {
+    olay.preventDefault();
+    if (!harfDugmeleri[tus].disabled) harfDugmeleri[tus].click();
+    return;
+  }
+  // Enter, odak bir buton ya da bağlantıdayken onun kendi işini yapsın
+  if (olay.key === 'Enter' && hedef.tagName !== 'BUTTON' && hedef.tagName !== 'A') {
+    olay.preventDefault();
+    if (hedef === ogeler.bahisSayi) ogeler.bahisSayi.dispatchEvent(new Event('change'));
+    dagit();
+  }
+});
+
+// ---------------------------------------------------------------------------
+// Açılış
+// ---------------------------------------------------------------------------
+
+async function masayiHazirla() {
+  ogeler.yukleniyor.hidden = false;
+  ogeler.masa.setAttribute('aria-busy', 'true');
+  try {
+    await desteHazirla();
+    desteHazirMi = true;
+    if (!ogeler.sonucBandi.dataset.tur) sonucYaz('BAHSİNİ KOY', { yanipSon: true });
+  } catch {
+    hataGoster('Kartlar yüklenemedi. İnternet bağlantını kontrol edip sayfayı yenile.');
+  } finally {
+    ogeler.yukleniyor.hidden = true;
+    ogeler.masa.setAttribute('aria-busy', 'false');
+    cevrimdisiBandiniGuncelle();
+    butonlariGuncelle();
+  }
+}
+
+function baslat() {
+  $('oyuncuAdi').textContent = oyuncuAdiAl() || 'Oyuncu';
+  const yarimKalan = motor.yarimKalanEliKapat();
+  if (yarimKalan) {
+    sonucYaz(`Yarım kalan el kayıp sayıldı (−${sayiBicimi.format(yarimKalan.bahis)} jeton)`, { tur: 'kayip' });
+  }
+  ogeler.bahisSayi.value = String(sonBahisAl());
+  bahisAlanlariniGuncelle();
+  ustBariGuncelle();
+  butonlariGuncelle();
+  masayiHazirla();
+}
+
+baslat();
