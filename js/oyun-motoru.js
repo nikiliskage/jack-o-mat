@@ -101,7 +101,7 @@ export function oyunMotoruOlustur({ kartCek, gerekirseKaristir, simdi = () => ne
   async function yeniEl(istenenBahis) {
     const bakiye = bakiyeAl();
     const bahis = bahisiSinirla(istenenBahis, bakiye);
-    if (bahis < 1) return;
+    if (bahis <= 0) return; // bakiye en küçük bahse (10) yetmiyor
     await hamle(
       ['BAHIS'],
       async () => {

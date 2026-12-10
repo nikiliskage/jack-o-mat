@@ -88,8 +88,9 @@
         <h2 id="bahisBaslik">Bahis</h2>
         <div class="bahis-satiri">
           <label for="bahisSayi">Bahis (jeton)</label>
-          <input id="bahisSayi" class="bahis-sayi" type="number" min="1" step="1" inputmode="numeric" value="10">
-          <input id="bahisKaydirici" class="bahis-kaydirici" type="range" min="1" max="1000" value="10" aria-label="Bahis kaydırıcı">
+          <input id="bahisSayi" class="bahis-sayi" type="number" min="10" step="10" inputmode="numeric" value="10" aria-describedby="bahisIpucu">
+          <input id="bahisKaydirici" class="bahis-kaydirici" type="range" min="10" max="1000" step="10" value="10" aria-label="Bahis kaydırıcı">
+          <p id="bahisIpucu" class="bahis-ipucu">Bahisler 10'un katlarıdır (en az 10).</p>
         </div>
         <div class="jetonlar" role="group" aria-label="Hızlı bahis">
           <button class="jeton jeton-10" type="button" data-bahis="10">10</button>

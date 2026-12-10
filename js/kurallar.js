@@ -102,12 +102,19 @@ export function odemeHesapla(bahis, sonuc, blackjackMi) {
 // Bahis, double, bilet ve mağaza
 // ---------------------------------------------------------------------------
 
-/** Kullanıcının yazdığı bahsi kurala oturtur: tam sayı, en az 1, en çok bakiye. Bakiye yoksa 0. */
+/** Bahisler 10'un katlarıdır; en küçük bahis 10 jetondur. */
+export const BAHIS_ADIMI = 10;
+
+/**
+ * Kullanıcının yazdığı bahsi kurala oturtur: 10'un katına aşağı yuvarlanır, en az 10,
+ * en çok bakiyenin sığdığı en büyük 10'un katı. Bakiye 10'dan azsa bahis yapılamaz (0).
+ */
 export function bahisiSinirla(girdi, bakiye) {
-  if (bakiye <= 0) return 0;
-  const sayi = Math.floor(Number(girdi));
-  if (!Number.isFinite(sayi) || sayi < 1) return 1;
-  return Math.min(sayi, bakiye);
+  const enBuyuk = Math.floor(bakiye / BAHIS_ADIMI) * BAHIS_ADIMI;
+  if (enBuyuk < BAHIS_ADIMI) return 0;
+  const sayi = Math.floor(Number(girdi) / BAHIS_ADIMI) * BAHIS_ADIMI;
+  if (!Number.isFinite(sayi) || sayi < BAHIS_ADIMI) return BAHIS_ADIMI;
+  return Math.min(sayi, enBuyuk);
 }
 
 /** İkiye katlama yalnızca ilk iki kartta ve kalan bakiye bahsi karşılıyorsa yapılabilir. */

@@ -1,16 +1,23 @@
 // Bahis sınırları, double, bilet kazancı ve mağaza satın alma kuralları.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { bahisiSinirla, doubleYapilabilirMi, kazanilanBilet, satinAlmaSonucu } from '../js/kurallar.js';
+import { bahisiSinirla, doubleYapilabilirMi, kazanilanBilet, satinAlmaSonucu, BAHIS_ADIMI } from '../js/kurallar.js';
 
-test('bahis_sinirlari', () => {
-  assert.equal(bahisiSinirla('', 1000), 1);
-  assert.equal(bahisiSinirla(0, 1000), 1);
-  assert.equal(bahisiSinirla('12.7', 1000), 12);
-  assert.equal(bahisiSinirla(-5, 1000), 1);
+test('bahis_10un_katlari', () => {
+  assert.equal(BAHIS_ADIMI, 10);
+  assert.equal(bahisiSinirla('', 1000), 10);
+  assert.equal(bahisiSinirla(0, 1000), 10);
+  assert.equal(bahisiSinirla('12.7', 1000), 10);
+  assert.equal(bahisiSinirla(57, 1000), 50);
+  assert.equal(bahisiSinirla(-5, 1000), 10);
   assert.equal(bahisiSinirla(5000, 1000), 1000);
-  assert.equal(bahisiSinirla('abc', 1000), 1);
+  assert.equal(bahisiSinirla('abc', 1000), 10);
+  assert.equal(bahisiSinirla(100, 95), 90);
+});
+
+test('bakiye_10dan_azsa_bahis_yok', () => {
   assert.equal(bahisiSinirla(50, 0), 0);
+  assert.equal(bahisiSinirla(10, 9), 0);
 });
 
 test('double', () => {

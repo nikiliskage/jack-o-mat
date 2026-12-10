@@ -3,7 +3,7 @@
 import { desteHazirla, kartCek, gerekirseKaristir, cevrimdisiMi } from './api.js';
 import { oyunMotoruOlustur } from './oyun-motoru.js';
 import { kartElemaniOlustur, kartiAc } from './kart-cizim.js';
-import { elDegeri, bahisiSinirla, doubleYapilabilirMi } from './kurallar.js';
+import { elDegeri, bahisiSinirla, doubleYapilabilirMi, BAHIS_ADIMI } from './kurallar.js';
 import { bakiyeAl, biletAl, sonBahisAl, oyuncuAdiAl, bakiyeyiSifirla } from './depo.js';
 import { ustBariGuncelle } from './ortak.js';
 import { kusanilanKartYuzu, kusanilanEfekt } from './kozmetik.js';
@@ -85,14 +85,15 @@ function hatayiGizle() {
 function bahisAlanlariniGuncelle() {
   const bakiye = bakiyeAl();
   const bahis = bahisiSinirla(ogeler.bahisSayi.value || sonBahisAl(), bakiye);
-  ogeler.bahisKaydirici.max = String(Math.max(1, bakiye));
-  ogeler.bahisSayi.max = String(Math.max(1, bakiye));
-  ogeler.bahisSayi.value = String(bahis);
-  ogeler.bahisKaydirici.value = String(bahis);
+  const enBuyuk = Math.max(BAHIS_ADIMI, Math.floor(bakiye / BAHIS_ADIMI) * BAHIS_ADIMI);
+  ogeler.bahisKaydirici.max = String(enBuyuk);
+  ogeler.bahisSayi.max = String(enBuyuk);
+  ogeler.bahisSayi.value = String(bahis || BAHIS_ADIMI);
+  ogeler.bahisKaydirici.value = String(bahis || BAHIS_ADIMI);
 }
 
 function bahisAktifMi() {
-  return desteHazirMi && !motor.mesgulMu && ['BAHIS', 'SONUC'].includes(motor.durum) && bakiyeAl() > 0;
+  return desteHazirMi && !motor.mesgulMu && ['BAHIS', 'SONUC'].includes(motor.durum) && bakiyeAl() >= BAHIS_ADIMI;
 }
 
 // Her durumda yalnızca geçerli butonlar aktiftir; kart beklenirken hepsi pasif.
@@ -113,7 +114,7 @@ function butonlariGuncelle() {
   ogeler.ikiyeKatla.disabled =
     !oyuncuSirasi || !doubleYapilabilirMi(motor.oyuncuKartlari.length, motor.bahis, bakiye);
   ogeler.bakiyeSifirla.disabled = motor.mesgulMu || !['BAHIS', 'SONUC'].includes(motor.durum);
-  ogeler.bakiyeSifirla.classList.toggle('dikkat', bakiye === 0);
+  ogeler.bakiyeSifirla.classList.toggle('dikkat', bakiye < BAHIS_ADIMI);
 }
 
 function sonucMetni({ sonuc, blackjackMi, net, bilet }) {
@@ -192,7 +193,7 @@ function sonucBittiginde(olay) {
   bahisAlanlariniGuncelle();
   sonucYaz(sonucMetni(olay), { tur: olay.sonuc });
   sonucEfektiOynat(ogeler.masaAlani, { ...olay, efekt: kusanilanEfekt() });
-  if (bakiyeAl() === 0) {
+  if (bakiyeAl() < BAHIS_ADIMI) {
     sonucYaz('Bakiyen bitti — Bakiyeyi sıfırla', { tur: 'kayip' });
     // Odak, hamle bitip butonlar yeniden etkinleşince verilir
     setTimeout(() => ogeler.bakiyeSifirla.focus(), 0);
@@ -213,7 +214,7 @@ async function dagit() {
 // Sayı alanı ve kaydırıcı birbirini izler
 ogeler.bahisSayi.addEventListener('input', () => {
   const deger = Number(ogeler.bahisSayi.value);
-  if (Number.isFinite(deger) && deger >= 1) ogeler.bahisKaydirici.value = String(Math.floor(deger));
+  if (Number.isFinite(deger) && deger >= BAHIS_ADIMI) ogeler.bahisKaydirici.value = String(deger);
 });
 ogeler.bahisSayi.addEventListener('change', () => {
   ogeler.bahisSayi.value = String(bahisiSinirla(ogeler.bahisSayi.value, bakiyeAl()));

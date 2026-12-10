@@ -282,7 +282,7 @@ silme (BiRefNet) ve PNG→SVG dönüştürücü. Piksel sanat LoRA'sı yok.
   çekilir, otomatik Dur.
 - **Durum makinesi (oyun.js):** `BAHIS → DAGITIM → OYUNCU → KRUPIYE → SONUC → BAHIS`.
   Her durumda yalnızca geçerli butonlar aktif; API beklenirken hepsi pasif.
-- **Bahis:** 1 ≤ bahis ≤ bakiye, tam sayı. Son bahis hatırlanır; bakiyeden büyükse bakiyeye çekilir.
+- **Bahis:** 10'un katları (kullanıcı isteği, 2026-12-10): 10 ≤ bahis ≤ bakiyeye sığan en büyük 10'un katı; bakiye < 10 ise "bakiye bitti". Son bahis hatırlanır; bakiyeden büyükse bakiyeye çekilir.
 - **Bakiye sıfırlama:** 1000'e döner; geçmiş korunur.
 - **Klavye:** H/S/D/Enter `keydown` ile; odak bir metin/sayı alanındayken harf kısayolları
   çalışmaz; tuş geçerli değilse yok sayılır.

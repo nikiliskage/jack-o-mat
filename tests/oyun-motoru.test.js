@@ -26,6 +26,13 @@ function motorKur(degerler, { gecikmeMs = 0 } = {}) {
 
 beforeEach(() => _testIcinSifirla());
 
+test('bahis_10un_katina_yuvarlanir', async () => {
+  const { motor } = motorKur([10, 9, 6, 7]);
+  await motor.yeniEl(75);
+  assert.equal(motor.bahis, 70);
+  assert.equal(bakiyeAl(), 930);
+});
+
 test('bahis_dusulur_ve_dort_kart', async () => {
   const { motor } = motorKur([10, 9, 6, 7]);
   await motor.yeniEl(100);
@@ -144,8 +151,8 @@ test('bahis_disinda_hamle_yok', async () => {
   assert.equal(motor.oyuncuKartlari.length, 0);
 });
 
-test('bakiye_sifirken_el_baslamaz', async () => {
-  bakiyeYaz(0);
+test('bakiye_10dan_azken_el_baslamaz', async () => {
+  bakiyeYaz(9);
   const { motor } = motorKur([10, 9, 6, 7]);
   await motor.yeniEl(100);
   assert.equal(motor.durum, 'BAHIS');
