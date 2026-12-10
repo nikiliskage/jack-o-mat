@@ -106,6 +106,48 @@ function jackpotYazisi(katman) {
   katman.append(olustur('p', 'efekt-jackpot', 'JACKPOT'));
 }
 
+// Piksel konfeti: renkli küçük dikdörtgenler sallanarak ve dönerek yağar
+function konfetiSac(katman, adet) {
+  const renkler = ['#ffe600', '#ff3df2', '#00e5ff', '#4ade80', '#ff8a00', '#fffaf0'];
+  for (let i = 0; i < adet; i++) {
+    const parca = olustur('span', 'efekt-konfeti');
+    parca.style.left = `${Math.random() * 98}%`;
+    parca.style.setProperty('--renk', renkler[i % renkler.length]);
+    parca.style.setProperty('--sure', `${1.4 + Math.random() * 1.2}s`);
+    parca.style.setProperty('--gecikme', `${Math.random() * 0.7}s`);
+    parca.style.setProperty('--kay', `${Math.round((Math.random() - 0.5) * 160)}px`);
+    parca.style.setProperty('--don', `${Math.round(360 + Math.random() * 720)}deg`);
+    katman.append(parca);
+  }
+}
+
+// 8-bit patlama: masanın ortasından sırayla genişleyen kesik çizgili halkalar
+function patlamaHalkalari(katman, adet) {
+  const renkler = ['#ffe600', '#ff8a00', '#ff3df2', '#00e5ff', '#fffaf0'];
+  for (let i = 0; i < adet; i++) {
+    const halka = olustur('span', 'efekt-halka');
+    halka.style.setProperty('--renk', renkler[i % renkler.length]);
+    halka.style.setProperty('--gecikme', `${i * 0.18}s`);
+    katman.append(halka);
+  }
+}
+
+// Yıldırım: ekran aydınlanır, zikzak bir şimşek düşer, çarptığı yerden cam çatlar
+function yildirimCak(katman) {
+  const x = 30 + Math.random() * 40;
+  katman.append(olustur('div', 'efekt-flas efekt-flas-uzun'));
+  const simsek = olustur('span', 'efekt-simsek');
+  simsek.style.left = `${x}%`;
+  katman.append(simsek);
+  for (let i = 0; i < 7; i++) {
+    const catlak = olustur('span', 'efekt-catlak');
+    catlak.style.left = `${x}%`;
+    catlak.style.setProperty('--aci', `${Math.round(i * (360 / 7) + Math.random() * 20)}deg`);
+    catlak.style.setProperty('--boy', `${60 + Math.round(Math.random() * 90)}px`);
+    katman.append(catlak);
+  }
+}
+
 /**
  * Sonuca göre efekt oynatır. Şiddet: blackjack tam sahne, kazanç orta, kayıp kısa kırmızı
  * titreme, berabere sade yazı. En geç EFEKT_SURESI_MS sonra çözülür (animationend beklenmez).
@@ -123,10 +165,16 @@ export function sonucEfektiOynat(sahne, { sonuc, blackjackMi = false, net = 0, b
     katman.append(sayac);
     setTimeout(() => sayacArtir(sayac, 0, net, 900, (n) => `+${sayiBicimi.format(n)} JETON · +${bilet} BİLET`), 500);
 
+    // Mağazadan kuşanılan kazanma efekti
     if (efekt === 'efekt-havaifisek') havaiFisekPatlat(katman, blackjackMi ? 5 : 3);
     else if (efekt === 'efekt-jackpot') {
       jackpotYazisi(katman);
       paraYagdir(katman, blackjackMi ? 30 : 12);
+    } else if (efekt === 'efekt-konfeti') konfetiSac(katman, blackjackMi ? 90 : 45);
+    else if (efekt === 'efekt-patlama') patlamaHalkalari(katman, blackjackMi ? 6 : 3);
+    else if (efekt === 'efekt-yildirim') {
+      yildirimCak(katman);
+      sahne.classList.add('efekt-sars');
     } else paraYagdir(katman, blackjackMi ? 45 : 15);
 
     if (blackjackMi) {

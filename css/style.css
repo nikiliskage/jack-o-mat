@@ -1973,6 +1973,135 @@ article {
   }
 }
 
+/* Mağaza efekti: piksel konfeti */
+.efekt-konfeti {
+  position: absolute;
+  top: -5%;
+  width: 6px;
+  height: 10px;
+  background: var(--renk);
+  box-shadow: 1px 1px 0 #000;
+  animation: konfeti-dus var(--sure) linear var(--gecikme) both;
+}
+
+@keyframes konfeti-dus {
+  0% {
+    transform: translate(0, 0) rotate(0);
+  }
+  25% {
+    transform: translate(calc(var(--kay) * 0.5), 200px) rotate(calc(var(--don) * 0.25));
+  }
+  50% {
+    transform: translate(calc(var(--kay) * -0.3), 420px) rotate(calc(var(--don) * 0.5));
+  }
+  100% {
+    transform: translate(var(--kay), 900px) rotate(var(--don));
+    opacity: 0.3;
+  }
+}
+
+/* Mağaza efekti: 8-bit patlama halkaları */
+.efekt-halka {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 40px;
+  height: 40px;
+  margin: -20px 0 0 -20px;
+  border: 6px dashed var(--renk);
+  animation: halka-buyu 0.9s steps(9) var(--gecikme) both;
+}
+
+@keyframes halka-buyu {
+  0% {
+    transform: scale(0) rotate(0);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(14) rotate(45deg);
+    opacity: 0;
+  }
+}
+
+/* Mağaza efekti: yıldırım ve çatlayan cam */
+.efekt-flas-uzun {
+  animation: flas-uzun 0.7s steps(7) both;
+}
+
+@keyframes flas-uzun {
+  0%,
+  28% {
+    opacity: 0.85;
+  }
+  14%,
+  42% {
+    opacity: 0.1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.efekt-simsek {
+  position: absolute;
+  top: 0;
+  width: 60px;
+  height: 75%;
+  margin-left: -30px;
+  background: #fffaf0;
+  box-shadow: 0 0 20px #ffe600;
+  clip-path: polygon(55% 0, 35% 38%, 52% 38%, 25% 70%, 45% 70%, 20% 100%, 70% 58%, 50% 58%, 75% 30%, 55% 30%, 75% 0);
+  filter: drop-shadow(0 0 8px #ffe600);
+  animation: simsek-cak 0.8s steps(8) both;
+}
+
+@keyframes simsek-cak {
+  0% {
+    opacity: 0;
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  12% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+  30% {
+    opacity: 0.2;
+  }
+  45% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.efekt-catlak {
+  position: absolute;
+  top: 75%;
+  width: var(--boy);
+  height: 2px;
+  background: rgba(255, 255, 255, 0.85);
+  transform-origin: left center;
+  rotate: var(--aci);
+  animation: catlak-yayil 1.8s steps(6) 0.15s both;
+}
+
+@keyframes catlak-yayil {
+  0% {
+    transform: scaleX(0);
+  }
+  25%,
+  80% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+
 /* Üst bardaki sayaç artınca/azalınca */
 .sayac-artti {
   animation: sayac-zipla 0.15s steps(2) 6;
