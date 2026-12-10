@@ -1,4 +1,4 @@
-// api.js — Kartları Deck of Cards API'sinden çeker. Bütün fetch çağrıları bu dosyadadır.
+// api.js — Kartları Deck of Cards API'sinden çeker; mağaza kataloğunu okur. Bütün fetch çağrıları bu dosyadadır.
 // API'ye ulaşılamazsa data/deste.json'dan 6 desteli yerel bir "ayakkabı" oluşturulur
 // ve oyun kesintisiz devam eder (çevrimdışı mod).
 import { deckIdAl, deckIdYaz } from './depo.js';
@@ -135,6 +135,17 @@ export async function gerekirseKaristir() {
   } catch {
     await cevrimdisinaGec();
     yedekAyakkabiyiYenile();
+  }
+}
+
+/** Mağaza kataloğunu (data/magaza.json) okur. */
+export async function katalogYukle() {
+  try {
+    const yanit = await fetch('data/magaza.json');
+    if (!yanit.ok) throw new Error(`magaza.json okunamadı (${yanit.status})`);
+    return await yanit.json();
+  } catch {
+    throw new Error('Mağaza yüklenemedi');
   }
 }
 

@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="css/style.css">
   <script src="js/tema-erken.js"></script>
   <script type="module" src="js/ortak.js"></script>
+  <script type="module" src="js/magaza.js"></script>
 </head>
 <body>
   <a class="icerige-atla" href="#ana">İçeriğe atla</a>
@@ -52,16 +53,33 @@
 
   <div id="bildirim" class="bildirim" role="status" aria-live="polite"></div>
 
-  <main id="ana" tabindex="-1">
+  <main id="ana" class="magaza-sayfasi" tabindex="-1">
     <section class="sayfa-basligi" aria-labelledby="baslik">
       <h1 id="baslik">Mağaza</h1>
-      <p>Kazandığın biletlerle kozmetik al.</p>
+      <p>Kazandığın ellerden düşen biletlerle kozmetik al ve kuşan. Biletin: <strong id="magazaBilet" class="magaza-bilet">0</strong></p>
     </section>
-    <section aria-label="Ürünler">
-      <article>
-        <h2>Ürünler</h2>
-        <p>Yer tutucu.</p>
-      </article>
+
+    <section class="magaza" aria-label="Ürünler">
+      <div class="sekmeler" role="tablist" aria-label="Kategoriler">
+        <button id="sekme-kartYuzu" class="sekme" type="button" role="tab" aria-selected="true" aria-controls="panel-kartYuzu" data-kategori="kartYuzu">Kart yüzü</button>
+        <button id="sekme-kartArkasi" class="sekme" type="button" role="tab" aria-selected="false" aria-controls="panel-kartArkasi" data-kategori="kartArkasi" tabindex="-1">Kart arkası</button>
+        <button id="sekme-cuha" class="sekme" type="button" role="tab" aria-selected="false" aria-controls="panel-cuha" data-kategori="cuha" tabindex="-1">Çuha</button>
+        <button id="sekme-efekt" class="sekme" type="button" role="tab" aria-selected="false" aria-controls="panel-efekt" data-kategori="efekt" tabindex="-1">Efekt</button>
+        <button id="sekme-salon" class="sekme" type="button" role="tab" aria-selected="false" aria-controls="panel-salon" data-kategori="salon" tabindex="-1">Salon</button>
+      </div>
+
+      <p id="magazaDurum" class="magaza-durum" role="status">Mağaza yükleniyor…</p>
+      <div id="magazaHata" class="bant bant-hata" role="alert" hidden>
+        <span>Mağaza yüklenemedi.</span>
+        <button id="magazaTekrarDugmesi" class="dugme" type="button">Tekrar dene</button>
+      </div>
+
+      <div id="panel-kartYuzu" class="urun-izgarasi" role="tabpanel" aria-labelledby="sekme-kartYuzu" tabindex="0"></div>
+      <div id="panel-kartArkasi" class="urun-izgarasi" role="tabpanel" aria-labelledby="sekme-kartArkasi" tabindex="0" hidden></div>
+      <div id="panel-cuha" class="urun-izgarasi" role="tabpanel" aria-labelledby="sekme-cuha" tabindex="0" hidden></div>
+      <div id="panel-efekt" class="urun-izgarasi" role="tabpanel" aria-labelledby="sekme-efekt" tabindex="0" hidden></div>
+      <div id="panel-salon" class="urun-izgarasi" role="tabpanel" aria-labelledby="sekme-salon" tabindex="0" hidden></div>
+      <p id="magazaCanli" class="gorsel-gizli" aria-live="polite"></p>
     </section>
   </main>
 

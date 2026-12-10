@@ -1093,6 +1093,228 @@ article {
 }
 
 /* ---------- 8. Mağaza ---------- */
+.magaza {
+  display: grid;
+  gap: var(--bosluk-4);
+}
+
+.magaza-bilet {
+  color: var(--neon);
+  font-family: var(--font-baslik);
+  font-size: 14px;
+}
+
+.sekmeler {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bosluk-2);
+  border-bottom: 4px solid var(--cizgi);
+  padding-bottom: var(--bosluk-2);
+}
+
+.sekme {
+  min-height: 44px;
+  padding: var(--bosluk-2) var(--bosluk-3);
+  background: var(--yuzey);
+  color: var(--soluk);
+  border: 3px solid var(--cizgi);
+  font-family: var(--font-arayuz);
+  font-size: 22px;
+  cursor: pointer;
+  transition: color var(--gecis-hizli), background var(--gecis-hizli);
+}
+
+.sekme:hover {
+  color: var(--metin);
+}
+
+.sekme[aria-selected="true"] {
+  background: var(--vurgu);
+  color: var(--vurgu-metin);
+  border-color: var(--golge);
+  box-shadow: var(--sert-golge);
+}
+
+.magaza-durum {
+  margin: 0;
+  font-family: var(--font-arayuz);
+  font-size: 22px;
+}
+
+/* Ürün kartları Grid ile dizilir */
+.urun-izgarasi {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: var(--bosluk-4);
+}
+
+.urun-karti {
+  position: relative;
+  display: grid;
+  gap: var(--bosluk-2);
+  align-content: start;
+  transition: box-shadow var(--gecis-hizli), transform var(--gecis-hizli);
+}
+
+.urun-karti:hover {
+  transform: translate(-2px, -2px);
+}
+
+.urun-karti.kusanili {
+  border-color: var(--kazanc);
+  box-shadow: 0 0 0 3px var(--kazanc), 6px 6px 0 var(--kazanc);
+}
+
+.urun-karti:focus {
+  outline: 3px solid var(--vurgu-2);
+  outline-offset: 3px;
+}
+
+.urun-adi {
+  margin: 0;
+}
+
+.urun-aciklama {
+  margin: 0;
+  color: var(--soluk);
+  font-size: 14px;
+}
+
+.urun-fiyat {
+  margin: 0;
+  font-family: var(--font-baslik);
+  font-size: 11px;
+  color: var(--neon);
+}
+
+.urun-eylemleri {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--bosluk-2);
+}
+
+.urun-dugmesi {
+  font-size: 10px;
+}
+
+.urun-eksik {
+  margin: 0;
+  color: var(--kayip);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Önizlemeler */
+.urun-onizleme {
+  --kart-genislik: 64px;
+  position: relative;
+  overflow: hidden;
+  min-height: 130px;
+  display: grid;
+  place-items: center;
+  border: 3px solid var(--golge);
+}
+
+.onizleme-kartlar {
+  grid-auto-flow: column;
+  justify-content: center;
+  gap: var(--bosluk-2);
+  background: #0a5c2d;
+}
+
+/* Kart arkası önizlemesi: üzerine gelince ya da odaklanınca kart döner */
+.urun-karti:hover .onizleme-arka .kart.kapali .kart-ic,
+.urun-karti:focus-within .onizleme-arka .kart.kapali .kart-ic {
+  transform: none;
+}
+
+.mini-masa {
+  padding: var(--bosluk-3);
+  color: #fff;
+  background-color: var(--cuha-rengi, var(--cuha));
+  background-image: var(--cuha-gorseli, none);
+  background-size: cover;
+  background-position: center;
+  border-radius: 0 0 40% 40% / 0 0 20% 20%;
+}
+
+.mini-masa .el-kartlari {
+  --kart-genislik: 52px;
+  min-height: auto;
+}
+
+.mini-salon {
+  aspect-ratio: 1216 / 832;
+  background: var(--salon-gorseli, none) center / cover no-repeat, #07060f;
+  image-rendering: pixelated;
+}
+
+/* Satın alma animasyonu: biletler üst bardan ürüne uçar, kart sallanır, damga basılır */
+.ucan-bilet {
+  position: fixed;
+  z-index: 80;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  pointer-events: none;
+  image-rendering: pixelated;
+  animation: bilet-uc 0.7s steps(7) var(--gecikme, 0ms) both;
+}
+
+@keyframes bilet-uc {
+  to {
+    transform: translate(var(--dx), var(--dy)) rotate(360deg);
+    opacity: 0.3;
+  }
+}
+
+.urun-karti.sallan {
+  animation: sallan 0.5s steps(5) 0.5s;
+}
+
+@keyframes sallan {
+  20% { rotate: -3deg; }
+  40% { rotate: 3deg; }
+  60% { rotate: -2deg; }
+  80% { rotate: 2deg; }
+}
+
+.acildi-damgasi {
+  position: absolute;
+  top: 30%;
+  left: 50%;
+  z-index: 3;
+  padding: var(--bosluk-2) var(--bosluk-3);
+  background: var(--kazanc);
+  color: #000;
+  border: 3px solid #000;
+  box-shadow: 4px 4px 0 #000;
+  font-family: var(--font-baslik);
+  font-size: 13px;
+  pointer-events: none;
+  translate: -50% 0;
+  animation: damga 1.8s steps(6) 0.6s both;
+}
+
+@keyframes damga {
+  0% {
+    opacity: 0;
+    transform: scale(3) rotate(-25deg);
+  }
+  15% {
+    opacity: 1;
+    transform: scale(1) rotate(-12deg);
+  }
+  80% {
+    opacity: 1;
+    transform: rotate(-12deg);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(-12deg);
+  }
+}
 
 /* ---------- 9. Skorlar ---------- */
 

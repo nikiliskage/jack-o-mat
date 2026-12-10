@@ -3,7 +3,7 @@ import { test, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
-  desteHazirla, kartCek, gerekirseKaristir, cevrimdisiMi, kalanKart,
+  desteHazirla, kartCek, gerekirseKaristir, cevrimdisiMi, kalanKart, katalogYukle,
   _testIcinSifirla, _testIcinZamanAsimi,
 } from '../js/api.js';
 import { deckIdAl, deckIdYaz, _testIcinSifirla as depoyuSifirla } from '../js/depo.js';
@@ -177,4 +177,23 @@ test('cevrimdisi_yedek_esik_altinda_yenilenir', async () => {
   assert.equal(kalanKart(), 52);
   await gerekirseKaristir();
   assert.equal(kalanKart(), 312);
+});
+
+test('katalog_yuklenir', async () => {
+  const katalog = readFileSync(new URL('../data/magaza.json', import.meta.url), 'utf-8');
+  globalThis.fetch = async (url) => {
+    assert.ok(String(url).endsWith('data/magaza.json'));
+    return { ok: true, status: 200, json: async () => JSON.parse(katalog) };
+  };
+  const urunler = await katalogYukle();
+  assert.equal(urunler.length, 20);
+});
+
+test('katalog_hatasi_firlatir', async () => {
+  globalThis.fetch = async () => ({ ok: false, status: 404, json: async () => ({}) });
+  await assert.rejects(() => katalogYukle(), /Mağaza yüklenemedi/);
+  globalThis.fetch = async () => {
+    throw new TypeError('Failed to fetch');
+  };
+  await assert.rejects(() => katalogYukle(), /Mağaza yüklenemedi/);
 });
