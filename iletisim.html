@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="css/style.css">
   <script src="js/tema-erken.js"></script>
   <script type="module" src="js/ortak.js"></script>
+  <script type="module" src="js/iletisim.js"></script>
 </head>
 <body>
   <a class="icerige-atla" href="#ana">İçeriğe atla</a>
@@ -52,15 +53,36 @@
 
   <div id="bildirim" class="bildirim" role="status" aria-live="polite"></div>
 
-  <main id="ana" tabindex="-1">
+  <main id="ana" class="iletisim-sayfasi" tabindex="-1">
     <section class="sayfa-basligi" aria-labelledby="baslik">
       <h1 id="baslik">İletişim</h1>
-      <p>Görüşünü yaz.</p>
+      <p>Oyunla ilgili görüşünü, önerini ya da bulduğun bir hatayı yaz.</p>
     </section>
-    <section aria-label="Form">
-      <article>
-        <h2>Geri bildirim</h2>
-        <p>Yer tutucu.</p>
+
+    <section class="form-bolumu" aria-labelledby="formBaslik">
+      <article class="kutu form-kutusu">
+        <h2 id="formBaslik">Geri bildirim formu</h2>
+        <p id="formBasari" class="form-basari" role="status" hidden></p>
+        <form id="iletisimFormu" class="iletisim-formu" novalidate>
+          <div class="alan">
+            <label for="ad">Adın</label>
+            <input id="ad" name="ad" type="text" required minlength="2" maxlength="40" autocomplete="name" aria-describedby="adHata">
+            <p id="adHata" class="alan-hatasi"></p>
+          </div>
+          <div class="alan">
+            <label for="eposta">E-posta adresin</label>
+            <input id="eposta" name="eposta" type="email" required autocomplete="email" inputmode="email" aria-describedby="epostaHata">
+            <p id="epostaHata" class="alan-hatasi"></p>
+          </div>
+          <div class="alan">
+            <label for="mesaj">Mesajın</label>
+            <textarea id="mesaj" name="mesaj" required minlength="10" maxlength="1000" rows="6" aria-describedby="mesajHata mesajIpucu"></textarea>
+            <p id="mesajIpucu" class="alan-ipucu">En az 10 karakter. Yazdıkların taslak olarak bu tarayıcıda saklanır.</p>
+            <p id="mesajHata" class="alan-hatasi"></p>
+          </div>
+          <button class="dugme dugme-birincil" type="submit">Gönder</button>
+        </form>
+        <p class="form-notu">Bu bir okul projesidir; mesaj bir sunucuya gönderilmez.</p>
       </article>
     </section>
   </main>

@@ -1444,6 +1444,48 @@ article {
   border-color: var(--kayip);
 }
 
+.alan textarea {
+  resize: vertical;
+  min-height: 140px;
+}
+
+.alan-ipucu {
+  margin: 0;
+  color: var(--soluk);
+  font-size: 14px;
+}
+
+.form-kutusu {
+  max-width: 680px;
+  width: 100%;
+  justify-self: center;
+}
+
+.iletisim-formu {
+  display: grid;
+  gap: var(--bosluk-2);
+}
+
+.iletisim-formu .dugme {
+  justify-self: start;
+}
+
+.form-basari {
+  margin: 0;
+  padding: var(--bosluk-3);
+  background: var(--kazanc);
+  color: #000;
+  border: 3px solid #000;
+  box-shadow: var(--sert-golge);
+  font-weight: 600;
+}
+
+.form-notu {
+  margin: 0;
+  color: var(--soluk);
+  font-size: 14px;
+}
+
 .alan-hatasi {
   min-height: 1.4em;
   margin: 0;
