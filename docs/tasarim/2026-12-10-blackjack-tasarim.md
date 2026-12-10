@@ -200,8 +200,7 @@ hatalı adreslerde tam çalışır. Şartname göreli yol istediği için bu kab
 satılırsa anlamsızlaşır. Kullanıcı ayrı bir kozmetik para birimi istedi.
 
 **Bilet kazanma** (kullanıcının kuralı: en az 1, bahisle orantılı, yalnızca kazançta):
-- `bilet = max(1, floor(bahis / 10))` — bahis 1–19 → 1, 50 → 5, 100 → 10, 1000 → 100.
-  *(Oran 1/10 tasarımcı kararı.)* Double'da katlanmış bahis esas alınır.
+- `bilet = max(1, floor(bahis / 50))` — 50 → 1, 100 → 2, 250 → 5, 1000 → 20 (kullanıcı isteği; önce 1/10'du). Double'da katlanmış bahis esas alınır.
 - Blackjack ile kazanınca ×2 *(tasarımcı kararı)*. Kayıp ve beraberlik → 0.
 - Bilet harcanmadıkça birikir; bakiye sıfırlama biletlere ve envantere **dokunmaz**.
 - Üst barda bakiyenin yanında bilet sayacı (piksel bilet ikonu). Kazançta sonuç bandında
@@ -282,7 +281,7 @@ silme (BiRefNet) ve PNG→SVG dönüştürücü. Piksel sanat LoRA'sı yok.
   çekilir, otomatik Dur.
 - **Durum makinesi (oyun.js):** `BAHIS → DAGITIM → OYUNCU → KRUPIYE → SONUC → BAHIS`.
   Her durumda yalnızca geçerli butonlar aktif; API beklenirken hepsi pasif.
-- **Bahis:** 10'un katları (kullanıcı isteği, 2026-12-10): 10 ≤ bahis ≤ bakiyeye sığan en büyük 10'un katı; bakiye < 10 ise "bakiye bitti". Son bahis hatırlanır; bakiyeden büyükse bakiyeye çekilir.
+- **Bahis:** 50'nin katları (kullanıcı isteği, 2026-12-10; önce 10'du): 50 ≤ bahis ≤ bakiyeye sığan en büyük 50'nin katı; bakiye < 50 ise "bakiye bitti". Hızlı butonlar 50/100/250/MAX. Son bahis hatırlanır; bakiyeden büyükse bakiyeye çekilir.
 - **Bakiye sıfırlama:** 1000'e döner; geçmiş korunur.
 - **Klavye:** A/S/D/Enter `keydown` ile (kullanıcı isteğiyle H yerine A: tuşlar yan yana); odak bir metin/sayı alanındayken harf kısayolları
   çalışmaz; tuş geçerli değilse yok sayılır.

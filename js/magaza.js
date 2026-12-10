@@ -205,7 +205,7 @@ function kusanUrun(urun) {
 
 function efektOnizle(urun, dugme) {
   const sahne = dugme.closest('.urun-karti').querySelector('.urun-onizleme');
-  sonucEfektiOynat(sahne, { sonuc: 'kazanc', blackjackMi: false, net: 100, bilet: 10, efekt: urun.id, yaziGoster: false });
+  sonucEfektiOynat(sahne, { sonuc: 'kazanc', blackjackMi: false, net: 100, bilet: 2, efekt: urun.id, yaziGoster: false });
 }
 
 // Tek dinleyiciyle tüm ürün düğmeleri (olay yetkilendirme)

@@ -88,14 +88,14 @@
         <h2 id="bahisBaslik">Bahis</h2>
         <div class="bahis-satiri">
           <label for="bahisSayi">Bahis (jeton)</label>
-          <input id="bahisSayi" class="bahis-sayi" type="number" min="10" step="10" inputmode="numeric" value="10" aria-describedby="bahisIpucu">
-          <input id="bahisKaydirici" class="bahis-kaydirici" type="range" min="10" max="1000" step="10" value="10" aria-label="Bahis kaydırıcı">
-          <p id="bahisIpucu" class="bahis-ipucu">Bahisler 10'un katlarıdır (en az 10).</p>
+          <input id="bahisSayi" class="bahis-sayi" type="number" min="50" step="50" inputmode="numeric" value="50" aria-describedby="bahisIpucu">
+          <input id="bahisKaydirici" class="bahis-kaydirici" type="range" min="50" max="1000" step="50" value="50" aria-label="Bahis kaydırıcı">
+          <p id="bahisIpucu" class="bahis-ipucu">Bahisler 50'nin katlarıdır (en az 50). Kazandığın her 50 jeton bahis için 1 bilet.</p>
         </div>
         <div class="jetonlar" role="group" aria-label="Hızlı bahis">
-          <button class="jeton jeton-10" type="button" data-bahis="10">10</button>
           <button class="jeton jeton-50" type="button" data-bahis="50">50</button>
           <button class="jeton jeton-100" type="button" data-bahis="100">100</button>
+          <button class="jeton jeton-250" type="button" data-bahis="250">250</button>
           <button class="jeton jeton-max" type="button" data-bahis="max">MAX</button>
         </div>
         <button id="bakiyeSifirlaDugmesi" class="dugme dugme-kucuk" type="button">Bakiyeyi sıfırla</button>

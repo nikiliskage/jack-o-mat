@@ -22,7 +22,7 @@ desteyle kesintisiz sürer.
 | Sayfa | Ne var? |
 |---|---|
 | [index.html](index.html) | Animasyonlu tanıtım sahnesi, oyuncu adı formu, istatistik özeti, `article` bölümleri hâlinde oyun kuralları |
-| [oyun.html](oyun.html) | Oyun masası: bahis (10'un katları; sayı alanı + kaydırıcı + 10/50/100/MAX), Kart Çek / Dur / İkiye Katla, krupiye ve oyuncu elleri, toplamlar, sonuç mesajı, bakiyeyi sıfırlama, klavye kısayolları (A, S, D, Enter) |
+| [oyun.html](oyun.html) | Oyun masası: bahis (50'nin katları; sayı alanı + kaydırıcı + 50/100/250/MAX), Kart Çek / Dur / İkiye Katla, krupiye ve oyuncu elleri, toplamlar, sonuç mesajı, bakiyeyi sıfırlama, klavye kısayolları (A, S, D, Enter) |
 | [magaza.html](magaza.html) | Bilet mağazası: kart yüzü, kart arkası, masa çuhası, kazanma efekti ve salon kozmetikleri |
 | [skorlar.html](skorlar.html) | El geçmişi tablosu, sonuç filtresi, oyuncu adına göre arama, istatistikler, geçmişi temizleme |
 | [iletisim.html](iletisim.html) | Ad / e-posta / mesaj formu; JavaScript doğrulaması, alan yanında hata, başarı bildirimi, taslak saklama |
@@ -47,7 +47,7 @@ Görüntüler `node araclar/ekran-goruntusu.mjs` ile (Edge, görünmez mod) örn
 - Krupiye 16 ve altında kart çeker, 17 ve üstünde (yumuşak 17 dahil) durur. Açık kartı As ya da 10
   ise blackjack'i hemen kontrol edilir.
 - Blackjack 3:2, normal kazanç 1:1 öder; beraberlikte bahis iade edilir.
-- Başlangıç bakiyesi 1000 sanal jeton; bahisler 10'un katlarıdır. Bakiye bitince "Bakiyeyi sıfırla" önerilir.
+- Başlangıç bakiyesi 1000 sanal jeton; bahisler 50'nin katlarıdır (en az 50). Bakiye bitince "Bakiyeyi sıfırla" önerilir.
 - Oyun yarıda kalırsa (sayfa yenilenir ya da kapanırsa) o el kayıp sayılır.
 
 ## Nasıl çalıştırılır?
@@ -162,8 +162,8 @@ Ek denetimler:
 
 ## Şartname dışı ekstralar
 
-- **Bilet ekonomisi ve mağaza:** kazanılan ellerden bilet düşer (bahsin onda biri, blackjack'te
-  iki katı); biletle 20 kozmetik alınıp kuşanılır. Bakiye sıfırlama biletlere dokunmaz.
+- **Bilet ekonomisi ve mağaza:** kazanılan ellerden bilet düşer (her 50 jeton bahis için 1,
+  blackjack'te iki katı); biletle 20 kozmetik alınıp kuşanılır. Bakiye sıfırlama biletlere dokunmaz.
 - **Kazanma sahnesi:** flaş, sarsıntı, dönen ışık hüzmeleri, harf harf düşen yazı, para yağmuru,
   sayaç; sonucun büyüklüğüne göre şiddeti değişir. Hareket azaltma tercihinde kapanır.
 - **Karanlık/açık tema**, sistem temasına uyum, hatırlanan tercih.
@@ -195,7 +195,7 @@ Nerede ve nasıl kullanıldığı:
   - *Tasarım:* Şartname ve ders PDF'i birlikte okunarak tasarım belgesi
     ([docs/tasarim](docs/tasarim/2026-12-10-blackjack-tasarim.md)) ve görsel taslaklar
     ([tasarim/](tasarim/)) hazırlandı. Görsel yön (Arcade '85), bahis kaydırıcısı, bilet ekonomisi,
-    mağaza, bahislerin 10'un katı olması gibi kararları ben verdim; asistan seçenekleri ve
+    mağaza, bahislerin 50'nin katı olması gibi kararları ben verdim; asistan seçenekleri ve
     artı/eksilerini sundu.
   - *Plan:* 9 adımlık uygulama planı ([docs/superpowers/plans](docs/superpowers/plans/2026-12-10-blackjack.md)).
     Her adımın sonunda yapılanları inceleyip onayladım.

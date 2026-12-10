@@ -26,11 +26,11 @@ function motorKur(degerler, { gecikmeMs = 0 } = {}) {
 
 beforeEach(() => _testIcinSifirla());
 
-test('bahis_10un_katina_yuvarlanir', async () => {
+test('bahis_50nin_katina_yuvarlanir', async () => {
   const { motor } = motorKur([10, 9, 6, 7]);
-  await motor.yeniEl(75);
-  assert.equal(motor.bahis, 70);
-  assert.equal(bakiyeAl(), 930);
+  await motor.yeniEl(140);
+  assert.equal(motor.bahis, 100);
+  assert.equal(bakiyeAl(), 900);
 });
 
 test('bahis_dusulur_ve_dort_kart', async () => {
@@ -49,13 +49,13 @@ test('oyuncu_blackjack_3e2', async () => {
   await motor.yeniEl(100);
   assert.equal(motor.durum, 'SONUC');
   assert.equal(bakiyeAl(), 1150);
-  assert.equal(biletAl(), 20);
+  assert.equal(biletAl(), 4);
   const [kayit] = gecmisAl();
   assert.equal(kayit.blackjackMi, true);
   assert.equal(kayit.sonuc, 'kazanc');
   assert.equal(kayit.net, 150);
   assert.equal(aktifElAl(), null);
-  assert.ok(olaylar.some((o) => o.tur === 'sonuc' && o.blackjackMi && o.odeme === 250 && o.bilet === 20));
+  assert.ok(olaylar.some((o) => o.tur === 'sonuc' && o.blackjackMi && o.odeme === 250 && o.bilet === 4));
 });
 
 test('krupiye_peek_blackjack', async () => {
@@ -151,8 +151,8 @@ test('bahis_disinda_hamle_yok', async () => {
   assert.equal(motor.oyuncuKartlari.length, 0);
 });
 
-test('bakiye_10dan_azken_el_baslamaz', async () => {
-  bakiyeYaz(9);
+test('bakiye_50den_azken_el_baslamaz', async () => {
+  bakiyeYaz(49);
   const { motor } = motorKur([10, 9, 6, 7]);
   await motor.yeniEl(100);
   assert.equal(motor.durum, 'BAHIS');

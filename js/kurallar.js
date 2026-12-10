@@ -102,12 +102,12 @@ export function odemeHesapla(bahis, sonuc, blackjackMi) {
 // Bahis, double, bilet ve mağaza
 // ---------------------------------------------------------------------------
 
-/** Bahisler 10'un katlarıdır; en küçük bahis 10 jetondur. */
-export const BAHIS_ADIMI = 10;
+/** Bahisler 50'nin katlarıdır; en küçük bahis 50 jetondur. */
+export const BAHIS_ADIMI = 50;
 
 /**
- * Kullanıcının yazdığı bahsi kurala oturtur: 10'un katına aşağı yuvarlanır, en az 10,
- * en çok bakiyenin sığdığı en büyük 10'un katı. Bakiye 10'dan azsa bahis yapılamaz (0).
+ * Kullanıcının yazdığı bahsi kurala oturtur: 50'nin katına aşağı yuvarlanır, en az 50,
+ * en çok bakiyenin sığdığı en büyük 50'nin katı. Bakiye 50'den azsa bahis yapılamaz (0).
  */
 export function bahisiSinirla(girdi, bakiye) {
   const enBuyuk = Math.floor(bakiye / BAHIS_ADIMI) * BAHIS_ADIMI;
@@ -122,13 +122,16 @@ export function doubleYapilabilirMi(oyuncuKartSayisi, bahis, bakiye) {
   return oyuncuKartSayisi === 2 && bakiye >= bahis;
 }
 
+/** Her kaç jetonluk bahis için 1 bilet verildiği. */
+export const BILET_BASINA_JETON = 50;
+
 /**
- * Kazanılan elden düşen bilet: bahsin onda biri (en az 1), blackjack ise iki katı.
+ * Kazanılan elden düşen bilet: her 50 jetonluk bahis için 1 (en az 1), blackjack ise iki katı.
  * Kayıp ve beraberlikte bilet yoktur.
  */
 export function kazanilanBilet(bahis, sonuc, blackjackMi) {
   if (sonuc !== 'kazanc') return 0;
-  const bilet = Math.max(1, Math.floor(bahis / 10));
+  const bilet = Math.max(1, Math.floor(bahis / BILET_BASINA_JETON));
   return blackjackMi ? bilet * 2 : bilet;
 }
 

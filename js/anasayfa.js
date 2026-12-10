@@ -35,7 +35,7 @@ function heroDongusu() {
   // Görsel bir gösteri: gerçek bakiyeye dokunmaz
   // Dar ekranda büyük yazı başlığın üstüne bineceği için yalnızca ışık ve paralar oynar
   const genisEkranMi = window.matchMedia('(min-width: 601px)').matches;
-  setTimeout(() => sonucEfektiOynat(sahne, { sonuc: 'kazanc', blackjackMi: true, net: 150, bilet: 20, yaziGoster: genisEkranMi }), 1400);
+  setTimeout(() => sonucEfektiOynat(sahne, { sonuc: 'kazanc', blackjackMi: true, net: 150, bilet: 4, yaziGoster: genisEkranMi }), 1400);
 }
 
 function heroBaslat() {

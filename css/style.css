@@ -942,15 +942,15 @@ article {
   transform: none;
 }
 
-.jeton-10 {
+.jeton-50 {
   --jeton-rengi: #1d4ed8;
 }
 
-.jeton-50 {
+.jeton-100 {
   --jeton-rengi: #b91c1c;
 }
 
-.jeton-100 {
+.jeton-250 {
   --jeton-rengi: #111;
 }
 

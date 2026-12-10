@@ -129,7 +129,7 @@ export function oyuncuAdiYaz(ad) {
 }
 
 export function sonBahisAl() {
-  return sayiOku('bj_sonBahis', 10);
+  return sayiOku('bj_sonBahis', 50);
 }
 
 export function sonBahisYaz(bahis) {
