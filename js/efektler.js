@@ -163,3 +163,58 @@ export function ustSayaciCanlandir(elemanId, eskiDeger, yeniDeger) {
     kap.classList.add(yeniDeger > eskiDeger ? 'sayac-artti' : 'sayac-azaldi');
   }
 }
+
+/**
+ * Kazanma oranını seviyesine göre canlandırır (bkz. istatistik.js oranSeviyesi):
+ * önce 0'dan sayarak yükselir, sonra "pat" diye büyüyüp harfleri dalgalanmaya başlar.
+ * "ates" seviyesinde sayının altında piksel alevler yanar ve kıvılcımlar yükselir.
+ * Ekran okuyucu yalnızca gizli metni ("%60") okur; hareketli harfler aria-hidden'dır.
+ */
+export function oranGoster(eleman, oran, seviye) {
+  if (!eleman) return;
+  const metin = `%${oran}`;
+  const okunan = olustur('span', 'gorsel-gizli', metin);
+  const gorunen = olustur('span', 'oran-sayi');
+  gorunen.setAttribute('aria-hidden', 'true');
+  eleman.replaceChildren(okunan, gorunen);
+  eleman.classList.add('oran-alani');
+  eleman.dataset.seviye = seviye;
+  eleman.closest('.istatistik-karti')?.setAttribute('data-seviye', seviye);
+
+  const harfleriYaz = () => {
+    gorunen.replaceChildren(
+      ...[...metin].map((harf, sira) => {
+        const span = olustur('span', 'oran-harf', harf);
+        span.style.setProperty('--sira', String(sira));
+        return span;
+      }),
+    );
+  };
+
+  if (hareketAzMi()) {
+    harfleriYaz();
+    return;
+  }
+
+  if (seviye === 'ates') {
+    for (let i = 0; i < 7; i++) {
+      const alev = olustur('span', 'alev');
+      alev.setAttribute('aria-hidden', 'true');
+      alev.style.setProperty('--sira', String(i));
+      eleman.append(alev);
+    }
+    for (let i = 0; i < 6; i++) {
+      const kivilcim = olustur('span', 'kivilcim');
+      kivilcim.setAttribute('aria-hidden', 'true');
+      kivilcim.style.left = `${10 + Math.random() * 80}%`;
+      kivilcim.style.setProperty('--gecikme', `${Math.random() * 1.2}s`);
+      eleman.append(kivilcim);
+    }
+  }
+
+  sayacArtir(gorunen, 0, oran, 900, (n) => `%${n}`);
+  setTimeout(() => {
+    harfleriYaz();
+    gorunen.classList.add('oran-pat');
+  }, 1000);
+}

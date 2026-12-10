@@ -1,7 +1,7 @@
 // Geçmişten istatistik hesabı ve filtre + Türkçe arama testleri.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { istatistikHesapla, gecmisiSuz } from '../js/istatistik.js';
+import { istatistikHesapla, gecmisiSuz, oranSeviyesi } from '../js/istatistik.js';
 
 const kayit = (oyuncu, sonuc, net, bilet = 0) => ({ oyuncu, sonuc, net, bilet, bahis: 10 });
 const gecmis = [
@@ -35,4 +35,20 @@ test('filtre_ve_arama_birlikte', () => {
   assert.equal(gecmisiSuz(gecmis, 'kazanc', 'ayşe').length, 1);
   assert.equal(gecmisiSuz(gecmis, 'berabere', 'ali').length, 1);
   assert.equal(gecmisiSuz(gecmis, 'kayip', 'ali').length, 0);
+});
+
+test('oran_seviyeleri', () => {
+  assert.equal(oranSeviyesi(30, 20), 'soguk');
+  assert.equal(oranSeviyesi(40, 20), 'ilik');
+  assert.equal(oranSeviyesi(54, 20), 'ilik');
+  assert.equal(oranSeviyesi(55, 20), 'sicak');
+  assert.equal(oranSeviyesi(69, 20), 'sicak');
+  assert.equal(oranSeviyesi(70, 20), 'ates');
+  assert.equal(oranSeviyesi(100, 20), 'ates');
+});
+
+test('az_elde_oran_coskusu_yok', () => {
+  assert.equal(oranSeviyesi(100, 1), 'soguk');
+  assert.equal(oranSeviyesi(80, 4), 'soguk');
+  assert.equal(oranSeviyesi(80, 5), 'ates');
 });

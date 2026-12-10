@@ -81,24 +81,24 @@ satırın hâlâ doğru yeri gösterdiğini denetler.
 | CSS | Flexbox (menü) | [css/style.css:272](css/style.css#L272) | `display: flex;` |
 | CSS | CSS Grid (masa) | [css/style.css:711](css/style.css#L711) | `display: grid;` |
 | CSS | CSS Grid (skor/istatistik kartları) | [css/style.css:1057](css/style.css#L1057) | `grid-template-columns: repeat(4, 1fr);` |
-| CSS | Kırılma noktası: tablet (1024px) | [css/style.css:1854](css/style.css#L1854) | `@media (max-width: 1024px)` |
-| CSS | Kırılma noktası: telefon (600px) | [css/style.css:1894](css/style.css#L1894) | `@media (max-width: 600px)` |
-| CSS | Mobilde açılıp kapanan menü | [css/style.css:1925](css/style.css#L1925) | `.ana-menu.acik {` |
+| CSS | Kırılma noktası: tablet (1024px) | [css/style.css:2016](css/style.css#L2016) | `@media (max-width: 1024px)` |
+| CSS | Kırılma noktası: telefon (600px) | [css/style.css:2056](css/style.css#L2056) | `@media (max-width: 600px)` |
+| CSS | Mobilde açılıp kapanan menü | [css/style.css:2087](css/style.css#L2087) | `.ana-menu.acik {` |
 | CSS | Geçiş (transition) | [css/style.css:453](css/style.css#L453) | `transition: transform var(--gecis-hizli), box-shadow var(--gecis-hizli), background` |
 | CSS | Animasyon: kart dağıtma @keyframes | [css/style.css:1514](css/style.css#L1514) | `@keyframes kart-dagit` |
 | CSS | Animasyon: kapalı kartın çevrilmesi | [css/style.css:511](css/style.css#L511) | `.kart.kapali .kart-ic {` |
 | CSS | :hover durumu | [css/style.css:456](css/style.css#L456) | `.dugme:hover {` |
 | CSS | :focus-visible durumu | [css/style.css:219](css/style.css#L219) | `:focus-visible {` |
 | CSS | Karanlık/açık tema renkleri | [css/style.css:51](css/style.css#L51) | `.tema-acik {` |
-| CSS | prefers-reduced-motion | [css/style.css:2016](css/style.css#L2016) | `@media (prefers-reduced-motion: reduce)` |
+| CSS | prefers-reduced-motion | [css/style.css:2178](css/style.css#L2178) | `@media (prefers-reduced-motion: reduce)` |
 | JS: DOM | Harici .js, ES modülü (satır içi olay yok) | [oyun.html:15](oyun.html#L15) | `<script type="module" src="js/oyun.js">` |
 | JS: DOM | addEventListener: click | [js/oyun.js:234](js/oyun.js#L234) | `ogeler.dagit.addEventListener('click', dagit);` |
 | JS: DOM | addEventListener: submit | [js/iletisim.js:33](js/iletisim.js#L33) | `form.addEventListener('submit'` |
-| JS: DOM | addEventListener: input | [js/skorlar.js:76](js/skorlar.js#L76) | `$('oyuncuArama').addEventListener('input'` |
-| JS: DOM | addEventListener: change | [js/skorlar.js:75](js/skorlar.js#L75) | `$('sonucFiltresi').addEventListener('change'` |
+| JS: DOM | addEventListener: input | [js/skorlar.js:83](js/skorlar.js#L83) | `$('oyuncuArama').addEventListener('input'` |
+| JS: DOM | addEventListener: change | [js/skorlar.js:82](js/skorlar.js#L82) | `$('sonucFiltresi').addEventListener('change'` |
 | JS: DOM | addEventListener: keydown (A / S / D / Enter) | [js/oyun.js:255](js/oyun.js#L255) | `document.addEventListener('keydown'` |
 | JS: DOM | JSON verisinden createElement ile öğe (mağaza) | [js/magaza.js:72](js/magaza.js#L72) | `const kart = olustur('article', 'urun-karti');` |
-| JS: DOM | Diziden createElement ile tablo satırı (skorlar) | [js/skorlar.js:26](js/skorlar.js#L26) | `const satir = document.createElement('tr');` |
+| JS: DOM | Diziden createElement ile tablo satırı (skorlar) | [js/skorlar.js:29](js/skorlar.js#L29) | `const satir = document.createElement('tr');` |
 | JS: DOM | Arama ve filtreleme | [js/istatistik.js:22](js/istatistik.js#L22) | `export function gecmisiSuz(` |
 | JS: DOM | classList ile görünüm (tema) | [js/ortak.js:65](js/ortak.js#L65) | `kok.classList.toggle('tema-acik', acikOlacak);` |
 | JS: DOM | classList ile görünüm (menü) | [js/ortak.js:34](js/ortak.js#L34) | `menu.classList.toggle('acik', acikMi);` |

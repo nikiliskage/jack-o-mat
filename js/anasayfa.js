@@ -1,8 +1,8 @@
 // anasayfa.js — index.html: animasyonlu hero, oyuncu adı formu ve istatistik özeti.
 import { oyuncuAdiAl, oyuncuAdiYaz, bakiyeAl, enYuksekBakiyeAl, gecmisAl } from './depo.js';
-import { istatistikHesapla } from './istatistik.js';
+import { istatistikHesapla, oranSeviyesi } from './istatistik.js';
 import { kartElemaniOlustur, kartiAc } from './kart-cizim.js';
-import { sonucEfektiOynat, hareketAzMi } from './efektler.js';
+import { sonucEfektiOynat, hareketAzMi, oranGoster } from './efektler.js';
 import { kusanilanKartYuzu } from './kozmetik.js';
 
 const sayiBicimi = new Intl.NumberFormat('tr-TR');
@@ -88,7 +88,7 @@ $('adDegistirDugmesi').addEventListener('click', () => {
 function ozetiYaz() {
   const istatistik = istatistikHesapla(gecmisAl());
   $('ozetBakiye').textContent = sayiBicimi.format(bakiyeAl());
-  $('ozetOran').textContent = `%${istatistik.kazanmaOrani}`;
+  oranGoster($('ozetOran'), istatistik.kazanmaOrani, oranSeviyesi(istatistik.kazanmaOrani, istatistik.toplamEl));
   $('ozetEl').textContent = sayiBicimi.format(istatistik.toplamEl);
   $('ozetEnYuksek').textContent = sayiBicimi.format(enYuksekBakiyeAl());
 }

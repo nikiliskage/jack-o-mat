@@ -27,3 +27,17 @@ export function gecmisiSuz(gecmis, sonucFiltresi, arama) {
     return sonucUyar && adUyar;
   });
 }
+
+/** Kazanma oranı animasyonunun seviyesi için gereken en az el sayısı. */
+export const COSKU_ICIN_EN_AZ_EL = 5;
+
+/**
+ * Kazanma oranına göre animasyon seviyesi: soguk (<40), ilik (40–54), sicak (55–69), ates (≥70).
+ * 5 elden az oynanmışsa oran şans eseri yüksek olabileceği için her zaman "soguk".
+ */
+export function oranSeviyesi(kazanmaOrani, toplamEl) {
+  if (toplamEl < COSKU_ICIN_EN_AZ_EL || kazanmaOrani < 40) return 'soguk';
+  if (kazanmaOrani < 55) return 'ilik';
+  if (kazanmaOrani < 70) return 'sicak';
+  return 'ates';
+}

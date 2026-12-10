@@ -1,13 +1,15 @@
 // skorlar.js — skorlar.html: localStorage'daki el geçmişini tablo olarak listeler.
 // Satırlar createElement ile oluşturulur; sonuç filtresi (change) ve oyuncu araması (input) birlikte uygulanır.
 import { gecmisAl, gecmisiTemizle, enYuksekBakiyeAl, oyuncuAdiAl } from './depo.js';
-import { istatistikHesapla, gecmisiSuz } from './istatistik.js';
+import { istatistikHesapla, gecmisiSuz, oranSeviyesi } from './istatistik.js';
+import { oranGoster } from './efektler.js';
 import { bildirimGoster } from './ortak.js';
 
 const sayiBicimi = new Intl.NumberFormat('tr-TR');
 const tarihBicimi = new Intl.DateTimeFormat('tr-TR', { dateStyle: 'short', timeStyle: 'short' });
 const $ = (id) => document.getElementById(id);
 const SONUC_ADLARI = { kazanc: 'Kazanç', kayip: 'Kayıp', berabere: 'Berabere' };
+let gosterilenOran = null; // aynı oran her aramada yeniden canlandırılmasın
 
 function hucre(metin, sinif) {
   const td = document.createElement('td');
@@ -18,7 +20,8 @@ function hucre(metin, sinif) {
 
 function isaretli(sayi) {
   if (sayi > 0) return `+${sayiBicimi.format(sayi)}`;
-  if (sayi < 0) return `−${sayiBicimi.format(-sayi)}`;
+  // Piksel yazı tipinde uzun eksi (−) yok; düz tire kullanılır
+  if (sayi < 0) return `-${sayiBicimi.format(-sayi)}`;
   return '0';
 }
 
@@ -48,7 +51,11 @@ function satirOlustur(kayit) {
 function istatistikleriYaz(gecmis) {
   const ist = istatistikHesapla(gecmis);
   $('istToplamEl').textContent = sayiBicimi.format(ist.toplamEl);
-  $('istOran').textContent = `%${ist.kazanmaOrani}`;
+  const oranAnahtari = `${ist.kazanmaOrani}/${ist.toplamEl}`;
+  if (oranAnahtari !== gosterilenOran) {
+    gosterilenOran = oranAnahtari;
+    oranGoster($('istOran'), ist.kazanmaOrani, oranSeviyesi(ist.kazanmaOrani, ist.toplamEl));
+  }
   $('istEnYuksek').textContent = sayiBicimi.format(enYuksekBakiyeAl());
   $('istNet').textContent = isaretli(ist.netKazanc);
   $('istBilet').textContent = sayiBicimi.format(ist.toplamBilet);

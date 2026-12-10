@@ -123,7 +123,7 @@ function sonucMetni({ sonuc, blackjackMi, net, bilet }) {
     return `${baslik} +${sayiBicimi.format(net)} jeton, +${bilet} bilet`;
   }
   if (sonuc === 'berabere') return 'Berabere — bahis iade edildi';
-  return `Kaybettin (−${sayiBicimi.format(-net)} jeton)`;
+  return `Kaybettin (-${sayiBicimi.format(-net)} jeton)`;
 }
 
 // ---------------------------------------------------------------------------
@@ -297,7 +297,7 @@ function baslat() {
   $('oyuncuAdi').textContent = oyuncuAdiAl() || 'Oyuncu';
   const yarimKalan = motor.yarimKalanEliKapat();
   if (yarimKalan) {
-    sonucYaz(`Yarım kalan el kayıp sayıldı (−${sayiBicimi.format(yarimKalan.bahis)} jeton)`, { tur: 'kayip' });
+    sonucYaz(`Yarım kalan el kayıp sayıldı (-${sayiBicimi.format(yarimKalan.bahis)} jeton)`, { tur: 'kayip' });
   }
   ogeler.bahisSayi.value = String(sonBahisAl());
   bahisAlanlariniGuncelle();
