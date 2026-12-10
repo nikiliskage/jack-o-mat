@@ -79,18 +79,18 @@ satırın hâlâ doğru yeri gösterdiğini denetler.
 | CSS | Tek harici stil dosyası | [index.html:12](index.html#L12) | `<link rel="stylesheet" href="css/style.css">` |
 | CSS | CSS değişkenleri (:root) | [css/style.css:11](css/style.css#L11) | `:root {` |
 | CSS | Flexbox (menü) | [css/style.css:272](css/style.css#L272) | `display: flex;` |
-| CSS | CSS Grid (masa) | [css/style.css:826](css/style.css#L826) | `display: grid;` |
-| CSS | CSS Grid (skor/istatistik kartları) | [css/style.css:1172](css/style.css#L1172) | `grid-template-columns: repeat(4, 1fr);` |
-| CSS | Kırılma noktası: tablet (1024px) | [css/style.css:2558](css/style.css#L2558) | `@media (max-width: 1024px)` |
-| CSS | Kırılma noktası: telefon (600px) | [css/style.css:2598](css/style.css#L2598) | `@media (max-width: 600px)` |
-| CSS | Mobilde açılıp kapanan menü | [css/style.css:2629](css/style.css#L2629) | `.ana-menu.acik {` |
+| CSS | CSS Grid (masa) | [css/style.css:827](css/style.css#L827) | `display: grid;` |
+| CSS | CSS Grid (skor/istatistik kartları) | [css/style.css:1173](css/style.css#L1173) | `grid-template-columns: repeat(4, 1fr);` |
+| CSS | Kırılma noktası: tablet (1024px) | [css/style.css:2559](css/style.css#L2559) | `@media (max-width: 1024px)` |
+| CSS | Kırılma noktası: telefon (600px) | [css/style.css:2599](css/style.css#L2599) | `@media (max-width: 600px)` |
+| CSS | Mobilde açılıp kapanan menü | [css/style.css:2630](css/style.css#L2630) | `.ana-menu.acik {` |
 | CSS | Geçiş (transition) | [css/style.css:453](css/style.css#L453) | `transition: transform var(--gecis-hizli), box-shadow var(--gecis-hizli), background` |
-| CSS | Animasyon: kart dağıtma @keyframes | [css/style.css:1706](css/style.css#L1706) | `@keyframes kart-dagit` |
+| CSS | Animasyon: kart dağıtma @keyframes | [css/style.css:1707](css/style.css#L1707) | `@keyframes kart-dagit` |
 | CSS | Animasyon: kapalı kartın çevrilmesi | [css/style.css:511](css/style.css#L511) | `.kart.kapali .kart-ic {` |
 | CSS | :hover durumu | [css/style.css:456](css/style.css#L456) | `.dugme:hover {` |
 | CSS | :focus-visible durumu | [css/style.css:219](css/style.css#L219) | `:focus-visible {` |
 | CSS | Karanlık/açık tema renkleri | [css/style.css:51](css/style.css#L51) | `.tema-acik {` |
-| CSS | prefers-reduced-motion | [css/style.css:2720](css/style.css#L2720) | `@media (prefers-reduced-motion: reduce)` |
+| CSS | prefers-reduced-motion | [css/style.css:2721](css/style.css#L2721) | `@media (prefers-reduced-motion: reduce)` |
 | JS: DOM | Harici .js, ES modülü (satır içi olay yok) | [oyun.html:15](oyun.html#L15) | `<script type="module" src="js/oyun.js">` |
 | JS: DOM | addEventListener: click | [js/oyun.js:234](js/oyun.js#L234) | `ogeler.dagit.addEventListener('click', dagit);` |
 | JS: DOM | addEventListener: submit | [js/iletisim.js:33](js/iletisim.js#L33) | `form.addEventListener('submit'` |
@@ -125,7 +125,7 @@ satırın hâlâ doğru yeri gösterdiğini denetler.
 | Erişilebilirlik | İçeriğe atla bağlantısı | [index.html:18](index.html#L18) | `<a class="icerige-atla" href="#ana">` |
 | Ekstra | Kazanma oranı seviyesi (soğuk/ılık/sıcak/ateş) | [js/istatistik.js:38](js/istatistik.js#L38) | `export function oranSeviyesi(` |
 | Ekstra | Ana sayfa açılış animasyonu | [js/acilis.js:35](js/acilis.js#L35) | `export function acilisOynat(` |
-| Ekstra | Dağıtım stili (kartların masaya geliş animasyonu) | [css/style.css:1632](css/style.css#L1632) | `.dagitim-firildak {` |
+| Ekstra | Dağıtım stili (kartların masaya geliş animasyonu) | [css/style.css:1633](css/style.css#L1633) | `.dagitim-firildak {` |
 | Erişilebilirlik | Hamburger menüde aria-expanded | [js/ortak.js:35](js/ortak.js#L35) | `dugme.setAttribute('aria-expanded', String(acikMi));` |
 
 Ek denetimler:

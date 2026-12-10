@@ -63,3 +63,5 @@ CSS ile yavaşça kaydırılır.
 Galaksi çuhası prompt'u: *pixel art, flat top-down texture of a deep space galaxy, swirling purple
 and blue nebula clouds, scattered bright white and yellow stars, dark navy background, limited
 color palette, crisp hard pixel edges, no planets, no objects, no text* — seçilen: cuha-galaksi_00002.
+Masada `img/cuha-galaksi-animasyonlu.svg` kullanılır: `araclar/galaksi-svg.py` bu görseli SVG'ye gömer,
+yavaşça döndürür ve üstüne yanıp sönen yıldızlar ekler (hareket azaltma tercihinde durgun WebP).

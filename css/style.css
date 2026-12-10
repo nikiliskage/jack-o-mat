@@ -777,9 +777,10 @@ article {
   --cuha-gorseli: none;
 }
 
+/* Galaksi: SVG içinde yavaşça döner, yıldızlar yanıp söner (araclar/galaksi-svg.py) */
 .cuha-galaksi {
   --cuha-rengi: #120a2e;
-  --cuha-gorseli: url("../img/cuha-galaksi.webp");
+  --cuha-gorseli: url("../img/cuha-galaksi-animasyonlu.svg");
 }
 
 .cuha-matrix {
@@ -2724,6 +2725,10 @@ body::after {
 
   .cuha-matrix {
     --cuha-gorseli: url("../img/cuha-matrix-durgun.svg");
+  }
+
+  .cuha-galaksi {
+    --cuha-gorseli: url("../img/cuha-galaksi.webp");
   }
 
   *,

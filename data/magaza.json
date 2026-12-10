@@ -16,7 +16,7 @@
   {"id": "cuha-gece", "kategori": "cuha", "ad": "Gece mavisi", "fiyat": 8, "ucretsizMi": false, "aciklama": "Gece yarısı mavisi masa."},
   {"id": "cuha-matrix", "kategori": "cuha", "ad": "Matrix", "fiyat": 30, "ucretsizMi": false, "aciklama": "Masanın üstünden yeşil kod yağmuru akar."},
   {"id": "cuha-lav", "kategori": "cuha", "ad": "Lav", "fiyat": 35, "ucretsizMi": false, "aciklama": "Yavaşça akan, parıldayan kızgın lav masası."},
-  {"id": "cuha-galaksi", "kategori": "cuha", "ad": "Galaksi", "fiyat": 50, "ucretsizMi": false, "aciklama": "Yıldızlarla dolu piksel galaksi masası."},
+  {"id": "cuha-galaksi", "kategori": "cuha", "ad": "Galaksi", "fiyat": 50, "ucretsizMi": false, "aciklama": "Masanın altında yavaşça dönen, yıldızları parıldayan piksel galaksi."},
   {"id": "efekt-jeton", "kategori": "efekt", "ad": "Jeton yağmuru", "fiyat": 0, "ucretsizMi": true, "aciklama": "Kazanınca dönerek yağan altın paralar."},
   {"id": "efekt-konfeti", "kategori": "efekt", "ad": "Piksel konfeti", "fiyat": 12, "ucretsizMi": false, "aciklama": "Kazanınca renk renk piksel konfeti yağar."},
   {"id": "efekt-havaifisek", "kategori": "efekt", "ad": "Piksel havai fişek", "fiyat": 16, "ucretsizMi": false, "aciklama": "Kazanınca masanın üstünde patlayan havai fişekler."},
