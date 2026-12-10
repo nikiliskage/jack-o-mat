@@ -1,6 +1,6 @@
 // skorlar.js — skorlar.html: localStorage'daki el geçmişini tablo olarak listeler.
 // Satırlar createElement ile oluşturulur; sonuç filtresi (change) ve oyuncu araması (input) birlikte uygulanır.
-import { gecmisAl, gecmisiTemizle, enYuksekBakiyeAl } from './depo.js';
+import { gecmisAl, gecmisiTemizle, enYuksekBakiyeAl, oyuncuAdiAl } from './depo.js';
 import { istatistikHesapla, gecmisiSuz } from './istatistik.js';
 import { bildirimGoster } from './ortak.js';
 
@@ -68,6 +68,9 @@ function tabloyuCiz() {
   $('gecmisiTemizleDugmesi').disabled = gecmis.length === 0;
   istatistikleriYaz(gecmis);
 }
+
+// Arama kutusundaki örnek, oyuncunun kayıtlı adıdır (yoksa genel bir örnek)
+$('oyuncuArama').placeholder = `ör. ${oyuncuAdiAl() || 'Ayşe'}`;
 
 $('sonucFiltresi').addEventListener('change', tabloyuCiz);
 $('oyuncuArama').addEventListener('input', tabloyuCiz);
