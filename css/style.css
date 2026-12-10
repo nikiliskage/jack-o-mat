@@ -264,6 +264,12 @@ article {
   border-bottom: 4px solid var(--cizgi);
 }
 
+.logo img {
+  width: 64px;
+  height: 32px;
+  image-rendering: pixelated;
+}
+
 .logo {
   display: flex;
   align-items: center;
@@ -544,8 +550,14 @@ body::after {
     gap: var(--bosluk-2);
   }
 
-  .logo {
-    font-size: 11px;
+  /* Yazı görsel olarak gizlenir ama bağlantının adı olarak okunmaya devam eder */
+  .logo span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
   }
 
   .sayac {
