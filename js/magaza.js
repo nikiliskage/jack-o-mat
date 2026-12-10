@@ -49,9 +49,9 @@ function onizlemeOlustur(urun) {
     const kart = kartElemaniOlustur(ornekKartlar[0], { kartYuzu: 'yuz-piksel' });
     kart.classList.add('kapali');
     kap.append(kart);
-  } else if (urun.kategori === 'cuha' || urun.kategori === 'efekt') {
+  } else if (urun.kategori === 'cuha' || urun.kategori === 'efekt' || urun.kategori === 'dagitim') {
     kap.classList.add('mini-masa');
-    if (urun.kategori === 'efekt') kap.classList.add('cuha-yesil');
+    if (urun.kategori !== 'cuha') kap.classList.add('cuha-yesil');
     const el = olustur('div', 'el-kartlari');
     el.append(...ornekKartlar.map((kart) => kartElemaniOlustur(kart, { kartYuzu: 'yuz-piksel' })));
     kap.append(el);
@@ -108,7 +108,7 @@ function urunKartiOlustur(urun, bilet, envanter, kusanilan) {
     eylemler.append(dugme);
   }
 
-  if (urun.kategori === 'efekt') {
+  if (urun.kategori === 'efekt' || urun.kategori === 'dagitim') {
     const onizle = olustur('button', 'dugme dugme-kucuk', 'Önizle');
     onizle.type = 'button';
     onizle.dataset.islem = 'onizle';
@@ -203,7 +203,24 @@ function kusanUrun(urun) {
   }
 }
 
+// Dağıtım stili önizlemesi: iki kart bu stille yeniden masaya gelir
+function dagitimOnizle(dugme) {
+  const el = dugme.closest('.urun-karti').querySelector('.urun-onizleme .el-kartlari');
+  el.replaceChildren(
+    ...ornekKartlar.map((kart, sira) => {
+      const eleman = kartElemaniOlustur(kart, { kartYuzu: 'yuz-piksel' });
+      eleman.classList.add('dagit');
+      eleman.style.setProperty('--gecikme', `${sira * 150}ms`);
+      return eleman;
+    }),
+  );
+}
+
 function efektOnizle(urun, dugme) {
+  if (urun.kategori === 'dagitim') {
+    dagitimOnizle(dugme);
+    return;
+  }
   const sahne = dugme.closest('.urun-karti').querySelector('.urun-onizleme');
   sonucEfektiOynat(sahne, { sonuc: 'kazanc', blackjackMi: false, net: 100, bilet: 2, efekt: urun.id, yaziGoster: false });
 }

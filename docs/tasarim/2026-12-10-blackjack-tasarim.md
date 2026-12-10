@@ -231,7 +231,7 @@ satılırsa anlamsızlaşır. Kullanıcı ayrı bir kozmetik para birimi istedi.
   Kazanma efekti oyun.js'te sınıfa göre seçilen bir animasyon fonksiyonu.
 
 **magaza.html**
-- Üstte bilet sayacı; kategori sekmeleri (5 sekme, `role="tablist"`, ok tuşlarıyla gezilir).
+- Üstte bilet sayacı; kategori sekmeleri (6 sekme: + Dağıtım stili, `role="tablist"`, ok tuşlarıyla gezilir).
 - Ürün kartları Grid; her birinde canlı önizleme (kart arkası üzerine gelince/odaklanınca döner;
   çuha için mini masa; efekt için "Önizle" butonu), ad, fiyat, durum butonu:
   **Al (N bilet)** → **Kuşan** → **Kuşanıldı ✓**. Bilet yetmiyorsa "Al" pasif + "N bilet eksik".

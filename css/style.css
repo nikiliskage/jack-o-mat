@@ -1506,9 +1506,88 @@ article {
 }
 
 /* ---------- 11. Efektler ve animasyonlar ---------- */
-/* Kart dağıtma: kart desteden (sağ üstten) masaya kare kare uçar */
+/* Kart dağıtma: kart desteden (sağ üstten) masaya kare kare uçar.
+   Mağazadaki "dağıtım stili" bu animasyonu değişkenle değiştirir. */
 .kart.dagit {
-  animation: kart-dagit 0.45s steps(6) var(--gecikme, 0ms) both;
+  animation: var(--dagitim-animasyonu, kart-dagit 0.45s steps(6)) var(--gecikme, 0ms) both;
+}
+
+.dagitim-klasik {
+  --dagitim-animasyonu: kart-dagit 0.45s steps(6);
+}
+
+.dagitim-firildak {
+  --dagitim-animasyonu: kart-firildak 0.6s steps(10);
+}
+
+.dagitim-sekme {
+  --dagitim-animasyonu: kart-sekme 0.75s steps(12);
+}
+
+.dagitim-isinlanma {
+  --dagitim-animasyonu: kart-isinlanma 0.7s steps(7);
+}
+
+/* Fırıldak: kart iki tur dönerek küçükten büyür */
+@keyframes kart-firildak {
+  from {
+    opacity: 0;
+    transform: translate(260%, -320%) rotate(720deg) scale(0.3);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Sekme: yukarıdan düşer, masaya çarpıp iki kez zıplar */
+@keyframes kart-sekme {
+  0% {
+    opacity: 0;
+    transform: translateY(-420%);
+  }
+  45% {
+    opacity: 1;
+    transform: translateY(0) scale(1.08, 0.85);
+  }
+  62% {
+    transform: translateY(-35%);
+  }
+  78% {
+    transform: translateY(0) scale(1.04, 0.92);
+  }
+  90% {
+    transform: translateY(-10%);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+/* Işınlanma: kart ortadan açılan şerit gibi belirir, parlar ve titrer */
+@keyframes kart-isinlanma {
+  0% {
+    opacity: 0;
+    clip-path: inset(48% 0 48% 0);
+    filter: brightness(4) hue-rotate(90deg);
+  }
+  35% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    filter: brightness(3) hue-rotate(180deg);
+  }
+  55% {
+    transform: translateX(-4px);
+    filter: brightness(1.6);
+  }
+  70% {
+    transform: translateX(4px);
+  }
+  100% {
+    transform: none;
+    filter: none;
+    clip-path: inset(0 0 0 0);
+  }
 }
 
 @keyframes kart-dagit {
