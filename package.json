@@ -4,6 +4,6 @@
   "description": "Testlerin ES modülü olarak çalışması için; bağımlılık yoktur.",
   "type": "module",
   "scripts": {
-    "test": "node --test tests/"
+    "test": "node --test \"tests/**/*.test.js\""
   }
 }
