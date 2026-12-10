@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="css/style.css">
   <script src="js/tema-erken.js"></script>
   <script type="module" src="js/ortak.js"></script>
+  <script type="module" src="js/anasayfa.js"></script>
 </head>
 <body>
   <a class="icerige-atla" href="#ana">İçeriğe atla</a>
@@ -52,18 +53,74 @@
 
   <div id="bildirim" class="bildirim" role="status" aria-live="polite"></div>
 
-  <main id="ana" tabindex="-1">
-    <section class="sayfa-basligi" aria-labelledby="baslik">
-      <h1 id="baslik">Blackjack</h1>
-      <p>21'e en yakın olan kazanır. 1000 sanal jetonla başla.</p>
-      <a class="dugme dugme-birincil" href="oyun.html">▶ Oyna</a>
+  <main id="ana" class="ana-sayfa" tabindex="-1">
+    <section class="hero" aria-labelledby="baslik">
+      <div class="hero-sahne masa-alani">
+        <div class="hero-yazi">
+          <h1 id="baslik">BLACKJACK</h1>
+          <p class="hero-alt">21'e en yakın olan kazanır · sanal jeton, gerçek para yok</p>
+          <a class="dugme dugme-birincil hero-oyna" href="oyun.html">▶ Oyna</a>
+        </div>
+        <div id="heroEli" class="hero-el" aria-hidden="true"></div>
+      </div>
     </section>
-    <section aria-labelledby="kurallarBaslik">
-      <h2 id="kurallarBaslik">Oyun kuralları</h2>
-      <article>
-        <h3>Amaç</h3>
-        <p>Krupiyeden daha yüksek bir toplama ulaş, ama 21'i geçme.</p>
+
+    <section class="oyuncu-bolumu" aria-labelledby="oyuncuBaslik">
+      <article class="kutu">
+        <h2 id="oyuncuBaslik">Oyuncu</h2>
+        <form id="adFormu" class="ad-formu" novalidate>
+          <div class="alan">
+            <label for="oyuncuAdi">Adın ne?</label>
+            <input id="oyuncuAdi" name="oyuncuAdi" type="text" required maxlength="20" autocomplete="nickname" aria-describedby="adHata">
+            <p id="adHata" class="alan-hatasi"></p>
+          </div>
+          <button class="dugme dugme-birincil" type="submit">Kaydet</button>
+        </form>
+        <div id="selam" class="selam" hidden>
+          <p>Merhaba, <strong id="selamAdi"></strong>! Masa seni bekliyor.</p>
+          <button id="adDegistirDugmesi" class="dugme dugme-kucuk" type="button">Adı değiştir</button>
+        </div>
       </article>
+    </section>
+
+    <section class="istatistik-bolumu" aria-labelledby="ozetBaslik">
+      <h2 id="ozetBaslik">Özet</h2>
+      <dl class="istatistik-izgara">
+        <div class="istatistik-karti"><dt>Bakiye</dt><dd id="ozetBakiye">1.000</dd></div>
+        <div class="istatistik-karti"><dt>Kazanma oranı</dt><dd id="ozetOran">%0</dd></div>
+        <div class="istatistik-karti"><dt>Oynanan el</dt><dd id="ozetEl">0</dd></div>
+        <div class="istatistik-karti"><dt>En yüksek bakiye</dt><dd id="ozetEnYuksek">1.000</dd></div>
+      </dl>
+    </section>
+
+    <section id="kurallar" class="kurallar" aria-labelledby="kurallarBaslik">
+      <h2 id="kurallarBaslik">Oyun kuralları</h2>
+      <div class="kurallar-izgara">
+        <article>
+          <h3>Amaç</h3>
+          <p>Elindeki kartların toplamını krupiyeninkinden yüksek yap, ama 21'i geçme. 21'i geçen el "batar" ve kaybeder.</p>
+        </article>
+        <article>
+          <h3>Kart değerleri</h3>
+          <p>2–10 arası kartlar üzerindeki sayı kadar, Vale, Kız ve Papaz 10 sayılır. As, elini en iyi yapacak şekilde 1 ya da 11 sayılır.</p>
+        </article>
+        <article>
+          <h3>Hamleler</h3>
+          <p><strong>Kart Çek</strong> yeni kart alır, <strong>Dur</strong> sırayı krupiyeye verir. <strong>İkiye Katla</strong> ilk iki kartta bahsi ikiye katlar, tek kart çeker ve durur.</p>
+        </article>
+        <article>
+          <h3>Krupiye</h3>
+          <p>Oyun 6 desteyle oynanır. Krupiye 16 ve altında kart çeker, 17 ve üstünde durur. Açık kartı As ya da 10 ise blackjack'i hemen kontrol edilir.</p>
+        </article>
+        <article>
+          <h3>Ödemeler</h3>
+          <p>Blackjack (ilk iki kartla 21) 3:2, normal kazanç 1:1 öder; beraberlikte bahis iade edilir. Kazandığın her elde bahsinin onda biri kadar (en az 1) <strong>bilet</strong> kazanırsın, blackjack'te iki katı. Biletlerle mağazadan kozmetik alabilirsin.</p>
+        </article>
+        <article>
+          <h3>Klavye kısayolları</h3>
+          <p><kbd>H</kbd> kart çek, <kbd>S</kbd> dur, <kbd>D</kbd> ikiye katla, <kbd>Enter</kbd> dağıt. Bahsi kaydırıcıda ok tuşlarıyla değiştirebilirsin.</p>
+        </article>
+      </div>
     </section>
   </main>
 

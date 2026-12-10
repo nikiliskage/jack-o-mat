@@ -18,7 +18,8 @@ export function sayacArtir(eleman, baslangic, bitis, sureMs, bicimle = (n) => sa
   if (!eleman) return;
   const basZamani = performance.now();
   function adim(simdi) {
-    const oran = Math.min(1, (simdi - basZamani) / sureMs);
+    // Zaman damgası başlangıçtan önce gelebilir; oran 0–1 arasında tutulur
+    const oran = Math.min(1, Math.max(0, (simdi - basZamani) / sureMs));
     eleman.textContent = bicimle(Math.round(baslangic + (bitis - baslangic) * oran));
     if (oran < 1) requestAnimationFrame(adim);
   }

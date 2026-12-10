@@ -884,11 +884,154 @@ body.salon-neon {
   font-size: 14px;
 }
 
+/* Ana sayfa hero: görselle aynı en-boy oranındaki sahnede kartlar masanın üstüne düşer */
+.hero-sahne {
+  display: block;
+  padding: 0;
+  aspect-ratio: 1216 / 832;
+  max-height: 78vh;
+  margin: 0 auto;
+  width: min(100%, calc(78vh * 1216 / 832));
+  background: linear-gradient(rgba(7, 6, 15, 0.15), rgba(7, 6, 15, 0.55)), var(--salon-gorseli, none) center / 100% 100% no-repeat, #07060f;
+}
+
+.hero-yazi {
+  position: absolute;
+  top: 6%;
+  left: 0;
+  right: 0;
+  z-index: 6;
+  text-align: center;
+  padding: 0 var(--bosluk-3);
+}
+
+.hero-yazi h1 {
+  margin: 0;
+  font-size: clamp(20px, 5vw, 52px);
+  color: #ffe600;
+  text-shadow: 0.08em 0.08em 0 #ff3df2;
+}
+
+.hero-alt {
+  margin: var(--bosluk-2) 0 0;
+  color: #fff;
+  font-family: var(--font-arayuz);
+  font-size: clamp(16px, 2.2vw, 24px);
+  text-shadow: 2px 2px 0 #000;
+}
+
+.hero-oyna {
+  margin-top: var(--bosluk-3);
+  background: #ffe600;
+  color: #07060f;
+}
+
+.hero-el {
+  position: absolute;
+  left: 50%;
+  top: 60%;
+  z-index: 4;
+  width: 24%;
+  translate: -50% 0;
+  display: flex;
+  justify-content: center;
+  gap: 6%;
+}
+
+.hero-el .kart {
+  --kart-genislik: 42%;
+}
+
+/* İstatistik özeti */
+.istatistik-izgara {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--bosluk-3);
+  margin: 0;
+}
+
+.istatistik-karti {
+  padding: var(--bosluk-3) var(--bosluk-4);
+  background: var(--yuzey);
+  border: 3px solid var(--cizgi);
+  box-shadow: 4px 4px 0 var(--cizgi);
+}
+
+.istatistik-karti dt {
+  color: var(--soluk);
+  font-family: var(--font-arayuz);
+  font-size: 20px;
+}
+
+.istatistik-karti dd {
+  margin: var(--bosluk-1) 0 0;
+  font-family: var(--font-baslik);
+  font-size: clamp(14px, 2vw, 20px);
+  color: var(--vurgu);
+  font-variant-numeric: tabular-nums;
+}
+
+.kurallar-izgara {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--bosluk-4);
+}
+
+.selam p {
+  font-size: 18px;
+}
+
+.ad-formu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--bosluk-3);
+}
+
+.ad-formu .alan {
+  flex: 1 1 220px;
+}
+
 /* ---------- 8. Mağaza ---------- */
 
 /* ---------- 9. Skorlar ---------- */
 
 /* ---------- 10. Form ---------- */
+.alan {
+  display: grid;
+  gap: var(--bosluk-1);
+}
+
+.alan label {
+  font-family: var(--font-arayuz);
+  font-size: 22px;
+}
+
+.alan input,
+.alan textarea,
+.alan select {
+  width: 100%;
+  min-height: 48px;
+  padding: var(--bosluk-2) var(--bosluk-3);
+  background: var(--zemin);
+  color: var(--metin);
+  border: 3px solid var(--cizgi);
+  font-family: var(--font-metin);
+  font-size: 16px;
+}
+
+.alan input[aria-invalid="true"],
+.alan textarea[aria-invalid="true"] {
+  border-color: var(--kayip);
+}
+
+.alan-hatasi {
+  min-height: 1.4em;
+  margin: 0;
+  color: var(--kayip);
+  font-size: 14px;
+  font-weight: 600;
+}
 
 /* ---------- 11. Efektler ve animasyonlar ---------- */
 /* Kart dağıtma: kart desteden (sağ üstten) masaya kare kare uçar */
@@ -1237,6 +1380,10 @@ body::after {
 /* ---------- 13. Medya sorguları ---------- */
 /* Tablet ve altı */
 @media (max-width: 1024px) {
+  .istatistik-izgara {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
   .panel {
     grid-template-columns: 1fr;
   }
@@ -1303,6 +1450,29 @@ body::after {
 
   .masa-alani {
     padding: var(--bosluk-2);
+  }
+
+  .hero-sahne {
+    padding: 0;
+  }
+
+  .hero-yazi {
+    top: 4%;
+  }
+
+  .hero-alt {
+    font-size: 15px;
+    line-height: 1.2;
+  }
+
+  .hero-sahne .efekt-sayac {
+    display: none;
+  }
+
+  .hero-oyna {
+    min-height: 40px;
+    padding: var(--bosluk-2) var(--bosluk-3);
+    font-size: 10px;
   }
 
   .masa {
