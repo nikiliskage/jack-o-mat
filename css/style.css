@@ -549,8 +549,54 @@ article {
   text-shadow: var(--yuz-parilti, none);
 }
 
+/* Bazı kart yüzlerinde (hologram) yüzün üstünden kayan bir parıltı katmanı */
+.css-yuz::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--yuz-katman, none);
+  background-size: 300% 300%;
+  animation: var(--yuz-katman-animasyonu, none);
+}
+
+.kart-yuzu-gameboy {
+  --yuz-zemin: #9bbc0f;
+  --yuz-renk: #0f380f;
+  --yuz-kirmizi: #306230;
+  --yuz-kenar: #0f380f;
+  --yuz-parilti: none;
+  --yuz-katman: none;
+}
+
+.kart-yuzu-hologram {
+  --yuz-zemin: linear-gradient(135deg, #e0f7ff, #f5e0ff 50%, #fff6d6);
+  --yuz-renk: #1d1a44;
+  --yuz-kirmizi: #b91c1c;
+  --yuz-kenar: #00e5ff;
+  --yuz-parilti: 1px 1px 0 #fff;
+  --yuz-katman: linear-gradient(115deg, transparent 25%, rgba(255, 61, 242, 0.35) 38%, rgba(0, 229, 255, 0.35) 48%, rgba(255, 230, 0, 0.35) 58%, transparent 72%);
+  --yuz-katman-animasyonu: hologram-kay 2.4s linear infinite;
+}
+
+@keyframes hologram-kay {
+  from {
+    background-position: 100% 100%;
+  }
+  to {
+    background-position: 0% 0%;
+  }
+}
+
 /* Kart yüzü çeşitleri (mağaza). Değişkenler en yakın ebeveynden gelir; böylece
    mağazadaki önizleme kabı, sayfanın kuşanılan yüzünü ezer. */
+.kart-yuzu-klasik,
+.kart-yuzu-piksel,
+.kart-yuzu-neon,
+.kart-yuzu-altin {
+  --yuz-katman: none;
+}
+
 .kart-yuzu-klasik,
 .kart-yuzu-piksel {
   --yuz-zemin: #fffaf0;
@@ -631,6 +677,17 @@ article {
   --arka-yazisi: none;
 }
 
+.kart-arkasi-kedi {
+  --arka-gorseli: url("../img/arka-kedi.svg");
+  --arka-yazisi: none;
+}
+
+/* Matrix: SVG kendi içinde akar; hareket azaltma tercihinde durgun sürüm kullanılır */
+.kart-arkasi-matrix {
+  --arka-gorseli: url("../img/arka-matrix.svg");
+  --arka-yazisi: none;
+}
+
 .arka::after {
   content: var(--arka-yazisi, "21");
   padding: 4px;
@@ -671,6 +728,28 @@ article {
   --salon-gorseli: url("../img/salon-cati.webp");
 }
 
+/* Çuha dokusu (galaksi, lav, matrix) masanın arkasında ayrı bir katmanda durur;
+   böylece lav gibi dokular kendi başına kayabilir */
+.masa::before,
+.mini-masa::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--cuha-gorseli, none) center / var(--cuha-boyutu, cover);
+  image-rendering: pixelated;
+  animation: var(--cuha-animasyonu, none);
+}
+
+.cuha-yesil,
+.cuha-kadife,
+.cuha-gece,
+.cuha-galaksi {
+  --cuha-animasyonu: none;
+  --cuha-boyutu: cover;
+}
+
 .cuha-yesil {
   --cuha-rengi: #0a7a3a;
   --cuha-gorseli: none;
@@ -689,6 +768,30 @@ article {
 .cuha-galaksi {
   --cuha-rengi: #120a2e;
   --cuha-gorseli: url("../img/cuha-galaksi.webp");
+}
+
+.cuha-matrix {
+  --cuha-rengi: #020a04;
+  --cuha-gorseli: url("../img/cuha-matrix.svg");
+  --cuha-boyutu: cover;
+  --cuha-animasyonu: none;
+}
+
+/* Lav: doku büyütülür ve yavaşça kaydırılır */
+.cuha-lav {
+  --cuha-rengi: #3a0a00;
+  --cuha-gorseli: url("../img/cuha-lav.webp");
+  --cuha-boyutu: 200% 200%;
+  --cuha-animasyonu: lav-ak 14s steps(56) infinite alternate;
+}
+
+@keyframes lav-ak {
+  from {
+    background-position: 0% 0%;
+  }
+  to {
+    background-position: 100% 60%;
+  }
 }
 
 .oyun-sayfasi {
@@ -714,14 +817,14 @@ article {
   color: #fff;
   border: 4px solid var(--golge);
   border-radius: 0 0 48% 48% / 0 0 14% 14%;
+  position: relative;
+  isolation: isolate;
   background-color: var(--cuha-rengi, var(--cuha));
   background-image:
     radial-gradient(ellipse at 50% 30%, rgba(255, 255, 255, 0.14), transparent 65%),
     linear-gradient(rgba(255, 255, 255, 0.05) 2px, transparent 2px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 2px, transparent 2px),
-    var(--cuha-gorseli, none);
-  background-size: auto, 16px 16px, 16px 16px, cover;
-  background-position: center;
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 2px, transparent 2px);
+  background-size: auto, 16px 16px, 16px 16px;
   image-rendering: auto;
 }
 
@@ -1241,12 +1344,10 @@ article {
 }
 
 .mini-masa {
+  isolation: isolate;
   padding: var(--bosluk-3);
   color: #fff;
   background-color: var(--cuha-rengi, var(--cuha));
-  background-image: var(--cuha-gorseli, none);
-  background-size: cover;
-  background-position: center;
   border-radius: 0 0 40% 40% / 0 0 20% 20%;
 }
 
@@ -2255,6 +2356,14 @@ body::after {
 
 /* ---------- 14. Hareket azaltma ---------- */
 @media (prefers-reduced-motion: reduce) {
+  .kart-arkasi-matrix {
+    --arka-gorseli: url("../img/arka-matrix-durgun.svg");
+  }
+
+  .cuha-matrix {
+    --cuha-gorseli: url("../img/cuha-matrix-durgun.svg");
+  }
+
   *,
   *::before,
   *::after {
