@@ -22,10 +22,11 @@ const CIHAZLAR = {
 
 // Ekran görüntüsü için örnek veriler (yalnızca geçici profilde)
 const ORNEK_VERI = `
+  sessionStorage.setItem('bj_acilisGoruldu', '1'); // açılış animasyonu atlanır
   localStorage.setItem('bj_oyuncu', JSON.stringify('Demo'));
   localStorage.setItem('bj_bakiye', '1240');
   localStorage.setItem('bj_enYuksekBakiye', '1310');
-  localStorage.setItem('bj_bilet', '64');
+  localStorage.setItem('bj_bilet', '24');
   localStorage.setItem('bj_tema', JSON.stringify('koyu'));
   const sonuclar = ['kazanc','kayip','kazanc','berabere','kazanc','kayip','kazanc','kazanc'];
   localStorage.setItem('bj_gecmis', JSON.stringify(sonuclar.map((s, i) => ({

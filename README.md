@@ -21,10 +21,10 @@ desteyle kesintisiz sürer.
 
 | Sayfa | Ne var? |
 |---|---|
-| [index.html](index.html) | Animasyonlu tanıtım sahnesi, oyuncu adı formu, istatistik özeti, `article` bölümleri hâlinde oyun kuralları |
+| [index.html](index.html) | Atari açılış animasyonu, animasyonlu tanıtım sahnesi, oyuncu adı formu, istatistik özeti, `article` bölümleri hâlinde oyun kuralları |
 | [oyun.html](oyun.html) | Oyun masası: bahis (50'nin katları; sayı alanı + kaydırıcı + 50/100/250/MAX), Kart Çek / Dur / İkiye Katla, krupiye ve oyuncu elleri, toplamlar, sonuç mesajı, bakiyeyi sıfırlama, klavye kısayolları (A, S, D, Enter) |
-| [magaza.html](magaza.html) | Bilet mağazası: kart yüzü, kart arkası, masa çuhası, kazanma efekti ve salon kozmetikleri |
-| [skorlar.html](skorlar.html) | El geçmişi tablosu, sonuç filtresi, oyuncu adına göre arama, istatistikler, geçmişi temizleme |
+| [magaza.html](magaza.html) | Bilet mağazası: 6 kategoride 36 kozmetik (kart yüzü, kart arkası, çuha, kazanma efekti, salon, dağıtım stili) |
+| [skorlar.html](skorlar.html) | El geçmişi tablosu, sonuç filtresi, oyuncu adına göre arama, istatistikler (kazanma oranı yükseldikçe ısınan ve alev alan sayı), geçmişi temizleme |
 | [iletisim.html](iletisim.html) | Ad / e-posta / mesaj formu; JavaScript doğrulaması, alan yanında hata, başarı bildirimi, taslak saklama |
 | [404.html](404.html) | "GAME OVER" sayfası |
 
@@ -58,7 +58,7 @@ Görüntüler `node araclar/ekran-goruntusu.mjs` ile (Edge, görünmez mod) örn
   - VS Code **Live Server** eklentisi → `index.html` → "Open with Live Server", ya da
   - proje klasöründe `python -m http.server 8080` → http://localhost:8080
 - **Testler** (Node 22+): `npm test` — kurallar, bahis/bilet hesapları, localStorage, API ve oyun
-  akışı için 71 test. Kurulacak paket yoktur.
+  akışı için 74 test. Kurulacak paket yoktur.
 
 ## Gereksinimlerin karşılandığı yerler
 
@@ -79,18 +79,18 @@ satırın hâlâ doğru yeri gösterdiğini denetler.
 | CSS | Tek harici stil dosyası | [index.html:12](index.html#L12) | `<link rel="stylesheet" href="css/style.css">` |
 | CSS | CSS değişkenleri (:root) | [css/style.css:11](css/style.css#L11) | `:root {` |
 | CSS | Flexbox (menü) | [css/style.css:272](css/style.css#L272) | `display: flex;` |
-| CSS | CSS Grid (masa) | [css/style.css:711](css/style.css#L711) | `display: grid;` |
-| CSS | CSS Grid (skor/istatistik kartları) | [css/style.css:1057](css/style.css#L1057) | `grid-template-columns: repeat(4, 1fr);` |
-| CSS | Kırılma noktası: tablet (1024px) | [css/style.css:2016](css/style.css#L2016) | `@media (max-width: 1024px)` |
-| CSS | Kırılma noktası: telefon (600px) | [css/style.css:2056](css/style.css#L2056) | `@media (max-width: 600px)` |
-| CSS | Mobilde açılıp kapanan menü | [css/style.css:2087](css/style.css#L2087) | `.ana-menu.acik {` |
+| CSS | CSS Grid (masa) | [css/style.css:826](css/style.css#L826) | `display: grid;` |
+| CSS | CSS Grid (skor/istatistik kartları) | [css/style.css:1172](css/style.css#L1172) | `grid-template-columns: repeat(4, 1fr);` |
+| CSS | Kırılma noktası: tablet (1024px) | [css/style.css:2512](css/style.css#L2512) | `@media (max-width: 1024px)` |
+| CSS | Kırılma noktası: telefon (600px) | [css/style.css:2552](css/style.css#L2552) | `@media (max-width: 600px)` |
+| CSS | Mobilde açılıp kapanan menü | [css/style.css:2583](css/style.css#L2583) | `.ana-menu.acik {` |
 | CSS | Geçiş (transition) | [css/style.css:453](css/style.css#L453) | `transition: transform var(--gecis-hizli), box-shadow var(--gecis-hizli), background` |
-| CSS | Animasyon: kart dağıtma @keyframes | [css/style.css:1514](css/style.css#L1514) | `@keyframes kart-dagit` |
+| CSS | Animasyon: kart dağıtma @keyframes | [css/style.css:1706](css/style.css#L1706) | `@keyframes kart-dagit` |
 | CSS | Animasyon: kapalı kartın çevrilmesi | [css/style.css:511](css/style.css#L511) | `.kart.kapali .kart-ic {` |
 | CSS | :hover durumu | [css/style.css:456](css/style.css#L456) | `.dugme:hover {` |
 | CSS | :focus-visible durumu | [css/style.css:219](css/style.css#L219) | `:focus-visible {` |
 | CSS | Karanlık/açık tema renkleri | [css/style.css:51](css/style.css#L51) | `.tema-acik {` |
-| CSS | prefers-reduced-motion | [css/style.css:2178](css/style.css#L2178) | `@media (prefers-reduced-motion: reduce)` |
+| CSS | prefers-reduced-motion | [css/style.css:2674](css/style.css#L2674) | `@media (prefers-reduced-motion: reduce)` |
 | JS: DOM | Harici .js, ES modülü (satır içi olay yok) | [oyun.html:15](oyun.html#L15) | `<script type="module" src="js/oyun.js">` |
 | JS: DOM | addEventListener: click | [js/oyun.js:234](js/oyun.js#L234) | `ogeler.dagit.addEventListener('click', dagit);` |
 | JS: DOM | addEventListener: submit | [js/iletisim.js:33](js/iletisim.js#L33) | `form.addEventListener('submit'` |
@@ -106,12 +106,12 @@ satırın hâlâ doğru yeri gösterdiğini denetler.
 | JS: Veri | fetch ile yerel JSON (çevrimdışı deste) | [js/api.js:57](js/api.js#L57) | `const yanit = await fetch('data/deste.json');` |
 | JS: Veri | Yükleniyor göstergesi | [js/oyun.js:171](js/oyun.js#L171) | `ogeler.yukleniyor.hidden = !olay.mesgul;` |
 | JS: Veri | Hata durumu ekranda | [js/oyun.js:178](js/oyun.js#L178) | `hataGoster('Kart çekilemedi.` |
-| JS: Veri | localStorage (tek modül) | [js/depo.js:49](js/depo.js#L49) | `depo.setItem(anahtar, metin);` |
+| JS: Veri | localStorage (tek modül) | [js/depo.js:50](js/depo.js#L50) | `depo.setItem(anahtar, metin);` |
 | JS: Form | Gönderimde preventDefault ile doğrulama | [js/iletisim.js:34](js/iletisim.js#L34) | `olay.preventDefault();` |
 | JS: Form | Hata mesajı ilgili alanın yanında | [js/iletisim.js:39](js/iletisim.js#L39) | `hataAlani(ad).textContent = hatalar[ad];` |
 | JS: Form | Başarılı gönderimde geri bildirim | [js/iletisim.js:53](js/iletisim.js#L53) | `basariAlani.textContent = `Teşekkürler` |
 | JS: Form | Form taslağı localStorage'da | [js/iletisim.js:28](js/iletisim.js#L28) | `taslakYaz(formVerisi());` |
-| Güvenli kod | Kullanıcı girdisi textContent ile (innerHTML yok) | [js/anasayfa.js:55](js/anasayfa.js#L55) | `$('selamAdi').textContent = ad;` |
+| Güvenli kod | Kullanıcı girdisi textContent ile (innerHTML yok) | [js/anasayfa.js:56](js/anasayfa.js#L56) | `$('selamAdi').textContent = ad;` |
 | Oyun | 6 desteli shoe | [js/api.js:8](js/api.js#L8) | `export const DESTE_SAYISI = 6;` |
 | Oyun | As 1 ya da 11 | [js/kurallar.js:46](js/kurallar.js#L46) | `export function elDegeri(` |
 | Oyun | Krupiye 17'de durur | [js/kurallar.js:67](js/kurallar.js#L67) | `return elDegeri(kartlar).toplam < 17;` |
@@ -120,9 +120,12 @@ satırın hâlâ doğru yeri gösterdiğini denetler.
 | Oyun | deck_id localStorage'da | [js/api.js:50](js/api.js#L50) | `deckIdYaz(deckId);` |
 | Oyun | Çevrimdışı bildirimi | [oyun.html:59](oyun.html#L59) | `Sunucuya ulaşılamadı, çevrimdışı desteyle oynanıyor` |
 | Oyun | Bakiye bitince sıfırlama önerisi | [js/oyun.js:197](js/oyun.js#L197) | `sonucYaz('Bakiyen bitti — Bakiyeyi sıfırla'` |
-| Oyun | Oyuncu adı formu (localStorage) | [js/anasayfa.js:68](js/anasayfa.js#L68) | `oyuncuAdiYaz(ad);` |
+| Oyun | Oyuncu adı formu (localStorage) | [js/anasayfa.js:69](js/anasayfa.js#L69) | `oyuncuAdiYaz(ad);` |
 | Erişilebilirlik | aria-live sonuç bölgesi | [oyun.html:72](oyun.html#L72) | `aria-live="polite">Masa hazırlanıyor` |
 | Erişilebilirlik | İçeriğe atla bağlantısı | [index.html:18](index.html#L18) | `<a class="icerige-atla" href="#ana">` |
+| Ekstra | Kazanma oranı seviyesi (soğuk/ılık/sıcak/ateş) | [js/istatistik.js:38](js/istatistik.js#L38) | `export function oranSeviyesi(` |
+| Ekstra | Ana sayfa açılış animasyonu | [js/acilis.js:34](js/acilis.js#L34) | `export function acilisOynat(` |
+| Ekstra | Dağıtım stili (kartların masaya geliş animasyonu) | [css/style.css:1632](css/style.css#L1632) | `.dagitim-firildak {` |
 | Erişilebilirlik | Hamburger menüde aria-expanded | [js/ortak.js:35](js/ortak.js#L35) | `dugme.setAttribute('aria-expanded', String(acikMi));` |
 
 Ek denetimler:
@@ -163,12 +166,17 @@ Ek denetimler:
 ## Şartname dışı ekstralar
 
 - **Bilet ekonomisi ve mağaza:** kazanılan ellerden bilet düşer (her 50 jeton bahis için 1,
-  blackjack'te iki katı); biletle 20 kozmetik alınıp kuşanılır. Bakiye sıfırlama biletlere dokunmaz.
+  blackjack'te iki katı); biletle 6 kategoride 36 kozmetik alınıp kuşanılır: animasyonlu hologram
+  kart yüzü, Matrix kart arkası ve çuhası, kayan lav çuhası, konfeti/yıldırım/patlama efektleri,
+  8 salon ve kartların masaya geliş stili (fırıldak, sekme, ışınlanma). Bakiye sıfırlama biletlere dokunmaz.
+- **Ana sayfa açılışı:** atari makinesi açılır gibi bir giriş animasyonu (oturumda bir kez, tuşla atlanır).
+- **Kazanma oranı animasyonu:** oran yükseldikçe sayı dalgalanır, ısınır ve %70 üstünde alev alır
+  (en az 5 el oynandıysa).
 - **Kazanma sahnesi:** flaş, sarsıntı, dönen ışık hüzmeleri, harf harf düşen yazı, para yağmuru,
   sayaç; sonucun büyüklüğüne göre şiddeti değişir. Hareket azaltma tercihinde kapanır.
 - **Karanlık/açık tema**, sistem temasına uyum, hatırlanan tercih.
 - **Yarım kalan el** kayıp sayılır (sayfa yenilenerek kaybeden el kaçırılamaz).
-- **Otomatik testler** (`node --test`, 71 test) ve denetim betikleri.
+- **Otomatik testler** (`node --test`, 74 test) ve denetim betikleri.
 
 ## Klasör yapısı
 
@@ -205,7 +213,7 @@ Nerede ve nasıl kullanıldığı:
     hatalar düzeltildi.
   - *README:* Bu belge ve gereksinim tablosunun üretim betiği.
 - **Yerel görsel üretimi — ComfyUI + Z-Image-Turbo** (kendi bilgisayarımda çalışan, Apache-2.0
-  lisanslı model): salon arka planları, galaksi çuhası ve 404 görseli. Prompt'lar ve seçilen
+  lisanslı model): salon arka planları, galaksi ve lav çuhaları ve 404 görseli. Prompt'lar ve seçilen
   çıktılar [docs/gorsel-uretim.md](docs/gorsel-uretim.md)'de. Görseller `araclar/pikselle.py`
   ile piksel sanata çevrildi; görsellerde kart ve yazı yoktur, bunlar CSS ile eklenir.
 - **Piksel sprite'lar** (logo, ikonlar, kart arkaları) asistanla birlikte metin ızgarası olarak

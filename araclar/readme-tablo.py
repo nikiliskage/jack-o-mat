@@ -72,6 +72,9 @@ GEREKSINIMLER = [
     ("Oyun", "Oyuncu adı formu (localStorage)", "js/anasayfa.js", "oyuncuAdiYaz(ad);"),
     ("Erişilebilirlik", "aria-live sonuç bölgesi", "oyun.html", 'aria-live="polite">Masa hazırlanıyor'),
     ("Erişilebilirlik", "İçeriğe atla bağlantısı", "index.html", '<a class="icerige-atla" href="#ana">'),
+    ("Ekstra", "Kazanma oranı seviyesi (soğuk/ılık/sıcak/ateş)", "js/istatistik.js", "export function oranSeviyesi("),
+    ("Ekstra", "Ana sayfa açılış animasyonu", "js/acilis.js", "export function acilisOynat("),
+    ("Ekstra", "Dağıtım stili (kartların masaya geliş animasyonu)", "css/style.css", ".dagitim-firildak {"),
     ("Erişilebilirlik", "Hamburger menüde aria-expanded", "js/ortak.js", "dugme.setAttribute('aria-expanded', String(acikMi));"),
 ]
 
