@@ -1711,6 +1711,79 @@ article {
   --dagitim-animasyonu: kart-ruzgar 0.8s steps(12);
 }
 
+/* Matrix: kart yeşil kod yağmurunun içinden derlenir. Kod katmanı yalnızca bu stilde
+   tanımlıdır; diğer stiller onu "none" yapar (iç içe önizlemelerde karışmasın diye). */
+.dagitim-matrix {
+  --dagitim-animasyonu: kart-matrix 0.9s steps(12);
+  --dagitim-katmani: url("../img/arka-matrix.svg");
+  --dagitim-katman-animasyonu: matrix-kod-cekil 0.9s steps(9);
+}
+
+.dagitim-klasik,
+.dagitim-firildak,
+.dagitim-sekme,
+.dagitim-isinlanma,
+.dagitim-ruzgar,
+.dagitim-takla,
+.dagitim-pat,
+.dagitim-tarama {
+  --dagitim-katmani: none;
+}
+
+/* Kartın üstündeki kod katmanı varsayılan olarak görünmez; yalnızca animasyon gösterir */
+.kart.dagit::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  opacity: 0;
+  pointer-events: none;
+  background: var(--dagitim-katmani, none) center / cover;
+  image-rendering: pixelated;
+  animation: var(--dagitim-katman-animasyonu, none) var(--gecikme, 0ms) both;
+}
+
+/* Kart, yeşil bir hayalet gibi yukarıdan aşağı derlenir, sonra gerçek rengine döner */
+@keyframes kart-matrix {
+  0% {
+    opacity: 1;
+    clip-path: inset(0 0 100% 0);
+    filter: sepia(1) hue-rotate(70deg) saturate(6) brightness(0.9);
+  }
+  55% {
+    clip-path: inset(0 0 0 0);
+    filter: sepia(1) hue-rotate(70deg) saturate(6) brightness(1.3);
+  }
+  80% {
+    transform: translateX(-2px);
+    filter: sepia(0.6) hue-rotate(70deg) saturate(3) brightness(1.6);
+  }
+  90% {
+    transform: translateX(2px);
+  }
+  100% {
+    transform: none;
+    clip-path: inset(0 0 0 0);
+    filter: none;
+  }
+}
+
+/* Kod yağmuru önce kartın tamamını kaplar, kart derlendikçe çekilir */
+@keyframes matrix-kod-cekil {
+  0% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+  55% {
+    opacity: 0.9;
+    clip-path: inset(0 0 0 0);
+  }
+  100% {
+    opacity: 0;
+    clip-path: inset(100% 0 0 0);
+  }
+}
+
 .dagitim-takla {
   --dagitim-animasyonu: kart-takla 0.6s steps(10);
 }

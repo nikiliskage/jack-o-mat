@@ -8,8 +8,8 @@ const katalog = JSON.parse(readFileSync(new URL('../data/magaza.json', import.me
 const KATEGORILER = ['kartYuzu', 'kartArkasi', 'cuha', 'efekt', 'salon', 'dagitim'];
 
 test('magaza_verisi_gecerli', () => {
-  assert.equal(katalog.length, 49);
-  assert.equal(new Set(katalog.map((u) => u.id)).size, 49);
+  assert.equal(katalog.length, 50);
+  assert.equal(new Set(katalog.map((u) => u.id)).size, 50);
   for (const urun of katalog) {
     assert.ok(KATEGORILER.includes(urun.kategori), urun.id);
     assert.equal(typeof urun.ad, 'string');
@@ -46,7 +46,7 @@ test('yeni_urunler_var', () => {
     'yuz-gameboy', 'arka-matrix', 'arka-roket', 'arka-zar', 'arka-amblem', 'arka-plazma', 'arka-alev', 'arka-tunel', 'efekt-konfeti', 'efekt-yildirim', 'efekt-patlama',
     'salon-magara', 'salon-denizalti', 'salon-dag', 'cuha-lav', 'cuha-matrix',
     'cuha-disko', 'cuha-okyanus', 'cuha-izgara', 'cuha-aurora',
-    'dagitim-ruzgar', 'dagitim-takla', 'dagitim-pat', 'dagitim-tarama']) {
+    'dagitim-ruzgar', 'dagitim-takla', 'dagitim-pat', 'dagitim-tarama', 'dagitim-matrix']) {
     assert.ok(idler.includes(id), id);
   }
 });

@@ -186,7 +186,7 @@ test('katalog_yuklenir', async () => {
     return { ok: true, status: 200, json: async () => JSON.parse(katalog) };
   };
   const urunler = await katalogYukle();
-  assert.equal(urunler.length, 49);
+  assert.equal(urunler.length, 50);
 });
 
 test('katalog_hatasi_firlatir', async () => {

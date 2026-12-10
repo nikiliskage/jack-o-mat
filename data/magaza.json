@@ -47,5 +47,6 @@
   {"id": "dagitim-sekme", "kategori": "dagitim", "ad": "Sekme", "fiyat": 14, "ucretsizMi": false, "aciklama": "Kartlar masaya çarpıp zıplayarak yerine oturur."},
   {"id": "dagitim-pat", "kategori": "dagitim", "ad": "Pat!", "fiyat": 16, "ucretsizMi": false, "aciklama": "Kartlar hiçten büyüyüp patlar gibi açılır."},
   {"id": "dagitim-isinlanma", "kategori": "dagitim", "ad": "Işınlanma", "fiyat": 18, "ucretsizMi": false, "aciklama": "Kartlar piksel piksel belirerek ışınlanır."},
-  {"id": "dagitim-tarama", "kategori": "dagitim", "ad": "Tarama", "fiyat": 20, "ucretsizMi": false, "aciklama": "Kartlar eski bir ekran gibi satır satır çizilir."}
+  {"id": "dagitim-tarama", "kategori": "dagitim", "ad": "Tarama", "fiyat": 20, "ucretsizMi": false, "aciklama": "Kartlar eski bir ekran gibi satır satır çizilir."},
+  {"id": "dagitim-matrix", "kategori": "dagitim", "ad": "Matrix", "fiyat": 22, "ucretsizMi": false, "aciklama": "Kartlar yeşil kod yağmurunun içinden satır satır derlenir."}
 ]
