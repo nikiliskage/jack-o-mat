@@ -22,7 +22,7 @@ desteyle kesintisiz sürer.
 | Sayfa | Ne var? |
 |---|---|
 | [index.html](index.html) | Animasyonlu tanıtım sahnesi, oyuncu adı formu, istatistik özeti, `article` bölümleri hâlinde oyun kuralları |
-| [oyun.html](oyun.html) | Oyun masası: bahis (10'un katları; sayı alanı + kaydırıcı + 10/50/100/MAX), Kart Çek / Dur / İkiye Katla, krupiye ve oyuncu elleri, toplamlar, sonuç mesajı, bakiyeyi sıfırlama, klavye kısayolları (H, S, D, Enter) |
+| [oyun.html](oyun.html) | Oyun masası: bahis (10'un katları; sayı alanı + kaydırıcı + 10/50/100/MAX), Kart Çek / Dur / İkiye Katla, krupiye ve oyuncu elleri, toplamlar, sonuç mesajı, bakiyeyi sıfırlama, klavye kısayolları (A, S, D, Enter) |
 | [magaza.html](magaza.html) | Bilet mağazası: kart yüzü, kart arkası, masa çuhası, kazanma efekti ve salon kozmetikleri |
 | [skorlar.html](skorlar.html) | El geçmişi tablosu, sonuç filtresi, oyuncu adına göre arama, istatistikler, geçmişi temizleme |
 | [iletisim.html](iletisim.html) | Ad / e-posta / mesaj formu; JavaScript doğrulaması, alan yanında hata, başarı bildirimi, taslak saklama |
@@ -96,7 +96,7 @@ satırın hâlâ doğru yeri gösterdiğini denetler.
 | JS: DOM | addEventListener: submit | [js/iletisim.js:33](js/iletisim.js#L33) | `form.addEventListener('submit'` |
 | JS: DOM | addEventListener: input | [js/skorlar.js:76](js/skorlar.js#L76) | `$('oyuncuArama').addEventListener('input'` |
 | JS: DOM | addEventListener: change | [js/skorlar.js:75](js/skorlar.js#L75) | `$('sonucFiltresi').addEventListener('change'` |
-| JS: DOM | addEventListener: keydown (H / S / D / Enter) | [js/oyun.js:255](js/oyun.js#L255) | `document.addEventListener('keydown'` |
+| JS: DOM | addEventListener: keydown (A / S / D / Enter) | [js/oyun.js:255](js/oyun.js#L255) | `document.addEventListener('keydown'` |
 | JS: DOM | JSON verisinden createElement ile öğe (mağaza) | [js/magaza.js:72](js/magaza.js#L72) | `const kart = olustur('article', 'urun-karti');` |
 | JS: DOM | Diziden createElement ile tablo satırı (skorlar) | [js/skorlar.js:26](js/skorlar.js#L26) | `const satir = document.createElement('tr');` |
 | JS: DOM | Arama ve filtreleme | [js/istatistik.js:22](js/istatistik.js#L22) | `export function gecmisiSuz(` |

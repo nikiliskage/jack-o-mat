@@ -284,7 +284,7 @@ silme (BiRefNet) ve PNG→SVG dönüştürücü. Piksel sanat LoRA'sı yok.
   Her durumda yalnızca geçerli butonlar aktif; API beklenirken hepsi pasif.
 - **Bahis:** 10'un katları (kullanıcı isteği, 2026-12-10): 10 ≤ bahis ≤ bakiyeye sığan en büyük 10'un katı; bakiye < 10 ise "bakiye bitti". Son bahis hatırlanır; bakiyeden büyükse bakiyeye çekilir.
 - **Bakiye sıfırlama:** 1000'e döner; geçmiş korunur.
-- **Klavye:** H/S/D/Enter `keydown` ile; odak bir metin/sayı alanındayken harf kısayolları
+- **Klavye:** A/S/D/Enter `keydown` ile (kullanıcı isteğiyle H yerine A: tuşlar yan yana); odak bir metin/sayı alanındayken harf kısayolları
   çalışmaz; tuş geçerli değilse yok sayılır.
 - **Testler** (`tests/kurallar.test.js`): bilet hesabı, çoklu as, yumuşak/sert 17, blackjack vs 21, peek,
   tüm sonuç türleri, 3:2 yuvarlama (ör. 25 → 37).

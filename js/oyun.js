@@ -154,7 +154,7 @@ motor.dinle((olay) => {
         ogeler.masaBahis.textContent = sayiBicimi.format(motor.bahis);
         ustBariGuncelle();
       } else if (olay.durum === 'OYUNCU') {
-        sonucYaz('Senin sıran: kart çek (H) ya da dur (S)');
+        sonucYaz('Senin sıran: kart çek (A) ya da dur (S)');
       } else if (olay.durum === 'KRUPIYE') {
         sonucYaz('Krupiye oynuyor…');
       } else if (olay.durum === 'BAHIS') {
@@ -251,14 +251,14 @@ ogeler.bakiyeSifirla.addEventListener('click', () => {
   sonucYaz('Bakiyen 1000 jetona sıfırlandı. BAHSİNİ KOY', { yanipSon: true });
 });
 
-// Klavye kısayolları: H = kart çek, S = dur, D = ikiye katla, Enter = dağıt
+// Klavye kısayolları: A = kart çek, S = dur, D = ikiye katla, Enter = dağıt (A-S-D yan yana, tek elle oynanır)
 document.addEventListener('keydown', (olay) => {
   if (olay.repeat || olay.ctrlKey || olay.metaKey || olay.altKey) return;
   const hedef = olay.target;
   const yaziAlaniMi = ['INPUT', 'TEXTAREA', 'SELECT'].includes(hedef.tagName);
   const tus = olay.key.toLocaleLowerCase('tr');
 
-  const harfDugmeleri = { h: ogeler.kartCek, s: ogeler.dur, d: ogeler.ikiyeKatla };
+  const harfDugmeleri = { a: ogeler.kartCek, s: ogeler.dur, d: ogeler.ikiyeKatla };
   if (!yaziAlaniMi && harfDugmeleri[tus]) {
     olay.preventDefault();
     if (!harfDugmeleri[tus].disabled) harfDugmeleri[tus].click();
