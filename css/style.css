@@ -728,6 +728,18 @@ article {
   --salon-gorseli: url("../img/salon-cati.webp");
 }
 
+.salon-magara {
+  --salon-gorseli: url("../img/salon-magara.webp");
+}
+
+.salon-denizalti {
+  --salon-gorseli: url("../img/salon-denizalti.webp");
+}
+
+.salon-dag {
+  --salon-gorseli: url("../img/salon-dag.webp");
+}
+
 /* Çuha dokusu (galaksi, lav, matrix) masanın arkasında ayrı bir katmanda durur;
    böylece lav gibi dokular kendi başına kayabilir */
 .masa::before,

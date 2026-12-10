@@ -42,12 +42,23 @@ Ortak prompt kalıbı (salonlar):
 | salon-uzay.webp | a space station lounge bar / large round windows showing planets and stars, metal walls with cyan lights | salon-uzay_00003 |
 | salon-sahil.webp | a synthwave beach at sunset / purple and pink sky, a large striped sun on the horizon, palm tree silhouettes | salon-sahil_00002 |
 | salon-cati.webp | a rainy city rooftop at night / neon city skyline, rain streaks, puddles reflecting magenta and cyan lights | salon-cati_00003 |
+| salon-magara.webp | a dragon's treasure cave / piles of gold coins and gems, glowing lava cracks, a sleeping red dragon silhouette far in the background | salon-magara_00003 |
+| salon-denizalti.webp | an underwater coral reef deep under the sea / colorful coral, small fish, rising bubbles, blue light rays | salon-denizalti_00003 |
+| salon-dag.webp | a cozy wooden mountain cabin at night / stone fireplace, window showing snowy pine mountains and falling snow | salon-dag_00003 |
 
 404 görseli (`img/404.webp`) prompt'u: *pixel art, 16-bit retro video game background, a dark empty
 1980s arcade hall at night, a single old arcade cabinet in the center with a blank dark glowing screen,
 small electric sparks, scattered poker chips on the floor, abstract magenta and cyan neon light shapes
 on the back wall, deep navy and purple shadows, limited color palette, crisp hard pixel edges, no text,
 no letters, no numbers, no people* — seçilen: 404_00002.
+
+Lav çuhası (`img/cuha-lav.webp`) prompt'u: *pixel art, flat top-down seamless texture of flowing molten
+lava, glowing bright orange and yellow cracks between dark red and black cooled rock plates, limited
+color palette, crisp hard pixel edges, no objects, no text* — seçilen: cuha-lav_00002. Masada büyütülüp
+CSS ile yavaşça kaydırılır.
+
+`img/arka-matrix.svg` ve `img/cuha-matrix.svg` (ve `-durgun` sürümleri) `araclar/matrix-svg.py` ile
+üretildi; AI kullanılmadı.
 
 Galaksi çuhası prompt'u: *pixel art, flat top-down texture of a deep space galaxy, swirling purple
 and blue nebula clouds, scattered bright white and yellow stars, dark navy background, limited

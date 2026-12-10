@@ -28,5 +28,7 @@ for (const u of katalog) {
     el.className = 'el-kartlari';
     el.append(...kartlar.map((k) => kartElemaniOlustur(k, { kartYuzu: 'yuz-piksel' })));
     document.getElementById('cuhalar').append(kutu('mini-masa ' + u.id, u.ad, [el]));
+  } else if (u.kategori === 'salon') {
+    document.getElementById('salonlar').append(kutu('mini-salon ' + u.id, u.ad, []));
   }
 }
