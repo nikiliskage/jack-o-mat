@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="css/style.css">
   <script src="js/tema-erken.js"></script>
   <script type="module" src="js/ortak.js"></script>
+  <script type="module" src="js/skorlar.js"></script>
 </head>
 <body>
   <a class="icerige-atla" href="#ana">İçeriğe atla</a>
@@ -52,15 +53,65 @@
 
   <div id="bildirim" class="bildirim" role="status" aria-live="polite"></div>
 
-  <main id="ana" tabindex="-1">
+  <main id="ana" class="skorlar-sayfasi" tabindex="-1">
     <section class="sayfa-basligi" aria-labelledby="baslik">
       <h1 id="baslik">Skorlar</h1>
-      <p>Oynadığın ellerin geçmişi.</p>
+      <p>Bu tarayıcıda oynadığın ellerin geçmişi. Veriler yalnızca bu cihazda saklanır.</p>
     </section>
-    <section aria-label="Geçmiş">
-      <article>
-        <h2>Geçmiş</h2>
-        <p>Yer tutucu.</p>
+
+    <section class="istatistik-bolumu" aria-labelledby="istatistikBaslik">
+      <h2 id="istatistikBaslik">İstatistikler</h2>
+      <dl class="istatistik-izgara skor-istatistikleri">
+        <div class="istatistik-karti"><dt>Toplam el</dt><dd id="istToplamEl">0</dd></div>
+        <div class="istatistik-karti"><dt>Kazanma oranı</dt><dd id="istOran">%0</dd></div>
+        <div class="istatistik-karti"><dt>En yüksek bakiye</dt><dd id="istEnYuksek">1.000</dd></div>
+        <div class="istatistik-karti"><dt>Net kazanç</dt><dd id="istNet">0</dd></div>
+        <div class="istatistik-karti"><dt>Toplam bilet</dt><dd id="istBilet">0</dd></div>
+      </dl>
+    </section>
+
+    <section class="gecmis-bolumu" aria-labelledby="gecmisBaslik">
+      <h2 id="gecmisBaslik">El geçmişi</h2>
+      <article class="kutu">
+        <h3 class="gorsel-gizli">Filtre ve arama</h3>
+        <div class="suzgecler">
+          <div class="alan">
+            <label for="sonucFiltresi">Sonuç</label>
+            <select id="sonucFiltresi">
+              <option value="tumu">Tümü</option>
+              <option value="kazanc">Kazanç</option>
+              <option value="kayip">Kayıp</option>
+              <option value="berabere">Berabere</option>
+            </select>
+          </div>
+          <div class="alan">
+            <label for="oyuncuArama">Oyuncu adına göre ara</label>
+            <input id="oyuncuArama" type="search" placeholder="ör. Ayşe" autocomplete="off">
+          </div>
+          <button id="gecmisiTemizleDugmesi" class="dugme dugme-tehlike dugme-kucuk" type="button">Geçmişi temizle</button>
+        </div>
+        <p id="sonucSayisi" class="sonuc-sayisi" aria-live="polite"></p>
+        <div class="tablo-kapsayici" tabindex="0" role="region" aria-labelledby="gecmisBaslik">
+          <table class="gecmis-tablosu">
+            <caption class="gorsel-gizli">Oynanan eller, en yenisi üstte</caption>
+            <thead>
+              <tr>
+                <th scope="col">Tarih</th>
+                <th scope="col">Oyuncu</th>
+                <th scope="col">Bahis</th>
+                <th scope="col">Sonuç</th>
+                <th scope="col">Oyuncu toplamı</th>
+                <th scope="col">Krupiye toplamı</th>
+                <th scope="col">Net</th>
+              </tr>
+            </thead>
+            <tbody id="gecmisGovdesi"></tbody>
+          </table>
+        </div>
+        <div id="bosDurum" class="bos-durum" hidden>
+          <p id="bosDurumMetni"></p>
+          <a id="bosDurumBaglantisi" class="dugme dugme-birincil" href="oyun.html">▶ Masaya otur</a>
+        </div>
       </article>
     </section>
   </main>

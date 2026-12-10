@@ -1317,6 +1317,103 @@ article {
 }
 
 /* ---------- 9. Skorlar ---------- */
+.skor-istatistikleri {
+  grid-template-columns: repeat(5, 1fr);
+}
+
+.suzgecler {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--bosluk-3);
+}
+
+.suzgecler .alan {
+  flex: 1 1 200px;
+}
+
+.sonuc-sayisi {
+  margin: 0;
+  color: var(--soluk);
+  font-size: 14px;
+}
+
+/* Dar ekranda yalnızca tablo yatay kayar, sayfa kaymaz */
+.tablo-kapsayici {
+  overflow-x: auto;
+  border: 3px solid var(--cizgi);
+}
+
+.gecmis-tablosu {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.gecmis-tablosu th,
+.gecmis-tablosu td {
+  padding: var(--bosluk-2) var(--bosluk-3);
+  border-bottom: 2px solid var(--yuzey-2);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.gecmis-tablosu th {
+  position: sticky;
+  top: 0;
+  background: var(--yuzey-2);
+  font-family: var(--font-arayuz);
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.gecmis-tablosu tbody tr:hover {
+  background: var(--yuzey-2);
+}
+
+.gecmis-tablosu .sayi {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.artida {
+  color: var(--kazanc);
+}
+
+.ekside {
+  color: var(--kayip);
+}
+
+.rozet {
+  display: inline-block;
+  padding: 2px var(--bosluk-2);
+  border: 2px solid currentColor;
+  font-family: var(--font-arayuz);
+  font-size: 18px;
+}
+
+.rozet-kazanc {
+  color: var(--kazanc);
+}
+
+.rozet-kayip {
+  color: var(--kayip);
+}
+
+.rozet-berabere {
+  color: var(--berabere);
+}
+
+.bos-durum {
+  display: grid;
+  justify-items: center;
+  gap: var(--bosluk-3);
+  padding: var(--bosluk-5);
+  text-align: center;
+  font-family: var(--font-arayuz);
+  font-size: 22px;
+}
 
 /* ---------- 10. Form ---------- */
 .alan {
@@ -1702,7 +1799,8 @@ body::after {
 /* ---------- 13. Medya sorguları ---------- */
 /* Tablet ve altı */
 @media (max-width: 1024px) {
-  .istatistik-izgara {
+  .istatistik-izgara,
+  .skor-istatistikleri {
     grid-template-columns: repeat(2, 1fr);
   }
 
