@@ -1,11 +1,12 @@
-// acilis.js — Ana sayfanın açılış animasyonu: atari makinesi açılır gibi.
-// Tüplü ekran çizgiden açılır -> "INSERT COIN", jeton yuvaya düşer -> BLACKJACK harf harf
-// düşer -> "PRESS START" -> ekran kapanır. Oturum başına bir kez oynar; herhangi bir tuş,
-// tıklama ya da dokunuş atlar. Hareket azaltma tercihinde hiç oynamaz.
+// acilis.js — Ana sayfanın açılış animasyonu: atari makinesi gibi oyuncunun hamlesini bekler.
+// 1) Tüplü ekran açılır, "INSERT COIN" yanıp söner ve bekler.
+// 2) Tıklayınca ya da bir tuşa basınca jeton yuvaya düşer, "CREDIT 01", BLACKJACK harf harf düşer,
+//    "PRESS START" yanıp söner ve bekler.
+// 3) Tekrar basınca ekran kapanır ve site açılır. Esc her an açılışı geçer.
+// Oturum başına bir kez oynar; hareket azaltma tercihinde hiç oynamaz.
 import { hareketAzMi } from './efektler.js';
 
 const OTURUM_ANAHTARI = 'bj_acilisGoruldu';
-const SURE_MS = 3600;
 
 function olustur(etiket, sinif, metin) {
   const eleman = document.createElement(etiket);
@@ -30,15 +31,19 @@ function gorulduOlarakIsaretle() {
   }
 }
 
-/** Açılışı oynatır; bittiğinde (ya da atlandığında) çözülen bir Promise döndürür. */
+/** Açılışı oynatır; oyuncu başlattığında ya da geçtiğinde çözülen bir Promise döndürür. */
 export function acilisOynat() {
   if (hareketAzMi() || dahaOnceGorulduMu()) return Promise.resolve();
   gorulduOlarakIsaretle();
 
+  // Açılış bir iletişim kutusu gibidir: odak içindeki düğmededir, Esc kapatır
   const perde = olustur('div', 'acilis');
-  perde.setAttribute('aria-hidden', 'true');
+  perde.setAttribute('role', 'dialog');
+  perde.setAttribute('aria-modal', 'true');
+  perde.setAttribute('aria-label', 'Açılış ekranı');
   const ekran = olustur('div', 'acilis-ekran');
 
+  const jetonSahnesi = olustur('div', 'acilis-sahne acilis-jeton-sahnesi');
   const jetonYazisi = olustur('p', 'acilis-yazi acilis-jeton-yazisi', 'INSERT COIN');
   const jeton = document.createElement('img');
   jeton.src = 'img/ikon-jeton.svg';
@@ -46,44 +51,76 @@ export function acilisOynat() {
   jeton.className = 'acilis-jeton';
   const yuva = olustur('span', 'acilis-yuva');
   const kredi = olustur('p', 'acilis-yazi acilis-kredi', 'CREDIT 01');
+  jetonSahnesi.append(jetonYazisi, jeton, yuva, kredi);
 
+  const logoSahnesi = olustur('div', 'acilis-sahne acilis-logo-sahnesi');
   const logo = olustur('p', 'acilis-logo');
+  logo.setAttribute('aria-hidden', 'true');
   [...'BLACKJACK'].forEach((harf, sira) => {
     const span = olustur('span', 'acilis-harf', harf);
     span.style.setProperty('--sira', String(sira));
     logo.append(span);
   });
   const basla = olustur('p', 'acilis-yazi acilis-basla', 'PRESS START');
-  const atla = olustur('p', 'acilis-atla', 'Geçmek için bir tuşa bas');
-
-  // İki sahne ekranda aynı yerde üst üste durur: önce jeton, sonra logo
-  const jetonSahnesi = olustur('div', 'acilis-sahne acilis-jeton-sahnesi');
-  jetonSahnesi.append(jetonYazisi, jeton, yuva, kredi);
-  const logoSahnesi = olustur('div', 'acilis-sahne');
   logoSahnesi.append(logo, basla);
-  ekran.append(jetonSahnesi, logoSahnesi, atla);
+
+  const alt = olustur('div', 'acilis-alt');
+  const dugme = olustur('button', 'acilis-dugme', '▶ Jeton at');
+  dugme.type = 'button';
+  const ipucu = olustur('p', 'acilis-ipucu', 'Tıkla ya da bir tuşa bas · Esc: geç');
+  alt.append(dugme, ipucu);
+
+  ekran.append(jetonSahnesi, logoSahnesi, alt);
   perde.append(ekran);
   document.body.append(perde);
+  dugme.focus();
 
   return new Promise((coz) => {
-    let bittiMi = false;
-    const zamanlayicilar = [];
+    let asama = 'jeton'; // jeton -> bekle -> basla -> bitti
 
     function bitir() {
-      if (bittiMi) return;
-      bittiMi = true;
-      zamanlayicilar.forEach(clearTimeout);
+      if (asama === 'bitti') return;
+      asama = 'bitti';
       perde.classList.add('acilis-kapan');
-      document.removeEventListener('keydown', bitir);
-      perde.removeEventListener('pointerdown', bitir);
+      document.removeEventListener('keydown', tusaBasildi);
       setTimeout(() => {
         perde.remove();
         coz();
       }, 450);
     }
 
-    document.addEventListener('keydown', bitir);
-    perde.addEventListener('pointerdown', bitir);
-    zamanlayicilar.push(setTimeout(bitir, SURE_MS));
+    function ilerle() {
+      if (asama === 'jeton') {
+        // Jeton yuvaya düşer; ardından logo sahnesi gelir ve başlatmak için yeniden beklenir
+        asama = 'bekle';
+        perde.classList.add('acilis-jeton-atildi');
+        dugme.textContent = '…';
+        setTimeout(() => {
+          perde.classList.add('acilis-logo-goster');
+          dugme.textContent = '▶ Başla';
+          asama = 'basla';
+        }, 1100);
+      } else if (asama === 'basla') {
+        bitir();
+      }
+    }
+
+    function tusaBasildi(olay) {
+      if (olay.key === 'Escape') {
+        olay.preventDefault();
+        bitir();
+        return;
+      }
+      if (olay.key === 'Tab') {
+        olay.preventDefault(); // odak açılışın içinde kalsın
+        return;
+      }
+      if (olay.repeat || olay.ctrlKey || olay.metaKey || olay.altKey) return;
+      olay.preventDefault();
+      ilerle();
+    }
+
+    document.addEventListener('keydown', tusaBasildi);
+    perde.addEventListener('click', ilerle);
   });
 }

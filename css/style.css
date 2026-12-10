@@ -2193,8 +2193,9 @@ article {
   gap: var(--bosluk-3);
 }
 
-.acilis-jeton-sahnesi {
-  animation: gizlen 0s 1.6s both;
+/* Jeton atılıp logo gelince jeton sahnesi gizlenir */
+.acilis-logo-goster .acilis-jeton-sahnesi {
+  visibility: hidden;
 }
 
 .acilis-yazi {
@@ -2205,15 +2206,24 @@ article {
   text-shadow: 3px 3px 0 #ff3df2;
 }
 
+/* INSERT COIN, jeton atılana kadar yanıp söner */
 .acilis-jeton-yazisi {
-  animation: yanip-son 0.5s steps(1) 0.45s 3;
+  animation: yanip-son 0.6s steps(1) 0.45s infinite;
+}
+
+.acilis-jeton-atildi .acilis-jeton-yazisi {
+  animation: none;
 }
 
 .acilis-jeton {
   width: 40px;
   height: 40px;
+  opacity: 0;
   image-rendering: pixelated;
-  animation: jeton-dus 0.6s steps(8) 0.7s both;
+}
+
+.acilis-jeton-atildi .acilis-jeton {
+  animation: jeton-dus 0.6s steps(8) both;
 }
 
 @keyframes jeton-dus {
@@ -2244,7 +2254,11 @@ article {
   font-size: clamp(10px, 1.8vw, 14px);
   color: #4ade80;
   text-shadow: none;
-  animation: belir 0s 1.3s both;
+  opacity: 0;
+}
+
+.acilis-jeton-atildi .acilis-kredi {
+  animation: belir 0s 0.6s both;
 }
 
 .acilis-logo {
@@ -2256,17 +2270,49 @@ article {
 .acilis-harf {
   display: inline-block;
   color: #ffe600;
+  opacity: 0;
   text-shadow: 0.06em 0.06em 0 #ff3df2, 0.12em 0.12em 0 #000;
-  animation: harf-dus 0.45s cubic-bezier(0.2, 1.8, 0.4, 1) calc(1.6s + var(--sira) * 70ms) both;
+}
+
+.acilis-logo-goster .acilis-harf {
+  animation: harf-dus 0.45s cubic-bezier(0.2, 1.8, 0.4, 1) calc(var(--sira) * 70ms) both;
 }
 
 .acilis-basla {
-  animation: belir 0s 2.4s both, yanip-son 0.4s steps(1) 2.4s infinite;
+  opacity: 0;
 }
 
-.acilis-atla {
+/* PRESS START, oyuncu başlatana kadar yanıp söner */
+.acilis-logo-goster .acilis-basla {
+  animation: belir 0s 0.8s both, yanip-son 0.5s steps(1) 0.8s infinite;
+}
+
+.acilis-alt {
   position: absolute;
   bottom: var(--bosluk-3);
+  display: grid;
+  justify-items: center;
+  gap: var(--bosluk-1);
+}
+
+.acilis-dugme {
+  min-height: 44px;
+  padding: var(--bosluk-2) var(--bosluk-4);
+  background: #ffe600;
+  color: #07060f;
+  border: 3px solid #000;
+  box-shadow: 4px 4px 0 #ff3df2;
+  font-family: var(--font-baslik);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.acilis-dugme:focus-visible {
+  outline: 3px solid #00e5ff;
+  outline-offset: 3px;
+}
+
+.acilis-ipucu {
   margin: 0;
   color: #9aa5d8;
   font-family: var(--font-arayuz);
