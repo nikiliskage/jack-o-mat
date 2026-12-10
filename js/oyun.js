@@ -4,14 +4,16 @@ import { desteHazirla, kartCek, gerekirseKaristir, cevrimdisiMi } from './api.js
 import { oyunMotoruOlustur } from './oyun-motoru.js';
 import { kartElemaniOlustur, kartiAc } from './kart-cizim.js';
 import { elDegeri, bahisiSinirla, doubleYapilabilirMi } from './kurallar.js';
-import { bakiyeAl, sonBahisAl, oyuncuAdiAl, bakiyeyiSifirla } from './depo.js';
+import { bakiyeAl, biletAl, sonBahisAl, oyuncuAdiAl, bakiyeyiSifirla } from './depo.js';
 import { ustBariGuncelle } from './ortak.js';
-import { kusanilanKartYuzu } from './kozmetik.js';
+import { kusanilanKartYuzu, kusanilanEfekt } from './kozmetik.js';
+import { sonucEfektiOynat, ustSayaciCanlandir } from './efektler.js';
 
 const sayiBicimi = new Intl.NumberFormat('tr-TR');
 const $ = (id) => document.getElementById(id);
 
 const ogeler = {
+  masaAlani: document.querySelector('.masa-alani'),
   masa: $('masa'),
   krupiyeEli: $('krupiyeEli'),
   oyuncuEli: $('oyuncuEli'),
@@ -37,7 +39,7 @@ const ogeler = {
 const motor = oyunMotoruOlustur({ kartCek, gerekirseKaristir });
 let desteHazirMi = false;
 let kapaliKartElemani = null;
-const kartSirasi = { oyuncu: 0, krupiye: 0 };
+let dagitimSirasi = 0; // ilk dağıtımda kartlar sırayla (150 ms arayla) uçar
 
 // ---------------------------------------------------------------------------
 // Ekranı güncelleyen yardımcılar
@@ -60,9 +62,9 @@ function masayiTemizle() {
   ogeler.krupiyeEli.replaceChildren();
   ogeler.oyuncuEli.replaceChildren();
   kapaliKartElemani = null;
-  kartSirasi.oyuncu = 0;
-  kartSirasi.krupiye = 0;
-  ogeler.masa.classList.remove('kayip-titreme');
+  dagitimSirasi = 0;
+  ogeler.masaAlani.querySelector('.efekt-katmani')?.remove();
+  ogeler.masaAlani.classList.remove('efekt-kayip', 'efekt-sars', 'efekt-neon');
   toplamlariGuncelle();
 }
 
@@ -132,7 +134,8 @@ motor.dinle((olay) => {
     case 'kart': {
       const eleman = kartElemaniOlustur(olay.kart, { kapaliMi: olay.kapaliMi, kartYuzu: kusanilanKartYuzu() });
       eleman.classList.add('dagit');
-      eleman.style.setProperty('--sira', String(kartSirasi[olay.kime]++));
+      const gecikme = motor.durum === 'DAGITIM' ? dagitimSirasi++ * 150 : 0;
+      eleman.style.setProperty('--gecikme', `${gecikme}ms`);
       if (olay.kapaliMi) kapaliKartElemani = eleman;
       (olay.kime === 'oyuncu' ? ogeler.oyuncuEli : ogeler.krupiyeEli).append(eleman);
       toplamlariGuncelle();
@@ -181,10 +184,14 @@ motor.dinle((olay) => {
 });
 
 function sonucBittiginde(olay) {
-  ustBariGuncelle();
+  // Depo zaten güncel; üst bardaki sayılar eski değerden yeniye sayarak değişir
+  const yeniBakiye = olay.kayit.bakiyeSonra;
+  const yeniBilet = biletAl();
+  ustSayaciCanlandir('ustBakiye', yeniBakiye - olay.odeme, yeniBakiye);
+  ustSayaciCanlandir('ustBilet', yeniBilet - olay.bilet, yeniBilet);
   bahisAlanlariniGuncelle();
   sonucYaz(sonucMetni(olay), { tur: olay.sonuc });
-  if (olay.sonuc === 'kayip') ogeler.masa.classList.add('kayip-titreme');
+  sonucEfektiOynat(ogeler.masaAlani, { ...olay, efekt: kusanilanEfekt() });
   if (bakiyeAl() === 0) {
     sonucYaz('Bakiyen bitti — Bakiyeyi sıfırla', { tur: 'kayip' });
     // Odak, hamle bitip butonlar yeniden etkinleşince verilir

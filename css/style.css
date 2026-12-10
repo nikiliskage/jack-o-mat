@@ -891,6 +891,309 @@ body.salon-neon {
 /* ---------- 10. Form ---------- */
 
 /* ---------- 11. Efektler ve animasyonlar ---------- */
+/* Kart dağıtma: kart desteden (sağ üstten) masaya kare kare uçar */
+.kart.dagit {
+  animation: kart-dagit 0.45s steps(6) var(--gecikme, 0ms) both;
+}
+
+@keyframes kart-dagit {
+  from {
+    opacity: 0;
+    transform: translate(260%, -320%) rotate(30deg) scale(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.masa-alani {
+  overflow: hidden;
+}
+
+.efekt-katmani {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  overflow: hidden;
+  pointer-events: none;
+  transition: opacity 0.4s steps(4);
+}
+
+.efekt-katmani.efekt-bitti {
+  opacity: 0;
+}
+
+/* Beyaz flaş + ekran sarsıntısı (yalnızca blackjack) */
+.efekt-flas {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  animation: flas 0.3s steps(3) both;
+}
+
+@keyframes flas {
+  0% {
+    opacity: 0.9;
+  }
+  34% {
+    opacity: 0;
+  }
+  67% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.efekt-sars {
+  animation: sars 0.45s steps(9);
+}
+
+@keyframes sars {
+  11% { translate: -6px 4px; }
+  22% { translate: 7px -5px; }
+  33% { translate: -5px -6px; }
+  44% { translate: 6px 5px; }
+  55% { translate: -4px 3px; }
+  66% { translate: 4px -3px; }
+  77% { translate: -2px 2px; }
+  100% { translate: 0 0; }
+}
+
+/* Neon pompası: masa çerçevesi ritimle renk değiştirir */
+.efekt-neon {
+  animation: neon-pompa 0.5s steps(2) 5;
+}
+
+@keyframes neon-pompa {
+  0% {
+    box-shadow: 0 0 0 4px var(--neon), 0 0 30px 8px var(--neon), 8px 8px 0 4px var(--golge);
+  }
+  100% {
+    box-shadow: 0 0 0 4px var(--vurgu), 0 0 30px 8px var(--vurgu), 8px 8px 0 4px var(--golge);
+  }
+}
+
+/* Kayıpta masa kısa süre kırmızı titrer */
+.efekt-kayip .masa {
+  animation: kayip-titre 0.4s steps(4);
+}
+
+@keyframes kayip-titre {
+  25% {
+    translate: -4px 0;
+    box-shadow: inset 0 0 0 999px rgba(251, 113, 133, 0.25);
+  }
+  50% { translate: 4px 0; }
+  75% { translate: -2px 0; }
+}
+
+/* Arkada dönen sarı ışık hüzmeleri */
+.efekt-huzme {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 140%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: repeating-conic-gradient(rgba(255, 230, 0, 0.25) 0 10deg, transparent 10deg 30deg);
+  -webkit-mask: radial-gradient(circle, #000 0 12%, transparent 55%);
+  mask: radial-gradient(circle, #000 0 12%, transparent 55%);
+  animation: huzme-don 6s linear infinite, gec-belir 0.3s steps(2) both;
+}
+
+@keyframes huzme-don {
+  to {
+    rotate: 360deg;
+  }
+}
+
+/* Harf harf yukarıdan düşen afiş */
+.efekt-afis {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 30%;
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-baslik);
+  font-size: clamp(22px, 6vw, 64px);
+}
+
+.efekt-harf {
+  display: inline-block;
+  color: #ffe600;
+  text-shadow: 0.06em 0.06em 0 #ff3df2, 0.12em 0.12em 0 #000;
+  animation: harf-dus 0.5s cubic-bezier(0.2, 1.8, 0.4, 1) calc(var(--sira) * 55ms) both,
+    harf-renk 0.24s steps(1) calc(0.9s + var(--sira) * 40ms) infinite;
+}
+
+.efekt-afis-kayip .efekt-harf {
+  color: #fb7185;
+  animation: harf-dus 0.5s cubic-bezier(0.2, 1.8, 0.4, 1) calc(var(--sira) * 40ms) both;
+}
+
+.efekt-afis-berabere .efekt-harf {
+  color: #facc15;
+  animation: harf-dus 0.5s cubic-bezier(0.2, 1.8, 0.4, 1) calc(var(--sira) * 40ms) both;
+}
+
+@keyframes harf-dus {
+  from {
+    opacity: 0;
+    transform: translateY(-260%) scale(0.4) rotate(-20deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes harf-renk {
+  50% {
+    color: #fff;
+  }
+}
+
+/* Kazanç sayacı */
+.efekt-sayac {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% 0;
+  margin: 0;
+  white-space: nowrap;
+  font-family: var(--font-baslik);
+  font-size: clamp(11px, 2vw, 22px);
+  color: #4ade80;
+  text-shadow: 3px 3px 0 #000;
+  animation: sayac-belir 0.3s steps(3) 0.5s both;
+}
+
+@keyframes sayac-belir {
+  from {
+    opacity: 0;
+    transform: scale(2.5);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Dönerek düşen altın paralar */
+.efekt-para {
+  position: absolute;
+  top: -6%;
+  width: clamp(14px, 2.4%, 24px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffe600 0 30%, #ffb800 31% 62%, #b86e00 63% 100%);
+  box-shadow: 2px 2px 0 #000;
+  animation: para-dus var(--sure) cubic-bezier(0.4, 0, 1, 1) var(--gecikme) both, para-don 0.4s steps(4) infinite;
+}
+
+@keyframes para-dus {
+  to {
+    transform: translate(var(--kay), 900px);
+    opacity: 0.2;
+  }
+}
+
+@keyframes para-don {
+  50% {
+    scale: 0.15 1;
+  }
+}
+
+/* Piksel yıldızlar */
+.efekt-yildiz {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: #fff;
+  box-shadow: 0 -6px 0 #fff, 0 6px 0 #fff, -6px 0 0 #fff, 6px 0 0 #fff;
+  animation: yildiz-parla 0.6s steps(3) var(--gecikme) both;
+}
+
+@keyframes yildiz-parla {
+  0% {
+    transform: scale(0);
+  }
+  50% {
+    transform: scale(1.4);
+    background: #ffe600;
+  }
+  100% {
+    transform: scale(0);
+  }
+}
+
+/* Mağaza efekti: piksel havai fişek */
+.efekt-fisek {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: var(--renk);
+  box-shadow: 0 0 6px var(--renk);
+  animation: fisek-patla 0.9s steps(6) var(--gecikme) both;
+}
+
+@keyframes fisek-patla {
+  0% {
+    transform: translateY(160px) scale(0.6);
+    opacity: 1;
+  }
+  35% {
+    transform: none;
+  }
+  100% {
+    transform: translate(var(--dx), var(--dy));
+    opacity: 0;
+  }
+}
+
+/* Mağaza efekti: kayan JACKPOT yazısı */
+.efekt-jackpot {
+  position: absolute;
+  top: 8%;
+  left: 0;
+  margin: 0;
+  white-space: nowrap;
+  font-family: var(--font-baslik);
+  font-size: clamp(28px, 8vw, 80px);
+  color: #ff3df2;
+  text-shadow: 6px 6px 0 #000;
+  animation: jackpot-kay 2.4s steps(24) both;
+}
+
+@keyframes jackpot-kay {
+  from {
+    transform: translateX(100vw);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+/* Üst bardaki sayaç artınca/azalınca */
+.sayac-artti {
+  animation: sayac-zipla 0.15s steps(2) 6;
+  border-color: var(--kazanc);
+}
+
+.sayac-azaldi {
+  animation: sayac-zipla 0.15s steps(2) 2;
+}
+
+@keyframes sayac-zipla {
+  50% {
+    transform: scale(1.12);
+  }
+}
+
 @keyframes yanip-son {
   50% {
     opacity: 0;

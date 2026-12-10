@@ -1,0 +1,164 @@
+// efektler.js — El sonucunu kutlayan animasyonlar: ekran flaşı ve sarsıntı, dönen ışık
+// hüzmeleri, harf harf düşen yazı, para yağmuru, piksel yıldızlar ve sayaç.
+// Bakiye ve bilet depoya animasyondan ÖNCE yazılır; buradaki her şey yalnızca görseldir.
+// Hareket azaltma tercihi açıksa hiçbir hareketli öğe üretilmez.
+
+const sayiBicimi = new Intl.NumberFormat('tr-TR');
+const EFEKT_SURESI_MS = 2800;
+
+export function hareketAzMi() {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+/**
+ * Sayıyı baslangic'tan bitis'e sayarak yazar. requestAnimationFrame sekme gizliyken durduğu için
+ * süre dolunca son değer setTimeout ile kesin olarak yazılır.
+ */
+export function sayacArtir(eleman, baslangic, bitis, sureMs, bicimle = (n) => sayiBicimi.format(n)) {
+  if (!eleman) return;
+  const basZamani = performance.now();
+  function adim(simdi) {
+    const oran = Math.min(1, (simdi - basZamani) / sureMs);
+    eleman.textContent = bicimle(Math.round(baslangic + (bitis - baslangic) * oran));
+    if (oran < 1) requestAnimationFrame(adim);
+  }
+  if (hareketAzMi()) {
+    eleman.textContent = bicimle(bitis);
+    return;
+  }
+  requestAnimationFrame(adim);
+  setTimeout(() => {
+    eleman.textContent = bicimle(bitis);
+  }, sureMs + 50);
+}
+
+function olustur(etiket, sinif, metin) {
+  const eleman = document.createElement(etiket);
+  eleman.className = sinif;
+  if (metin !== undefined) eleman.textContent = metin;
+  return eleman;
+}
+
+// Animasyon katmanı: sahnenin üstünde, tıklamaları engellemeyen tek bir kap
+function katmanHazirla(sahne) {
+  sahne.querySelector('.efekt-katmani')?.remove();
+  const katman = olustur('div', 'efekt-katmani');
+  katman.setAttribute('aria-hidden', 'true');
+  sahne.append(katman);
+  return katman;
+}
+
+// Yazıyı harflere bölüp her harfi sırayla yukarıdan düşürür
+function afisEkle(katman, metin, tur) {
+  const afis = olustur('p', `efekt-afis efekt-afis-${tur}`);
+  [...metin].forEach((harf, sira) => {
+    const span = olustur('span', 'efekt-harf', harf);
+    span.style.setProperty('--sira', String(sira));
+    afis.append(span);
+  });
+  katman.append(afis);
+}
+
+function paraYagdir(katman, adet) {
+  for (let i = 0; i < adet; i++) {
+    const para = olustur('span', 'efekt-para');
+    para.style.left = `${Math.random() * 96}%`;
+    para.style.setProperty('--sure', `${1.1 + Math.random() * 1.1}s`);
+    para.style.setProperty('--gecikme', `${Math.random() * 0.8}s`);
+    para.style.setProperty('--kay', `${Math.round((Math.random() - 0.5) * 140)}px`);
+    katman.append(para);
+  }
+}
+
+function yildizSac(katman, adet) {
+  for (let i = 0; i < adet; i++) {
+    const yildiz = olustur('span', 'efekt-yildiz');
+    yildiz.style.left = `${15 + Math.random() * 70}%`;
+    yildiz.style.top = `${15 + Math.random() * 50}%`;
+    yildiz.style.setProperty('--gecikme', `${Math.random() * 1.4}s`);
+    katman.append(yildiz);
+  }
+}
+
+// Mağazadan alınan efektler: yükselip patlayan piksel parçacık halkaları
+function havaiFisekPatlat(katman, adet) {
+  const renkler = ['#ffe600', '#ff3df2', '#00e5ff', '#4ade80'];
+  for (let i = 0; i < adet; i++) {
+    const merkezX = 15 + Math.random() * 70;
+    const merkezY = 15 + Math.random() * 35;
+    const renk = renkler[i % renkler.length];
+    for (let p = 0; p < 12; p++) {
+      const parca = olustur('span', 'efekt-fisek');
+      const aci = (p / 12) * Math.PI * 2;
+      parca.style.left = `${merkezX}%`;
+      parca.style.top = `${merkezY}%`;
+      parca.style.setProperty('--dx', `${Math.round(Math.cos(aci) * 70)}px`);
+      parca.style.setProperty('--dy', `${Math.round(Math.sin(aci) * 70)}px`);
+      parca.style.setProperty('--gecikme', `${i * 0.35}s`);
+      parca.style.setProperty('--renk', renk);
+      katman.append(parca);
+    }
+  }
+}
+
+function jackpotYazisi(katman) {
+  katman.append(olustur('p', 'efekt-jackpot', 'JACKPOT'));
+}
+
+/**
+ * Sonuca göre efekt oynatır. Şiddet: blackjack tam sahne, kazanç orta, kayıp kısa kırmızı
+ * titreme, berabere sade yazı. En geç EFEKT_SURESI_MS sonra çözülür (animationend beklenmez).
+ */
+export function sonucEfektiOynat(sahne, { sonuc, blackjackMi = false, net = 0, bilet = 0, efekt = 'efekt-jeton', yaziGoster = true }) {
+  if (!sahne || hareketAzMi()) return Promise.resolve();
+  const katman = katmanHazirla(sahne);
+  sahne.classList.remove('efekt-sars', 'efekt-neon', 'efekt-kayip');
+  void sahne.offsetWidth; // aynı sınıfla animasyonu yeniden başlatmak için
+
+  if (sonuc === 'kazanc') {
+    katman.append(olustur('div', 'efekt-huzme'));
+    if (yaziGoster) afisEkle(katman, blackjackMi ? 'BLACKJACK!' : 'KAZANDIN!', 'kazanc');
+    const sayac = olustur('p', 'efekt-sayac', '+0 JETON');
+    katman.append(sayac);
+    setTimeout(() => sayacArtir(sayac, 0, net, 900, (n) => `+${sayiBicimi.format(n)} JETON · +${bilet} BİLET`), 500);
+
+    if (efekt === 'efekt-havaifisek') havaiFisekPatlat(katman, blackjackMi ? 5 : 3);
+    else if (efekt === 'efekt-jackpot') {
+      jackpotYazisi(katman);
+      paraYagdir(katman, blackjackMi ? 30 : 12);
+    } else paraYagdir(katman, blackjackMi ? 45 : 15);
+
+    if (blackjackMi) {
+      katman.append(olustur('div', 'efekt-flas'));
+      sahne.classList.add('efekt-sars', 'efekt-neon');
+      yildizSac(katman, 14);
+    }
+  } else if (sonuc === 'kayip') {
+    sahne.classList.add('efekt-kayip');
+    if (yaziGoster) afisEkle(katman, 'KAYBETTİN', 'kayip');
+  } else if (yaziGoster) {
+    afisEkle(katman, 'BERABERE', 'berabere');
+  }
+
+  return new Promise((coz) => {
+    setTimeout(() => {
+      katman.classList.add('efekt-bitti');
+      sahne.classList.remove('efekt-sars', 'efekt-neon');
+      coz();
+    }, EFEKT_SURESI_MS);
+    setTimeout(() => katman.remove(), EFEKT_SURESI_MS + 600);
+  });
+}
+
+/** Üst bardaki sayacı (bakiye ya da bilet) eski değerden yeniye sayarak günceller. */
+export function ustSayaciCanlandir(elemanId, eskiDeger, yeniDeger) {
+  const eleman = document.getElementById(elemanId);
+  if (!eleman || eskiDeger === yeniDeger) return;
+  const kap = eleman.closest('.sayac');
+  sayacArtir(eleman, eskiDeger, yeniDeger, 900);
+  if (kap && !hareketAzMi()) {
+    kap.classList.remove('sayac-artti', 'sayac-azaldi');
+    void kap.offsetWidth;
+    kap.classList.add(yeniDeger > eskiDeger ? 'sayac-artti' : 'sayac-azaldi');
+  }
+}
