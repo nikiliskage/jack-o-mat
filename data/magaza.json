@@ -1,0 +1,22 @@
+[
+  { "id": "yuz-klasik", "kategori": "kartYuzu", "ad": "Klasik", "fiyat": 0, "ucretsizMi": true, "aciklama": "Deck of Cards API'nin klasik iskambil çizimleri." },
+  { "id": "yuz-piksel", "kategori": "kartYuzu", "ad": "Piksel", "fiyat": 0, "ucretsizMi": true, "aciklama": "Atari ekranından çıkmış gibi keskin piksel kartlar." },
+  { "id": "yuz-neon", "kategori": "kartYuzu", "ad": "Neon", "fiyat": 60, "ucretsizMi": false, "aciklama": "Karanlık kart, parlayan camgöbeği ve pembe semboller." },
+  { "id": "yuz-altin", "kategori": "kartYuzu", "ad": "Altın varak", "fiyat": 200, "ucretsizMi": false, "aciklama": "Altın kaplama kartlar. Gerçek altın değildir." },
+  { "id": "arka-dama", "kategori": "kartArkasi", "ad": "Camgöbeği dama", "fiyat": 0, "ucretsizMi": true, "aciklama": "Masanın varsayılan dama desenli kart arkası." },
+  { "id": "arka-synthwave", "kategori": "kartArkasi", "ad": "Synthwave güneşi", "fiyat": 30, "ucretsizMi": false, "aciklama": "Çizgili gün batımı ve ızgara ufuk." },
+  { "id": "arka-uzayli", "kategori": "kartArkasi", "ad": "Piksel uzaylı", "fiyat": 60, "ucretsizMi": false, "aciklama": "Tek gözlü, dokunaçlı sevimli bir ziyaretçi." },
+  { "id": "arka-ejderha", "kategori": "kartArkasi", "ad": "Piksel ejderha", "fiyat": 150, "ucretsizMi": false, "aciklama": "Kanatlarını açmış kırmızı bir ejderha." },
+  { "id": "cuha-yesil", "kategori": "cuha", "ad": "Yeşil", "fiyat": 0, "ucretsizMi": true, "aciklama": "Klasik yeşil masa çuhası." },
+  { "id": "cuha-kadife", "kategori": "cuha", "ad": "Kırmızı kadife", "fiyat": 40, "ucretsizMi": false, "aciklama": "Koyu kırmızı kadife masa." },
+  { "id": "cuha-gece", "kategori": "cuha", "ad": "Gece mavisi", "fiyat": 40, "ucretsizMi": false, "aciklama": "Gece yarısı mavisi masa." },
+  { "id": "cuha-galaksi", "kategori": "cuha", "ad": "Galaksi", "fiyat": 250, "ucretsizMi": false, "aciklama": "Yıldızlarla dolu piksel galaksi masası." },
+  { "id": "efekt-jeton", "kategori": "efekt", "ad": "Jeton yağmuru", "fiyat": 0, "ucretsizMi": true, "aciklama": "Kazanınca dönerek yağan altın paralar." },
+  { "id": "efekt-havaifisek", "kategori": "efekt", "ad": "Piksel havai fişek", "fiyat": 80, "ucretsizMi": false, "aciklama": "Kazanınca masanın üstünde patlayan havai fişekler." },
+  { "id": "efekt-jackpot", "kategori": "efekt", "ad": "JACKPOT yazısı", "fiyat": 120, "ucretsizMi": false, "aciklama": "Ekranı boydan boya geçen dev JACKPOT yazısı." },
+  { "id": "salon-neon", "kategori": "salon", "ad": "Neon atari salonu", "fiyat": 0, "ucretsizMi": true, "aciklama": "Neon tabelalar ve atari makineleri arasında bir masa." },
+  { "id": "salon-casino", "kategori": "salon", "ad": "Retro casino lobisi", "fiyat": 50, "ucretsizMi": false, "aciklama": "Avizeli, halılı, eski usul bir casino lobisi." },
+  { "id": "salon-uzay", "kategori": "salon", "ad": "Uzay istasyonu barı", "fiyat": 100, "ucretsizMi": false, "aciklama": "Pencereden gezegenlerin göründüğü bir istasyon barı." },
+  { "id": "salon-sahil", "kategori": "salon", "ad": "Synthwave sahil", "fiyat": 100, "ucretsizMi": false, "aciklama": "Mor gün batımında palmiyeli bir sahil." },
+  { "id": "salon-cati", "kategori": "salon", "ad": "Yağmurlu şehir çatısı", "fiyat": 150, "ucretsizMi": false, "aciklama": "Yağmur altında neon ışıklı bir şehir çatısı." }
+]

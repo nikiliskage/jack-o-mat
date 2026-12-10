@@ -1,0 +1,48 @@
+# Görsellerin üretimi
+
+Bu sayfa, sitedeki görsellerin nasıl yapıldığını belgeler (README'deki "Yapay zekâ kullanımı"
+bölümü buraya bağlanır).
+
+## 1. Elle çizilen piksel sprite'lar (SVG)
+
+`img/logo.svg`, `img/favicon.svg`, `img/ikon-jeton.svg`, `img/ikon-bilet.svg`,
+`img/arka-synthwave.svg`, `img/arka-uzayli.svg`, `img/arka-ejderha.svg`
+
+- Her biri `araclar/sprite/*.txt` dosyasında harflerle çizilmiş bir piksel ızgarasıdır
+  (her harf bir renk, `.` saydam). Izgaralar Claude Code ile birlikte, özgün olarak tasarlandı;
+  bilinen bir oyunun karakteri ya da sprite'ı kopyalanmadı.
+- `python araclar/piksel-svg.py araclar/sprite/<ad>.txt img/<ad>.svg` komutu ızgarayı keskin
+  kenarlı (`shape-rendering="crispEdges"`) bir SVG'ye çevirir.
+
+## 2. Yerel yapay zekâ ile üretilen arka planlar (WebP)
+
+`img/salon-*.webp`, `img/cuha-galaksi.webp`
+
+- Araç: yerel bilgisayarda çalışan ComfyUI, model **Z-Image-Turbo** (Apache-2.0 lisanslı),
+  1216×832 (galaksi 832×832). Her salon için 3 deneme üretildi, en uygun olan seçildi.
+- Seçim ölçütü: masa ortada ve hero ile aynı konumda; keçede kart, bilardo cebi ya da yazı yok.
+  (İlk denemede model masaya bozuk kartlar çizdiği için prompt'a "no playing cards, no text,
+  not a pool table" eklendi; kartlar her zaman CSS ile üstüne konur.)
+- Ardından `araclar/pikselle.py` ile gerçek piksel sanata çevrildi: 1/4 küçültme (BOX),
+  32 renk (MEDIANCUT, dither yok), kayıpsız WebP. Sayfada `image-rendering: pixelated` ile büyütülür.
+
+Ortak prompt kalıbı (salonlar):
+
+> pixel art, 16-bit retro video game background, wide view of {SAHNE}, in the center foreground
+> a half-moon shaped casino blackjack table seen from the player side, curved front edge with a
+> padded dark red leather rail, smooth green felt with a thin yellow printed arc line, the felt is
+> clear, three small stacks of poker chips near the dealer side, {AYRINTI}, limited color palette,
+> crisp hard pixel edges, not a pool table, no pockets, no playing cards, no signs with words,
+> no text, no letters, no people
+
+| Dosya | {SAHNE} / {AYRINTI} | Seçilen çıktı |
+|---|---|---|
+| salon-neon.webp | a dark 1980s arcade hall at night / abstract glowing neon light shapes, rows of arcade cabinets | hero_yarimay_00003 |
+| salon-casino.webp | an old-fashioned 1970s casino lobby at night / crystal chandeliers, red patterned carpet, gold columns, warm amber lights | salon-casino_00002 |
+| salon-uzay.webp | a space station lounge bar / large round windows showing planets and stars, metal walls with cyan lights | salon-uzay_00003 |
+| salon-sahil.webp | a synthwave beach at sunset / purple and pink sky, a large striped sun on the horizon, palm tree silhouettes | salon-sahil_00002 |
+| salon-cati.webp | a rainy city rooftop at night / neon city skyline, rain streaks, puddles reflecting magenta and cyan lights | salon-cati_00003 |
+
+Galaksi çuhası prompt'u: *pixel art, flat top-down texture of a deep space galaxy, swirling purple
+and blue nebula clouds, scattered bright white and yellow stars, dark navy background, limited
+color palette, crisp hard pixel edges, no planets, no objects, no text* — seçilen: cuha-galaksi_00002.

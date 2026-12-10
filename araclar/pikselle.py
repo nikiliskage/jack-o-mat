@@ -1,4 +1,4 @@
-"""Yapay zekâ ile üretilen görseli gerçek piksel sanata çevirir.
+r"""Yapay zekâ ile üretilen görseli gerçek piksel sanata çevirir.
 
 Adımlar: kutu (BOX) yöntemiyle küçült -> renk sayısını sınırla (dither yok)
 -> kayıpsız WebP olarak kaydet. Var olan dosyanın üzerine yazmaz.

@@ -510,9 +510,9 @@ article {
   place-items: center;
   overflow: hidden;
   backface-visibility: hidden;
-  background: #fffaf0;
-  color: #111;
-  border: 3px solid #000;
+  background: var(--yuz-zemin, #fffaf0);
+  color: var(--yuz-renk, #111);
+  border: 3px solid var(--yuz-kenar, #000);
   box-shadow: 3px 3px 0 #000;
 }
 
@@ -533,7 +533,38 @@ article {
 }
 
 .kart.kirmizi .css-yuz {
-  color: #c1121f;
+  color: var(--yuz-kirmizi, #c1121f);
+}
+
+.css-yuz {
+  text-shadow: var(--yuz-parilti, none);
+}
+
+/* Kart yüzü çeşitleri (mağaza). Değişkenler en yakın ebeveynden gelir; böylece
+   mağazadaki önizleme kabı, sayfanın kuşanılan yüzünü ezer. */
+.kart-yuzu-klasik,
+.kart-yuzu-piksel {
+  --yuz-zemin: #fffaf0;
+  --yuz-renk: #111;
+  --yuz-kirmizi: #c1121f;
+  --yuz-kenar: #000;
+  --yuz-parilti: none;
+}
+
+.kart-yuzu-neon {
+  --yuz-zemin: #0b0620;
+  --yuz-renk: #00e5ff;
+  --yuz-kirmizi: #ff3df2;
+  --yuz-kenar: #ff3df2;
+  --yuz-parilti: 0 0 6px currentColor;
+}
+
+.kart-yuzu-altin {
+  --yuz-zemin: linear-gradient(135deg, #fff3b0, #ffd166 40%, #c99a2e 70%, #fff3b0);
+  --yuz-renk: #3b2506;
+  --yuz-kirmizi: #8b1010;
+  --yuz-kenar: #6b4a0f;
+  --yuz-parilti: 1px 1px 0 #fff3b0;
 }
 
 .kose {
@@ -564,11 +595,35 @@ article {
 /* Kart arkası: varsayılan camgöbeği dama + ortada "21" */
 .arka {
   transform: rotateY(180deg);
-  background: conic-gradient(var(--kart-arka-1) 25%, var(--kart-arka-2) 0 50%, var(--kart-arka-1) 0 75%, var(--kart-arka-2) 0) 0 0 / 10px 10px;
+  background:
+    var(--arka-gorseli, none) center / cover no-repeat,
+    conic-gradient(var(--kart-arka-1) 25%, var(--kart-arka-2) 0 50%, var(--kart-arka-1) 0 75%, var(--kart-arka-2) 0) 0 0 / 10px 10px;
+  image-rendering: pixelated;
+}
+
+/* Kart arkası çeşitleri (mağaza): piksel SVG görseller */
+.kart-arkasi-dama {
+  --arka-gorseli: none;
+  --arka-yazisi: "21";
+}
+
+.kart-arkasi-synthwave {
+  --arka-gorseli: url("../img/arka-synthwave.svg");
+  --arka-yazisi: none;
+}
+
+.kart-arkasi-uzayli {
+  --arka-gorseli: url("../img/arka-uzayli.svg");
+  --arka-yazisi: none;
+}
+
+.kart-arkasi-ejderha {
+  --arka-gorseli: url("../img/arka-ejderha.svg");
+  --arka-yazisi: none;
 }
 
 .arka::after {
-  content: "21";
+  content: var(--arka-yazisi, "21");
   padding: 4px;
   background: #000;
   color: var(--vurgu);
@@ -586,8 +641,45 @@ article {
 
 /* ---------- 7. Masa ---------- */
 /* Salon arka planı mağazadan kuşanılır; varsayılan neon atari salonu. */
-body.salon-neon {
+/* Salon (arka plan) ve masa çuhası çeşitleri (mağaza) */
+.salon-neon {
   --salon-gorseli: url("../img/salon-neon.webp");
+}
+
+.salon-casino {
+  --salon-gorseli: url("../img/salon-casino.webp");
+}
+
+.salon-uzay {
+  --salon-gorseli: url("../img/salon-uzay.webp");
+}
+
+.salon-sahil {
+  --salon-gorseli: url("../img/salon-sahil.webp");
+}
+
+.salon-cati {
+  --salon-gorseli: url("../img/salon-cati.webp");
+}
+
+.cuha-yesil {
+  --cuha-rengi: #0a7a3a;
+  --cuha-gorseli: none;
+}
+
+.cuha-kadife {
+  --cuha-rengi: #7f1d1d;
+  --cuha-gorseli: none;
+}
+
+.cuha-gece {
+  --cuha-rengi: #1e3a8a;
+  --cuha-gorseli: none;
+}
+
+.cuha-galaksi {
+  --cuha-rengi: #120a2e;
+  --cuha-gorseli: url("../img/cuha-galaksi.webp");
 }
 
 .oyun-sayfasi {
@@ -606,7 +698,6 @@ body.salon-neon {
 }
 
 .masa {
-  --cuha-rengi: var(--cuha);
   --kart-genislik: clamp(60px, 9vw, 92px);
   display: grid;
   gap: var(--bosluk-4);
@@ -614,12 +705,14 @@ body.salon-neon {
   color: #fff;
   border: 4px solid var(--golge);
   border-radius: 0 0 48% 48% / 0 0 14% 14%;
-  background-color: var(--cuha-rengi);
+  background-color: var(--cuha-rengi, var(--cuha));
   background-image:
     radial-gradient(ellipse at 50% 30%, rgba(255, 255, 255, 0.14), transparent 65%),
     linear-gradient(rgba(255, 255, 255, 0.05) 2px, transparent 2px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 2px, transparent 2px);
-  background-size: auto, 16px 16px, 16px 16px;
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 2px, transparent 2px),
+    var(--cuha-gorseli, none);
+  background-size: auto, 16px 16px, 16px 16px, cover;
+  background-position: center;
   image-rendering: auto;
 }
 
