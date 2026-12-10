@@ -6,7 +6,8 @@ bölümü buraya bağlanır).
 ## 1. Elle çizilen piksel sprite'lar (SVG)
 
 `img/logo.svg`, `img/favicon.svg`, `img/ikon-jeton.svg`, `img/ikon-bilet.svg`,
-`img/arka-synthwave.svg`, `img/arka-uzayli.svg`, `img/arka-ejderha.svg`
+`img/arka-synthwave.svg`, `img/arka-uzayli.svg`, `img/arka-ejderha.svg`, `img/arka-roket.svg`,
+`img/arka-zar.svg`, `img/arka-amblem.svg`
 
 - Her biri `araclar/sprite/*.txt` dosyasında harflerle çizilmiş bir piksel ızgarasıdır
   (her harf bir renk, `.` saydam). Izgaralar Claude Code ile birlikte, özgün olarak tasarlandı;
@@ -57,8 +58,9 @@ lava, glowing bright orange and yellow cracks between dark red and black cooled 
 color palette, crisp hard pixel edges, no objects, no text* — seçilen: cuha-lav_00002. Masada büyütülüp
 CSS ile yavaşça kaydırılır.
 
-`img/arka-matrix.svg` ve `img/cuha-matrix.svg` (ve `-durgun` sürümleri) `araclar/matrix-svg.py` ile
-üretildi; AI kullanılmadı.
+`img/arka-matrix.svg` ve `img/cuha-matrix.svg` (ve `-durgun` sürümleri) `araclar/matrix-svg.py` ile,
+`img/arka-plazma.svg`, `img/arka-alev.svg`, `img/arka-tunel.svg` (ve `-durgun` sürümleri)
+`araclar/arka-animasyon-svg.py` ile koddan üretildi; AI görsel modeli kullanılmadı.
 
 Galaksi çuhası prompt'u: *pixel art, flat top-down texture of a deep space galaxy, swirling purple
 and blue nebula clouds, scattered bright white and yellow stars, dark navy background, limited

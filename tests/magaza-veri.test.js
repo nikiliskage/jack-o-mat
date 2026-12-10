@@ -8,8 +8,8 @@ const katalog = JSON.parse(readFileSync(new URL('../data/magaza.json', import.me
 const KATEGORILER = ['kartYuzu', 'kartArkasi', 'cuha', 'efekt', 'salon', 'dagitim'];
 
 test('magaza_verisi_gecerli', () => {
-  assert.equal(katalog.length, 36);
-  assert.equal(new Set(katalog.map((u) => u.id)).size, 36);
+  assert.equal(katalog.length, 41);
+  assert.equal(new Set(katalog.map((u) => u.id)).size, 41);
   for (const urun of katalog) {
     assert.ok(KATEGORILER.includes(urun.kategori), urun.id);
     assert.equal(typeof urun.ad, 'string');
@@ -43,7 +43,7 @@ test('fiyatlar_5e_bolundu', () => {
 test('yeni_urunler_var', () => {
   const idler = katalog.map((u) => u.id);
   for (const id of ['dagitim-klasik', 'dagitim-firildak', 'dagitim-sekme', 'dagitim-isinlanma', 'yuz-hologram',
-    'yuz-gameboy', 'arka-matrix', 'arka-kedi', 'efekt-konfeti', 'efekt-yildirim', 'efekt-patlama',
+    'yuz-gameboy', 'arka-matrix', 'arka-roket', 'arka-zar', 'arka-amblem', 'arka-plazma', 'arka-alev', 'arka-tunel', 'efekt-konfeti', 'efekt-yildirim', 'efekt-patlama',
     'salon-magara', 'salon-denizalti', 'salon-dag', 'cuha-lav', 'cuha-matrix']) {
     assert.ok(idler.includes(id), id);
   }
@@ -57,4 +57,8 @@ test('efekt_kimlikleri_css_sinifiyla_cakismaz', () => {
     const secici = new RegExp(`\\.${urun.id}(?![\\w-])`);
     assert.ok(!secici.test(css), `${urun.id} CSS'te seçici olarak kullanılmış`);
   }
+});
+
+test('piksel_kedi_kaldirildi', () => {
+  assert.ok(!katalog.some((u) => u.id === 'arka-kedi'));
 });

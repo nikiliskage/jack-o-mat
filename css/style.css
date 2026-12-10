@@ -677,8 +677,34 @@ article {
   --arka-yazisi: none;
 }
 
-.kart-arkasi-kedi {
-  --arka-gorseli: url("../img/arka-kedi.svg");
+/* Animasyonsuz: roket, zar, amblem · Animasyonlu (SVG içinde): plazma, alev, tünel */
+.kart-arkasi-roket {
+  --arka-gorseli: url("../img/arka-roket.svg");
+  --arka-yazisi: none;
+}
+
+.kart-arkasi-zar {
+  --arka-gorseli: url("../img/arka-zar.svg");
+  --arka-yazisi: none;
+}
+
+.kart-arkasi-amblem {
+  --arka-gorseli: url("../img/arka-amblem.svg");
+  --arka-yazisi: none;
+}
+
+.kart-arkasi-plazma {
+  --arka-gorseli: url("../img/arka-plazma.svg");
+  --arka-yazisi: none;
+}
+
+.kart-arkasi-alev {
+  --arka-gorseli: url("../img/arka-alev.svg");
+  --arka-yazisi: none;
+}
+
+.kart-arkasi-tunel {
+  --arka-gorseli: url("../img/arka-tunel.svg");
   --arka-yazisi: none;
 }
 
@@ -2721,6 +2747,18 @@ body::after {
 @media (prefers-reduced-motion: reduce) {
   .kart-arkasi-matrix {
     --arka-gorseli: url("../img/arka-matrix-durgun.svg");
+  }
+
+  .kart-arkasi-plazma {
+    --arka-gorseli: url("../img/arka-plazma-durgun.svg");
+  }
+
+  .kart-arkasi-alev {
+    --arka-gorseli: url("../img/arka-alev-durgun.svg");
+  }
+
+  .kart-arkasi-tunel {
+    --arka-gorseli: url("../img/arka-tunel-durgun.svg");
   }
 
   .cuha-matrix {
