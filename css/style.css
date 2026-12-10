@@ -476,6 +476,108 @@ article {
 }
 
 /* ---------- 6. Kartlar ---------- */
+/* Dış katman (.kart) dağıtma animasyonunu, iç katman (.kart-ic) çevrilmeyi taşır. */
+.kart {
+  --kart-arka-1: var(--vurgu-2);
+  --kart-arka-2: #1d1a44;
+  position: relative;
+  flex: none;
+  width: var(--kart-genislik, clamp(64px, 9vw, 96px));
+  aspect-ratio: 5 / 7;
+  perspective: 600px;
+}
+
+.kart-ic {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.35s steps(5);
+}
+
+.kart.kapali .kart-ic {
+  transform: rotateY(180deg);
+}
+
+.yuz {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  backface-visibility: hidden;
+  background: #fffaf0;
+  color: #111;
+  border: 3px solid #000;
+  box-shadow: 3px 3px 0 #000;
+}
+
+/* API görseli: klasik iskambil çizimi, arcade çerçevesi içinde */
+.gorsel-yuz {
+  background: #fff;
+}
+
+.gorsel-yuz img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* CSS ile çizilen piksel kart */
+.css-yuz {
+  font-family: var(--font-baslik);
+}
+
+.kart.kirmizi .css-yuz {
+  color: #c1121f;
+}
+
+.kose {
+  position: absolute;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  font-size: clamp(8px, 1.1vw, 12px);
+  line-height: 1;
+}
+
+.kose-ust {
+  top: 6%;
+  left: 8%;
+}
+
+.kose-alt {
+  bottom: 6%;
+  right: 8%;
+  rotate: 180deg;
+}
+
+.orta {
+  font-size: clamp(20px, 3.2vw, 36px);
+  line-height: 1;
+}
+
+/* Kart arkası: varsayılan camgöbeği dama + ortada "21" */
+.arka {
+  transform: rotateY(180deg);
+  background: conic-gradient(var(--kart-arka-1) 25%, var(--kart-arka-2) 0 50%, var(--kart-arka-1) 0 75%, var(--kart-arka-2) 0) 0 0 / 10px 10px;
+}
+
+.arka::after {
+  content: "21";
+  padding: 4px;
+  background: #000;
+  color: var(--vurgu);
+  font-family: var(--font-baslik);
+  font-size: clamp(9px, 1.2vw, 13px);
+}
+
+.el-kartlari {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--bosluk-2);
+  min-height: calc(var(--kart-genislik, clamp(64px, 9vw, 96px)) * 1.4);
+}
 
 /* ---------- 7. Masa ---------- */
 
