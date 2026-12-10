@@ -2,13 +2,13 @@
 // Görünümün kendisi css/style.css'te bu sınıflara bağlıdır (ör. body.cuha-galaksi).
 import { kusanilanAl } from './depo.js';
 
-const SINIF_ONEKLERI = ['kart-yuzu-', 'kart-arkasi-', 'cuha-', 'efekt-', 'salon-'];
+const SINIF_ONEKLERI = ['kart-yuzu-', 'kart-arkasi-', 'cuha-', 'efekt-', 'salon-', 'dagitim-'];
 
 // Ürün kimliğini body sınıfına çevirir: "yuz-neon" -> "kart-yuzu-neon", "arka-ejderha" -> "kart-arkasi-ejderha"
 function sinifAdi(kategori, urunId) {
   if (kategori === 'kartYuzu') return 'kart-yuzu-' + urunId.replace(/^yuz-/, '');
   if (kategori === 'kartArkasi') return 'kart-arkasi-' + urunId.replace(/^arka-/, '');
-  return urunId; // cuha-*, efekt-*, salon-* zaten sınıf adıdır
+  return urunId; // cuha-*, efekt-*, salon-*, dagitim-* zaten sınıf adıdır
 }
 
 export function kozmetikleriUygula() {

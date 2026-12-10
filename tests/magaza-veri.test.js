@@ -5,11 +5,11 @@ import { readFileSync } from 'node:fs';
 import { UCRETSIZ_URUNLER } from '../js/depo.js';
 
 const katalog = JSON.parse(readFileSync(new URL('../data/magaza.json', import.meta.url), 'utf-8'));
-const KATEGORILER = ['kartYuzu', 'kartArkasi', 'cuha', 'efekt', 'salon'];
+const KATEGORILER = ['kartYuzu', 'kartArkasi', 'cuha', 'efekt', 'salon', 'dagitim'];
 
 test('magaza_verisi_gecerli', () => {
-  assert.equal(katalog.length, 20);
-  assert.equal(new Set(katalog.map((u) => u.id)).size, 20);
+  assert.equal(katalog.length, 36);
+  assert.equal(new Set(katalog.map((u) => u.id)).size, 36);
   for (const urun of katalog) {
     assert.ok(KATEGORILER.includes(urun.kategori), urun.id);
     assert.equal(typeof urun.ad, 'string');
@@ -24,18 +24,27 @@ test('magaza_verisi_gecerli', () => {
   assert.deepEqual(ucretsizler, [...UCRETSIZ_URUNLER].sort());
 });
 
-test('fiyatlar_tasarima_uygun', () => {
+test('fiyatlar_5e_bolundu', () => {
   const fiyat = Object.fromEntries(katalog.map((u) => [u.id, u.fiyat]));
   assert.deepEqual(
     [fiyat['yuz-neon'], fiyat['yuz-altin'], fiyat['arka-synthwave'], fiyat['arka-uzayli'], fiyat['arka-ejderha']],
-    [60, 200, 30, 60, 150],
+    [12, 40, 6, 12, 30],
   );
   assert.deepEqual(
     [fiyat['cuha-kadife'], fiyat['cuha-gece'], fiyat['cuha-galaksi'], fiyat['efekt-havaifisek'], fiyat['efekt-jackpot']],
-    [40, 40, 250, 80, 120],
+    [8, 8, 50, 16, 24],
   );
   assert.deepEqual(
     [fiyat['salon-casino'], fiyat['salon-uzay'], fiyat['salon-sahil'], fiyat['salon-cati']],
-    [50, 100, 100, 150],
+    [10, 20, 20, 30],
   );
+});
+
+test('yeni_urunler_var', () => {
+  const idler = katalog.map((u) => u.id);
+  for (const id of ['dagitim-klasik', 'dagitim-firildak', 'dagitim-sekme', 'dagitim-isinlanma', 'yuz-hologram',
+    'yuz-gameboy', 'arka-matrix', 'arka-kedi', 'efekt-konfeti', 'efekt-yildirim', 'efekt-patlama',
+    'salon-magara', 'salon-denizalti', 'salon-dag', 'cuha-lav', 'cuha-matrix']) {
+    assert.ok(idler.includes(id), id);
+  }
 });

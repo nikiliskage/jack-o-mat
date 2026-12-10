@@ -13,6 +13,7 @@ export const VARSAYILAN_KUSANILAN = {
   cuha: 'cuha-yesil',
   efekt: 'efekt-jeton',
   salon: 'salon-neon',
+  dagitim: 'dagitim-klasik',
 };
 export const UCRETSIZ_URUNLER = [...Object.values(VARSAYILAN_KUSANILAN), 'yuz-piksel'];
 
