@@ -43,6 +43,12 @@ Ortak prompt kalıbı (salonlar):
 | salon-sahil.webp | a synthwave beach at sunset / purple and pink sky, a large striped sun on the horizon, palm tree silhouettes | salon-sahil_00002 |
 | salon-cati.webp | a rainy city rooftop at night / neon city skyline, rain streaks, puddles reflecting magenta and cyan lights | salon-cati_00003 |
 
+404 görseli (`img/404.webp`) prompt'u: *pixel art, 16-bit retro video game background, a dark empty
+1980s arcade hall at night, a single old arcade cabinet in the center with a blank dark glowing screen,
+small electric sparks, scattered poker chips on the floor, abstract magenta and cyan neon light shapes
+on the back wall, deep navy and purple shadows, limited color palette, crisp hard pixel edges, no text,
+no letters, no numbers, no people* — seçilen: 404_00002.
+
 Galaksi çuhası prompt'u: *pixel art, flat top-down texture of a deep space galaxy, swirling purple
 and blue nebula clouds, scattered bright white and yellow stars, dark navy background, limited
 color palette, crisp hard pixel edges, no planets, no objects, no text* — seçilen: cuha-galaksi_00002.
