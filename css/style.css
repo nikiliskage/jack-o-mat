@@ -1970,6 +1970,16 @@ article {
   color: var(--kayip);
 }
 
+.skor-paneli {
+  display: grid;
+  gap: var(--bosluk-5);
+}
+
+.hack-hucresi {
+  color: var(--soluk);
+  font-size: 14px;
+}
+
 .esin-notu {
   color: var(--soluk);
   font-size: 14px;

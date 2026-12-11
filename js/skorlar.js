@@ -1,9 +1,13 @@
-// skorlar.js — skorlar.html: localStorage'daki el geçmişini tablo olarak listeler.
+// skorlar.js — skorlar.html: Blackjack el geçmişi ve HiJack koşu geçmişi, iki sekmede.
 // Satırlar createElement ile oluşturulur; sonuç filtresi (change) ve oyuncu araması (input) birlikte uygulanır.
-import { gecmisAl, gecmisiTemizle, enYuksekBakiyeAl, oyuncuAdiAl } from './depo.js';
-import { istatistikHesapla, gecmisiSuz, oranSeviyesi } from './istatistik.js';
+import {
+  gecmisAl, gecmisiTemizle, enYuksekBakiyeAl, oyuncuAdiAl, hijackGecmisAl, hijackGecmisiTemizle, hijackEnIyiAl,
+} from './depo.js';
+import { istatistikHesapla, gecmisiSuz, oranSeviyesi, hijackIstatistik, hijackGecmisiSuz } from './istatistik.js';
 import { oranGoster } from './efektler.js';
 import { bildirimGoster } from './ortak.js';
+import { sekmeleriKur } from './sekmeler.js';
+import { HACKLER } from './hijack-kurallar.js';
 
 const sayiBicimi = new Intl.NumberFormat('tr-TR');
 const tarihBicimi = new Intl.DateTimeFormat('tr-TR', { dateStyle: 'short', timeStyle: 'short' });
@@ -68,7 +72,7 @@ function tabloyuCiz() {
 
   const bosMu = suzulmus.length === 0;
   $('bosDurum').hidden = !bosMu;
-  document.querySelector('.tablo-kapsayici').hidden = bosMu;
+  $('gecmisTablosu').hidden = bosMu;
   $('bosDurumMetni').textContent = gecmis.length === 0 ? 'Henüz el oynanmadı — masaya otur!' : 'Eşleşen kayıt yok.';
   $('bosDurumBaglantisi').hidden = gecmis.length !== 0;
   $('sonucSayisi').textContent = gecmis.length ? `${suzulmus.length} / ${gecmis.length} el gösteriliyor` : '';
@@ -76,8 +80,55 @@ function tabloyuCiz() {
   istatistikleriYaz(gecmis);
 }
 
-// Arama kutusundaki örnek, oyuncunun kayıtlı adıdır (yoksa genel bir örnek)
+// --- HiJack koşu geçmişi ---
+
+const hackAdi = (id) => HACKLER.find((hack) => hack.id === id)?.ad ?? id;
+
+function hijackSatiriOlustur(kayit) {
+  const satir = document.createElement('tr');
+  const tarih = new Date(kayit.tarih);
+  const sonucHucresi = document.createElement('td');
+  const rozet = document.createElement('span');
+  rozet.className = `rozet ${kayit.kazandiMi ? 'rozet-kazanc' : 'rozet-kayip'}`;
+  rozet.textContent = kayit.kazandiMi ? 'Tamamlandı' : `${kayit.ulasilanKat}. katta bitti`;
+  sonucHucresi.append(rozet);
+  satir.append(
+    hucre(Number.isNaN(tarih.getTime()) ? '—' : tarihBicimi.format(tarih)),
+    hucre(kayit.oyuncu || 'Oyuncu'),
+    sonucHucresi,
+    hucre(`${kayit.gecilenKat ?? 0}/6`, 'sayi'),
+    hucre(sayiBicimi.format(kayit.puan ?? 0), 'sayi'),
+    hucre(kayit.odul > 0 ? `+${kayit.odul}` : '0', `sayi ${kayit.odul > 0 ? 'artida' : ''}`),
+    hucre((kayit.hackler ?? []).map(hackAdi).join(', ') || '—', 'hack-hucresi'),
+  );
+  return satir;
+}
+
+function hijackTablosunuCiz() {
+  const gecmis = hijackGecmisAl();
+  const suzulmus = hijackGecmisiSuz(gecmis, $('hjSonucFiltresi').value, $('hjOyuncuArama').value);
+  $('hjGecmisGovdesi').replaceChildren(...suzulmus.map(hijackSatiriOlustur));
+
+  const bosMu = suzulmus.length === 0;
+  $('hjBosDurum').hidden = !bosMu;
+  $('hjGecmisTablosu').hidden = bosMu;
+  $('hjBosDurumMetni').textContent = gecmis.length === 0 ? 'Henüz koşu yok — ilk katı tırman!' : 'Eşleşen koşu yok.';
+  $('hjBosDurumBaglantisi').hidden = gecmis.length !== 0;
+  $('hjSonucSayisi').textContent = gecmis.length ? `${suzulmus.length} / ${gecmis.length} koşu gösteriliyor` : '';
+  $('hjGecmisiTemizleDugmesi').disabled = gecmis.length === 0;
+
+  const ist = hijackIstatistik(gecmis);
+  const enIyi = hijackEnIyiAl();
+  $('hjIstKosu').textContent = sayiBicimi.format(ist.kosu);
+  $('hjIstEnIyi').textContent = enIyi ? `${enIyi.kat}/6 · ${sayiBicimi.format(enIyi.puan)}` : '—';
+  $('hjIstTamam').textContent = sayiBicimi.format(ist.tamamlanan);
+  $('hjIstOrtalama').textContent = sayiBicimi.format(ist.ortalamaKat);
+  $('hjIstBilet').textContent = sayiBicimi.format(ist.toplamOdul);
+}
+
+// Arama kutularındaki örnek, oyuncunun kayıtlı adıdır (yoksa genel bir örnek)
 $('oyuncuArama').placeholder = `ör. ${oyuncuAdiAl() || 'Ayşe'}`;
+$('hjOyuncuArama').placeholder = $('oyuncuArama').placeholder;
 
 $('sonucFiltresi').addEventListener('change', tabloyuCiz);
 $('oyuncuArama').addEventListener('input', tabloyuCiz);
@@ -89,4 +140,16 @@ $('gecmisiTemizleDugmesi').addEventListener('click', () => {
   bildirimGoster('El geçmişi temizlendi', 'basari');
 });
 
+$('hjSonucFiltresi').addEventListener('change', hijackTablosunuCiz);
+$('hjOyuncuArama').addEventListener('input', hijackTablosunuCiz);
+$('hjGecmisiTemizleDugmesi').addEventListener('click', () => {
+  const onay = window.confirm('Tüm HiJack koşu geçmişi silinecek. En iyi koşu ve biletler korunur. Emin misin?');
+  if (!onay) return;
+  hijackGecmisiTemizle();
+  hijackTablosunuCiz();
+  bildirimGoster('Koşu geçmişi temizlendi', 'basari');
+});
+
 tabloyuCiz();
+hijackTablosunuCiz();
+sekmeleriKur(document.querySelector('.mod-sekmeleri'));

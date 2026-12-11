@@ -97,7 +97,7 @@ satırın hâlâ doğru yeri gösterdiğini denetler.
 | HTML | Anlamsal etiketler: header | [oyun.html:20](oyun.html#L20) | `<header class="ust-bar">` |
 | HTML | Anlamsal etiketler: main / section / article | [index.html:73](index.html#L73) | `<article class="mod-karti mod-karti-blackjack"` |
 | HTML | Oyun kuralları article bölümleri hâlinde (öğretici) | [ogretici.html:92](ogretici.html#L92) | `<div class="kurallar-izgara">` |
-| HTML | Anlamsal etiketler: footer | [skorlar.html:129](skorlar.html#L129) | `<footer class="alt-bilgi">` |
+| HTML | Anlamsal etiketler: footer | [skorlar.html:193](skorlar.html#L193) | `<footer class="alt-bilgi">` |
 | HTML | meta viewport (her sayfada) | [iletisim.html:5](iletisim.html#L5) | `<meta name="viewport"` |
 | HTML | Doğrulama nitelikli form: required + minlength | [iletisim.html:79](iletisim.html#L79) | `required minlength="2"` |
 | HTML | Doğrulama nitelikli form: type="email" | [iletisim.html:84](iletisim.html#L84) | `type="email"` |
@@ -107,26 +107,26 @@ satırın hâlâ doğru yeri gösterdiğini denetler.
 | CSS | CSS değişkenleri (:root) | [css/style.css:11](css/style.css#L11) | `:root {` |
 | CSS | Flexbox (menü) | [css/style.css:272](css/style.css#L272) | `display: flex;` |
 | CSS | CSS Grid (masa) | [css/style.css:1038](css/style.css#L1038) | `display: grid;` |
-| CSS | Geniş ekranda masa + yan sütun düzeni | [css/style.css:3839](css/style.css#L3839) | `grid-template-columns: minmax(0, 1fr) 340px;` |
+| CSS | Geniş ekranda masa + yan sütun düzeni | [css/style.css:3849](css/style.css#L3849) | `grid-template-columns: minmax(0, 1fr) 340px;` |
 | CSS | CSS Grid (skor/istatistik kartları) | [css/style.css:1572](css/style.css#L1572) | `grid-template-columns: repeat(4, 1fr);` |
 | CSS | Kırılma noktası: tablet (1024px) | [css/style.css:1533](css/style.css#L1533) | `@media (max-width: 1024px)` |
 | CSS | Kırılma noktası: telefon (600px) | [css/style.css:1547](css/style.css#L1547) | `@media (max-width: 600px)` |
-| CSS | Mobilde açılıp kapanan menü | [css/style.css:3721](css/style.css#L3721) | `.ana-menu.acik {` |
+| CSS | Mobilde açılıp kapanan menü | [css/style.css:3731](css/style.css#L3731) | `.ana-menu.acik {` |
 | CSS | Geçiş (transition) | [css/style.css:455](css/style.css#L455) | `transition: transform var(--gecis-hizli), box-shadow var(--gecis-hizli), background` |
-| CSS | Animasyon: kart dağıtma @keyframes | [css/style.css:2636](css/style.css#L2636) | `@keyframes kart-dagit` |
+| CSS | Animasyon: kart dağıtma @keyframes | [css/style.css:2646](css/style.css#L2646) | `@keyframes kart-dagit` |
 | CSS | Animasyon: kapalı kartın çevrilmesi | [css/style.css:513](css/style.css#L513) | `.kart.kapali .kart-ic {` |
 | CSS | :hover durumu | [css/style.css:458](css/style.css#L458) | `.dugme:hover {` |
 | CSS | :focus-visible durumu | [css/style.css:219](css/style.css#L219) | `:focus-visible {` |
 | CSS | Karanlık/açık tema renkleri | [css/style.css:51](css/style.css#L51) | `.tema-acik {` |
-| CSS | prefers-reduced-motion | [css/style.css:3953](css/style.css#L3953) | `@media (prefers-reduced-motion: reduce)` |
+| CSS | prefers-reduced-motion | [css/style.css:3963](css/style.css#L3963) | `@media (prefers-reduced-motion: reduce)` |
 | JS: DOM | Harici .js, ES modülü (satır içi olay yok) | [oyun.html:15](oyun.html#L15) | `<script type="module" src="js/oyun.js">` |
 | JS: DOM | addEventListener: click | [js/oyun.js:248](js/oyun.js#L248) | `ogeler.dagit.addEventListener('click', dagit);` |
 | JS: DOM | addEventListener: submit | [js/iletisim.js:33](js/iletisim.js#L33) | `form.addEventListener('submit'` |
-| JS: DOM | addEventListener: input | [js/skorlar.js:83](js/skorlar.js#L83) | `$('oyuncuArama').addEventListener('input'` |
-| JS: DOM | addEventListener: change | [js/skorlar.js:82](js/skorlar.js#L82) | `$('sonucFiltresi').addEventListener('change'` |
+| JS: DOM | addEventListener: input | [js/skorlar.js:134](js/skorlar.js#L134) | `$('oyuncuArama').addEventListener('input'` |
+| JS: DOM | addEventListener: change | [js/skorlar.js:133](js/skorlar.js#L133) | `$('sonucFiltresi').addEventListener('change'` |
 | JS: DOM | addEventListener: keydown (A / S / D / Enter) | [js/oyun.js:278](js/oyun.js#L278) | `document.addEventListener('keydown'` |
 | JS: DOM | JSON verisinden createElement ile öğe (mağaza) | [js/magaza.js:73](js/magaza.js#L73) | `const kart = olustur('article', 'urun-karti');` |
-| JS: DOM | Diziden createElement ile tablo satırı (skorlar) | [js/skorlar.js:29](js/skorlar.js#L29) | `const satir = document.createElement('tr');` |
+| JS: DOM | Diziden createElement ile tablo satırı (skorlar) | [js/skorlar.js:33](js/skorlar.js#L33) | `const satir = document.createElement('tr');` |
 | JS: DOM | Arama ve filtreleme | [js/istatistik.js:22](js/istatistik.js#L22) | `export function gecmisiSuz(` |
 | JS: DOM | classList ile görünüm (tema) | [js/ortak.js:66](js/ortak.js#L66) | `kok.classList.toggle('tema-acik', acikOlacak);` |
 | JS: DOM | classList ile görünüm (menü) | [js/ortak.js:35](js/ortak.js#L35) | `menu.classList.toggle('acik', acikMi);` |
@@ -155,7 +155,7 @@ satırın hâlâ doğru yeri gösterdiğini denetler.
 | Ekstra | Ana sayfa açılış animasyonu | [js/acilis.js:36](js/acilis.js#L36) | `export function acilisOynat(` |
 | Ekstra | 8-bit ses efektleri (Web Audio API, dosyasız) | [js/ses.js:123](js/ses.js#L123) | `export function sesCal(` |
 | Ekstra | Bakiye sıfırlamanın bilet bedeli | [js/kurallar.js:153](js/kurallar.js#L153) | `export function sifirlamaCezasi(` |
-| Ekstra | Dağıtım stili (kartların masaya geliş animasyonu) | [css/style.css:2322](css/style.css#L2322) | `.dagitim-firildak {` |
+| Ekstra | Dağıtım stili (kartların masaya geliş animasyonu) | [css/style.css:2332](css/style.css#L2332) | `.dagitim-firildak {` |
 | HiJack | Puanlama (taban, hack bonusları, ×2, Seri) | [js/hijack-kurallar.js:81](js/hijack-kurallar.js#L81) | `export function elPuani(` |
 | HiJack | Kara market (sahip olunmayan 3 hack) | [js/hijack-kurallar.js:136](js/hijack-kurallar.js#L136) | `export function marketSunumu(` |
 | HiJack | DOM'suz koşu durum makinesi | [js/hijack-kosu.js:18](js/hijack-kosu.js#L18) | `export function kosuOlustur(` |
