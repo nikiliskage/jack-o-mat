@@ -2,7 +2,7 @@
 import { test, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { kosuOlustur } from '../js/hijack-kosu.js';
-import { biletAl, hijackEnIyiAl, _testIcinSifirla } from '../js/depo.js';
+import { biletAl, hijackEnIyiAl, hijackGecmisAl, hijackGecmiseEkle, oyuncuAdiYaz, _testIcinSifirla } from '../js/depo.js';
 
 const kart = (deger) => ({ kod: '??', deger: String(deger), renk: 'SPADES', gorsel: null });
 
@@ -176,4 +176,27 @@ test('onsezi_ve_sizinti', () => {
   sade.elDagit();
   assert.equal(sade.sonrakiKart, null);
   assert.equal(sade.kapaliKartGorunurMu, false);
+});
+
+test('kosu_gecmise_yazilir', () => {
+  oyuncuAdiYaz('nikiliskage');
+  const kosu = kosuKur([...Array(4).fill(KAZAN), ...Array(4).fill(KAYBET)], {
+    baslangicHackleri: ['kirmiziAlarm'], simdi: () => new Date('2026-12-11T10:00:00Z'),
+  });
+  durarakOyna(kosu, 4);
+  assert.deepEqual(hijackGecmisAl(), []); // koşu ortasında kayıt yok
+  kosu.marketDevam();
+  durarakOyna(kosu, 4);
+  const [kayit] = hijackGecmisAl();
+  assert.deepEqual(kayit, {
+    tarih: '2026-12-11T10:00:00.000Z', oyuncu: 'nikiliskage', ulasilanKat: 2, gecilenKat: 1,
+    puan: 116, odul: 1, kazandiMi: false, hackler: ['kirmiziAlarm'],
+  });
+});
+
+test('hijack_gecmisi_100_kayit', () => {
+  for (let i = 0; i < 105; i++) hijackGecmiseEkle({ puan: i });
+  const gecmis = hijackGecmisAl();
+  assert.equal(gecmis.length, 100);
+  assert.equal(gecmis[0].puan, 104); // en yeni başta
 });

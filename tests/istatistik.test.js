@@ -1,7 +1,7 @@
 // Geçmişten istatistik hesabı ve filtre + Türkçe arama testleri.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { istatistikHesapla, gecmisiSuz, oranSeviyesi } from '../js/istatistik.js';
+import { istatistikHesapla, gecmisiSuz, oranSeviyesi, hijackIstatistik, hijackGecmisiSuz } from '../js/istatistik.js';
 
 const kayit = (oyuncu, sonuc, net, bilet = 0) => ({ oyuncu, sonuc, net, bilet, bahis: 10 });
 const gecmis = [
@@ -51,4 +51,21 @@ test('az_elde_oran_coskusu_yok', () => {
   assert.equal(oranSeviyesi(100, 1), 'soguk');
   assert.equal(oranSeviyesi(80, 4), 'soguk');
   assert.equal(oranSeviyesi(80, 5), 'ates');
+});
+
+const kosuKaydi = (oyuncu, gecilenKat, odul, kazandiMi = false) => ({ oyuncu, gecilenKat, ulasilanKat: Math.min(gecilenKat + 1, 6), puan: 50 * gecilenKat, odul, kazandiMi });
+
+test('hijack_istatistik', () => {
+  assert.deepEqual(hijackIstatistik([]), { kosu: 0, enIyiKat: 0, ortalamaKat: 0, tamamlanan: 0, toplamOdul: 0 });
+  const liste = [kosuKaydi('Ayşe', 6, 16, true), kosuKaydi('Can', 1, 1), kosuKaydi('Ayşe', 2, 2)];
+  assert.deepEqual(hijackIstatistik(liste), { kosu: 3, enIyiKat: 6, ortalamaKat: 3, tamamlanan: 1, toplamOdul: 19 });
+});
+
+test('hijack_gecmisi_suz', () => {
+  const liste = [kosuKaydi('Ayşe', 6, 16, true), kosuKaydi('Can', 1, 1), kosuKaydi('AYŞE', 2, 2)];
+  assert.equal(hijackGecmisiSuz(liste, 'tumu', '').length, 3);
+  assert.equal(hijackGecmisiSuz(liste, 'tamamlandi', '').length, 1);
+  assert.equal(hijackGecmisiSuz(liste, 'bitti', '').length, 2);
+  assert.equal(hijackGecmisiSuz(liste, 'tumu', 'ayşe').length, 2); // Türkçe büyük/küçük harf
+  assert.equal(hijackGecmisiSuz(liste, 'bitti', 'ayşe').length, 1);
 });

@@ -222,6 +222,22 @@ export function hijackEnIyiYaz(kayit) {
   yaz('bj_hijackEnIyi', kayit);
 }
 
+const HIJACK_GECMIS_SINIRI = 100;
+
+export function hijackGecmisAl() {
+  const gecmis = oku('bj_hijackGecmis', []);
+  return Array.isArray(gecmis) ? gecmis : [];
+}
+
+/** Biten koşuyu listenin başına ekler; en fazla 100 koşu tutulur. */
+export function hijackGecmiseEkle(kayit) {
+  yaz('bj_hijackGecmis', [kayit, ...hijackGecmisAl()].slice(0, HIJACK_GECMIS_SINIRI));
+}
+
+export function hijackGecmisiTemizle() {
+  yaz('bj_hijackGecmis', []);
+}
+
 // --- Tema ---
 
 export function temaAl() {

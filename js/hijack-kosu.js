@@ -6,7 +6,7 @@ import {
   KAT_SAYISI, YUVA_SAYISI, katKurallari, oyuncuToplami, elSonucu, elPuani, krediHesapla,
   marketSunumu, kosuOdulu,
 } from './hijack-kurallar.js';
-import { biletAl, biletYaz, hijackEnIyiAl, hijackEnIyiYaz } from './depo.js';
+import { biletAl, biletYaz, hijackEnIyiAl, hijackEnIyiYaz, hijackGecmiseEkle, oyuncuAdiAl } from './depo.js';
 
 /**
  * Yeni bir koşu oluşturur.
@@ -68,10 +68,15 @@ export function kosuOlustur({
   function kosuyuBitir(son) {
     odul = kosuOdulu(gecilenKat);
     biletYaz(biletAl() + odul);
+    const tarih = simdi().toISOString();
     const eski = hijackEnIyiAl();
     if (!eski || gecilenKat > eski.kat || (gecilenKat === eski.kat && toplamPuan > eski.puan)) {
-      hijackEnIyiYaz({ kat: gecilenKat, puan: toplamPuan, tarih: simdi().toISOString() });
+      hijackEnIyiYaz({ kat: gecilenKat, puan: toplamPuan, tarih });
     }
+    hijackGecmiseEkle({
+      tarih, oyuncu: oyuncuAdiAl() || 'Oyuncu', ulasilanKat: kat, gecilenKat,
+      puan: toplamPuan, odul, kazandiMi: son === 'KAZANDI', hackler: [...hackler],
+    });
     durumuAyarla(son);
     yay({ tur: 'kosuSonu', kazandiMi: son === 'KAZANDI', gecilenKat, odul, toplamPuan });
   }

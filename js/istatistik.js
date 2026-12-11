@@ -28,6 +28,32 @@ export function gecmisiSuz(gecmis, sonucFiltresi, arama) {
   });
 }
 
+// --- HiJack koşu geçmişi ---
+
+/** HiJack koşularının özeti: koşu sayısı, en iyi ve ortalama geçilen kat, tamamlanan koşu, toplam bilet. */
+export function hijackIstatistik(gecmis) {
+  const kosu = gecmis.length;
+  if (kosu === 0) return { kosu: 0, enIyiKat: 0, ortalamaKat: 0, tamamlanan: 0, toplamOdul: 0 };
+  const katlar = gecmis.map((kayit) => kayit.gecilenKat);
+  return {
+    kosu,
+    enIyiKat: Math.max(...katlar),
+    ortalamaKat: Math.round((katlar.reduce((a, b) => a + b, 0) / kosu) * 10) / 10,
+    tamamlanan: gecmis.filter((kayit) => kayit.kazandiMi).length,
+    toplamOdul: gecmis.reduce((toplam, kayit) => toplam + kayit.odul, 0),
+  };
+}
+
+/** HiJack geçmişini sonuca (tumu / tamamlandi / bitti) ve oyuncu adına göre süzer. */
+export function hijackGecmisiSuz(gecmis, sonucFiltresi, arama) {
+  const aranan = kucult(arama);
+  return gecmis.filter((kayit) => {
+    const sonucUyar = sonucFiltresi === 'tumu' || (sonucFiltresi === 'tamamlandi') === kayit.kazandiMi;
+    const adUyar = aranan === '' || kucult(kayit.oyuncu).includes(aranan);
+    return sonucUyar && adUyar;
+  });
+}
+
 /** Kazanma oranı animasyonunun seviyesi için gereken en az el sayısı. */
 export const COSKU_ICIN_EN_AZ_EL = 5;
 
