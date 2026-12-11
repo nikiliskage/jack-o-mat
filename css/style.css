@@ -1031,10 +1031,11 @@ article {
 }
 
 .masa {
-  --kart-genislik: clamp(60px, 9vw, 92px);
+  /* Kart boyu ekranın hem genişliğine hem yüksekliğine göre küçülür: masa kısa ekrana da sığar */
+  --kart-genislik: clamp(56px, min(9vw, 10vh), 92px);
   display: grid;
-  gap: var(--bosluk-4);
-  padding: var(--bosluk-5) var(--bosluk-3);
+  gap: clamp(var(--bosluk-2), 1.6vh, var(--bosluk-4));
+  padding: clamp(var(--bosluk-3), 2.5vh, var(--bosluk-5)) var(--bosluk-3);
   color: #fff;
   border: 4px solid var(--golge);
   border-radius: 0 0 48% 48% / 0 0 14% 14%;
@@ -3482,8 +3483,21 @@ body::after {
     box-shadow: 0 -4px 0 var(--cizgi);
   }
 
+  /* HiJack'te de hamle butonları altta sabit */
+  .hijack-hamleler {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    padding: var(--bosluk-2);
+    background: var(--yuzey);
+    box-shadow: 0 -4px 0 var(--cizgi);
+  }
+
   /* Sabit hamle çubuğu içeriğin üstüne binmesin */
-  .oyun-sayfasi {
+  .oyun-sayfasi,
+  .hijack-sayfasi {
     padding-bottom: 150px;
   }
 
@@ -3507,6 +3521,78 @@ body::after {
   .sayac {
     gap: var(--bosluk-1);
     padding: var(--bosluk-1);
+  }
+}
+
+/* Geniş ekran: kontroller masanın yanında bir sütunda, oyun tek ekrana sığar */
+@media (min-width: 1000px) {
+  .oyun-sayfasi,
+  .hijack-sayfasi {
+    width: min(100%, 1360px);
+    padding-top: var(--bosluk-4);
+  }
+
+  .oyun-sayfasi {
+    grid-template-columns: minmax(0, 1fr) 340px;
+    align-items: start;
+  }
+
+  .oyun-sayfasi .panel {
+    grid-template-columns: 1fr;
+    gap: var(--bosluk-3);
+  }
+
+  .oyun-sayfasi .kutu {
+    padding: var(--bosluk-3);
+    gap: var(--bosluk-2);
+  }
+
+  .oyun-sayfasi .hamleler,
+  .hijack-hamleler {
+    gap: var(--bosluk-2);
+  }
+
+  .oyun-sayfasi .hamleler .dugme,
+  .hijack-hamleler .dugme {
+    padding: var(--bosluk-1) var(--bosluk-2);
+  }
+
+  /* Aynı not alt bilgide de var; yan sütunda yer kazanmak için gizlenir */
+  .oyun-sayfasi .hamle-kutusu .ipucu {
+    display: none;
+  }
+
+  .hijack-masa-ekrani {
+    grid-template-columns: minmax(0, 1fr) 340px;
+    grid-template-rows: auto 1fr;
+    align-items: start;
+  }
+
+  .hijack-masa-ekrani > .masa-alani {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+
+  .hijack-yan {
+    grid-column: 2;
+    display: grid;
+    gap: var(--bosluk-3);
+  }
+
+  .hijack-hud {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hijack-yuvalar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Dar ekranda yan sütun grupları ayrı kutu olmaz; öğeler masanın üstünde ve altında sıralanır */
+@media (max-width: 999px) {
+  .hijack-yan {
+    display: contents;
   }
 }
 

@@ -84,17 +84,19 @@
     </section>
 
     <!-- Masa -->
-    <section id="hjMasaEkrani" class="hijack-ekran" aria-label="HiJack masası" hidden>
-      <div class="hijack-hud" aria-live="polite">
-        <p>KAT <strong id="hjKat">1</strong>/6</p>
-        <p>HEDEF <strong id="hjHedef">40</strong></p>
-        <p>PUAN <strong id="hjPuan">0</strong></p>
-        <p>EL <strong id="hjEl">0</strong>/<span id="hjElSayisi">4</span></p>
-        <p>KREDİ <strong id="hjKredi">0</strong></p>
+    <section id="hjMasaEkrani" class="hijack-ekran hijack-masa-ekrani" aria-label="HiJack masası" hidden>
+      <div class="hijack-yan hijack-yan-ust">
+        <div class="hijack-hud" aria-live="polite">
+          <p>KAT <strong id="hjKat">1</strong>/6</p>
+          <p>HEDEF <strong id="hjHedef">30</strong></p>
+          <p>PUAN <strong id="hjPuan">0</strong></p>
+          <p>EL <strong id="hjEl">0</strong>/<span id="hjElSayisi">4</span></p>
+          <p>KREDİ <strong id="hjKredi">0</strong></p>
+        </div>
+        <p id="hjPatron" class="hijack-patron" hidden></p>
+        <ul id="hjYuvalar" class="hijack-yuvalar" aria-label="Hack yuvaları"></ul>
+        <p id="hjOnsezi" class="hijack-onsezi" hidden></p>
       </div>
-      <p id="hjPatron" class="hijack-patron" hidden></p>
-      <ul id="hjYuvalar" class="hijack-yuvalar" aria-label="Hack yuvaları"></ul>
-      <p id="hjOnsezi" class="hijack-onsezi" hidden></p>
 
       <div class="masa-alani">
         <div class="masa">
@@ -112,13 +114,15 @@
         </div>
       </div>
 
-      <ol id="hjDokum" class="hijack-dokum" aria-label="Son elin puan dökümü"></ol>
+      <div class="hijack-yan hijack-yan-alt">
+        <ol id="hjDokum" class="hijack-dokum" aria-label="Son elin puan dökümü"></ol>
 
-      <div class="hamleler hijack-hamleler">
-        <button id="hjKartCek" class="dugme" type="button" disabled>Kart Çek <kbd>A</kbd></button>
-        <button id="hjDur" class="dugme" type="button" disabled>Dur <kbd>S</kbd></button>
-        <button id="hjKatla" class="dugme" type="button" disabled>İkiye Katla <kbd>D</kbd></button>
-        <button id="hjDagit" class="dugme dugme-birincil dugme-dagit" type="button">Dağıt <kbd>Enter</kbd></button>
+        <div class="hamleler hijack-hamleler">
+          <button id="hjKartCek" class="dugme" type="button" disabled>Kart Çek <kbd>A</kbd></button>
+          <button id="hjDur" class="dugme" type="button" disabled>Dur <kbd>S</kbd></button>
+          <button id="hjKatla" class="dugme" type="button" disabled>İkiye Katla <kbd>D</kbd></button>
+          <button id="hjDagit" class="dugme dugme-birincil dugme-dagit" type="button">Dağıt <kbd>Enter</kbd></button>
+        </div>
       </div>
     </section>
 
