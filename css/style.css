@@ -112,6 +112,17 @@ body.oyun-govdesi {
     var(--zemin);
 }
 
+/* Başlığın altındaki açıklama salonun üstünde okunur kalsın: kendi zemini olan bir şerit */
+.oyun-govdesi .oyun-basligi-alt {
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  padding: var(--bosluk-1) var(--bosluk-3);
+  color: var(--metin);
+  background: var(--yuzey);
+  border: 2px solid var(--cizgi);
+}
+
 /* Telefonda sabit (fixed) arka plan kaydırmayı yavaşlatır ve bazı tarayıcılarda çalışmaz */
 @media (max-width: 900px) {
   body.oyun-govdesi,
