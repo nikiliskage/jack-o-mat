@@ -5,6 +5,7 @@ import { oyunMotoruOlustur } from './oyun-motoru.js';
 import { kartElemaniOlustur, kartiAc } from './kart-cizim.js';
 import { elDegeri, bahisiSinirla, doubleYapilabilirMi, sifirlamaCezasi, BAHIS_ADIMI } from './kurallar.js';
 import { bakiyeAl, biletAl, sonBahisAl, oyuncuAdiAl, bakiyeyiSifirla } from './depo.js';
+import { adYoksaSor, AD_OLAYI } from './ad-sor.js';
 import { ustBariGuncelle } from './ortak.js';
 import { kusanilanKartYuzu, kusanilanEfekt } from './kozmetik.js';
 import { sonucEfektiOynat, ustSayaciCanlandir, hareketAzMi } from './efektler.js';
@@ -283,6 +284,7 @@ ogeler.bakiyeSifirla.addEventListener('click', () => {
 // A-S-D yan yana ve Space başparmağın altında: oyun tek elle oynanır.
 document.addEventListener('keydown', (olay) => {
   if (olay.repeat || olay.ctrlKey || olay.metaKey || olay.altKey) return;
+  if (document.querySelector('dialog[open]')) return; // ad penceresi açıkken oyun tuşları çalışmaz
   const hedef = olay.target;
   const yaziAlaniMi = ['INPUT', 'TEXTAREA', 'SELECT'].includes(hedef.tagName);
   const tus = olay.key.toLocaleLowerCase('tr');
@@ -337,6 +339,11 @@ function baslat() {
   ustBariGuncelle();
   butonlariGuncelle();
   masayiHazirla();
+  // Ad açılışta girilmediyse burada bir kez sorulur; rozetten değiştirilirse masadaki ad da değişir
+  document.addEventListener(AD_OLAYI, (olay) => {
+    $('oyuncuAdi').textContent = olay.detail.ad || 'Oyuncu';
+  });
+  adYoksaSor();
 }
 
 baslat();

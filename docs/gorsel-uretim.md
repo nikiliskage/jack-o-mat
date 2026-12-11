@@ -5,9 +5,10 @@ bölümü buraya bağlanır).
 
 ## 1. Elle çizilen piksel sprite'lar (SVG)
 
-`img/logo.svg`, `img/favicon.svg`, `img/ikon-jeton.svg`, `img/ikon-bilet.svg`,
+`img/logo.svg`, `img/logo-acik.svg`, `img/logo-hijack.svg`, `img/logo-hijack-acik.svg`, `img/favicon.svg`,
+`img/ikon-jeton.svg`, `img/ikon-bilet.svg`, `img/ikon-hijack.svg`, `img/ikon-oyuncu.svg`, `img/ikon-oyuncu-acik.svg`,
 `img/arka-synthwave.svg`, `img/arka-uzayli.svg`, `img/arka-ejderha.svg`, `img/arka-roket.svg`,
-`img/arka-zar.svg`, `img/arka-amblem.svg`
+`img/arka-zar.svg`, `img/arka-amblem.svg` ve 12 HiJack hack simgesi (`img/hack-*.svg`)
 
 - Her biri `araclar/sprite/*.txt` dosyasında harflerle çizilmiş bir piksel ızgarasıdır
   (her harf bir renk, `.` saydam). Izgaralar Claude Code ile birlikte, özgün olarak tasarlandı;

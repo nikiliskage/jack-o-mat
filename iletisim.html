@@ -18,10 +18,10 @@
   <a class="icerige-atla" href="#ana">İçeriğe atla</a>
 
   <header class="ust-bar">
-    <a class="logo" href="index.html">
+    <a class="logo" href="index.html" aria-label="Ana sayfa (şu an: İletişim)">
       <img class="logo-koyu" src="img/logo.svg" alt="" width="64" height="32">
       <img class="logo-acik" src="img/logo-acik.svg" alt="" width="64" height="32">
-      <span>BLACKJACK</span>
+      <span class="logo-mod" aria-hidden="true">İLETİŞİM</span>
     </a>
     <button class="menu-dugmesi" type="button" aria-expanded="false" aria-controls="anaMenu" aria-label="Menüyü aç">
       <span class="menu-ikonu" aria-hidden="true"></span>
@@ -59,6 +59,12 @@
       <button id="temaDugmesi" class="ikon-dugme" type="button" aria-label="Temayı değiştir">
         <span aria-hidden="true">◐</span>
       </button>
+      <button id="adRozeti" class="ad-rozeti" type="button" title="Oyuncu adı · tıkla: değiştir">
+        <img class="ikon ikon-koyu" src="img/ikon-oyuncu.svg" alt="" width="16" height="16">
+        <img class="ikon ikon-acik" src="img/ikon-oyuncu-acik.svg" alt="" width="16" height="16">
+        <span class="gorsel-gizli">Oyuncu adı:</span>
+        <span id="ustOyuncuAdi" class="ad-rozeti-adi">Oyuncu</span>
+      </button>
     </div>
   </header>
 
@@ -68,6 +74,7 @@
     <section class="sayfa-basligi" aria-labelledby="baslik">
       <h1 id="baslik">İletişim</h1>
       <p>Oyunla ilgili görüşünü, önerini ya da bulduğun bir hatayı yaz.</p>
+      <p>JACK-O-MAT, <strong>Bayramali EMİRZA</strong> tarafından CEN303 Web Mobil Programlama dersi için yapıldı. Kaynak kodu <a href="https://github.com/nikiliskage/jack-o-mat">GitHub'da</a>.</p>
     </section>
 
     <section class="form-bolumu" aria-labelledby="formBaslik">

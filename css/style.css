@@ -505,6 +505,64 @@ article {
   image-rendering: pixelated;
 }
 
+/* Üst barın en sağındaki oyuncu adı rozeti: sayaçlara benzer, tıklanınca ad değiştirilir */
+.ad-rozeti {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--bosluk-2);
+  min-height: 44px;
+  padding: var(--bosluk-1) var(--bosluk-3);
+  background: var(--zemin);
+  color: var(--metin);
+  border: 3px solid var(--vurgu);
+  box-shadow: 3px 3px 0 var(--golge);
+  font-family: var(--font-baslik);
+  font-size: 11px;
+  line-height: 2;
+  cursor: pointer;
+}
+
+.ad-rozeti:hover {
+  background: var(--yuzey-2);
+}
+
+.ad-rozeti:focus-visible {
+  outline: 3px solid var(--vurgu-2);
+  outline-offset: 3px;
+}
+
+.ad-rozeti .ikon {
+  width: 16px;
+  height: 16px;
+  image-rendering: pixelated;
+}
+
+.ad-rozeti-adi {
+  max-width: 14em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Oyuncu simgesi temaya göre: koyu temada camgöbeği, açık temada lacivert ve kırmızı */
+.ad-rozeti .ikon-acik,
+.menu-ad-dugmesi .ikon-acik,
+.tema-acik .ad-rozeti .ikon-koyu,
+.tema-acik .menu-ad-dugmesi .ikon-koyu {
+  display: none;
+}
+
+.tema-acik .ad-rozeti .ikon-acik,
+.tema-acik .menu-ad-dugmesi .ikon-acik {
+  display: block;
+}
+
+/* Ad yoksa rozet "Ad gir" yazar (vurgu renginde) */
+.ad-rozeti-bos .ad-rozeti-adi {
+  color: var(--vurgu);
+}
+
 .ikon-dugme,
 .menu-dugmesi {
   width: 44px;
@@ -1942,8 +2000,30 @@ article {
   gap: var(--bosluk-4);
 }
 
-.selam p {
-  font-size: 18px;
+/* Ad penceresi (oyun sayfalarında ad yoksa bir kez sorulur): kutu, arkası karartılır */
+.ad-penceresi {
+  width: min(92vw, 460px);
+  padding: var(--bosluk-5, 20px);
+  color: var(--metin);
+  background: var(--yuzey);
+  border: 4px solid var(--vurgu-2);
+  box-shadow: 8px 8px 0 var(--golge);
+}
+
+.ad-penceresi::backdrop {
+  background: rgba(7, 6, 15, 0.75);
+}
+
+.ad-penceresi h2 {
+  margin-top: 0;
+}
+
+.ad-penceresi .alan-ipucu {
+  margin-top: 0;
+}
+
+.ad-penceresi-gec {
+  margin-top: var(--bosluk-3);
 }
 
 /* Giriş kutusu ve Kaydet düğmesi aynı satırda; hata mesajı ikisinin altında */
@@ -1960,6 +2040,15 @@ article {
 }
 
 /* ---------- 8. Mağaza ---------- */
+/* "Bilet nasıl kazanılır?": her mod kendi renginde etiketlenir */
+.bilet-modu-blackjack {
+  color: var(--vurgu-2);
+}
+
+.bilet-modu-hijack {
+  color: var(--neon);
+}
+
 .magaza {
   display: grid;
   gap: var(--bosluk-4);
@@ -2274,6 +2363,12 @@ article {
   width: 0.6em;
 }
 
+/* Logo yazısı HTML'de sayfanın adıyla gelir; JavaScript onu harflere bölene kadar görünmez,
+   böylece sayfa açılırken düz yazı bir an görünüp sonra harf harf yeniden düşmez */
+.js .logo-mod:not(:has(.logo-harf)) {
+  visibility: hidden;
+}
+
 .logo-harf {
   display: inline-block;
   animation:
@@ -2413,6 +2508,11 @@ article {
   display: grid;
   gap: var(--bosluk-4);
   scroll-margin-top: 96px; /* yapışkan üst barın altında kalmasın */
+}
+
+/* Öğretici bağlantısı kendi satırında, bölünmeden durur */
+.hijack-ogretici-baglantisi {
+  white-space: nowrap;
 }
 
 .hijack-en-iyi {
@@ -3655,9 +3755,11 @@ article {
   display: grid;
   justify-items: center;
   align-content: center;
-  gap: var(--bosluk-3);
-  width: min(92vw, 720px);
+  /* Ekran pencereye sığar: genişlik de yükseklik de sınırlanır, içindekiler ekranla büyüyüp küçülür */
+  width: min(94vw, calc(88vh * 4 / 3), 1280px);
+  width: min(94vw, calc(88dvh * 4 / 3), 1280px);
   aspect-ratio: 4 / 3;
+  container-type: inline-size;
   background: radial-gradient(ellipse at center, #12102a, #07060f 75%);
   border: 4px solid #1d1a44;
   box-shadow: 0 0 40px rgba(0, 229, 255, 0.25), inset 0 0 60px #000;
@@ -3715,7 +3817,7 @@ article {
   grid-area: 1 / 1;
   display: grid;
   justify-items: center;
-  gap: var(--bosluk-3);
+  gap: max(var(--bosluk-3), 2cqi);
 }
 
 /* Jeton atılıp logo gelince jeton sahnesi gizlenir */
@@ -3726,7 +3828,7 @@ article {
 .acilis-yazi {
   margin: 0;
   font-family: var(--font-baslik);
-  font-size: clamp(12px, 2.6vw, 20px);
+  font-size: clamp(11px, 3.1cqi, 36px);
   color: #fff;
   text-shadow: 3px 3px 0 #ff3df2;
 }
@@ -3741,8 +3843,8 @@ article {
 }
 
 .acilis-jeton {
-  width: 40px;
-  height: 40px;
+  width: clamp(28px, 6cqi, 76px);
+  height: clamp(28px, 6cqi, 76px);
   opacity: 0;
   image-rendering: pixelated;
 }
@@ -3753,30 +3855,30 @@ article {
 
 @keyframes jeton-dus {
   0% {
-    transform: translateY(-160px);
+    transform: translateY(-22cqi);
     opacity: 0;
   }
   20% {
     opacity: 1;
   }
   80% {
-    transform: translateY(18px) scaleX(0.4);
+    transform: translateY(2.5cqi) scaleX(0.4);
   }
   100% {
-    transform: translateY(30px) scaleX(0.1);
+    transform: translateY(4cqi) scaleX(0.1);
     opacity: 0;
   }
 }
 
 .acilis-yuva {
-  width: 48px;
-  height: 8px;
+  width: clamp(40px, 7cqi, 90px);
+  height: clamp(6px, 1.1cqi, 14px);
   background: #000;
   border: 3px solid #ffe600;
 }
 
 .acilis-kredi {
-  font-size: clamp(10px, 1.8vw, 14px);
+  font-size: clamp(10px, 2.1cqi, 24px);
   color: #4ade80;
   text-shadow: none;
   opacity: 0;
@@ -3789,7 +3891,7 @@ article {
 .acilis-logo {
   margin: 0;
   font-family: var(--font-baslik);
-  font-size: clamp(26px, 7vw, 60px);
+  font-size: clamp(22px, 8.4cqi, 108px);
 }
 
 .acilis-harf {
@@ -3817,7 +3919,7 @@ article {
   margin: 0;
   color: #00e5ff;
   font-family: var(--font-baslik);
-  font-size: clamp(9px, 1.6vw, 12px);
+  font-size: clamp(9px, 1.8cqi, 20px);
   letter-spacing: 2px;
   opacity: 0;
 }
@@ -3846,7 +3948,7 @@ article {
 }
 
 .acilis-oyun-adi {
-  font-size: clamp(30px, 9vw, 72px);
+  font-size: clamp(26px, 10cqi, 128px);
 }
 
 .acilis-oyun-adi.acilis-mod-hijack .acilis-harf {
@@ -3860,6 +3962,68 @@ article {
 
 .acilis-oyun-goster .acilis-oyun-basliyor {
   animation: belir 0s 0.7s both, yanip-son 0.3s steps(1) 0.7s infinite;
+}
+
+/* Ad girişi: logo sahnesinin yerini alır; atari skor tablosu gibi tek satır */
+.acilis-ad-sahnesi {
+  visibility: hidden;
+}
+
+.acilis-ad-goster .acilis-logo-sahnesi {
+  visibility: hidden;
+}
+
+.acilis-ad-goster .acilis-ad-sahnesi {
+  visibility: visible;
+  animation: belir 0.2s steps(2) both;
+}
+
+.acilis-ad-formu {
+  display: grid;
+  justify-items: center;
+  gap: max(var(--bosluk-2), 1.4cqi);
+  cursor: default;
+}
+
+.acilis-ad-basligi {
+  color: #ffe600;
+}
+
+.acilis-ad-girisi {
+  width: max(56cqi, min(92%, 260px));
+  padding: max(var(--bosluk-2), 1.2cqi) max(var(--bosluk-3), 2cqi);
+  background: #07060f;
+  border: 3px solid #00e5ff;
+  box-shadow: 4px 4px 0 #ff3df2;
+  color: #fff;
+  caret-color: #ffe600;
+  font-family: var(--font-baslik);
+  font-size: clamp(14px, 3.4cqi, 38px);
+  text-align: center;
+}
+
+.acilis-ad-girisi:focus-visible {
+  outline: 3px solid #ffe600;
+  outline-offset: 3px;
+}
+
+.acilis-ad-girisi[aria-invalid="true"] {
+  border-color: #fb7185;
+}
+
+.acilis-ad-notu {
+  margin: 0;
+  color: #9aa5d8;
+  font-family: var(--font-arayuz);
+  font-size: clamp(14px, 2.6cqi, 30px);
+}
+
+.acilis-ad-hata {
+  min-height: 1.4em;
+  margin: 0;
+  color: #fb7185;
+  font-family: var(--font-arayuz);
+  font-size: clamp(13px, 2.4cqi, 26px);
 }
 
 /* Mod seçimi: logo sahnesinin yerini alır */
@@ -3879,13 +4043,13 @@ article {
 .acilis-modlar {
   display: grid;
   gap: var(--bosluk-3);
-  width: min(86vw, 420px);
+  width: max(60cqi, min(92%, 280px));
 }
 
 .acilis-mod {
   display: grid;
   gap: var(--bosluk-1);
-  padding: var(--bosluk-3) var(--bosluk-4) var(--bosluk-3) var(--bosluk-6);
+  padding: max(var(--bosluk-3), 1.8cqi) max(var(--bosluk-4), 2.4cqi) max(var(--bosluk-3), 1.8cqi) max(var(--bosluk-6), 5.5cqi);
   position: relative;
   background: #07060f;
   border: 3px solid #3b35a0;
@@ -3896,20 +4060,22 @@ article {
 
 .acilis-mod-adi {
   font-family: var(--font-baslik);
-  font-size: clamp(14px, 3vw, 22px);
+  font-size: clamp(13px, 3.4cqi, 38px);
+  white-space: nowrap;
 }
 
 .acilis-mod-alt {
   font-family: var(--font-arayuz);
-  font-size: 18px;
+  font-size: clamp(14px, 2.5cqi, 28px);
 }
 
 /* Seçili mod: renkli çerçeve ve yanıp sönen ▶ imleci */
 .acilis-mod.secili::before {
   content: "▶";
   position: absolute;
-  left: var(--bosluk-3);
+  left: max(var(--bosluk-3), 1.8cqi);
   top: 50%;
+  font-size: clamp(12px, 2.6cqi, 30px);
   translate: 0 -50%;
   color: #ffe600;
   font-family: var(--font-baslik);
@@ -3935,7 +4101,7 @@ article {
 
 .acilis-alt {
   position: absolute;
-  bottom: var(--bosluk-3);
+  bottom: max(var(--bosluk-3), 2.4cqi);
   display: grid;
   justify-items: center;
   gap: var(--bosluk-1);
@@ -3943,13 +4109,13 @@ article {
 
 .acilis-dugme {
   min-height: 44px;
-  padding: var(--bosluk-2) var(--bosluk-4);
+  padding: max(var(--bosluk-2), 1.2cqi) max(var(--bosluk-4), 2.6cqi);
   background: #ffe600;
   color: #07060f;
   border: 3px solid #000;
   box-shadow: 4px 4px 0 #ff3df2;
   font-family: var(--font-baslik);
-  font-size: 12px;
+  font-size: clamp(11px, 1.9cqi, 22px);
   cursor: pointer;
 }
 
@@ -3962,7 +4128,16 @@ article {
   margin: 0;
   color: #9aa5d8;
   font-family: var(--font-arayuz);
-  font-size: 18px;
+  font-size: clamp(13px, 2.4cqi, 28px);
+}
+
+/* Dik tutulan telefonda ekran da dikey olur (3:4), yazılar genişliğe göre ölçeklenir */
+@media (orientation: portrait) {
+  .acilis-ekran {
+    width: min(94vw, calc(88vh * 3 / 4));
+    width: min(94vw, calc(88dvh * 3 / 4));
+    aspect-ratio: 3 / 4;
+  }
 }
 
 @keyframes belir {
@@ -4623,6 +4798,67 @@ body::after {
   }
 }
 
+/* Menünün başındaki ad düğmesi yalnızca telefonda (hamburger menüde) görünür */
+.menu-ad {
+  display: none;
+}
+
+.menu-ad-dugmesi {
+  display: flex;
+  align-items: center;
+  gap: var(--bosluk-2);
+  width: 100%;
+  min-height: 44px;
+  padding: var(--bosluk-2) var(--bosluk-3);
+  background: var(--zemin);
+  color: var(--metin);
+  border: 3px solid var(--vurgu);
+  font-family: var(--font-arayuz);
+  font-size: 20px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.menu-ad-dugmesi .ikon {
+  width: 16px;
+  height: 16px;
+  image-rendering: pixelated;
+}
+
+.menu-ad-ipucu {
+  margin-left: auto;
+  color: var(--soluk);
+  font-size: 16px;
+}
+
+@media (max-width: 600px) {
+  .ad-rozeti {
+    display: none;
+  }
+
+  .menu-ad {
+    display: block;
+  }
+}
+
+/* Dar ekranda rozet yalnızca simgedir (ad, pencerede görünür) */
+@media (max-width: 1100px) {
+  .ad-rozeti {
+    justify-content: center;
+    width: 44px;
+    padding: 0;
+  }
+
+  .ad-rozeti-adi {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
 /* Geniş ekran: kontroller masanın yanında bir sütunda, oyun tek ekrana sığar */
 @media (min-width: 1000px) {
   .oyun-sayfasi,
@@ -4665,6 +4901,47 @@ body::after {
   .oyun-sayfasi .kutu {
     padding: var(--bosluk-3);
     gap: var(--bosluk-2);
+  }
+
+  /* HiJack başlangıcı tek ekrana sığar: bilgi kutusu solda, başlangıç hack'leri sağda yan yana */
+  #hjBaslangic {
+    grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    align-items: start;
+    column-gap: var(--bosluk-5);
+  }
+
+  /* Kutu sağ sütunun tamamı boyunca uzanır: üstü başlıkla, altı kartların altıyla hizalı */
+  #hjBaslangic > .kutu {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    gap: var(--bosluk-4);
+    padding: var(--bosluk-5);
+  }
+
+  #hjBaslangic > .kutu p {
+    margin: 0;
+    line-height: 1.7;
+  }
+
+  /* En iyi koşu kutunun dibinde, kesikli bir çizgiyle ayrılmış küçük bir rekor satırı */
+  #hjBaslangic > .kutu .hijack-en-iyi {
+    margin-top: auto;
+    padding-top: var(--bosluk-4);
+    border-top: 2px dashed var(--cizgi);
+    line-height: 1.8;
+  }
+
+  #hjBaslangic > :not(.kutu) {
+    grid-column: 2;
+    margin: 0;
+  }
+
+  #hjBaslangicSecimi {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .oyun-sayfasi .hamleler,

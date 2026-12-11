@@ -1,4 +1,4 @@
-// dogrulama.js — İletişim formunun doğrulama kuralları. DOM kullanmaz; test edilebilir.
+// dogrulama.js — İletişim formunun ve oyuncu adının doğrulama kuralları. DOM kullanmaz; test edilebilir.
 // Hata metinleri kullanıcıya gösterildiği gibidir.
 
 const EPOSTA_BICIMI = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -20,4 +20,14 @@ export function formuDogrula({ ad = '', eposta = '', mesaj = '' }) {
   else if (temizMesaj.length < 10) hatalar.mesaj = 'Mesaj en az 10 karakter olmalı.';
 
   return { gecerliMi: Object.keys(hatalar).length === 0, hatalar };
+}
+
+export const OYUNCU_ADI_SINIRI = 20;
+
+/** Oyuncu adının hatasını döndürür; geçerliyse boş metin. */
+export function oyuncuAdiHatasi(ad) {
+  const temiz = String(ad ?? '').trim();
+  if (!temiz) return 'Bir ad yaz.';
+  if (temiz.length > OYUNCU_ADI_SINIRI) return `Ad en fazla ${OYUNCU_ADI_SINIRI} karakter olabilir.`;
+  return '';
 }

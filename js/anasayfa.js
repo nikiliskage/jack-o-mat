@@ -1,7 +1,7 @@
-// anasayfa.js — index.html: iki modun vitrini (Blackjack masa sahnesi), oyuncu adı formu ve
+// anasayfa.js — index.html: iki modun vitrini (Blackjack masa sahnesi) ve
 // Blackjack / HiJack / genel istatistik özeti. HiJack sahnesi oyunu adım adım anlatan bir döngü oynatır.
 import {
-  oyuncuAdiAl, oyuncuAdiYaz, bakiyeAl, enYuksekBakiyeAl, gecmisAl, biletAl, envanterAl, hijackGecmisAl,
+  bakiyeAl, enYuksekBakiyeAl, gecmisAl, biletAl, envanterAl, hijackGecmisAl,
   hijackEnIyiAl, UCRETSIZ_URUNLER,
 } from './depo.js';
 import { istatistikHesapla, oranSeviyesi, hijackIstatistik } from './istatistik.js';
@@ -158,43 +158,6 @@ function hijackSahnesiniBaslat() {
   hsKatiOyna(0);
 }
 
-// --- Oyuncu adı ---
-function adiGoster() {
-  const ad = oyuncuAdiAl();
-  $('adFormu').hidden = Boolean(ad);
-  $('selam').hidden = !ad;
-  $('selamAdi').textContent = ad;
-}
-
-$('adFormu').addEventListener('submit', (olay) => {
-  olay.preventDefault();
-  const alan = $('oyuncuAdi');
-  const ad = alan.value.trim();
-  if (!ad) {
-    $('adHata').textContent = 'Lütfen bir ad yaz.';
-    alan.setAttribute('aria-invalid', 'true');
-    alan.focus();
-    return;
-  }
-  oyuncuAdiYaz(ad);
-  $('adHata').textContent = '';
-  alan.removeAttribute('aria-invalid');
-  adiGoster();
-  $('adDegistirDugmesi').focus();
-});
-
-$('oyuncuAdi').addEventListener('input', () => {
-  $('adHata').textContent = '';
-  $('oyuncuAdi').removeAttribute('aria-invalid');
-});
-
-$('adDegistirDugmesi').addEventListener('click', () => {
-  $('selam').hidden = true;
-  $('adFormu').hidden = false;
-  $('oyuncuAdi').value = oyuncuAdiAl();
-  $('oyuncuAdi').focus();
-});
-
 // --- İstatistik özeti ---
 function ozetiYaz() {
   const istatistik = istatistikHesapla(gecmisAl());
@@ -214,7 +177,6 @@ function ozetiYaz() {
   $('ozetKozmetik').textContent = sayiBicimi.format(new Set([...UCRETSIZ_URUNLER, ...envanterAl()]).size);
 }
 
-adiGoster();
 // Açılış animasyonu bitince istatistikler yazılır ve Blackjack sahnesi başlar
 acilisOynat().then(() => {
   ozetiYaz();

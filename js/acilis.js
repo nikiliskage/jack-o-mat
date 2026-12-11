@@ -2,12 +2,16 @@
 // 1) Tüplü ekran açılır, "INSERT COIN" yanıp söner ve bekler.
 // 2) Tıklayınca ya da bir tuşa basınca jeton yuvaya düşer, "CREDIT 01", makinenin adı JACK-O-MAT
 //    harf harf düşer ("2 OYUN · 1 MAKİNE"), "PRESS START" yanıp söner ve bekler.
-// 3) Tekrar basınca "OYUN SEÇ" listesi gelir: ok tuşlarıyla Blackjack ya da HiJack seçilir.
+// 3) Tekrar basınca, oyuncunun adı henüz yoksa "ADINI GİR" ekranı gelir (atari skor tablosu gibi);
+//    ad kaydedilince ya da zaten varsa "OYUN SEÇ" listesi gelir: ok tuşlarıyla Blackjack ya da HiJack seçilir.
 // 4) Seçilen oyunun adı kendi renginde dev harflerle düşer, "GAME START" yanıp söner ve açılış
 //    kapanmadan o oyunun sayfası açılır (ana sayfa arada görünmez). Esc her an açılışı geçer ve ana sayfada kalır.
 // Oturum başına bir kez oynar; hareket azaltma tercihinde hiç oynamaz.
 import { hareketAzMi } from './efektler.js';
 import { sesCal } from './ses.js';
+import { oyuncuAdiAl } from './depo.js';
+import { adiKaydet } from './ad-sor.js';
+import { oyuncuAdiHatasi, OYUNCU_ADI_SINIRI } from './dogrulama.js';
 
 const OTURUM_ANAHTARI = 'bj_acilisGoruldu';
 const MAKINE_ADI = 'JACK-O-MAT';
@@ -87,6 +91,27 @@ export function acilisOynat() {
   oyunDuyurusu.setAttribute('role', 'status');
   oyunSahnesi.append(oyunAdi, oyunBasliyor, oyunDuyurusu);
 
+  // Ad girişi: atari skor tablosundaki gibi, yanıp sönen imleçli tek satır
+  const adSahnesi = olustur('div', 'acilis-sahne acilis-ad-sahnesi');
+  const adFormu = olustur('form', 'acilis-ad-formu');
+  adFormu.noValidate = true;
+  const adEtiketi = olustur('label', 'acilis-yazi acilis-ad-basligi', 'ADINI GİR');
+  adEtiketi.htmlFor = 'acilisAd';
+  const adGirisi = document.createElement('input');
+  adGirisi.id = 'acilisAd';
+  adGirisi.className = 'acilis-ad-girisi';
+  adGirisi.type = 'text';
+  adGirisi.maxLength = OYUNCU_ADI_SINIRI;
+  adGirisi.autocomplete = 'nickname';
+  adGirisi.spellcheck = false;
+  adGirisi.setAttribute('aria-describedby', 'acilisAdHata');
+  const adHata = olustur('p', 'acilis-ad-hata');
+  adHata.id = 'acilisAdHata';
+  adHata.setAttribute('role', 'alert');
+  const adNotu = olustur('p', 'acilis-ad-notu', 'Skor tablosunda bu adla görünürsün.');
+  adFormu.append(adEtiketi, adGirisi, adHata, adNotu);
+  adSahnesi.append(adFormu);
+
   // Mod seçimi: atari menüsü gibi, seçili satırın önünde ▶ imleci
   const modSahnesi = olustur('div', 'acilis-sahne acilis-mod-sahnesi');
   const modBasligi = olustur('p', 'acilis-yazi acilis-mod-basligi', 'OYUN SEÇ');
@@ -123,13 +148,13 @@ export function acilisOynat() {
   const ipucu = olustur('p', 'acilis-ipucu', 'Tıkla ya da bir tuşa bas · Esc: geç');
   alt.append(dugme, ipucu);
 
-  ekran.append(jetonSahnesi, logoSahnesi, modSahnesi, oyunSahnesi, alt);
+  ekran.append(jetonSahnesi, logoSahnesi, adSahnesi, modSahnesi, oyunSahnesi, alt);
   perde.append(ekran);
   document.body.append(perde);
   dugme.focus();
 
   return new Promise((coz) => {
-    let asama = 'jeton'; // jeton -> bekle -> basla -> mod -> oyun -> bitti
+    let asama = 'jeton'; // jeton -> bekle -> basla -> (ad) -> mod -> oyun -> bitti
 
     function bitir() {
       if (asama === 'bitti') return;
@@ -155,15 +180,48 @@ export function acilisOynat() {
           asama = 'basla';
         }, 1100);
       } else if (asama === 'basla') {
-        // Mod seçimine geçilir; odak ilk modda
-        asama = 'mod';
         sesCal('basla');
-        perde.classList.add('acilis-mod-goster');
         dugme.hidden = true;
-        ipucu.textContent = '↑ ↓ seç · Enter: oyna · Esc: ana sayfa';
-        modSec(0);
+        if (oyuncuAdiAl()) {
+          modlariGoster();
+        } else {
+          // Ad yoksa önce sorulur; odak yazı alanında
+          asama = 'ad';
+          perde.classList.add('acilis-ad-goster');
+          ipucu.textContent = 'Adını yaz · Enter: tamam · Esc: geç';
+          adGirisi.focus();
+        }
       }
     }
+
+    // Mod seçimine geçilir; odak ilk modda
+    function modlariGoster() {
+      asama = 'mod';
+      perde.classList.remove('acilis-ad-goster');
+      perde.classList.add('acilis-mod-goster');
+      ipucu.textContent = '↑ ↓ seç · Enter: oyna · Esc: ana sayfa';
+      modSec(0);
+    }
+
+    adFormu.addEventListener('submit', (olay) => {
+      olay.preventDefault();
+      if (asama !== 'ad') return;
+      const hata = oyuncuAdiHatasi(adGirisi.value);
+      if (hata) {
+        adHata.textContent = hata;
+        adGirisi.setAttribute('aria-invalid', 'true');
+        adGirisi.focus();
+        return;
+      }
+      adiKaydet(adGirisi.value); // üst bardaki rozet de güncellenir
+      sesCal('menuSec');
+      modlariGoster();
+    });
+
+    adGirisi.addEventListener('input', () => {
+      adHata.textContent = '';
+      adGirisi.removeAttribute('aria-invalid');
+    });
 
     function modSec(sira) {
       if (modlar[sira] && !modlar[sira].classList.contains('secili')) sesCal('menuSec');
@@ -213,6 +271,8 @@ export function acilisOynat() {
         olay.preventDefault(); // odak açılışın içinde kalsın
         return;
       }
+      // Ad yazılırken tuşlar yazı alanına gider (Enter formu gönderir)
+      if (asama === 'ad') return;
       if (olay.repeat || olay.ctrlKey || olay.metaKey || olay.altKey) return;
       olay.preventDefault();
       if (asama === 'mod') {
@@ -234,7 +294,8 @@ export function acilisOynat() {
 
     document.addEventListener('keydown', tusaBasildi);
     perde.addEventListener('click', () => {
-      if (asama !== 'mod') ilerle();
+      if (asama === 'ad') adGirisi.focus(); // ekrana tıklanınca da yazmaya devam edilebilsin
+      else if (asama !== 'mod') ilerle();
     });
   });
 }

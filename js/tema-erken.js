@@ -12,4 +12,6 @@
     tema = acikMi ? 'acik' : 'koyu';
   }
   document.documentElement.classList.add(tema === 'acik' ? 'tema-acik' : 'tema-koyu');
+  // JavaScript çalışıyor: logo yazısı harf harf düşene kadar gizli kalır (sayfa açılırken yanıp sönmesin)
+  document.documentElement.classList.add('js');
 })();

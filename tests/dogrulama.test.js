@@ -1,7 +1,7 @@
 // İletişim formu doğrulama kuralları.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { formuDogrula } from '../js/dogrulama.js';
+import { formuDogrula, oyuncuAdiHatasi } from '../js/dogrulama.js';
 
 const gecerli = { ad: 'Ayşe', eposta: 'ayse@ornek.com', mesaj: 'Oyun çok güzel olmuş!' };
 
@@ -32,4 +32,19 @@ test('eposta_bicimi', () => {
 
 test('mesaj_en_az_10_karakter', () => {
   assert.equal(formuDogrula({ ...gecerli, mesaj: 'kısa' }).hatalar.mesaj, 'Mesaj en az 10 karakter olmalı.');
+});
+
+// Oyuncu adı (açılışta ve oyun sayfalarında sorulur)
+test('oyuncu_adi_gecerli', () => {
+  assert.equal(oyuncuAdiHatasi('  Demo  '), '');
+  assert.equal(oyuncuAdiHatasi('A'.repeat(20)), '');
+});
+
+test('oyuncu_adi_bos', () => {
+  assert.equal(oyuncuAdiHatasi(''), 'Bir ad yaz.');
+  assert.equal(oyuncuAdiHatasi('   '), 'Bir ad yaz.');
+});
+
+test('oyuncu_adi_uzun', () => {
+  assert.equal(oyuncuAdiHatasi('A'.repeat(21)), 'Ad en fazla 20 karakter olabilir.');
 });

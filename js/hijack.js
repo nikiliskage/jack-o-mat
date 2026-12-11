@@ -11,6 +11,7 @@ import { kusanilanKartYuzu, kusanilanEfekt } from './kozmetik.js';
 import { sonucEfektiOynat, ustSayaciCanlandir, hareketAzMi, sayacArtir } from './efektler.js';
 import { sesCal } from './ses.js';
 import { muzikCal, muzikDugmesiniKur } from './muzik.js';
+import { adYoksaSor } from './ad-sor.js';
 
 const DESTE_SAYISI = 6;
 const KART_ARALIGI_MS = 150; // kartlar sırayla bu arayla masaya gelir
@@ -515,6 +516,7 @@ ogeler.katla.addEventListener('click', () => {
 // Klavye: A = kart çek, S = dur, D = ikiye katla, Space (ya da Enter) = dağıt (ana oyundaki gibi)
 document.addEventListener('keydown', (olay) => {
   if (olay.repeat || olay.ctrlKey || olay.metaKey || olay.altKey) return;
+  if (document.querySelector('dialog[open]')) return; // ad penceresi açıkken oyun tuşları çalışmaz
   if (ogeler.masaEkrani.hidden) return;
   const hedef = olay.target;
   if (['INPUT', 'TEXTAREA', 'SELECT'].includes(hedef.tagName)) return;
@@ -546,6 +548,7 @@ async function baslat() {
   muzikDugmesiniKur($('muzikDugmesi'), 'hijack');
   muzikCal('hijack');
   baslangicEkraniniGoster();
+  adYoksaSor(); // ad açılışta girilmediyse bir kez sorulur (koşu kaydında kullanılır)
   // Deste genelde anında gelir; yazı yalnızca yükleme 300 ms'yi aşarsa görünür (göz kırpıp kutuyu zıplatmasın)
   const yaziZamanlayici = setTimeout(() => { ogeler.yukleniyor.hidden = false; }, 300);
   try {

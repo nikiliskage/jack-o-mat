@@ -1,6 +1,7 @@
 // ortak.js — Her sayfada çalışan ortak kod: menü (hamburger), tema düğmesi, aktif menü,
-// üst bardaki bakiye/bilet, bildirim alanı, footer yılı ve kuşanılan kozmetikler.
-import { temaAl, temaYaz, bakiyeAl, biletAl } from './depo.js';
+// üst bardaki bakiye/bilet ve oyuncu adı rozeti, bildirim alanı, footer yılı ve kuşanılan kozmetikler.
+import { temaAl, temaYaz, bakiyeAl, biletAl, oyuncuAdiAl } from './depo.js';
+import { adPenceresiniAc, AD_OLAYI } from './ad-sor.js';
 import { kozmetikleriUygula } from './kozmetik.js';
 import { sesKilidiniAc, sesSeviyesi, sesSeviyesiniAyarla, sesCal, sesAcikMi, sesiAyarla, SES_KADEMESI } from './ses.js';
 
@@ -196,6 +197,54 @@ function sayfaLogosunuKur() {
   yazi.replaceChildren(...harfler);
 }
 
+// Üst barın en sağındaki ad rozeti: adı gösterir, tıklanınca adı değiştirme penceresini açar.
+// Telefonda üst bara sığmadığı için aynı düğme menünün başına da konur (CSS hangisinin görüneceğini seçer).
+function adRozetiniKur() {
+  const rozet = document.getElementById('adRozeti');
+  const yazi = document.getElementById('ustOyuncuAdi');
+  if (!rozet || !yazi) return;
+
+  const menuListesi = document.querySelector('#anaMenu > ul');
+  let menuYazisi = null;
+  let menuDugmesi = null;
+  if (menuListesi) {
+    const oge = document.createElement('li');
+    oge.className = 'menu-ad';
+    menuDugmesi = document.createElement('button');
+    menuDugmesi.type = 'button';
+    menuDugmesi.className = 'menu-ad-dugmesi';
+    // Simgenin koyu ve açık tema sürümü; CSS temaya uyanı gösterir
+    const simgeler = [['ikon-koyu', 'img/ikon-oyuncu.svg'], ['ikon-acik', 'img/ikon-oyuncu-acik.svg']].map(([sinif, kaynak]) => {
+      const simge = document.createElement('img');
+      simge.className = `ikon ${sinif}`;
+      simge.src = kaynak;
+      simge.alt = '';
+      simge.width = 16;
+      simge.height = 16;
+      return simge;
+    });
+    menuYazisi = document.createElement('span');
+    const ipucu = document.createElement('span');
+    ipucu.className = 'menu-ad-ipucu';
+    ipucu.textContent = 'değiştir';
+    menuDugmesi.append(...simgeler, menuYazisi, ipucu);
+    oge.append(menuDugmesi);
+    menuListesi.prepend(oge);
+  }
+
+  const yaz = () => {
+    const ad = oyuncuAdiAl();
+    yazi.textContent = ad || 'Ad gir';
+    rozet.classList.toggle('ad-rozeti-bos', !ad);
+    if (menuYazisi) menuYazisi.textContent = ad ? `Oyuncu: ${ad}` : 'Adını gir';
+  };
+  const ac = (dugme) => () => adPenceresiniAc().then(() => dugme.focus());
+  rozet.addEventListener('click', ac(rozet));
+  if (menuDugmesi) menuDugmesi.addEventListener('click', ac(menuDugmesi));
+  document.addEventListener(AD_OLAYI, yaz);
+  yaz();
+}
+
 function footerYiliniYaz() {
   const alan = document.getElementById('footerYil');
   if (alan) alan.textContent = String(new Date().getFullYear());
@@ -207,5 +256,6 @@ sesDugmesiniKur();
 aktifSayfayiIsaretle();
 sayfaLogosunuKur();
 footerYiliniYaz();
+adRozetiniKur();
 kozmetikleriUygula();
 ustBariGuncelle();
