@@ -2,7 +2,7 @@
 // üst bardaki bakiye/bilet, bildirim alanı, footer yılı ve kuşanılan kozmetikler.
 import { temaAl, temaYaz, bakiyeAl, biletAl } from './depo.js';
 import { kozmetikleriUygula } from './kozmetik.js';
-import { sesKilidiniAc, sesSeviyesi, sesSeviyesiniAyarla, sesCal, SES_KADEMESI } from './ses.js';
+import { sesKilidiniAc, sesSeviyesi, sesSeviyesiniAyarla, sesCal, sesAcikMi, sesiAyarla, SES_KADEMESI } from './ses.js';
 
 const sayiBicimi = new Intl.NumberFormat('tr-TR');
 let bildirimZamanlayici;
@@ -97,14 +97,60 @@ function sesDugmesiniKur() {
     document.getElementById('sesIkonu').textContent = seviye > 0 ? '♪' : '✕';
     [...cubuklar.children].forEach((cubuk, i) => cubuk.classList.toggle('dolu', i < seviye));
     const metin = seviye > 0 ? `Ses seviyesi ${seviye}/${SES_KADEMESI}` : 'Ses kapalı';
-    dugme.setAttribute('aria-label', `${metin} (tıkla: değiştir)`);
-    dugme.title = `${metin} · tıkla: ${seviye === SES_KADEMESI ? 'kapat' : seviye === 0 ? 'aç' : 'artır'}`;
+    dugme.setAttribute('aria-label', `${metin} (tıkla: değiştir, M: sessiz)`);
+    dugme.title = `${metin} · tıkla: ${seviye === SES_KADEMESI ? 'kapat' : seviye === 0 ? 'aç' : 'artır'} · basılı tut ya da M: sessiz`;
   }
+
+  // Sessiz aç/kapat: kapatmadan önceki kademe hatırlanır
+  function sessiziDegistir() {
+    sesiAyarla(!sesAcikMi());
+    guncelle();
+    sesCal('menuSec');
+    bildirimGoster(sesAcikMi() ? `Ses açık: ${sesSeviyesi()}/${SES_KADEMESI}` : 'Ses kapalı (M ile aç)');
+  }
+
+  // Basılı tutma (~0,6 sn): sessize alır ya da sesi geri açar; ardından gelen tıklama kademe artırmaz
+  const BASILI_TUTMA_MS = 600;
+  let tutmaZamanlayici = null;
+  let uzunBasildi = false;
+  function tutmayiBirak() {
+    clearTimeout(tutmaZamanlayici);
+    tutmaZamanlayici = null;
+    dugme.classList.remove('basiliyor');
+  }
+  dugme.addEventListener('pointerdown', (olay) => {
+    if (olay.button !== 0) return;
+    uzunBasildi = false;
+    dugme.classList.add('basiliyor');
+    tutmaZamanlayici = setTimeout(() => {
+      uzunBasildi = true;
+      tutmayiBirak();
+      sessiziDegistir();
+    }, BASILI_TUTMA_MS);
+  });
+  for (const tur of ['pointerup', 'pointerleave', 'pointercancel']) dugme.addEventListener(tur, tutmayiBirak);
+  dugme.addEventListener('contextmenu', (olay) => olay.preventDefault()); // telefonda uzun dokunma menü açmasın
+
   dugme.addEventListener('click', () => {
+    if (uzunBasildi) {
+      uzunBasildi = false;
+      return;
+    }
     const seviye = sesSeviyesi();
     sesSeviyesiniAyarla(seviye === SES_KADEMESI ? 0 : seviye + 1);
     guncelle();
     sesCal('menuSec'); // yeni seviyeyi duyurur
+  });
+
+  // M tuşu: her sayfada sessiz aç/kapat (yazı alanlarında ve açılış ekranında çalışmaz)
+  document.addEventListener('keydown', (olay) => {
+    if (olay.repeat || olay.ctrlKey || olay.metaKey || olay.altKey) return;
+    if (olay.key.toLocaleLowerCase('tr') !== 'm') return;
+    const hedef = olay.target;
+    if (['INPUT', 'TEXTAREA', 'SELECT'].includes(hedef.tagName) || hedef.isContentEditable) return;
+    if (document.querySelector('.acilis')) return;
+    olay.preventDefault();
+    sessiziDegistir();
   });
   guncelle();
 }

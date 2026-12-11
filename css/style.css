@@ -507,6 +507,17 @@ article {
   background: var(--vurgu);
 }
 
+/* Basılı tutarken dolu çubuklar boşalır: bırakmadan sessize alınacağını gösterir */
+#sesDugmesi.basiliyor .ses-cubuklari span.dolu {
+  animation: cubuk-bosal 0.6s steps(5) forwards;
+}
+
+@keyframes cubuk-bosal {
+  to {
+    background: var(--cizgi);
+  }
+}
+
 .ikon-dugme:hover,
 .menu-dugmesi:hover {
   transform: translate(-1px, -1px);
