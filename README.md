@@ -78,7 +78,9 @@ Görüntüler `node araclar/ekran-goruntusu.mjs` ile (Edge, görünmez mod) örn
 - **Yerelde:** ES modülleri ve `fetch`, `index.html` çift tıklanarak (`file://`) açılınca tarayıcı
   güvenliği nedeniyle çalışmaz. Bir yerel sunucu gerekir:
   - VS Code **Live Server** eklentisi → `index.html` → "Open with Live Server", ya da
-  - proje klasöründe `python -m http.server 8080` → http://localhost:8080
+  - proje klasöründe `python araclar/sunucu.py` → http://localhost:8080 (düz `python -m http.server`
+    da çalışır, ama önbellek başlığı göndermediği için Chrome güncellenen JS dosyalarının eskisini
+    kullanabilir; o durumda Ctrl+Shift+R ile yenileyin)
 - **Testler** (Node 22+): `npm test` — kurallar, bahis/bilet hesapları, localStorage, API ve oyun
   akışı ve HiJack için 112 test. Kurulacak paket yoktur.
 
