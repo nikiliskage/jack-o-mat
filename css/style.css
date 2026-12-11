@@ -1337,6 +1337,7 @@ article {
 
 .mod-karti {
   display: grid;
+  grid-template-columns: minmax(0, 1fr); /* sahne içeriği kartı genişletmesin */
   grid-template-rows: auto 1fr;
   padding: 0;
   overflow: hidden;
@@ -1409,104 +1410,218 @@ article {
   background: linear-gradient(rgba(7, 6, 15, 0.15), rgba(7, 6, 15, 0.55)), var(--salon-gorseli, none) center / 100% 100% no-repeat, #07060f;
 }
 
-/* HiJack sahnesi: 6 katlı kule; işaretçi kat kat tırmanır, patron katları pembe, hack yuvaları yanıp söner */
+/* HiJack sahnesi: ilk kez bakana oyunu anlatır. Bir el oynanır, puan çubuğu dolar, kat geçilir,
+   yuvaya hack düşer; alttaki dört adım sırası gelince yanar (anasayfa.js oynatır).
+   Ölçüler sahnenin genişliğine göre (cqw): telefonda da aynı oranda küçülür. */
 .hijack-sahnesi {
+  container-type: inline-size;
+  overflow: hidden;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: 8%;
-  padding: 6% 10%;
+  grid-template-rows: auto 1fr auto auto;
+  /* Kabın kendi padding/gap'inde cqw ekran genişliğine göre çözülür; yüzde ve çocukların boşluğu kullanılır */
+  padding: 4% 5% 3%;
+  color: #e8e6ff;
   background:
     linear-gradient(rgba(255, 61, 242, 0.12) 2px, transparent 2px) 0 0 / 100% 24px,
     linear-gradient(90deg, rgba(0, 229, 255, 0.1) 2px, transparent 2px) 0 0 / 24px 100%,
     radial-gradient(ellipse at 50% 120%, #3b0a45, #07060f 70%);
 }
 
-.kat-kulesi {
-  display: grid;
-  gap: 6%;
-  height: 100%;
+.hijack-sahnesi p {
   margin: 0;
-  padding: 0;
-  list-style: none;
 }
 
-.kule-kati {
+.hijack-sahnesi > * + * {
+  margin-top: 2.4cqw;
+}
+
+.hs-ust {
+  display: flex;
+  align-items: center;
+  gap: 3cqw;
+  font-family: var(--font-baslik);
+  font-size: 2.6cqw;
+}
+
+.hs-cubuk {
+  position: relative;
+  flex: 1;
+  height: 5.4cqw;
+  border: 2px solid #00e5ff;
+  background: #07060f;
+}
+
+.hs-dolum {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0;
+  background: #ff3df2;
+  transition: width 0.8s steps(8);
+}
+
+.hs-cubuk.gecti {
+  border-color: #4ade80;
+}
+
+.hs-cubuk.gecti .hs-dolum {
+  background: #4ade80;
+}
+
+.hs-hedef {
+  position: relative;
   display: grid;
   place-items: center;
-  border: 3px solid var(--vurgu-2);
-  background: rgba(7, 6, 15, 0.8);
-  --kat-rengi: #9aa5d8;
-  color: var(--kat-rengi);
-  font-family: var(--font-baslik);
-  font-size: clamp(9px, 1.4vw, 14px);
-  animation: kule-tirman 6s steps(1) infinite;
+  height: 100%;
+  font-size: 2.2cqw;
+  color: #fff;
+  text-shadow: 1px 1px 0 #000;
 }
 
-.kule-kati.patron-kati {
-  --kat-rengi: #ff3df2;
-  border-color: #ff3df2;
-}
-
-/* Alttan üste: her kat sırayla 1 saniye yanar (1. kat listede en altta) */
-.kule-kati:nth-child(6) { animation-delay: 0s; }
-.kule-kati:nth-child(5) { animation-delay: 1s; }
-.kule-kati:nth-child(4) { animation-delay: 2s; }
-.kule-kati:nth-child(3) { animation-delay: 3s; }
-.kule-kati:nth-child(2) { animation-delay: 4s; }
-.kule-kati:nth-child(1) { animation-delay: 5s; }
-
-@keyframes kule-tirman {
-  0% {
-    background: #ffe600;
-    color: #07060f;
-    box-shadow: 0 0 16px #ffe600;
-  }
-
-  16.66%,
-  100% {
-    background: rgba(7, 6, 15, 0.8);
-    color: var(--kat-rengi);
-    box-shadow: none;
-  }
-}
-
-.sahne-yuvalari {
+.hs-orta {
   display: grid;
-  gap: 10%;
+  grid-template-columns: 1fr auto;
+  gap: 4cqw;
+  align-items: center;
+}
+
+.hs-masa {
+  display: grid;
+  justify-items: center;
+  gap: 1.5cqw;
+}
+
+.hs-el {
+  display: flex;
+  justify-content: center;
+  gap: 2cqw;
+  min-height: 21cqw;
+}
+
+.hs-el .kart {
+  --kart-genislik: 15cqw;
+}
+
+.hs-puan {
+  min-height: 4cqw;
+  font-family: var(--font-baslik);
+  font-size: 3cqw;
+  color: #ffe600;
+  text-shadow: 2px 2px 0 #ff3df2;
+}
+
+.hs-kule {
+  display: grid;
+  gap: 1cqw;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.sahne-yuvalari li {
-  padding: 8% 4%;
-  border: 2px solid #ff3df2;
-  background: #1d1a44;
-  color: #e8e6ff;
+.hs-kule li {
+  display: flex;
+  justify-content: space-between;
+  gap: 2cqw;
+  min-width: 22cqw;
+  padding: 0.7cqw 1.5cqw;
+  border: 2px solid #00e5ff;
+  background: rgba(7, 6, 15, 0.8);
+  color: #9aa5d8;
   font-family: var(--font-baslik);
-  font-size: clamp(8px, 1.1vw, 11px);
-  text-align: center;
-  box-shadow: 3px 3px 0 #ff3df2;
-  animation: yuva-titre 4s steps(2) infinite;
+  font-size: 1.9cqw;
 }
 
-.sahne-yuvalari li:nth-child(2) { animation-delay: 1s; }
-.sahne-yuvalari li:nth-child(3) { animation-delay: 2s; }
-.sahne-yuvalari li:nth-child(4) { animation-delay: 3s; }
+.hs-kule li.patron {
+  border-color: #ff3df2;
+  color: #ff3df2;
+}
 
-@keyframes yuva-titre {
-  0%,
-  90%,
-  100% {
-    opacity: 1;
-    transform: none;
-  }
+.hs-kule li.gecti {
+  border-color: #4ade80;
+  color: #4ade80;
+}
 
-  94% {
-    opacity: 0.3;
-    transform: translateX(3px);
+.hs-kule li.gecti span:first-child::after {
+  content: " ✓";
+}
+
+.hs-kule li.simdi {
+  background: #ffe600;
+  color: #07060f;
+  box-shadow: 0 0 2cqw #ffe600;
+}
+
+.hs-yuvalar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2cqw;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hs-yuvalar li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1cqw;
+  height: 8cqw;
+  border: 2px dashed #3b35a0;
+  font-family: var(--font-arayuz);
+  font-size: 2.6cqw;
+  white-space: nowrap;
+}
+
+.hs-yuvalar li:empty::before {
+  content: "boş yuva";
+  color: #5b5f8a;
+}
+
+.hs-yuvalar li.dolu {
+  border: 2px solid #ff3df2;
+  background: #1d1a44;
+  box-shadow: 3px 3px 0 #ff3df2;
+  animation: yuva-dus 0.4s steps(4) both;
+}
+
+.hs-yuvalar img {
+  width: 5cqw;
+  height: 5cqw;
+  image-rendering: pixelated;
+}
+
+@keyframes yuva-dus {
+  from {
+    transform: translateY(-4cqw);
+    opacity: 0;
   }
+}
+
+.hs-adimlar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1cqw;
+  margin: 0;
+  padding: 1.6cqw 0 0;
+  border-top: 2px dashed #3b35a0;
+  list-style: none;
+  counter-reset: hs-adim;
+}
+
+.hs-adimlar li {
+  counter-increment: hs-adim;
+  font-family: var(--font-baslik);
+  font-size: 2cqw;
+  color: #5b5f8a;
+  text-align: center;
+}
+
+.hs-adimlar li::before {
+  content: counter(hs-adim) " ";
+}
+
+.hs-adimlar li.aktif {
+  color: #ffe600;
+  text-shadow: 1px 1px 0 #ff3df2;
 }
 
 /* Özet: Blackjack, HiJack ve Genel grupları */

@@ -109,18 +109,18 @@ satırın hâlâ doğru yeri gösterdiğini denetler.
 | CSS | CSS değişkenleri (:root) | [css/style.css:11](css/style.css#L11) | `:root {` |
 | CSS | Flexbox (menü) | [css/style.css:272](css/style.css#L272) | `display: flex;` |
 | CSS | CSS Grid (masa) | [css/style.css:1038](css/style.css#L1038) | `display: grid;` |
-| CSS | Geniş ekranda masa + yan sütun düzeni | [css/style.css:3977](css/style.css#L3977) | `grid-template-columns: minmax(0, 1fr) 360px;` |
-| CSS | CSS Grid (skor/istatistik kartları) | [css/style.css:1580](css/style.css#L1580) | `grid-template-columns: repeat(4, 1fr);` |
-| CSS | Kırılma noktası: tablet (1024px) | [css/style.css:1541](css/style.css#L1541) | `@media (max-width: 1024px)` |
-| CSS | Kırılma noktası: telefon (600px) | [css/style.css:1555](css/style.css#L1555) | `@media (max-width: 600px)` |
-| CSS | Mobilde açılıp kapanan menü | [css/style.css:3858](css/style.css#L3858) | `.ana-menu.acik {` |
+| CSS | Geniş ekranda masa + yan sütun düzeni | [css/style.css:4092](css/style.css#L4092) | `grid-template-columns: minmax(0, 1fr) 360px;` |
+| CSS | CSS Grid (skor/istatistik kartları) | [css/style.css:1555](css/style.css#L1555) | `grid-template-columns: repeat(4, 1fr);` |
+| CSS | Kırılma noktası: tablet (1024px) | [css/style.css:1656](css/style.css#L1656) | `@media (max-width: 1024px)` |
+| CSS | Kırılma noktası: telefon (600px) | [css/style.css:1670](css/style.css#L1670) | `@media (max-width: 600px)` |
+| CSS | Mobilde açılıp kapanan menü | [css/style.css:3973](css/style.css#L3973) | `.ana-menu.acik {` |
 | CSS | Geçiş (transition) | [css/style.css:455](css/style.css#L455) | `transition: transform var(--gecis-hizli), box-shadow var(--gecis-hizli), background` |
-| CSS | Animasyon: kart dağıtma @keyframes | [css/style.css:2702](css/style.css#L2702) | `@keyframes kart-dagit` |
+| CSS | Animasyon: kart dağıtma @keyframes | [css/style.css:2817](css/style.css#L2817) | `@keyframes kart-dagit` |
 | CSS | Animasyon: kapalı kartın çevrilmesi | [css/style.css:513](css/style.css#L513) | `.kart.kapali .kart-ic {` |
 | CSS | :hover durumu | [css/style.css:458](css/style.css#L458) | `.dugme:hover {` |
 | CSS | :focus-visible durumu | [css/style.css:219](css/style.css#L219) | `:focus-visible {` |
 | CSS | Karanlık/açık tema renkleri | [css/style.css:51](css/style.css#L51) | `.tema-acik {` |
-| CSS | prefers-reduced-motion | [css/style.css:4114](css/style.css#L4114) | `@media (prefers-reduced-motion: reduce)` |
+| CSS | prefers-reduced-motion | [css/style.css:4229](css/style.css#L4229) | `@media (prefers-reduced-motion: reduce)` |
 | JS: DOM | Harici .js, ES modülü (satır içi olay yok) | [oyun.html:15](oyun.html#L15) | `<script type="module" src="js/oyun.js">` |
 | JS: DOM | addEventListener: click | [js/oyun.js:248](js/oyun.js#L248) | `ogeler.dagit.addEventListener('click', dagit);` |
 | JS: DOM | addEventListener: submit | [js/iletisim.js:33](js/iletisim.js#L33) | `form.addEventListener('submit'` |
@@ -141,7 +141,7 @@ satırın hâlâ doğru yeri gösterdiğini denetler.
 | JS: Form | Hata mesajı ilgili alanın yanında | [js/iletisim.js:39](js/iletisim.js#L39) | `hataAlani(ad).textContent = hatalar[ad];` |
 | JS: Form | Başarılı gönderimde geri bildirim | [js/iletisim.js:53](js/iletisim.js#L53) | `basariAlani.textContent = `Teşekkürler` |
 | JS: Form | Form taslağı localStorage'da | [js/iletisim.js:28](js/iletisim.js#L28) | `taslakYaz(formVerisi());` |
-| Güvenli kod | Kullanıcı girdisi textContent ile (innerHTML yok) | [js/anasayfa.js:59](js/anasayfa.js#L59) | `$('selamAdi').textContent = ad;` |
+| Güvenli kod | Kullanıcı girdisi textContent ile (innerHTML yok) | [js/anasayfa.js:166](js/anasayfa.js#L166) | `$('selamAdi').textContent = ad;` |
 | Oyun | 6 desteli shoe | [js/api.js:8](js/api.js#L8) | `export const DESTE_SAYISI = 6;` |
 | Oyun | As 1 ya da 11 | [js/kurallar.js:47](js/kurallar.js#L47) | `export function elDegeri(` |
 | Oyun | Krupiye 17'de durur | [js/kurallar.js:74](js/kurallar.js#L74) | `export function krupiyeCekmeli(kartlar, esik = 17` |
@@ -150,14 +150,14 @@ satırın hâlâ doğru yeri gösterdiğini denetler.
 | Oyun | deck_id localStorage'da | [js/api.js:50](js/api.js#L50) | `deckIdYaz(deckId);` |
 | Oyun | Çevrimdışı bildirimi | [oyun.html:74](oyun.html#L74) | `Sunucuya ulaşılamadı, çevrimdışı desteyle oynanıyor` |
 | Oyun | Bakiye bitince sıfırlama önerisi | [js/oyun.js:202](js/oyun.js#L202) | `sonucYaz('Bakiyen bitti — Bakiyeyi sıfırla'` |
-| Oyun | Oyuncu adı formu (localStorage) | [js/anasayfa.js:72](js/anasayfa.js#L72) | `oyuncuAdiYaz(ad);` |
+| Oyun | Oyuncu adı formu (localStorage) | [js/anasayfa.js:179](js/anasayfa.js#L179) | `oyuncuAdiYaz(ad);` |
 | Erişilebilirlik | aria-live sonuç bölgesi | [oyun.html:87](oyun.html#L87) | `aria-live="polite">Masa hazırlanıyor` |
 | Erişilebilirlik | İçeriğe atla bağlantısı | [index.html:18](index.html#L18) | `<a class="icerige-atla" href="#ana">` |
 | Ekstra | Kazanma oranı seviyesi (soğuk/ılık/sıcak/ateş) | [js/istatistik.js:64](js/istatistik.js#L64) | `export function oranSeviyesi(` |
 | Ekstra | Ana sayfa açılış animasyonu | [js/acilis.js:37](js/acilis.js#L37) | `export function acilisOynat(` |
 | Ekstra | 8-bit ses efektleri (Web Audio API, dosyasız) | [js/ses.js:123](js/ses.js#L123) | `export function sesCal(` |
 | Ekstra | Bakiye sıfırlamanın bilet bedeli | [js/kurallar.js:153](js/kurallar.js#L153) | `export function sifirlamaCezasi(` |
-| Ekstra | Dağıtım stili (kartların masaya geliş animasyonu) | [css/style.css:2388](css/style.css#L2388) | `.dagitim-firildak {` |
+| Ekstra | Dağıtım stili (kartların masaya geliş animasyonu) | [css/style.css:2503](css/style.css#L2503) | `.dagitim-firildak {` |
 | HiJack | Puanlama (taban, hack bonusları, ×2, Seri) | [js/hijack-kurallar.js:81](js/hijack-kurallar.js#L81) | `export function elPuani(` |
 | HiJack | Kara market (sahip olunmayan 3 hack) | [js/hijack-kurallar.js:136](js/hijack-kurallar.js#L136) | `export function marketSunumu(` |
 | HiJack | DOM'suz koşu durum makinesi | [js/hijack-kosu.js:18](js/hijack-kosu.js#L18) | `export function kosuOlustur(` |
