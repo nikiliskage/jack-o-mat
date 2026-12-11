@@ -3753,6 +3753,56 @@ article {
   animation: belir 0s 0.8s both, yanip-son 0.5s steps(1) 0.8s infinite;
 }
 
+/* JACK-O-MAT: makinenin adının altındaki küçük yazı */
+.acilis-makine-alt {
+  margin: 0;
+  color: #00e5ff;
+  font-family: var(--font-baslik);
+  font-size: clamp(9px, 1.6vw, 12px);
+  letter-spacing: 2px;
+  opacity: 0;
+}
+
+.acilis-logo-goster .acilis-makine-alt {
+  animation: belir 0s 0.9s both;
+}
+
+.acilis-harf {
+  white-space: pre;
+}
+
+/* Seçimden sonra: seçilen oyunun adı kendi renginde dev harflerle düşer, GAME START yanıp söner */
+.acilis-oyun-sahnesi {
+  visibility: hidden;
+}
+
+/* Mod listesini gösteren kuraldan güçlü olmalı (oyun adı listenin üstüne binmesin) */
+.acilis.acilis-oyun-goster .acilis-mod-sahnesi {
+  visibility: hidden;
+  animation: none;
+}
+
+.acilis-oyun-goster .acilis-oyun-sahnesi {
+  visibility: visible;
+}
+
+.acilis-oyun-adi {
+  font-size: clamp(30px, 9vw, 72px);
+}
+
+.acilis-oyun-adi.acilis-mod-hijack .acilis-harf {
+  color: #ff3df2;
+  text-shadow: 0.06em 0.06em 0 #00e5ff, 0.12em 0.12em 0 #000;
+}
+
+.acilis-oyun-basliyor {
+  opacity: 0;
+}
+
+.acilis-oyun-goster .acilis-oyun-basliyor {
+  animation: belir 0s 0.7s both, yanip-son 0.3s steps(1) 0.7s infinite;
+}
+
 /* Mod seçimi: logo sahnesinin yerini alır */
 .acilis-mod-sahnesi {
   visibility: hidden;

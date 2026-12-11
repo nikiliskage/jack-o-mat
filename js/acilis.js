@@ -1,14 +1,29 @@
-// acilis.js — Ana sayfanın açılış animasyonu: atari makinesi gibi oyuncunun hamlesini bekler.
+// acilis.js — Ana sayfanın açılışı: iki oyunlu bir atari makinesi, JACK-O-MAT.
 // 1) Tüplü ekran açılır, "INSERT COIN" yanıp söner ve bekler.
-// 2) Tıklayınca ya da bir tuşa basınca jeton yuvaya düşer, "CREDIT 01", BLACKJACK harf harf düşer,
-//    "PRESS START" yanıp söner ve bekler.
-// 3) Tekrar basınca "OYUN SEÇ" listesi gelir: ok tuşlarıyla Blackjack ya da HiJack seçilir,
-//    Enter / tıklama o moda götürür. Esc her an açılışı geçer ve ana sayfada kalır.
+// 2) Tıklayınca ya da bir tuşa basınca jeton yuvaya düşer, "CREDIT 01", makinenin adı JACK-O-MAT
+//    harf harf düşer ("2 OYUN · 1 MAKİNE"), "PRESS START" yanıp söner ve bekler.
+// 3) Tekrar basınca "OYUN SEÇ" listesi gelir: ok tuşlarıyla Blackjack ya da HiJack seçilir.
+// 4) Seçilen oyunun adı kendi renginde dev harflerle düşer, "GAME START" yanıp söner ve o oyunun
+//    sayfası açılır. Esc her an açılışı geçer ve ana sayfada kalır.
 // Oturum başına bir kez oynar; hareket azaltma tercihinde hiç oynamaz.
 import { hareketAzMi } from './efektler.js';
 import { sesCal } from './ses.js';
 
 const OTURUM_ANAHTARI = 'bj_acilisGoruldu';
+const MAKINE_ADI = 'JACK-O-MAT';
+const OYUN_ADI_SURESI_MS = 1700;
+
+// Metni harf harf düşecek kutucuklara böler (boşluklar korunur)
+function harfleriDiz(kap, metin) {
+  const harfler = [...metin].map((harf, sira) => {
+    const span = document.createElement('span');
+    span.className = 'acilis-harf';
+    span.textContent = harf;
+    span.style.setProperty('--sira', String(sira));
+    return span;
+  });
+  kap.replaceChildren(...harfler);
+}
 
 function olustur(etiket, sinif, metin) {
   const eleman = document.createElement(etiket);
@@ -58,13 +73,19 @@ export function acilisOynat() {
   const logoSahnesi = olustur('div', 'acilis-sahne acilis-logo-sahnesi');
   const logo = olustur('p', 'acilis-logo');
   logo.setAttribute('aria-hidden', 'true');
-  [...'BLACKJACK'].forEach((harf, sira) => {
-    const span = olustur('span', 'acilis-harf', harf);
-    span.style.setProperty('--sira', String(sira));
-    logo.append(span);
-  });
+  harfleriDiz(logo, MAKINE_ADI);
+  const makineAlt = olustur('p', 'acilis-makine-alt', '2 OYUN · 1 MAKİNE');
   const basla = olustur('p', 'acilis-yazi acilis-basla', 'PRESS START');
-  logoSahnesi.append(logo, basla);
+  logoSahnesi.append(logo, makineAlt, basla);
+
+  // Seçimden sonra: seçilen oyunun adı ve "GAME START"
+  const oyunSahnesi = olustur('div', 'acilis-sahne acilis-oyun-sahnesi');
+  const oyunAdi = olustur('p', 'acilis-logo acilis-oyun-adi');
+  oyunAdi.setAttribute('aria-hidden', 'true');
+  const oyunBasliyor = olustur('p', 'acilis-yazi acilis-oyun-basliyor', 'GAME START');
+  const oyunDuyurusu = olustur('p', 'gorsel-gizli');
+  oyunDuyurusu.setAttribute('role', 'status');
+  oyunSahnesi.append(oyunAdi, oyunBasliyor, oyunDuyurusu);
 
   // Mod seçimi: atari menüsü gibi, seçili satırın önünde ▶ imleci
   const modSahnesi = olustur('div', 'acilis-sahne acilis-mod-sahnesi');
@@ -73,13 +94,16 @@ export function acilisOynat() {
   modListesi.setAttribute('role', 'group');
   modListesi.setAttribute('aria-label', 'Oyun modu seç');
   const modlar = [
-    { metin: '♠ BLACKJACK', alt: 'Klasik 21', adres: 'oyun.html', sinif: 'acilis-mod-blackjack' },
-    { metin: 'HIJACK', simge: true, alt: 'Roguelike 21', adres: 'hijack.html', sinif: 'acilis-mod-hijack' },
+    { metin: '♠ BLACKJACK', ad: 'BLACKJACK', okunur: 'Blackjack', alt: 'Klasik 21', adres: 'oyun.html', sinif: 'acilis-mod-blackjack' },
+    { metin: 'HIJACK', ad: 'HIJACK', okunur: 'HiJack', simge: true, alt: 'Roguelike 21', adres: 'hijack.html', sinif: 'acilis-mod-hijack' },
   ].map((mod) => {
     const secenek = olustur('button', `acilis-mod ${mod.sinif}`);
     secenek.type = 'button';
     secenek.tabIndex = -1;
     secenek.dataset.adres = mod.adres;
+    secenek.dataset.ad = mod.ad;
+    secenek.dataset.okunur = mod.okunur;
+    secenek.dataset.sinif = mod.sinif;
     const ad = olustur('span', 'acilis-mod-adi', mod.metin);
     if (mod.simge) {
       // Simge yazının rengini alır (CSS maskesi), ♠ gibi
@@ -99,13 +123,13 @@ export function acilisOynat() {
   const ipucu = olustur('p', 'acilis-ipucu', 'Tıkla ya da bir tuşa bas · Esc: geç');
   alt.append(dugme, ipucu);
 
-  ekran.append(jetonSahnesi, logoSahnesi, modSahnesi, alt);
+  ekran.append(jetonSahnesi, logoSahnesi, modSahnesi, oyunSahnesi, alt);
   perde.append(ekran);
   document.body.append(perde);
   dugme.focus();
 
   return new Promise((coz) => {
-    let asama = 'jeton'; // jeton -> bekle -> basla -> mod -> bitti
+    let asama = 'jeton'; // jeton -> bekle -> basla -> mod -> oyun -> bitti
 
     function bitir() {
       if (asama === 'bitti') return;
@@ -150,11 +174,21 @@ export function acilisOynat() {
       modlar[sira].focus();
     }
 
+    // Seçilen oyunun adı dev harflerle düşer, "GAME START" yanıp söner, sonra o oyunun sayfası açılır
     function moduAc(secenek) {
       if (asama !== 'mod') return;
-      sesCal('jetonAt');
-      bitir();
-      setTimeout(() => location.assign(secenek.dataset.adres), 460);
+      asama = 'oyun';
+      sesCal('basla');
+      oyunAdi.className = `acilis-logo acilis-oyun-adi ${secenek.dataset.sinif}`;
+      harfleriDiz(oyunAdi, secenek.dataset.ad);
+      oyunDuyurusu.textContent = `${secenek.dataset.okunur} başlıyor`;
+      perde.classList.add('acilis-oyun-goster');
+      ipucu.textContent = '';
+      setTimeout(() => {
+        sesCal('jetonAt');
+        bitir();
+        setTimeout(() => location.assign(secenek.dataset.adres), 460);
+      }, OYUN_ADI_SURESI_MS);
     }
 
     modlar.forEach((secenek, sira) => {

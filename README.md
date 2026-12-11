@@ -115,18 +115,18 @@ satırın hâlâ doğru yeri gösterdiğini denetler.
 | CSS | CSS değişkenleri (:root) | [css/style.css:11](css/style.css#L11) | `:root {` |
 | CSS | Flexbox (menü) | [css/style.css:372](css/style.css#L372) | `display: flex;` |
 | CSS | CSS Grid (masa) | [css/style.css:1190](css/style.css#L1190) | `display: grid;` |
-| CSS | Geniş ekranda masa + yan sütun düzeni | [css/style.css:4527](css/style.css#L4527) | `grid-template-columns: minmax(0, 1fr) 360px;` |
+| CSS | Geniş ekranda masa + yan sütun düzeni | [css/style.css:4577](css/style.css#L4577) | `grid-template-columns: minmax(0, 1fr) 360px;` |
 | CSS | CSS Grid (skor/istatistik kartları) | [css/style.css:1718](css/style.css#L1718) | `grid-template-columns: repeat(4, 1fr);` |
 | CSS | Kırılma noktası: tablet (1024px) | [css/style.css:1819](css/style.css#L1819) | `@media (max-width: 1024px)` |
 | CSS | Kırılma noktası: telefon (600px) | [css/style.css:1833](css/style.css#L1833) | `@media (max-width: 600px)` |
-| CSS | Mobilde açılıp kapanan menü | [css/style.css:4408](css/style.css#L4408) | `.ana-menu.acik {` |
+| CSS | Mobilde açılıp kapanan menü | [css/style.css:4458](css/style.css#L4458) | `.ana-menu.acik {` |
 | CSS | Geçiş (transition) | [css/style.css:607](css/style.css#L607) | `transition: transform var(--gecis-hizli), box-shadow var(--gecis-hizli), background` |
 | CSS | Animasyon: kart dağıtma @keyframes | [css/style.css:3169](css/style.css#L3169) | `@keyframes kart-dagit` |
 | CSS | Animasyon: kapalı kartın çevrilmesi | [css/style.css:665](css/style.css#L665) | `.kart.kapali .kart-ic {` |
 | CSS | :hover durumu | [css/style.css:610](css/style.css#L610) | `.dugme:hover {` |
 | CSS | :focus-visible durumu | [css/style.css:319](css/style.css#L319) | `:focus-visible {` |
 | CSS | Karanlık/açık tema renkleri | [css/style.css:51](css/style.css#L51) | `.tema-acik {` |
-| CSS | prefers-reduced-motion | [css/style.css:4664](css/style.css#L4664) | `@media (prefers-reduced-motion: reduce)` |
+| CSS | prefers-reduced-motion | [css/style.css:4714](css/style.css#L4714) | `@media (prefers-reduced-motion: reduce)` |
 | JS: DOM | Harici .js, ES modülü (satır içi olay yok) | [oyun.html:15](oyun.html#L15) | `<script type="module" src="js/oyun.js">` |
 | JS: DOM | addEventListener: click | [js/oyun.js:250](js/oyun.js#L250) | `ogeler.dagit.addEventListener('click', dagit);` |
 | JS: DOM | addEventListener: submit | [js/iletisim.js:33](js/iletisim.js#L33) | `form.addEventListener('submit'` |
@@ -160,7 +160,7 @@ satırın hâlâ doğru yeri gösterdiğini denetler.
 | Erişilebilirlik | aria-live sonuç bölgesi | [oyun.html:91](oyun.html#L91) | `aria-live="polite">Masa hazırlanıyor` |
 | Erişilebilirlik | İçeriğe atla bağlantısı | [index.html:18](index.html#L18) | `<a class="icerige-atla" href="#ana">` |
 | Ekstra | Kazanma oranı seviyesi (soğuk/ılık/sıcak/ateş) | [js/istatistik.js:64](js/istatistik.js#L64) | `export function oranSeviyesi(` |
-| Ekstra | Ana sayfa açılış animasyonu | [js/acilis.js:37](js/acilis.js#L37) | `export function acilisOynat(` |
+| Ekstra | Ana sayfa açılış animasyonu | [js/acilis.js:52](js/acilis.js#L52) | `export function acilisOynat(` |
 | Ekstra | 8-bit ses efektleri (Web Audio API, dosyasız) | [js/ses.js:203](js/ses.js#L203) | `export function sesCal(` |
 | Ekstra | Oyun modlarına özgün müzik (adım sıralayıcı) | [js/muzik.js:189](js/muzik.js#L189) | `export function muzikCal(` |
 | Ekstra | Bakiye sıfırlamanın bilet bedeli | [js/kurallar.js:153](js/kurallar.js#L153) | `export function sifirlamaCezasi(` |
@@ -235,9 +235,10 @@ Ek denetimler:
   Blackjack "Neon Salon" (104 BPM, La minör) ve HiJack "Kara Market" (138 BPM, Mi minör).
   Küçük bir adım sıralayıcı notaları Web Audio API ile döngüde çalar ([js/muzik.js](js/muzik.js)).
   Oyun sayfalarındaki "♫ Müzik" düğmesiyle kapatılır; ♪ kapalıyken müzik de susar.
-- **Ana sayfa açılışı:** atari makinesi gibi bir giriş: "INSERT COIN" ile jeton atılmasını, ardından
-  "PRESS START" ile başlatılmasını bekler, sonra "OYUN SEÇ" listesinde ok tuşlarıyla Blackjack ya da
-  HiJack seçtirir (tıklama ya da tuş; Esc geçer ve ana sayfada kalır; oturumda bir kez).
+- **Ana sayfa açılışı (JACK-O-MAT):** iki oyunlu bir atari makinesi gibi: "INSERT COIN" ile jeton atılır,
+  makinenin adı JACK-O-MAT harf harf düşer ("2 OYUN · 1 MAKİNE"), "PRESS START" sonrası "OYUN SEÇ"
+  listesinde ok tuşlarıyla Blackjack ya da HiJack seçilir; seçilen oyunun adı kendi renginde dev harflerle
+  düşer, "GAME START" yanıp söner ve o oyunun sayfası açılır (tıklama ya da tuş; Esc geçer; oturumda bir kez).
 - **Oyun modu kimliği:** menüde iki mod kendi simgesi ve rengiyle ayrı bir grupta; mod sayfalarında logo
   o modun adını harf harf dalgalanarak yazar.
 - **Kazanma oranı animasyonu:** oran yükseldikçe sayı dalgalanır, ısınır ve %70 üstünde alev alır
