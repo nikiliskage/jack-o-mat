@@ -28,6 +28,8 @@ masaüstünde ve telefonda akıcı oynanıyor; API kapalıyken bile oyun kesinti
 - Arcade '85 görsel dili, animasyonlar, karanlık/açık mod, mobil uyum, erişilebilirlik.
 - Sonradan eklenen **HiJack** roguelike modu (`hijack.html`, 7. sayfa): ayrı tasarım belgesi
   [2026-12-11-hijack-tasarim.md](2026-12-11-hijack-tasarim.md).
+- Sonradan eklenen **Öğretici** sayfası (`ogretici.html`, 8. sayfa): iki modun kuralları burada toplandı;
+  ana sayfa iki modun vitrini oldu, skorlar iki sekmeye ayrıldı, açılışa mod seçimi eklendi (oyuncu isteği).
 
 **Hedef dışı (yapılmayacak)**
 - Split (bölme), sigorta, teslim olma (surrender), çok elli oyun.

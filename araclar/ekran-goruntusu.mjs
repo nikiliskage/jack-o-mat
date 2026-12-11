@@ -40,6 +40,7 @@ const SAYFALAR = [
   { ad: 'anasayfa', yol: 'index.html', bekleme: 3200 },
   { ad: 'oyun', yol: 'oyun.html', bekleme: 2500, islem: "document.getElementById('dagitDugmesi').click()", islemSonrasi: 2500 },
   { ad: 'hijack', yol: 'hijack.html', bekleme: 1500, islem: "document.querySelector('#hjBaslangicSecimi button').click(); setTimeout(() => document.getElementById('hjDagit').click(), 300)", islemSonrasi: 2500 },
+  { ad: 'ogretici', yol: 'ogretici.html#hijack', bekleme: 800 },
   { ad: 'magaza', yol: 'magaza.html', bekleme: 1500 },
   { ad: 'skorlar', yol: 'skorlar.html', bekleme: 1000 },
   { ad: 'iletisim', yol: 'iletisim.html', bekleme: 800 },

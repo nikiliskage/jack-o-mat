@@ -21,11 +21,12 @@ desteyle kesintisiz sürer.
 
 | Sayfa | Ne var? |
 |---|---|
-| [index.html](index.html) | Atari açılış animasyonu, animasyonlu tanıtım sahnesi, oyuncu adı formu, istatistik özeti, `article` bölümleri hâlinde oyun kuralları |
+| [index.html](index.html) | Atari açılışı ve mod seçimi, iki oyun modunun vitrini (`article` kartlarında temel kurallar ve animasyonlu sahneler), oyuncu adı formu, Blackjack / HiJack / genel özet |
 | [oyun.html](oyun.html) | Oyun masası: bahis (50'nin katları; sayı alanı + kaydırıcı + 50/100/250/MAX), Kart Çek / Dur / İkiye Katla, krupiye ve oyuncu elleri, toplamlar, sonuç mesajı, bakiyeyi sıfırlama, klavye kısayolları (A, S, D, Enter) |
 | [hijack.html](hijack.html) | **HiJack**: Balatro'dan esinlenen roguelike 21 modu; 6 kat, puan hedefleri, kara market ve hack'ler, patron katları |
+| [ogretici.html](ogretici.html) | Öğretici: Blackjack ve HiJack sekmeleri; adım adım anlatım, `article` bölümleri hâlinde kurallar, HiJack kat tablosu ve hack listesi (oyun verisinden üretilir) |
 | [magaza.html](magaza.html) | Bilet mağazası: 6 kategoride 72 kozmetik (her kategoride 12) (kart yüzü, kart arkası, çuha, kazanma efekti, salon, dağıtım stili) |
-| [skorlar.html](skorlar.html) | El geçmişi tablosu, sonuç filtresi, oyuncu adına göre arama, istatistikler (kazanma oranı yükseldikçe ısınan ve alev alan sayı), geçmişi temizleme |
+| [skorlar.html](skorlar.html) | Blackjack ve HiJack sekmeleri: el geçmişi ve koşu geçmişi tabloları, sonuç filtresi, oyuncu adına göre arama, istatistikler (kazanma oranı yükseldikçe ısınan ve alev alan sayı), geçmişi temizleme |
 | [iletisim.html](iletisim.html) | Ad / e-posta / mesaj formu; JavaScript doğrulaması, alan yanında hata, başarı bildirimi, taslak saklama |
 | [404.html](404.html) | "GAME OVER" sayfası |
 
@@ -36,6 +37,7 @@ desteyle kesintisiz sürer.
 | Ana sayfa | <img src="img/ekran/anasayfa-masaustu.png" width="420" alt="Ana sayfa masaüstü görünümü"> | <img src="img/ekran/anasayfa-telefon.png" width="160" alt="Ana sayfa telefon görünümü"> |
 | Oyun masası | <img src="img/ekran/oyun-masaustu.png" width="420" alt="Oyun masası masaüstü görünümü"> | <img src="img/ekran/oyun-telefon.png" width="160" alt="Oyun masası telefon görünümü"> |
 | HiJack | <img src="img/ekran/hijack-masaustu.png" width="420" alt="HiJack masaüstü görünümü"> | <img src="img/ekran/hijack-telefon.png" width="160" alt="HiJack telefon görünümü"> |
+| Öğretici | <img src="img/ekran/ogretici-masaustu.png" width="420" alt="Öğretici masaüstü görünümü"> | <img src="img/ekran/ogretici-telefon.png" width="160" alt="Öğretici telefon görünümü"> |
 | Mağaza | <img src="img/ekran/magaza-masaustu.png" width="420" alt="Mağaza masaüstü görünümü"> | <img src="img/ekran/magaza-telefon.png" width="160" alt="Mağaza telefon görünümü"> |
 | Skorlar | <img src="img/ekran/skorlar-masaustu.png" width="420" alt="Skorlar masaüstü görünümü"> | <img src="img/ekran/skorlar-telefon.png" width="160" alt="Skorlar telefon görünümü"> |
 | İletişim | <img src="img/ekran/iletisim-masaustu.png" width="420" alt="İletişim masaüstü görünümü"> | <img src="img/ekran/iletisim-telefon.png" width="160" alt="İletişim telefon görünümü"> |
@@ -84,7 +86,7 @@ Görüntüler `node araclar/ekran-goruntusu.mjs` ile (Edge, görünmez mod) örn
     da çalışır, ama önbellek başlığı göndermediği için Chrome güncellenen JS dosyalarının eskisini
     kullanabilir; o durumda Ctrl+Shift+R ile yenileyin)
 - **Testler** (Node 22+): `npm test` — kurallar, bahis/bilet hesapları, localStorage, API ve oyun
-  akışı ve HiJack için 112 test. Kurulacak paket yoktur.
+  akışı, HiJack ve istatistikler için 116 test. Kurulacak paket yoktur.
 
 ## Gereksinimlerin karşılandığı yerler
 
@@ -199,7 +201,7 @@ Ek denetimler:
 | `bj_formTaslak` | İletişim formu taslağı |
 | `bj_bilet`, `bj_envanter`, `bj_kusanilan` | Bilet, satın alınan ve kuşanılan kozmetikler |
 | `bj_sonBahis`, `bj_aktifEl` | Son bahis, yarım kalan el |
-| `bj_hijackEnIyi` | HiJack'te en iyi koşu (kat, puan, tarih) |
+| `bj_hijackEnIyi`, `bj_hijackGecmis` | HiJack'te en iyi koşu ve koşu geçmişi (en çok 100 koşu) |
 
 ## Şartname dışı ekstralar
 
@@ -218,7 +220,10 @@ Ek denetimler:
   satın alma ve açılış sesleri. Ses dosyası ya da kütüphane yoktur; hepsi Web Audio API ile anında
   üretilir ([js/ses.js](js/ses.js)). Üst bardaki ♪ düğmesiyle kapatılır, tercih hatırlanır.
 - **Ana sayfa açılışı:** atari makinesi gibi bir giriş: "INSERT COIN" ile jeton atılmasını, ardından
-  "PRESS START" ile başlatılmasını bekler (tıklama ya da herhangi bir tuş; Esc geçer; oturumda bir kez).
+  "PRESS START" ile başlatılmasını bekler, sonra "OYUN SEÇ" listesinde ok tuşlarıyla Blackjack ya da
+  HiJack seçtirir (tıklama ya da tuş; Esc geçer ve ana sayfada kalır; oturumda bir kez).
+- **Oyun modu kimliği:** menüde iki mod kendi simgesi ve rengiyle ayrı bir grupta; mod sayfalarında logo
+  o modun adını harf harf dalgalanarak yazar.
 - **Kazanma oranı animasyonu:** oran yükseldikçe sayı dalgalanır, ısınır ve %70 üstünde alev alır
   (en az 5 el oynandıysa).
 - **Kazanma sahnesi:** flaş, sarsıntı, dönen ışık hüzmeleri, harf harf düşen yazı, para yağmuru,
@@ -226,12 +231,12 @@ Ek denetimler:
 - **Karanlık/açık tema**, sistem temasına uyum, hatırlanan tercih.
 - **Yarım kalan el** kayıp sayılır (sayfa yenilenerek kaybeden el kaçırılamaz).
 - **HiJack roguelike modu** (yukarıda): Balatro'dan esinlenen kat/market/hack döngüsü.
-- **Otomatik testler** (`node --test`, 112 test) ve denetim betikleri.
+- **Otomatik testler** (`node --test`, 116 test) ve denetim betikleri.
 
 ## Klasör yapısı
 
 ```
-index.html  oyun.html  hijack.html  magaza.html  skorlar.html  iletisim.html  404.html
+index.html  oyun.html  hijack.html  ogretici.html  magaza.html  skorlar.html  iletisim.html  404.html
 css/style.css            tek stil dosyası
 js/                      ES modülleri (api, depo, kurallar, oyun-motoru, kart-cizim, efektler, ...)
 data/deste.json          çevrimdışı deste (52 kart)

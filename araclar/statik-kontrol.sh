@@ -2,7 +2,7 @@
 # Şartname kurallarını kaynak dosyalarda denetler. Hiçbir şey yazdırmazsa geçer.
 # Kullanım: bash araclar/statik-kontrol.sh
 cd "$(dirname "$0")/.." || exit 1
-SAYFALAR=(index.html oyun.html magaza.html skorlar.html iletisim.html 404.html)
+SAYFALAR=(index.html oyun.html hijack.html ogretici.html magaza.html skorlar.html iletisim.html 404.html)
 hata=0
 bildir() { echo "HATA: $*"; hata=1; }
 
