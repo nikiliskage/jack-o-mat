@@ -111,9 +111,13 @@ test('market_sahip_olunanlari_sunmaz', () => {
 });
 
 test('odul', () => {
+  // Kat ödülleri 5, 10, 15, 20, 30, 40; altı katın hepsi +60 (tam koşu 180)
   assert.equal(kosuOdulu(0), 0);
-  assert.equal(kosuOdulu(3), 3);
-  assert.equal(kosuOdulu(6), 16);
+  assert.equal(kosuOdulu(1), 5);
+  assert.equal(kosuOdulu(2), 15);
+  assert.equal(kosuOdulu(3), 30);
+  assert.equal(kosuOdulu(5), 80);
+  assert.equal(kosuOdulu(6), 180);
 });
 
 test('her_hackin_kendi_simgesi_var', async () => {

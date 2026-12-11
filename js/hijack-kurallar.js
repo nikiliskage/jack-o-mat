@@ -150,7 +150,16 @@ export function baslangicSecenekleri(kayitliIdler, rastgele = Math.random) {
   return marketSunumu([], rastgele);
 }
 
-/** Koşu sonu ödülü (bilet): geçilen her kat için 1, altı katın hepsi geçildiyse +10. */
+/**
+ * Geçilen her katın bilet ödülü: katlar zorlaştıkça artar (3. ve 6. kat patron).
+ * Ortalama bir koşu (~3,5 kat, 3–4 dakika) ~40 bilet getirir: dakikada ~12–15 bilet,
+ * Blackjack'te iyi oyunla (250'lik bahis) başa baş.
+ */
+export const KAT_ODULLERI = [5, 10, 15, 20, 30, 40];
+export const TAMAMLAMA_BONUSU = 60;
+
+/** Koşu sonu ödülü (bilet): geçilen katların ödülleri toplamı; altı katın hepsi geçildiyse +60 (tam koşu 180). */
 export function kosuOdulu(gecilenKat) {
-  return gecilenKat + (gecilenKat === KAT_SAYISI ? 10 : 0);
+  const katlar = KAT_ODULLERI.slice(0, Math.max(0, gecilenKat)).reduce((toplam, odul) => toplam + odul, 0);
+  return katlar + (gecilenKat === KAT_SAYISI ? TAMAMLAMA_BONUSU : 0);
 }

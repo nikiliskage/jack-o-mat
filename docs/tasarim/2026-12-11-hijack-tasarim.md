@@ -120,6 +120,11 @@ tests/hijack-kurallar.test.js, tests/hijack-kosu.test.js
 ### Ödül ve kayıt
 - Koşu bitince (kayıp ya da kazanç) **geçilen kat sayısı kadar bilet**; 6 katın hepsi geçilirse
   **+10 bonus** (toplam 16). Bilet ana ekonomiye (`bj_bilet`) eklenir.
+  *(Güncelleme 2026-12-11: mağaza fiyatları 4 katına çıkınca ödül kat kat artan bir ölçeğe geçti:
+  geçilen katlar 5, 10, 15, 20, 30, 40 bilet, altı kat +60 (tam koşu 180). Ortalama koşu ~40 bilet,
+  dakikada ~12–15 bilet: iyi Blackjack oyunuyla başa baş.)*
+- Koşu ortasında sayfa kapanırsa koşu bir sonraki açılışta "yarıda bırakıldı" olarak kaydedilir (bilet yok);
+  başlangıç hack üçlüsü bir koşu normal bitene kadar değişmez (oyuncu isteği).
 - `bj_hijackEnIyi`: `{ kat, puan, tarih }` — en çok kat, eşitlikte toplam puan.
 - Koşu kalıcı değildir: sayfa yenilenirse koşu kaybolur (ödül verilmez) — *tasarımcı kararı*.
 

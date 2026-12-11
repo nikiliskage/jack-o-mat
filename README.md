@@ -73,7 +73,8 @@ Görüntüler `node araclar/ekran-goruntusu.mjs` ile (Edge, görünmez mod) örn
   As Fabrikası, Resim Gücü, Kırmızı Alarm, Seri (×2.5'e kadar çarpan), Yorgun Krupiye (16'da durur),
   İkinci Şans (katta ilk kayıp beraberlik sayılır), Ekstra El.
 - Patron katları: 3. kat *Açgözlü Krupiye* (krupiye 18'de durur), 6. kat *Tek As* (As yalnızca 1).
-- Ödül: geçilen her kat 1 bilet, altı katın hepsi +10 bilet. En iyi koşu saklanır. Deste yereldir
+- Ödül: geçilen katlar sırayla 5, 10, 15, 20, 30, 40 bilet; altı katın hepsi +60 (tam koşu 180). Ortalama
+  bir koşu ~40 bilet getirir, iyi Blackjack oyunuyla başa baş. En iyi koşu saklanır. Deste yereldir
   (`data/deste.json`, 6 deste); koşu sayfa yenilenince sıfırlanır ve ödül yalnızca koşu sonunda verilir.
 - Kurallar saf fonksiyonlar ([js/hijack-kurallar.js](js/hijack-kurallar.js)), koşu akışı DOM'suz bir
   durum makinesi ([js/hijack-kosu.js](js/hijack-kosu.js)), arayüz [js/hijack.js](js/hijack.js).

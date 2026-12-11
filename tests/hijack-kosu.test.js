@@ -62,7 +62,7 @@ test('kat_gecilemezse_kosu_biter_odul', () => {
   assert.equal(biletAl(), 0);
 });
 
-test('iki_kat_gecip_kaybedince_iki_bilet', () => {
+test('iki_kat_gecip_kaybedince_15_bilet', () => {
   const kosu = kosuKur([...Array(8).fill(KAZAN), ...Array(4).fill(KAYBET)]);
   durarakOyna(kosu, 4);
   kosu.marketDevam();
@@ -71,11 +71,11 @@ test('iki_kat_gecip_kaybedince_iki_bilet', () => {
   assert.equal(kosu.kat, 3);
   durarakOyna(kosu, 4);
   assert.equal(kosu.durum, 'BITTI');
-  assert.equal(kosu.odul, 2);
-  assert.equal(biletAl(), 2);
+  assert.equal(kosu.odul, 15);
+  assert.equal(biletAl(), 15);
 });
 
-test('alti_kat_kazaninca_16_bilet', () => {
+test('alti_kat_kazaninca_180_bilet', () => {
   const kosu = kosuKur(Array(24).fill(KATLA_21));
   for (let kat = 1; kat <= 6; kat++) {
     katlayarakOyna(kosu, 4);
@@ -85,8 +85,8 @@ test('alti_kat_kazaninca_16_bilet', () => {
     }
   }
   assert.equal(kosu.durum, 'KAZANDI');
-  assert.equal(kosu.odul, 16);
-  assert.equal(biletAl(), 16);
+  assert.equal(kosu.odul, 180);
+  assert.equal(biletAl(), 180);
 });
 
 test('ikinci_sans_katta_bir_kez', () => {
@@ -192,7 +192,7 @@ test('kosu_gecmise_yazilir', () => {
   const [kayit] = hijackGecmisAl();
   assert.deepEqual(kayit, {
     tarih: '2026-12-11T10:00:00.000Z', oyuncu: 'nikiliskage', ulasilanKat: 2, gecilenKat: 1,
-    puan: 116, odul: 1, kazandiMi: false, hackler: ['kirmiziAlarm'],
+    puan: 116, odul: 5, kazandiMi: false, hackler: ['kirmiziAlarm'],
   });
 });
 
