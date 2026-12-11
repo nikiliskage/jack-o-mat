@@ -1967,7 +1967,13 @@ article {
 }
 
 .ogretici-paneli .kutu {
+  grid-template-columns: minmax(0, 1fr);
   justify-items: start;
+}
+
+/* Tablo kutuya sığar; dar ekranda kendi içinde yatay kayar */
+.ogretici-paneli .tablo-kapsayici {
+  justify-self: stretch;
 }
 
 .adimlar {
@@ -2156,13 +2162,15 @@ article {
   image-rendering: pixelated;
 }
 
-/* HiJack'in maskeli Vale simgesi: menü, düğme ve sekmelerde yazıyla aynı boyda */
+/* HiJack'in şimşekli J simgesi: ♠ gibi tek renk, yazının rengini alır (SVG maske olarak kullanılır) */
 .mod-ikonu {
   display: inline-block;
   width: 1.1em;
   height: 1.1em;
   vertical-align: -0.2em;
-  image-rendering: pixelated;
+  background-color: currentColor;
+  -webkit-mask: url("../img/ikon-hijack.svg") center / contain no-repeat;
+  mask: url("../img/ikon-hijack.svg") center / contain no-repeat;
 }
 
 .hack-yuvasi .hack-simgesi {

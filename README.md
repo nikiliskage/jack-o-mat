@@ -109,18 +109,18 @@ satırın hâlâ doğru yeri gösterdiğini denetler.
 | CSS | CSS değişkenleri (:root) | [css/style.css:11](css/style.css#L11) | `:root {` |
 | CSS | Flexbox (menü) | [css/style.css:272](css/style.css#L272) | `display: flex;` |
 | CSS | CSS Grid (masa) | [css/style.css:1038](css/style.css#L1038) | `display: grid;` |
-| CSS | Geniş ekranda masa + yan sütun düzeni | [css/style.css:3974](css/style.css#L3974) | `grid-template-columns: minmax(0, 1fr) 360px;` |
+| CSS | Geniş ekranda masa + yan sütun düzeni | [css/style.css:3982](css/style.css#L3982) | `grid-template-columns: minmax(0, 1fr) 360px;` |
 | CSS | CSS Grid (skor/istatistik kartları) | [css/style.css:1580](css/style.css#L1580) | `grid-template-columns: repeat(4, 1fr);` |
 | CSS | Kırılma noktası: tablet (1024px) | [css/style.css:1541](css/style.css#L1541) | `@media (max-width: 1024px)` |
 | CSS | Kırılma noktası: telefon (600px) | [css/style.css:1555](css/style.css#L1555) | `@media (max-width: 600px)` |
-| CSS | Mobilde açılıp kapanan menü | [css/style.css:3855](css/style.css#L3855) | `.ana-menu.acik {` |
+| CSS | Mobilde açılıp kapanan menü | [css/style.css:3863](css/style.css#L3863) | `.ana-menu.acik {` |
 | CSS | Geçiş (transition) | [css/style.css:455](css/style.css#L455) | `transition: transform var(--gecis-hizli), box-shadow var(--gecis-hizli), background` |
-| CSS | Animasyon: kart dağıtma @keyframes | [css/style.css:2699](css/style.css#L2699) | `@keyframes kart-dagit` |
+| CSS | Animasyon: kart dağıtma @keyframes | [css/style.css:2707](css/style.css#L2707) | `@keyframes kart-dagit` |
 | CSS | Animasyon: kapalı kartın çevrilmesi | [css/style.css:513](css/style.css#L513) | `.kart.kapali .kart-ic {` |
 | CSS | :hover durumu | [css/style.css:458](css/style.css#L458) | `.dugme:hover {` |
 | CSS | :focus-visible durumu | [css/style.css:219](css/style.css#L219) | `:focus-visible {` |
 | CSS | Karanlık/açık tema renkleri | [css/style.css:51](css/style.css#L51) | `.tema-acik {` |
-| CSS | prefers-reduced-motion | [css/style.css:4111](css/style.css#L4111) | `@media (prefers-reduced-motion: reduce)` |
+| CSS | prefers-reduced-motion | [css/style.css:4119](css/style.css#L4119) | `@media (prefers-reduced-motion: reduce)` |
 | JS: DOM | Harici .js, ES modülü (satır içi olay yok) | [oyun.html:15](oyun.html#L15) | `<script type="module" src="js/oyun.js">` |
 | JS: DOM | addEventListener: click | [js/oyun.js:248](js/oyun.js#L248) | `ogeler.dagit.addEventListener('click', dagit);` |
 | JS: DOM | addEventListener: submit | [js/iletisim.js:33](js/iletisim.js#L33) | `form.addEventListener('submit'` |
@@ -157,7 +157,7 @@ satırın hâlâ doğru yeri gösterdiğini denetler.
 | Ekstra | Ana sayfa açılış animasyonu | [js/acilis.js:37](js/acilis.js#L37) | `export function acilisOynat(` |
 | Ekstra | 8-bit ses efektleri (Web Audio API, dosyasız) | [js/ses.js:123](js/ses.js#L123) | `export function sesCal(` |
 | Ekstra | Bakiye sıfırlamanın bilet bedeli | [js/kurallar.js:153](js/kurallar.js#L153) | `export function sifirlamaCezasi(` |
-| Ekstra | Dağıtım stili (kartların masaya geliş animasyonu) | [css/style.css:2385](css/style.css#L2385) | `.dagitim-firildak {` |
+| Ekstra | Dağıtım stili (kartların masaya geliş animasyonu) | [css/style.css:2393](css/style.css#L2393) | `.dagitim-firildak {` |
 | HiJack | Puanlama (taban, hack bonusları, ×2, Seri) | [js/hijack-kurallar.js:81](js/hijack-kurallar.js#L81) | `export function elPuani(` |
 | HiJack | Kara market (sahip olunmayan 3 hack) | [js/hijack-kurallar.js:136](js/hijack-kurallar.js#L136) | `export function marketSunumu(` |
 | HiJack | DOM'suz koşu durum makinesi | [js/hijack-kosu.js:18](js/hijack-kosu.js#L18) | `export function kosuOlustur(` |

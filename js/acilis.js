@@ -74,7 +74,7 @@ export function acilisOynat() {
   modListesi.setAttribute('aria-label', 'Oyun modu seç');
   const modlar = [
     { metin: '♠ BLACKJACK', alt: 'Klasik 21', adres: 'oyun.html', sinif: 'acilis-mod-blackjack' },
-    { metin: 'HIJACK', simge: 'img/ikon-hijack.svg', alt: 'Roguelike 21', adres: 'hijack.html', sinif: 'acilis-mod-hijack' },
+    { metin: 'HIJACK', simge: true, alt: 'Roguelike 21', adres: 'hijack.html', sinif: 'acilis-mod-hijack' },
   ].map((mod) => {
     const secenek = olustur('button', `acilis-mod ${mod.sinif}`);
     secenek.type = 'button';
@@ -82,10 +82,9 @@ export function acilisOynat() {
     secenek.dataset.adres = mod.adres;
     const ad = olustur('span', 'acilis-mod-adi', mod.metin);
     if (mod.simge) {
-      const simge = document.createElement('img');
-      simge.className = 'mod-ikonu';
-      simge.src = mod.simge;
-      simge.alt = '';
+      // Simge yazının rengini alır (CSS maskesi), ♠ gibi
+      const simge = olustur('span', 'mod-ikonu');
+      simge.setAttribute('aria-hidden', 'true');
       ad.prepend(simge, ' ');
     }
     secenek.append(ad, olustur('span', 'acilis-mod-alt', mod.alt));
