@@ -97,7 +97,7 @@ Görüntüler `node araclar/ekran-goruntusu.mjs` ile (Edge, görünmez mod) örn
     da çalışır, ama önbellek başlığı göndermediği için Chrome güncellenen JS dosyalarının eskisini
     kullanabilir; o durumda Ctrl+Shift+R ile yenileyin)
 - **Testler** (Node 22+): `npm test` — kurallar, bahis/bilet hesapları, localStorage, API ve oyun
-  akışı, HiJack ve istatistikler için 137 test. Kurulacak paket yoktur.
+  akışı, HiJack ve istatistikler için 138 test. Kurulacak paket yoktur.
 
 ## Gereksinimlerin karşılandığı yerler
 
@@ -265,7 +265,7 @@ Ayrıca sessionStorage'da `bj_acilisGoruldu` tutulur: açılış ekranı her otu
 - **Karanlık/açık tema**, sistem temasına uyum, hatırlanan tercih.
 - **Yarım kalan el** kayıp sayılır (sayfa yenilenerek kaybeden el kaçırılamaz).
 - **HiJack roguelike modu** (yukarıda): Balatro'dan esinlenen kat/market/hack döngüsü.
-- **Otomatik testler** (`node --test`, 137 test) ve denetim betikleri.
+- **Otomatik testler** (`node --test`, 138 test) ve denetim betikleri.
 
 ## Tarayıcı desteği ve sınırlamalar
 
