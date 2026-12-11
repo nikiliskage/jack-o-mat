@@ -185,6 +185,106 @@ article {
   margin: var(--bosluk-4) 0;
 }
 
+/* --- 404 animasyonları: atari makinesinin "oyun bitti" ekranı --- */
+
+/* Görsel: titreyen tüplü ekran */
+.bulunamadi-gorsel {
+  animation: crt-titre 3s steps(1) infinite;
+}
+
+@keyframes crt-titre {
+  0%, 100% { filter: brightness(1); }
+  47% { filter: brightness(1.25) saturate(1.3); }
+  48% { filter: brightness(0.8); }
+  49% { filter: brightness(1.1); }
+}
+
+/* GAME OVER: harfler tek tek düşer, sonra ara sıra renk kaymasıyla titrer */
+.game-over-harfler {
+  display: inline-block;
+  animation: go-bozul 4s steps(1) 1.6s infinite;
+}
+
+.go-harf {
+  display: inline-block;
+  animation: harf-dus 0.45s cubic-bezier(0.2, 1.8, 0.4, 1) calc(var(--sira) * 90ms) both;
+}
+
+.go-bosluk {
+  width: 0.6em;
+}
+
+@keyframes go-bozul {
+  0%, 88%, 100% {
+    transform: none;
+    text-shadow: 3px 3px 0 var(--neon);
+  }
+  90% {
+    transform: translateX(-4px) skewX(-8deg);
+    text-shadow: -4px 0 0 #ff3b3b, 4px 0 0 #00e5ff;
+  }
+  93% {
+    transform: translateX(3px);
+    text-shadow: 4px 0 0 #ff3b3b, -4px 0 0 #00e5ff;
+  }
+}
+
+/* 404: ortadaki 0 jeton gibi döner, iki 4 ara sıra sarsılır */
+.buyuk-kod span {
+  display: inline-block;
+}
+
+.kod-jeton {
+  color: var(--vurgu);
+  animation: jeton-don 1.6s steps(8) infinite;
+}
+
+@keyframes jeton-don {
+  0%, 100% { transform: scaleX(1); }
+  25% { transform: scaleX(0.1); }
+  50% { transform: scaleX(-1); }
+  75% { transform: scaleX(0.1); }
+}
+
+.kod-dort {
+  animation: kod-sars 3.2s steps(2) infinite;
+}
+
+.kod-dort-2 {
+  animation-delay: 1.6s;
+}
+
+@keyframes kod-sars {
+  0%, 84%, 100% { transform: none; }
+  86% { transform: translate(-4px, 2px) rotate(-4deg); }
+  90% { transform: translate(4px, -2px) rotate(4deg); }
+}
+
+/* CONTINUE? 9…0 geri sayımı */
+.devam-sayaci {
+  font-family: var(--font-baslik);
+  font-size: clamp(14px, 2.4vw, 20px);
+  color: var(--vurgu);
+  text-shadow: 3px 3px 0 var(--neon);
+  animation: yanip-son 1s steps(1) infinite;
+}
+
+.devam-sayaci.bitti {
+  color: var(--vurgu-2);
+}
+
+/* Sayaç bitince "Ana sayfaya dön" dikkat çeker */
+.dugme-cagir {
+  animation: dugme-cagir 0.8s steps(2) infinite;
+}
+
+@keyframes dugme-cagir {
+  50% {
+    box-shadow: 0 0 0 4px var(--vurgu-2), 6px 6px 0 var(--golge);
+    transform: translateY(-2px);
+  }
+}
+
 .alt-bilgi {
   border-top: 3px solid var(--cizgi);
   padding: var(--bosluk-4);

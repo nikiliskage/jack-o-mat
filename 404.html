@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="css/style.css">
   <script src="js/tema-erken.js"></script>
   <script type="module" src="js/ortak.js"></script>
+  <script type="module" src="js/bulunamadi.js"></script>
 </head>
 <body>
   <a class="icerige-atla" href="#ana">İçeriğe atla</a>
@@ -65,10 +66,11 @@
   <main id="ana" tabindex="-1">
     <section class="sayfa-basligi bulunamadi" aria-labelledby="baslik">
       <img class="bulunamadi-gorsel" src="img/404.webp" width="304" height="208" alt="Karanlık bir atari salonunda ekranı kapalı, tek başına duran eski bir oyun makinesi">
-      <h1 id="baslik">GAME OVER</h1>
-      <p class="buyuk-kod">404</p>
+      <h1 id="baslik" class="game-over">GAME OVER</h1>
+      <p class="buyuk-kod" aria-label="404"><span class="kod-dort" aria-hidden="true">4</span><span class="kod-jeton" aria-hidden="true">0</span><span class="kod-dort kod-dort-2" aria-hidden="true">4</span></p>
+      <p id="devamSayaci" class="devam-sayaci" aria-hidden="true" hidden></p>
       <p>Aradığın sayfa bulunamadı.</p>
-      <a class="dugme dugme-birincil" href="index.html">Ana sayfaya dön</a>
+      <a id="anaSayfayaDon" class="dugme dugme-birincil" href="index.html">Ana sayfaya dön</a>
     </section>
     <section aria-label="Öneriler">
       <article>
