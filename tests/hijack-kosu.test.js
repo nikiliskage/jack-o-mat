@@ -1,0 +1,177 @@
+// HiJack koşu motoru: sabit bir kart kuyruğuyla kat, market, ödül ve kayıt akışı.
+import { test, beforeEach } from 'node:test';
+import assert from 'node:assert/strict';
+import { kosuOlustur } from '../js/hijack-kosu.js';
+import { biletAl, hijackEnIyiAl, _testIcinSifirla } from '../js/depo.js';
+
+const kart = (deger) => ({ kod: '??', deger: String(deger), renk: 'SPADES', gorsel: null });
+
+// Dağıtım sırası: oyuncu, krupiye, oyuncu, krupiye (kapalı), sonra çekilenler
+const KAZAN = [10, 10, 9, 8]; // 19'a karşı 18 → dur → kazanç (29 puan)
+const KAYBET = [10, 10, 6, 8]; // 16'ya karşı 18 → dur → kayıp
+const KATLA_21 = [5, 10, 6, 8, 10]; // 11 → ikiye katla 10 → 21 → (10+21+10)×2 = 82
+
+function kosuKur(eller, secenek = {}) {
+  const kuyruk = eller.flat().map(kart);
+  return kosuOlustur({ desteOlustur: () => [...kuyruk], yenilemeEsigi: 0, rastgele: () => 0, ...secenek });
+}
+
+function durarakOyna(kosu, adet) {
+  for (let i = 0; i < adet; i++) {
+    kosu.elDagit();
+    if (kosu.durum === 'OYUNCU') kosu.dur();
+  }
+}
+
+function katlayarakOyna(kosu, adet) {
+  for (let i = 0; i < adet; i++) {
+    kosu.elDagit();
+    kosu.ikiyeKatla();
+  }
+}
+
+beforeEach(() => _testIcinSifirla());
+
+test('ilk_el', () => {
+  const kosu = kosuKur([KAZAN]);
+  kosu.elDagit();
+  assert.equal(kosu.durum, 'OYUNCU');
+  assert.equal(kosu.oyuncuKartlari.length, 2);
+  assert.equal(kosu.krupiyeKartlari.length, 2);
+  assert.equal(kosu.krupiyeKapaliMi, true);
+  assert.equal(kosu.kat, 1);
+  assert.equal(kosu.hedef, 40);
+});
+
+test('kat_gecilir_markete_gecer', () => {
+  const kosu = kosuKur(Array(4).fill(KAZAN));
+  durarakOyna(kosu, 4);
+  assert.equal(kosu.puan, 116);
+  assert.equal(kosu.durum, 'MARKET');
+  assert.equal(kosu.kredi, 10);
+  assert.equal(kosu.market.length, 3);
+});
+
+test('kat_gecilemezse_kosu_biter_odul', () => {
+  const kosu = kosuKur(Array(4).fill(KAYBET));
+  durarakOyna(kosu, 4);
+  assert.equal(kosu.durum, 'BITTI');
+  assert.equal(kosu.odul, 0);
+  assert.equal(biletAl(), 0);
+});
+
+test('iki_kat_gecip_kaybedince_iki_bilet', () => {
+  const kosu = kosuKur([...Array(8).fill(KAZAN), ...Array(4).fill(KAYBET)]);
+  durarakOyna(kosu, 4);
+  kosu.marketDevam();
+  durarakOyna(kosu, 4);
+  kosu.marketDevam();
+  assert.equal(kosu.kat, 3);
+  durarakOyna(kosu, 4);
+  assert.equal(kosu.durum, 'BITTI');
+  assert.equal(kosu.odul, 2);
+  assert.equal(biletAl(), 2);
+});
+
+test('alti_kat_kazaninca_16_bilet', () => {
+  const kosu = kosuKur(Array(24).fill(KATLA_21));
+  for (let kat = 1; kat <= 6; kat++) {
+    katlayarakOyna(kosu, 4);
+    if (kat < 6) {
+      assert.equal(kosu.durum, 'MARKET', `kat ${kat}`);
+      kosu.marketDevam();
+    }
+  }
+  assert.equal(kosu.durum, 'KAZANDI');
+  assert.equal(kosu.odul, 16);
+  assert.equal(biletAl(), 16);
+});
+
+test('ikinci_sans_katta_bir_kez', () => {
+  const kosu = kosuKur(Array(4).fill(KAYBET), { baslangicHackleri: ['ikinciSans'] });
+  durarakOyna(kosu, 1);
+  assert.equal(kosu.puan, 10);
+  assert.equal(kosu.sonEl.ikinciSans, true);
+  durarakOyna(kosu, 1);
+  assert.equal(kosu.puan, 10);
+});
+
+test('ekstra_el', () => {
+  const kosu = kosuKur(Array(5).fill(KAYBET), { baslangicHackleri: ['ekstraEl'] });
+  assert.equal(kosu.elSayisi, 5);
+  durarakOyna(kosu, 4);
+  assert.equal(kosu.durum, 'HAZIR');
+  durarakOyna(kosu, 1);
+  assert.equal(kosu.durum, 'BITTI');
+});
+
+test('patron_kati_esigi', () => {
+  const kosu = kosuKur([[10, 10, 9, 7, 5]], { baslangicKati: 3 });
+  kosu.elDagit();
+  kosu.dur();
+  assert.equal(kosu.krupiyeKartlari.length, 3); // 17'de durmadı, 18 eşiği
+  assert.equal(kosu.sonEl.sonuc, 'kazanc'); // krupiye 22 battı
+});
+
+test('yuva_doluyken_birakmadan_alinamaz', () => {
+  const dort = ['sizinti', 'kirmiziAlarm', 'resimGucu', 'ikinciSans'];
+  const kosu = kosuKur(Array(4).fill(KAZAN), { baslangicHackleri: dort });
+  durarakOyna(kosu, 4);
+  assert.equal(kosu.durum, 'MARKET');
+  const kredi = kosu.kredi;
+  const hedefHack = kosu.market[0];
+  assert.deepEqual(kosu.marketAl(hedefHack.id), { basarili: false, hata: 'yuva-dolu' });
+  assert.equal(kosu.kredi, kredi);
+  assert.deepEqual(kosu.marketAl(hedefHack.id, 'sizinti'), { basarili: true, hata: '' });
+  assert.equal(kosu.hackler.length, 4);
+  assert.ok(!kosu.hackler.includes('sizinti'));
+  assert.ok(kosu.hackler.includes(hedefHack.id));
+  assert.equal(kosu.kredi, kredi - hedefHack.fiyat);
+});
+
+test('yetersiz_kredi', () => {
+  const kosu = kosuKur(Array(4).fill(KAZAN));
+  durarakOyna(kosu, 4); // 10 kredi
+  const [birinci, ikinci] = kosu.market; // sabit rastgele: Önsezi (5), Yumuşak 22 (6)
+  assert.equal(kosu.marketAl(birinci.id).basarili, true);
+  assert.deepEqual(kosu.marketAl(ikinci.id), { basarili: false, hata: 'yetersiz-kredi' });
+});
+
+test('deste_bitince_yenilenir', () => {
+  const kosu = kosuOlustur({ desteOlustur: () => [2, 2, 2, 2, 2].map(kart), yenilemeEsigi: 0 });
+  kosu.elDagit();
+  for (let i = 0; i < 12 && kosu.durum === 'OYUNCU'; i++) kosu.kartAl();
+  assert.equal(kosu.durum, 'HAZIR'); // oyuncu battı, el bitti, hata yok
+});
+
+test('odul_sadece_kosu_sonunda', () => {
+  const kosu = kosuKur(Array(4).fill(KAZAN));
+  durarakOyna(kosu, 4);
+  assert.equal(kosu.durum, 'MARKET');
+  assert.equal(biletAl(), 0);
+  assert.equal(hijackEnIyiAl(), null);
+});
+
+test('en_iyi_kayit', () => {
+  const iyi = kosuKur([...Array(8).fill(KAZAN), ...Array(4).fill(KAYBET)]);
+  durarakOyna(iyi, 4);
+  iyi.marketDevam();
+  durarakOyna(iyi, 4);
+  iyi.marketDevam();
+  durarakOyna(iyi, 4);
+  assert.equal(hijackEnIyiAl().kat, 2);
+  const kotu = kosuKur(Array(4).fill(KAYBET));
+  durarakOyna(kotu, 4);
+  assert.equal(hijackEnIyiAl().kat, 2);
+});
+
+test('onsezi_ve_sizinti', () => {
+  const kosu = kosuKur([KAZAN, KAZAN], { baslangicHackleri: ['onsezi', 'sizinti'] });
+  kosu.elDagit();
+  assert.equal(kosu.sonrakiKart.deger, '10'); // sonraki elin ilk kartı
+  assert.equal(kosu.kapaliKartGorunurMu, true);
+  const sade = kosuKur([KAZAN]);
+  sade.elDagit();
+  assert.equal(sade.sonrakiKart, null);
+  assert.equal(sade.kapaliKartGorunurMu, false);
+});

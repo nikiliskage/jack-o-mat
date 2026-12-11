@@ -211,6 +211,17 @@ export function aktifElSil() {
   sil('bj_aktifEl');
 }
 
+// --- HiJack en iyi koşu ---
+
+export function hijackEnIyiAl() {
+  const kayit = oku('bj_hijackEnIyi', null);
+  return kayit && typeof kayit === 'object' && typeof kayit.kat === 'number' ? kayit : null;
+}
+
+export function hijackEnIyiYaz(kayit) {
+  yaz('bj_hijackEnIyi', kayit);
+}
+
 // --- Tema ---
 
 export function temaAl() {

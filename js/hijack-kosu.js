@@ -1,0 +1,223 @@
+// hijack-kosu.js — HiJack koşusunun durum makinesi. DOM'a dokunmaz; kart destesi dışarıdan verilir.
+// Durumlar: HAZIR (el bekliyor) -> OYUNCU -> (el biter) -> HAZIR | MARKET | BITTI | KAZANDI
+// Kurallar ve puanlama hijack-kurallar.js'te; burada yalnızca akış ve koşunun durumu tutulur.
+import { krupiyeCekmeli } from './kurallar.js';
+import {
+  KAT_SAYISI, YUVA_SAYISI, katKurallari, oyuncuToplami, elSonucu, elPuani, krediHesapla,
+  marketSunumu, kosuOdulu,
+} from './hijack-kurallar.js';
+import { biletAl, biletYaz, hijackEnIyiAl, hijackEnIyiYaz } from './depo.js';
+
+/**
+ * Yeni bir koşu oluşturur.
+ * desteOlustur: karıştırılmış kart dizisi döndüren fonksiyon (her çağrıda yeni deste).
+ * yenilemeEsigi: el başında destede bundan az kart kaldıysa deste yenilenir.
+ * baslangicKati / baslangicHackleri: yalnızca testlerde kullanılır.
+ */
+export function kosuOlustur({
+  desteOlustur, rastgele = Math.random, simdi = () => new Date(), yenilemeEsigi = 30,
+  baslangicKati = 1, baslangicHackleri = [],
+}) {
+  let deste = desteOlustur();
+  let durum = 'HAZIR';
+  let kat = baslangicKati;
+  let hackler = [...baslangicHackleri];
+  let kredi = 0;
+  let puan = 0; // bu katın puanı
+  let toplamPuan = 0; // bütün koşunun puanı (en iyi kayıt için)
+  let elNo = 0;
+  let seri = 0;
+  let ikinciSansKullanildi = false;
+  let gecilenKat = 0;
+  let oyuncu = [];
+  let krupiye = [];
+  let krupiyeKapali = true;
+  let ikiyeKatlandi = false;
+  let market = [];
+  let sonEl = null;
+  let odul = null;
+  const dinleyiciler = [];
+
+  const kurallar = () => katKurallari(kat, hackler);
+  const yay = (olay) => dinleyiciler.forEach((fn) => fn(olay));
+
+  function durumuAyarla(yeni) {
+    durum = yeni;
+    yay({ tur: 'durum', durum });
+  }
+
+  // Desteden bir kart; deste boşaldıysa yenisi oluşturulur (el kesilmez)
+  function cek() {
+    if (deste.length === 0) deste = desteOlustur();
+    return deste.shift();
+  }
+
+  function kartVer(kime, kapaliMi = false) {
+    const kart = cek();
+    (kime === 'oyuncu' ? oyuncu : krupiye).push(kart);
+    yay({ tur: 'kart', kime, kart, kapaliMi });
+  }
+
+  function kapaliyiAc() {
+    if (!krupiyeKapali) return;
+    krupiyeKapali = false;
+    yay({ tur: 'krupiyeAcildi', kart: krupiye[1] });
+  }
+
+  function kosuyuBitir(son) {
+    odul = kosuOdulu(gecilenKat);
+    biletYaz(biletAl() + odul);
+    const eski = hijackEnIyiAl();
+    if (!eski || gecilenKat > eski.kat || (gecilenKat === eski.kat && toplamPuan > eski.puan)) {
+      hijackEnIyiYaz({ kat: gecilenKat, puan: toplamPuan, tarih: simdi().toISOString() });
+    }
+    durumuAyarla(son);
+    yay({ tur: 'kosuSonu', kazandiMi: son === 'KAZANDI', gecilenKat, odul, toplamPuan });
+  }
+
+  function katiBitir() {
+    const { hedef } = kurallar();
+    if (puan >= hedef) {
+      gecilenKat = kat;
+      yay({ tur: 'katSonu', gecildi: true, kat, puan, hedef });
+      if (kat === KAT_SAYISI) {
+        kosuyuBitir('KAZANDI');
+        return;
+      }
+      kredi += krediHesapla(puan, hedef);
+      market = marketSunumu(hackler, rastgele);
+      durumuAyarla('MARKET');
+    } else {
+      yay({ tur: 'katSonu', gecildi: false, kat, puan, hedef });
+      kosuyuBitir('BITTI');
+    }
+  }
+
+  // Eli bitirir: sonuç, İkinci Şans, seri, puan; katın son eliyse kat sonuna geçer
+  function eliBitir() {
+    kapaliyiAc();
+    const sonuc = elSonucu(oyuncu, krupiye, kurallar());
+    let kurtarildi = false;
+    if (sonuc.sonuc === 'kayip' && hackler.includes('ikinciSans') && !ikinciSansKullanildi) {
+      sonuc.sonuc = 'berabere';
+      ikinciSansKullanildi = true;
+      kurtarildi = true;
+    }
+    seri = sonuc.sonuc === 'kazanc' ? seri + 1 : 0;
+    const { puan: elinPuani, dokum } = elPuani(
+      { ...sonuc, oyuncuKartlari: oyuncu, ikiyeKatlandiMi: ikiyeKatlandi, seri }, hackler,
+    );
+    if (kurtarildi) dokum.unshift({ ad: 'İkinci Şans', deger: 'kayıp → beraberlik' });
+    puan += elinPuani;
+    toplamPuan += elinPuani;
+    elNo++;
+    sonEl = { ...sonuc, puan: elinPuani, dokum, ikinciSans: kurtarildi };
+    yay({ tur: 'elSonu', ...sonEl });
+    if (elNo >= kurallar().elSayisi) katiBitir();
+    else durumuAyarla('HAZIR');
+  }
+
+  function krupiyeOynasin() {
+    kapaliyiAc();
+    const { krupiyeEsigi, asDegeri } = kurallar();
+    while (krupiyeCekmeli(krupiye, krupiyeEsigi, { asDegeri })) kartVer('krupiye');
+    eliBitir();
+  }
+
+  function elDagit() {
+    if (durum !== 'HAZIR') return;
+    if (deste.length < yenilemeEsigi) deste = desteOlustur();
+    oyuncu = [];
+    krupiye = [];
+    krupiyeKapali = true;
+    ikiyeKatlandi = false;
+    sonEl = null;
+    durumuAyarla('OYUNCU');
+    kartVer('oyuncu');
+    kartVer('krupiye');
+    kartVer('oyuncu');
+    kartVer('krupiye', true);
+    // Oyuncu blackjack yaptıysa el hemen biter
+    if (elSonucu(oyuncu, krupiye, kurallar()).blackjackMi) eliBitir();
+  }
+
+  function kartAl() {
+    if (durum !== 'OYUNCU') return;
+    kartVer('oyuncu');
+    const toplam = oyuncuToplami(oyuncu, kurallar());
+    if (toplam > 21) eliBitir();
+    else if (toplam === 21) krupiyeOynasin();
+  }
+
+  function dur() {
+    if (durum !== 'OYUNCU') return;
+    krupiyeOynasin();
+  }
+
+  function ikiyeKatla() {
+    if (durum !== 'OYUNCU' || oyuncu.length !== 2) return;
+    ikiyeKatlandi = true;
+    kartVer('oyuncu');
+    if (oyuncuToplami(oyuncu, kurallar()) > 21) eliBitir();
+    else krupiyeOynasin();
+  }
+
+  /** Marketten hack alır; yuvalar doluysa bırakılacak hack verilmelidir. */
+  function marketAl(hackId, birakilacakId = null) {
+    const hack = market.find((h) => h.id === hackId);
+    if (durum !== 'MARKET' || !hack) return { basarili: false, hata: 'sunulmuyor' };
+    if (kredi < hack.fiyat) return { basarili: false, hata: 'yetersiz-kredi' };
+    if (hackler.length >= YUVA_SAYISI) {
+      if (!birakilacakId || !hackler.includes(birakilacakId)) return { basarili: false, hata: 'yuva-dolu' };
+      hackler = hackler.filter((id) => id !== birakilacakId);
+    }
+    kredi -= hack.fiyat;
+    hackler.push(hack.id);
+    market = market.filter((h) => h.id !== hackId);
+    yay({ tur: 'durum', durum });
+    return { basarili: true, hata: '' };
+  }
+
+  /** Marketten çıkıp sonraki kata geçer: kat puanı, el sayısı, seri ve İkinci Şans sıfırlanır. */
+  function marketDevam() {
+    if (durum !== 'MARKET') return;
+    kat++;
+    puan = 0;
+    elNo = 0;
+    seri = 0;
+    ikinciSansKullanildi = false;
+    market = [];
+    durumuAyarla('HAZIR');
+  }
+
+  return {
+    get durum() { return durum; },
+    get kat() { return kat; },
+    get elNo() { return elNo; },
+    get elSayisi() { return kurallar().elSayisi; },
+    get hedef() { return kurallar().hedef; },
+    get kurallar() { return kurallar(); },
+    get puan() { return puan; },
+    get toplamPuan() { return toplamPuan; },
+    get kredi() { return kredi; },
+    get seri() { return seri; },
+    get hackler() { return [...hackler]; },
+    get market() { return [...market]; },
+    get oyuncuKartlari() { return [...oyuncu]; },
+    get krupiyeKartlari() { return [...krupiye]; },
+    get krupiyeKapaliMi() { return krupiyeKapali; },
+    get kapaliKartGorunurMu() { return hackler.includes('sizinti'); },
+    get sonrakiKart() { return hackler.includes('onsezi') ? deste[0] ?? null : null; },
+    get ikiyeKatlanabilirMi() { return durum === 'OYUNCU' && oyuncu.length === 2; },
+    get sonEl() { return sonEl; },
+    get odul() { return odul; },
+    get gecilenKat() { return gecilenKat; },
+    dinle(fn) { dinleyiciler.push(fn); },
+    elDagit,
+    kartAl,
+    dur,
+    ikiyeKatla,
+    marketAl,
+    marketDevam,
+  };
+}
