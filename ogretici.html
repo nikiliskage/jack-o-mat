@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Öğretici · Blackjack</title>
+  <meta name="description" content="Blackjack ve HiJack nasıl oynanır: adım adım öğretici, kurallar, puanlama, hack listesi ve klavye kısayolları.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Press+Start+2P&family=VT323&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/tema-erken.js"></script>
+  <script type="module" src="js/ortak.js"></script>
+  <script type="module" src="js/ogretici.js"></script>
+</head>
+<body>
+  <a class="icerige-atla" href="#ana">İçeriğe atla</a>
+
+  <header class="ust-bar">
+    <a class="logo" href="index.html">
+      <img src="img/logo.svg" alt="" width="64" height="32">
+      <span>BLACKJACK</span>
+    </a>
+    <button class="menu-dugmesi" type="button" aria-expanded="false" aria-controls="anaMenu" aria-label="Menüyü aç">
+      <span class="menu-ikonu" aria-hidden="true"></span>
+    </button>
+    <nav id="anaMenu" class="ana-menu" aria-label="Ana menü">
+      <ul>
+        <li><a href="index.html">Ana Sayfa</a></li>
+        <li class="mod-grubu">
+          <span class="gorsel-gizli">Oyun modları:</span>
+          <ul>
+            <li><a class="mod-baglantisi mod-blackjack" href="oyun.html"><span aria-hidden="true">♠</span> Blackjack</a></li>
+            <li><a class="mod-baglantisi mod-hijack" href="hijack.html"><span aria-hidden="true">⌘</span> HiJack</a></li>
+          </ul>
+        </li>
+        <li><a href="ogretici.html">Öğretici</a></li>
+        <li><a href="magaza.html">Mağaza</a></li>
+        <li><a href="skorlar.html">Skorlar</a></li>
+        <li><a href="iletisim.html">İletişim</a></li>
+      </ul>
+    </nav>
+    <div class="ust-bar-sag">
+      <p class="sayac" title="Jeton bakiyesi">
+        <img class="ikon" src="img/ikon-jeton.svg" alt="" width="16" height="16">
+        <span class="gorsel-gizli">Bakiye:</span>
+        <span id="ustBakiye">1.000</span>
+      </p>
+      <p class="sayac sayac-bilet" title="Bilet">
+        <img class="ikon" src="img/ikon-bilet.svg" alt="" width="16" height="16">
+        <span class="gorsel-gizli">Bilet:</span>
+        <span id="ustBilet">0</span>
+      </p>
+      <button id="sesDugmesi" class="ikon-dugme" type="button" aria-pressed="true" aria-label="Ses efektleri">
+        <span id="sesIkonu" aria-hidden="true">♪</span>
+      </button>
+      <button id="temaDugmesi" class="ikon-dugme" type="button" aria-label="Temayı değiştir">
+        <span aria-hidden="true">◐</span>
+      </button>
+    </div>
+  </header>
+
+  <div id="bildirim" class="bildirim" role="status" aria-live="polite"></div>
+
+  <main id="ana" class="ogretici-sayfasi" tabindex="-1">
+    <section class="sayfa-basligi" aria-labelledby="baslik">
+      <h1 id="baslik">Öğretici</h1>
+      <p>İki oyun modunun nasıl oynandığı tek yerde. Bir mod seç, adımları takip et.</p>
+    </section>
+
+    <div class="sekmeler mod-sekmeleri" role="tablist" aria-label="Oyun modları">
+      <button id="sekme-blackjack" class="sekme mod-sekmesi-blackjack" type="button" role="tab" aria-selected="true" aria-controls="panel-blackjack" data-sekme="blackjack">♠ Blackjack</button>
+      <button id="sekme-hijack" class="sekme mod-sekmesi-hijack" type="button" role="tab" aria-selected="false" aria-controls="panel-hijack" data-sekme="hijack" tabindex="-1">⌘ HiJack</button>
+    </div>
+
+    <!-- Blackjack -->
+    <section id="panel-blackjack" class="ogretici-paneli" role="tabpanel" aria-labelledby="sekme-blackjack" tabindex="0">
+      <article class="kutu">
+        <p class="mod-etiketi mod-etiketi-blackjack">OYUN MODU · KLASİK</p>
+        <h2>Adım adım bir el</h2>
+        <ol class="adimlar">
+          <li><strong>Bahsini seç.</strong> Kaydırıcıyla ya da 50 / 100 / 250 / MAX jetonlarıyla. Bahisler 50'nin katlarıdır.</li>
+          <li><strong>Dağıt</strong> (<kbd>Enter</kbd>). İkişer kart gelir; krupiyenin bir kartı kapalıdır.</li>
+          <li><strong>Kart çek</strong> (<kbd>A</kbd>) ya da <strong>dur</strong> (<kbd>S</kbd>). İlk iki kartta <strong>ikiye katla</strong> (<kbd>D</kbd>): bahis ikiye katlanır, tek kart gelir.</li>
+          <li>Durunca krupiye kapalı kartını açar ve 17'ye ulaşana kadar çeker.</li>
+          <li>21'i geçmeden krupiyeden yüksek olan kazanır. Kazandıysan jeton ve <strong>bilet</strong> gelir.</li>
+        </ol>
+        <a class="dugme dugme-birincil" href="oyun.html">♠ Blackjack oyna</a>
+      </article>
+
+      <div class="kurallar-izgara">
+        <article>
+          <h3>Amaç</h3>
+          <p>Elindeki kartların toplamını krupiyeninkinden yüksek yap, ama 21'i geçme. 21'i geçen el "batar" ve kaybeder.</p>
+        </article>
+        <article>
+          <h3>Kart değerleri</h3>
+          <p>2–10 arası kartlar üzerindeki sayı kadar, Vale, Kız ve Papaz 10 sayılır. As, elini en iyi yapacak şekilde 1 ya da 11 sayılır.</p>
+        </article>
+        <article>
+          <h3>Krupiye</h3>
+          <p>Oyun 6 desteyle oynanır. Krupiye 16 ve altında kart çeker, 17 ve üstünde (yumuşak 17 dahil) durur. Açık kartı As ya da 10 ise blackjack'i hemen kontrol edilir.</p>
+        </article>
+        <article>
+          <h3>Ödemeler</h3>
+          <p>Blackjack (ilk iki kartla 21) 3:2, normal kazanç 1:1 öder; beraberlikte bahis iade edilir. Bakiye biterse "Bakiyeyi sıfırla" ile 1000 jetona dönersin.</p>
+        </article>
+        <article>
+          <h3>Bilet ve mağaza</h3>
+          <p>Kazandığın her elde her 50 jeton bahis için 1 bilet (en fazla 5, blackjack'te iki katı). Biletle <a href="magaza.html">mağazadan</a> kozmetik alırsın. Bakiyeyi sıfırlamak biletlerin yarısına mal olur.</p>
+        </article>
+        <article>
+          <h3>Klavye</h3>
+          <p><kbd>A</kbd> kart çek, <kbd>S</kbd> dur, <kbd>D</kbd> ikiye katla, <kbd>Enter</kbd> dağıt. Bahsi kaydırıcıda ok tuşlarıyla değiştirebilirsin.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- HiJack -->
+    <section id="panel-hijack" class="ogretici-paneli" role="tabpanel" aria-labelledby="sekme-hijack" tabindex="0" hidden>
+      <article class="kutu">
+        <p class="mod-etiketi mod-etiketi-hijack">OYUN MODU · ROGUELIKE</p>
+        <h2>Adım adım bir koşu</h2>
+        <ol class="adimlar">
+          <li><strong>Başlangıç hack'ini seç.</strong> Sunulan üç hack'ten biri ücretsiz senin olur.</li>
+          <li>Her katta <strong>4 el</strong> oynarsın; jeton ve bahis yoktur, her el <strong>puan</strong> getirir.</li>
+          <li>Katın sonunda puanın <strong>hedefi</strong> geçtiyse kat geçilir; geçmediyse koşu biter.</li>
+          <li>Kat geçilince <strong>Kara Market</strong> açılır: kredinle yeni hack al (en çok 4 yuva).</li>
+          <li>6 katın hepsini geç. Geçtiğin her kat 1 bilet, altı kat birden +10 bilet.</li>
+        </ol>
+        <a class="dugme dugme-birincil" href="hijack.html">⌘ HiJack oyna</a>
+      </article>
+
+      <div class="kurallar-izgara">
+        <article>
+          <h3>Puanlama</h3>
+          <p>Kazanç: 10 + el toplamı (tam 21 ise +10). Blackjack 50, beraberlik 10, kayıp 0. İkiye katla elin puanını ×2 yapar. Hack bonusları sırayla eklenir, sonra çarpanlar uygulanır.</p>
+        </article>
+        <article>
+          <h3>Kredi ve market</h3>
+          <p>Kat sonunda 3 kredi + hedefi aşan her 10 puan için 1 kredi. Market her seferinde 3 hack sunar. Yuvalar doluysa yeni hack için birini bırakırsın.</p>
+        </article>
+        <article>
+          <h3>Krupiye</h3>
+          <p>Ana oyundaki gibi 17'de durur; bazı hack'ler ve patron katları bunu değiştirir. Deste 6 destelik yerel bir destedir.</p>
+        </article>
+      </div>
+
+      <article class="kutu">
+        <h2>Katlar ve hedefler</h2>
+        <div class="tablo-kapsayici" tabindex="0" role="region" aria-label="Katlar ve hedefler">
+          <table class="gecmis-tablosu kat-tablosu">
+            <thead>
+              <tr><th scope="col">Kat</th><th scope="col">Hedef puan</th><th scope="col">Patron</th></tr>
+            </thead>
+            <tbody id="katTablosu"></tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="kutu">
+        <h2>Hack'ler</h2>
+        <p>Hack'ler kuralları senin lehine büker. Fiyatlar Kara Market kredisidir.</p>
+        <div id="hackListesi" class="urun-izgarasi"></div>
+      </article>
+
+      <p class="esin-notu">HiJack, Balatro'dan esinlenmiştir; kurallar, hack'ler ve görseller bu projeye özgüdür.</p>
+    </section>
+  </main>
+
+  <footer class="alt-bilgi">
+    <p><strong>Sanal jeton · gerçek para yok.</strong> Bu site bir okul projesidir; kumar içermez.</p>
+    <p>CEN303 Web Mobil Programlama · <span id="footerYil">2026</span></p>
+  </footer>
+</body>
+</html>

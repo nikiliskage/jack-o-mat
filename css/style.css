@@ -285,6 +285,7 @@ article {
 }
 
 .logo {
+  white-space: nowrap;
   display: flex;
   align-items: center;
   gap: var(--bosluk-2);
@@ -1741,6 +1742,52 @@ article {
   }
 }
 
+/* Öğretici: mod sekmeleri, adım listesi */
+.mod-sekmeleri .sekme {
+  font-size: 22px;
+}
+
+.mod-sekmeleri .mod-sekmesi-blackjack[aria-selected="true"] {
+  background: var(--vurgu-2);
+  color: var(--vurgu-metin);
+}
+
+.mod-sekmeleri .mod-sekmesi-hijack[aria-selected="true"] {
+  background: var(--neon);
+  color: var(--vurgu-metin);
+}
+
+.ogretici-paneli {
+  display: grid;
+  gap: var(--bosluk-5);
+}
+
+.ogretici-paneli .kutu {
+  justify-items: start;
+}
+
+.adimlar {
+  display: grid;
+  gap: var(--bosluk-2);
+  margin: 0;
+  padding-left: var(--bosluk-5);
+}
+
+.adimlar li::marker {
+  font-family: var(--font-baslik);
+  color: var(--vurgu);
+}
+
+.patron-hucresi {
+  color: var(--kayip);
+}
+
+.esin-notu {
+  color: var(--soluk);
+  font-size: 14px;
+  text-align: center;
+}
+
 /* ---------- 8b. HiJack ---------- */
 .hijack-basligi h1 {
   letter-spacing: 2px;
@@ -1755,13 +1802,6 @@ article {
   display: grid;
   gap: var(--bosluk-4);
   scroll-margin-top: 96px; /* yapışkan üst barın altında kalmasın */
-}
-
-.hijack-kurallar {
-  display: grid;
-  gap: var(--bosluk-2);
-  margin: 0 0 var(--bosluk-4);
-  padding-left: var(--bosluk-5);
 }
 
 .hijack-en-iyi {
@@ -3451,15 +3491,6 @@ body::after {
     gap: var(--bosluk-2) var(--bosluk-3);
   }
 
-  /* Yazı görsel olarak gizlenir ama bağlantının adı olarak okunmaya devam eder */
-  .logo span {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
-  }
 
   .ana-menu ul {
     gap: 0;
@@ -3480,8 +3511,8 @@ body::after {
   }
 }
 
-/* Telefon: hamburger menü */
-@media (max-width: 600px) {
+/* Telefon ve dikey tablet: hamburger menü (menüde 7 bağlantı var, 900px altında tek satıra sığmaz) */
+@media (max-width: 900px) {
   .menu-dugmesi {
     display: grid;
     order: 3;
@@ -3490,20 +3521,7 @@ body::after {
   .ust-bar-sag {
     order: 2;
     gap: var(--bosluk-2);
-  }
-
-  .ust-bar {
-    padding: var(--bosluk-2) var(--bosluk-3);
-  }
-
-  .logo img {
-    width: 48px;
-    height: 24px;
-  }
-
-  .sayac {
-    font-size: 9px;
-    padding: var(--bosluk-1) var(--bosluk-2);
+    margin-left: auto;
   }
 
   .ana-menu {
@@ -3524,6 +3542,27 @@ body::after {
     min-height: 48px;
     display: flex;
     align-items: center;
+  }
+
+  .ana-menu .mod-grubu ul {
+    padding: var(--bosluk-1);
+  }
+}
+
+/* Telefon */
+@media (max-width: 600px) {
+  .ust-bar {
+    padding: var(--bosluk-2) var(--bosluk-3);
+  }
+
+  .logo img {
+    width: 48px;
+    height: 24px;
+  }
+
+  .sayac {
+    font-size: 9px;
+    padding: var(--bosluk-1) var(--bosluk-2);
   }
 
   main {
@@ -3688,8 +3727,20 @@ body::after {
   }
 }
 
-/* Üst bar 740px'ten itibaren tek satır; 1025–1350px arasında menü yazısı biraz küçülür */
-@media (min-width: 740px) {
+/* Menü 7 bağlantı: 1200px altında logo yazısı görsel olarak gizlenir, bağlantının adı olarak okunmaya devam eder */
+@media (max-width: 1200px) {
+  .logo span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
+/* Menü göründüğünde (900px üstü) üst bar tek satır; 1025–1350px arasında menü yazısı biraz küçülür */
+@media (min-width: 901px) {
   .ust-bar {
     flex-wrap: nowrap;
   }
