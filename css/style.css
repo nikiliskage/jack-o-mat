@@ -1816,9 +1816,9 @@ article {
 
 .urun-karti {
   position: relative;
-  display: grid;
+  display: flex; /* eylem düğmeleri kartın altında, aynı satırdaki kartlarda aynı hizada */
+  flex-direction: column;
   gap: var(--bosluk-2);
-  align-content: start;
   transition: box-shadow var(--gecis-hizli), transform var(--gecis-hizli);
 }
 
@@ -1858,6 +1858,7 @@ article {
   flex-wrap: wrap;
   align-items: center;
   gap: var(--bosluk-2);
+  margin-top: auto;
 }
 
 .urun-dugmesi {
@@ -2034,6 +2035,10 @@ article {
 }
 
 /* Logo: mod sayfasında harfler sırayla düşer, sonra dalgalanır */
+.logo-bosluk {
+  width: 0.6em;
+}
+
 .logo-harf {
   display: inline-block;
   animation:

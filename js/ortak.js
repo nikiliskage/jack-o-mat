@@ -106,22 +106,32 @@ function aktifSayfayiIsaretle() {
   }
 }
 
-// Oyun modu sayfalarında logodaki yazı modun adını harf harf dalgalanarak yazar
-const MOD_ADLARI = { 'oyun.html': ['BLACKJACK', 'blackjack'], 'hijack.html': ['HIJACK', 'hijack'] };
+// Logodaki yazı bulunduğun sayfanın adını harf harf dalgalanarak yazar (mağazada MAĞAZA, HiJack'te HIJACK ...)
+// [görünen ad, ekran okuyucu için ad]
+const SAYFA_ADLARI = {
+  'index.html': ['ANA SAYFA', 'Ana sayfa'],
+  'oyun.html': ['BLACKJACK', 'Blackjack modu'],
+  'hijack.html': ['HIJACK', 'HiJack modu'],
+  'ogretici.html': ['ÖĞRETİCİ', 'Öğretici'],
+  'magaza.html': ['MAĞAZA', 'Mağaza'],
+  'skorlar.html': ['SKORLAR', 'Skorlar'],
+  'iletisim.html': ['İLETİŞİM', 'İletişim'],
+};
 
-function modLogosunuKur() {
+function sayfaLogosunuKur() {
   const dosya = location.pathname.split('/').pop() || 'index.html';
-  const mod = MOD_ADLARI[dosya];
+  // GitHub Pages 404 sayfasını her adreste sunar; dosya adına değil sayfanın içeriğine bakılır
+  const sayfa = document.querySelector('.bulunamadi') ? ['GAME OVER', 'Sayfa bulunamadı'] : SAYFA_ADLARI[dosya];
   const logo = document.querySelector('.logo');
   const yazi = logo?.querySelector('span');
-  if (!mod || !yazi) return;
-  const [ad, sinif] = mod;
-  logo.setAttribute('aria-label', `Ana sayfa (${ad === 'HIJACK' ? 'HiJack' : 'Blackjack'} modu)`);
-  yazi.classList.add('logo-mod', `logo-mod-${sinif}`);
+  if (!sayfa || !yazi) return;
+  const [ad, okunurAd] = sayfa;
+  logo.setAttribute('aria-label', dosya === 'index.html' ? 'Ana sayfa' : `Ana sayfa (şu an: ${okunurAd})`);
+  yazi.classList.add('logo-mod');
   yazi.setAttribute('aria-hidden', 'true');
   const harfler = [...ad].map((harf, sira) => {
     const harfEl = document.createElement('span');
-    harfEl.className = 'logo-harf';
+    harfEl.className = harf === ' ' ? 'logo-harf logo-bosluk' : 'logo-harf';
     harfEl.textContent = harf;
     harfEl.style.setProperty('--sira', String(sira));
     return harfEl;
@@ -138,7 +148,7 @@ menuyuKur();
 temaDugmesiniKur();
 sesDugmesiniKur();
 aktifSayfayiIsaretle();
-modLogosunuKur();
+sayfaLogosunuKur();
 footerYiliniYaz();
 kozmetikleriUygula();
 ustBariGuncelle();
