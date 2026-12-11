@@ -3,7 +3,7 @@ import { test, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   yaz, bakiyeAl, bakiyeYaz, enYuksekBakiyeAl, gecmisAl, gecmiseEkle,
-  envanterAl, kusanilanAl, biletAl, biletYaz, bakiyeyiSifirla,
+  envanterAl, envantereEkle, kusanilanAl, biletAl, biletYaz, bakiyeyiSifirla,
   oyuncuAdiAl, oyuncuAdiYaz, UCRETSIZ_URUNLER, VARSAYILAN_KUSANILAN,
   _testIcinSifirla, _testIcinHamYaz,
 } from '../js/depo.js';
@@ -56,12 +56,15 @@ test('kusanilan_varsayilan', () => {
   assert.deepEqual(kusanilanAl(), VARSAYILAN_KUSANILAN);
 });
 
-test('sifirlama_bileti_korur', () => {
-  biletYaz(40);
+test('sifirlama_biletin_yarisini_alir_envanter_kalir', () => {
+  biletYaz(41);
   bakiyeYaz(0);
-  bakiyeyiSifirla();
+  envantereEkle('arka-uzayli');
+  const kaybedilen = bakiyeyiSifirla();
   assert.equal(bakiyeAl(), 1000);
-  assert.equal(biletAl(), 40);
+  assert.equal(kaybedilen, 21);
+  assert.equal(biletAl(), 20);
+  assert.ok(envanterAl().includes('arka-uzayli'));
 });
 
 test('oyuncu_adi_kirpilir', () => {

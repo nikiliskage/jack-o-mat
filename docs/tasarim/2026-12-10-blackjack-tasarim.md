@@ -202,7 +202,8 @@ satılırsa anlamsızlaşır. Kullanıcı ayrı bir kozmetik para birimi istedi.
 **Bilet kazanma** (kullanıcının kuralı: en az 1, bahisle orantılı, yalnızca kazançta):
 - `bilet = max(1, floor(bahis / 50))` — 50 → 1, 100 → 2, 250 → 5, 1000 → 20 (kullanıcı isteği; önce 1/10'du). Double'da katlanmış bahis esas alınır.
 - Blackjack ile kazanınca ×2 *(tasarımcı kararı)*. Kayıp ve beraberlik → 0.
-- Bilet harcanmadıkça birikir; bakiye sıfırlama biletlere ve envantere **dokunmaz**.
+- Bilet harcanmadıkça birikir. Bir elden en fazla 5 bilet (blackjack 10). Bakiye sıfırlamanın bedeli
+  biletlerin yarısıdır (kullanıcı isteği: all-in + sıfırlama açığını kapatmak); envanter korunur.
 - Üst barda bakiyenin yanında bilet sayacı (piksel bilet ikonu). Kazançta sonuç bandında
   "+5 BİLET" yazısı yukarı süzülür.
 - Hesap `kurallar.js`'te saf fonksiyon (`kazanilanBilet(bahis, blackjackMi)`), test edilir.

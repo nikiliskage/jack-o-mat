@@ -3,7 +3,7 @@
 import { desteHazirla, kartCek, gerekirseKaristir, cevrimdisiMi } from './api.js';
 import { oyunMotoruOlustur } from './oyun-motoru.js';
 import { kartElemaniOlustur, kartiAc } from './kart-cizim.js';
-import { elDegeri, bahisiSinirla, doubleYapilabilirMi, BAHIS_ADIMI } from './kurallar.js';
+import { elDegeri, bahisiSinirla, doubleYapilabilirMi, sifirlamaCezasi, BAHIS_ADIMI } from './kurallar.js';
 import { bakiyeAl, biletAl, sonBahisAl, oyuncuAdiAl, bakiyeyiSifirla } from './depo.js';
 import { ustBariGuncelle } from './ortak.js';
 import { kusanilanKartYuzu, kusanilanEfekt } from './kozmetik.js';
@@ -242,10 +242,18 @@ ogeler.tekrarDene.addEventListener('click', () => {
 });
 
 ogeler.bakiyeSifirla.addEventListener('click', () => {
-  const onay = window.confirm('Bakiyen 1000 jetona sıfırlanacak. Geçmiş ve biletler korunur. Devam?');
+  // Sıfırlamanın bedeli biletlerin yarısıdır; oyuncu onaylamadan önce ne kaybedeceğini görür
+  const bilet = biletAl();
+  const ceza = sifirlamaCezasi(bilet);
+  const bedel = ceza > 0
+    ? `Bedeli: biletlerinin yarısı (${ceza} bilet, ${bilet} → ${bilet - ceza}).`
+    : 'Biletin olmadığı için bedeli yok.';
+  const onay = window.confirm(`Bakiyen 1000 jetona sıfırlanacak. ${bedel} Geçmişin ve aldığın kozmetikler korunur. Devam?`);
   if (!onay) return;
+  const eskiBilet = biletAl();
   bakiyeyiSifirla();
   ustBariGuncelle();
+  ustSayaciCanlandir('ustBilet', eskiBilet, biletAl());
   bahisAlanlariniGuncelle();
   butonlariGuncelle();
   sonucYaz('Bakiyen 1000 jetona sıfırlandı. BAHSİNİ KOY', { yanipSon: true });

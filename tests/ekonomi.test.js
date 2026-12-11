@@ -1,7 +1,9 @@
 // Bahis sınırları, double, bilet kazancı ve mağaza satın alma kuralları.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { bahisiSinirla, doubleYapilabilirMi, kazanilanBilet, satinAlmaSonucu, BAHIS_ADIMI } from '../js/kurallar.js';
+import {
+  bahisiSinirla, doubleYapilabilirMi, kazanilanBilet, satinAlmaSonucu, sifirlamaCezasi, BAHIS_ADIMI, EL_BASINA_EN_COK_BILET,
+} from '../js/kurallar.js';
 
 test('bahis_50nin_katlari', () => {
   assert.equal(BAHIS_ADIMI, 50);
@@ -31,7 +33,6 @@ test('bilet_her_50_jetona_1', () => {
   assert.equal(kazanilanBilet(50, 'kazanc', false), 1);
   assert.equal(kazanilanBilet(100, 'kazanc', false), 2);
   assert.equal(kazanilanBilet(250, 'kazanc', false), 5);
-  assert.equal(kazanilanBilet(1000, 'kazanc', false), 20);
   assert.equal(kazanilanBilet(100, 'kazanc', true), 4);
   assert.equal(kazanilanBilet(100, 'kayip', false), 0);
   assert.equal(kazanilanBilet(100, 'berabere', false), 0);
@@ -47,4 +48,19 @@ test('satin_alma', () => {
 
   const sahip = satinAlmaSonucu(urun, 100, ['arka-uzayli']);
   assert.deepEqual(sahip, { basarili: false, yeniBilet: 100, yeniEnvanter: ['arka-uzayli'], hata: 'zaten-sahip' });
+});
+
+test('el_basina_bilet_sinirli', () => {
+  assert.equal(EL_BASINA_EN_COK_BILET, 5);
+  assert.equal(kazanilanBilet(250, 'kazanc', false), 5);
+  assert.equal(kazanilanBilet(1000, 'kazanc', false), 5);
+  assert.equal(kazanilanBilet(5000, 'kazanc', false), 5);
+  assert.equal(kazanilanBilet(1000, 'kazanc', true), 10);
+});
+
+test('sifirlama_biletin_yarisini_alir', () => {
+  assert.equal(sifirlamaCezasi(40), 20);
+  assert.equal(sifirlamaCezasi(41), 21);
+  assert.equal(sifirlamaCezasi(1), 1);
+  assert.equal(sifirlamaCezasi(0), 0);
 });

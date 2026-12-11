@@ -125,14 +125,25 @@ export function doubleYapilabilirMi(oyuncuKartSayisi, bahis, bakiye) {
 /** Her kaç jetonluk bahis için 1 bilet verildiği. */
 export const BILET_BASINA_JETON = 50;
 
+/** Bir elden en fazla bu kadar bilet düşer (blackjack'te iki katı); all-in bilet için avantaj sağlamaz. */
+export const EL_BASINA_EN_COK_BILET = 5;
+
 /**
- * Kazanılan elden düşen bilet: her 50 jetonluk bahis için 1 (en az 1), blackjack ise iki katı.
+ * Kazanılan elden düşen bilet: her 50 jetonluk bahis için 1 (en az 1, en çok 5), blackjack ise iki katı.
  * Kayıp ve beraberlikte bilet yoktur.
  */
 export function kazanilanBilet(bahis, sonuc, blackjackMi) {
   if (sonuc !== 'kazanc') return 0;
-  const bilet = Math.max(1, Math.floor(bahis / BILET_BASINA_JETON));
+  const bilet = Math.min(EL_BASINA_EN_COK_BILET, Math.max(1, Math.floor(bahis / BILET_BASINA_JETON)));
   return blackjackMi ? bilet * 2 : bilet;
+}
+
+/**
+ * Bakiye sıfırlamanın bedeli: biletlerin yarısı (yukarı yuvarlanır).
+ * "Hep all-in at, kaybedince sıfırla" stratejisini cezalandırır.
+ */
+export function sifirlamaCezasi(bilet) {
+  return Math.ceil(Math.max(0, bilet) / 2);
 }
 
 /** Mağazada bir ürünü almaya çalışır; depoya yazmaz, yeni değerleri döndürür. */

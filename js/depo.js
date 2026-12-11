@@ -2,6 +2,8 @@
 // Tüm anahtarlar "bj_" önekli ve JSON olarak saklanır. localStorage kullanılamıyorsa
 // (gizli mod, Node testleri) bellekteki bir Map'e yazılır; oyun yine çalışır.
 
+import { sifirlamaCezasi } from './kurallar.js';
+
 export const BASLANGIC_BAKIYESI = 1000;
 const GECMIS_SINIRI = 500;
 const AD_SINIRI = 20;
@@ -105,9 +107,16 @@ export function enYuksekBakiyeAl() {
   return sayiOku('bj_enYuksekBakiye', BASLANGIC_BAKIYESI);
 }
 
-/** Bakiyeyi başlangıç değerine döndürür; geçmiş, bilet ve envanter korunur. */
+/**
+ * Bakiyeyi başlangıç değerine döndürür. Bedeli: biletlerin yarısı (kurallar.js sifirlamaCezasi).
+ * Geçmiş ve satın alınan kozmetikler korunur. Kaybedilen bilet sayısını döndürür.
+ */
 export function bakiyeyiSifirla() {
+  const bilet = biletAl();
+  const ceza = sifirlamaCezasi(bilet);
+  biletYaz(bilet - ceza);
   bakiyeYaz(BASLANGIC_BAKIYESI);
+  return ceza;
 }
 
 export function biletAl() {

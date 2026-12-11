@@ -58,7 +58,7 @@ Görüntüler `node araclar/ekran-goruntusu.mjs` ile (Edge, görünmez mod) örn
   - VS Code **Live Server** eklentisi → `index.html` → "Open with Live Server", ya da
   - proje klasöründe `python -m http.server 8080` → http://localhost:8080
 - **Testler** (Node 22+): `npm test` — kurallar, bahis/bilet hesapları, localStorage, API ve oyun
-  akışı için 79 test. Kurulacak paket yoktur.
+  akışı için 81 test. Kurulacak paket yoktur.
 
 ## Gereksinimlerin karşılandığı yerler
 
@@ -96,7 +96,7 @@ satırın hâlâ doğru yeri gösterdiğini denetler.
 | JS: DOM | addEventListener: submit | [js/iletisim.js:33](js/iletisim.js#L33) | `form.addEventListener('submit'` |
 | JS: DOM | addEventListener: input | [js/skorlar.js:83](js/skorlar.js#L83) | `$('oyuncuArama').addEventListener('input'` |
 | JS: DOM | addEventListener: change | [js/skorlar.js:82](js/skorlar.js#L82) | `$('sonucFiltresi').addEventListener('change'` |
-| JS: DOM | addEventListener: keydown (A / S / D / Enter) | [js/oyun.js:255](js/oyun.js#L255) | `document.addEventListener('keydown'` |
+| JS: DOM | addEventListener: keydown (A / S / D / Enter) | [js/oyun.js:263](js/oyun.js#L263) | `document.addEventListener('keydown'` |
 | JS: DOM | JSON verisinden createElement ile öğe (mağaza) | [js/magaza.js:72](js/magaza.js#L72) | `const kart = olustur('article', 'urun-karti');` |
 | JS: DOM | Diziden createElement ile tablo satırı (skorlar) | [js/skorlar.js:29](js/skorlar.js#L29) | `const satir = document.createElement('tr');` |
 | JS: DOM | Arama ve filtreleme | [js/istatistik.js:22](js/istatistik.js#L22) | `export function gecmisiSuz(` |
@@ -106,7 +106,7 @@ satırın hâlâ doğru yeri gösterdiğini denetler.
 | JS: Veri | fetch ile yerel JSON (çevrimdışı deste) | [js/api.js:57](js/api.js#L57) | `const yanit = await fetch('data/deste.json');` |
 | JS: Veri | Yükleniyor göstergesi | [js/oyun.js:171](js/oyun.js#L171) | `ogeler.yukleniyor.hidden = !olay.mesgul;` |
 | JS: Veri | Hata durumu ekranda | [js/oyun.js:178](js/oyun.js#L178) | `hataGoster('Kart çekilemedi.` |
-| JS: Veri | localStorage (tek modül) | [js/depo.js:50](js/depo.js#L50) | `depo.setItem(anahtar, metin);` |
+| JS: Veri | localStorage (tek modül) | [js/depo.js:52](js/depo.js#L52) | `depo.setItem(anahtar, metin);` |
 | JS: Form | Gönderimde preventDefault ile doğrulama | [js/iletisim.js:34](js/iletisim.js#L34) | `olay.preventDefault();` |
 | JS: Form | Hata mesajı ilgili alanın yanında | [js/iletisim.js:39](js/iletisim.js#L39) | `hataAlani(ad).textContent = hatalar[ad];` |
 | JS: Form | Başarılı gönderimde geri bildirim | [js/iletisim.js:53](js/iletisim.js#L53) | `basariAlani.textContent = `Teşekkürler` |
@@ -174,7 +174,8 @@ Ek denetimler:
   - *Salon:* 12 farklı mekân (atari salonu, casino, uzay barı, sahil, çatı, mağara, deniz altı, dağ kulübesi, Vahşi Batı, Tokyo, Mısır, korsan gemisi)
   - *Dağıtım stili:* klasik, fırıldak, sekme, ışınlanma, rüzgâr, takla, pat, tarama, Matrix, hayalet, şimşek, büyü
 
-  Bakiye sıfırlama biletlere dokunmaz.
+  Bir elden en fazla 5 bilet düşer (blackjack'te 10), bu yüzden all-in bilet için avantaj sağlamaz.
+  Bakiyeyi sıfırlamanın bedeli biletlerin yarısıdır; satın alınan kozmetikler korunur.
 - **Ana sayfa açılışı:** atari makinesi gibi bir giriş: "INSERT COIN" ile jeton atılmasını, ardından
   "PRESS START" ile başlatılmasını bekler (tıklama ya da herhangi bir tuş; Esc geçer; oturumda bir kez).
 - **Kazanma oranı animasyonu:** oran yükseldikçe sayı dalgalanır, ısınır ve %70 üstünde alev alır
@@ -183,7 +184,7 @@ Ek denetimler:
   sayaç; sonucun büyüklüğüne göre şiddeti değişir. Hareket azaltma tercihinde kapanır.
 - **Karanlık/açık tema**, sistem temasına uyum, hatırlanan tercih.
 - **Yarım kalan el** kayıp sayılır (sayfa yenilenerek kaybeden el kaçırılamaz).
-- **Otomatik testler** (`node --test`, 79 test) ve denetim betikleri.
+- **Otomatik testler** (`node --test`, 81 test) ve denetim betikleri.
 
 ## Klasör yapısı
 
