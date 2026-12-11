@@ -178,13 +178,27 @@ function gokkusagiCiz(katman) {
   katman.append(olustur('span', 'piksel-gokkusagi'));
 }
 
-// Elmas yağmuru: dönerek düşen, parıldayan elmaslar
-function elmasYagdir(katman, adet) {
-  parcaSac(katman, 'elmas-parcasi', adet, (parca, i) => {
-    parca.style.left = `${Math.random() * 96}%`;
-    parca.style.setProperty('--renk', ['#00e5ff', '#b3f5ff', '#ff3df2', '#fffaf0'][i % 4]);
-    parca.style.setProperty('--sure', `${1.2 + Math.random() * 1.1}s`);
-    parca.style.setProperty('--gecikme', `${Math.random() * 0.8}s`);
+// Elmas patlaması: iri bir elmas düşer ve parlar, ardından renkli kırıklara dağılıp yer çekimiyle düşer;
+// etrafta dört köşeli yıldızlar parlar
+function elmasPatlat(katman, blackjackMi) {
+  katman.append(olustur('span', 'elmas-tasi'));
+  const kirikSayisi = blackjackMi ? 26 : 16;
+  // Mesafe sahnenin boyutuna göre: büyük masada da mağazanın küçük önizlemesinde de oranlı dağılır
+  const genislik = katman.clientWidth || 400;
+  katman.style.setProperty('--dusus', `${Math.round((katman.clientHeight || 300) * 0.45)}px`);
+  parcaSac(katman, 'elmas-kirigi', kirikSayisi, (parca, i) => {
+    const aci = (i / kirikSayisi) * Math.PI * 2 + Math.random() * 0.3;
+    const uzaklik = genislik * (0.12 + Math.random() * 0.22);
+    parca.style.setProperty('--dx', `${Math.round(Math.cos(aci) * uzaklik)}px`);
+    parca.style.setProperty('--dy', `${Math.round(Math.sin(aci) * uzaklik * 0.7)}px`);
+    parca.style.setProperty('--don', `${Math.round(Math.random() * 360 - 180)}deg`);
+    parca.style.setProperty('--boy', `${Math.max(6, Math.round(genislik * (0.015 + Math.random() * 0.02)))}px`);
+    parca.style.setProperty('--renk', ['#00e5ff', '#4cd6ff', '#ff3df2', '#b8f4ff', '#ffe600'][i % 5]);
+  });
+  parcaSac(katman, 'elmas-isilti', blackjackMi ? 14 : 8, (parca) => {
+    parca.style.left = `${8 + Math.random() * 84}%`;
+    parca.style.top = `${8 + Math.random() * 70}%`;
+    parca.style.setProperty('--gecikme', `${0.5 + Math.random() * 1.6}s`);
   });
 }
 
@@ -251,7 +265,7 @@ export function sonucEfektiOynat(sahne, {
     else if (efekt === 'efekt-gokkusagi') {
       gokkusagiCiz(katman);
       if (blackjackMi) paraYagdir(katman, 20);
-    } else if (efekt === 'efekt-elmas') elmasYagdir(katman, blackjackMi ? 50 : 25);
+    } else if (efekt === 'efekt-elmas') elmasPatlat(katman, blackjackMi);
     else if (efekt === 'efekt-lazer') lazerSovu(katman, blackjackMi ? 9 : 5);
     else paraYagdir(katman, blackjackMi ? 45 : 15);
 

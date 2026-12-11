@@ -43,7 +43,7 @@
   {"id": "efekt-havaifisek", "kategori": "efekt", "ad": "Piksel havai fişek", "fiyat": 16, "ucretsizMi": false, "aciklama": "Kazanınca masanın üstünde patlayan havai fişekler."},
   {"id": "efekt-gokkusagi", "kategori": "efekt", "ad": "Gökkuşağı", "fiyat": 18, "ucretsizMi": false, "aciklama": "Masanın üstünde piksel bir gökkuşağı belirir."},
   {"id": "efekt-patlama", "kategori": "efekt", "ad": "8-bit patlama", "fiyat": 20, "ucretsizMi": false, "aciklama": "Masanın ortasından genişleyen piksel patlama halkaları."},
-  {"id": "efekt-elmas", "kategori": "efekt", "ad": "Elmas yağmuru", "fiyat": 22, "ucretsizMi": false, "aciklama": "Parıldayan elmaslar yağar."},
+  {"id": "efekt-elmas", "kategori": "efekt", "ad": "Elmas patlaması", "fiyat": 22, "ucretsizMi": false, "aciklama": "Dev bir elmas parlar, sonra parıltılı kırıklara dağılır."},
   {"id": "efekt-jackpot", "kategori": "efekt", "ad": "JACKPOT yazısı", "fiyat": 24, "ucretsizMi": false, "aciklama": "Ekranı boydan boya geçen dev JACKPOT yazısı."},
   {"id": "efekt-lazer", "kategori": "efekt", "ad": "Lazer şovu", "fiyat": 26, "ucretsizMi": false, "aciklama": "Renkli lazerler masanın üstünde dans eder."},
   {"id": "efekt-yildirim", "kategori": "efekt", "ad": "Yıldırım", "fiyat": 28, "ucretsizMi": false, "aciklama": "Ekranı aydınlatan bir yıldırım ve çatlayan cam."},

@@ -1551,7 +1551,9 @@ article {
   box-shadow: none;
 }
 
-.mod-sahnesi .efekt-sayac {
+/* Küçük sahnelerde (ana sayfa vitrini, mağaza önizlemesi) jeton sayacı sığmaz: yalnızca efekt oynar */
+.mod-sahnesi .efekt-sayac,
+.urun-onizleme .efekt-sayac {
   display: none;
 }
 
@@ -3792,9 +3794,10 @@ article {
   }
 }
 
-/* Mağaza efekti: piksel gökkuşağı */
+/* Mağaza efekti: piksel gökkuşağı (katmanın en arkasında: KAZANDIN yazısı ve sayaç önünde kalır) */
 .piksel-gokkusagi {
   position: absolute;
+  z-index: -1;
   left: 10%;
   right: 10%;
   top: 8%;
@@ -3820,28 +3823,107 @@ article {
   }
 }
 
-/* Mağaza efekti: elmas yağmuru */
-.elmas-parcasi {
+/* Mağaza efekti: elmas patlaması. İri bir elmas düşer, üstünden parıltı geçer,
+   sonra renkli kırıklara dağılır; etrafta dört köşeli yıldızlar parlar. */
+.elmas-tasi {
   position: absolute;
-  top: -6%;
-  width: 14px;
-  height: 14px;
-  background: linear-gradient(135deg, #fff 0 25%, var(--renk) 25% 70%, rgba(0, 0, 0, 0.3) 70%);
-  border: 2px solid #000;
-  rotate: 45deg;
-  animation: elmas-dus var(--sure) cubic-bezier(0.4, 0, 1, 1) var(--gecikme) both, elmas-parla 0.3s steps(2) infinite;
+  left: 50%;
+  top: 20%; /* KAZANDIN yazısının üstünde, masanın üst kısmında */
+  width: clamp(56px, 15%, 110px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  clip-path: polygon(25% 5%, 75% 5%, 100% 35%, 50% 100%, 0 35%);
+  background:
+    linear-gradient(90deg, transparent 0 24%, rgba(255, 255, 255, 0.35) 24% 26%, transparent 26% 74%, rgba(0, 0, 0, 0.2) 74% 76%, transparent 76%),
+    linear-gradient(180deg, #e8fdff 0 35%, transparent 35%),
+    linear-gradient(115deg, #b8f4ff 0 30%, #4cd6ff 30% 52%, #0096c7 52% 72%, #023e8a 72%);
+  overflow: hidden;
+  animation: elmas-gel 1.2s cubic-bezier(0.3, 1.6, 0.5, 1) both;
 }
 
-@keyframes elmas-dus {
-  to {
-    transform: translate(40px, 640px);
-    opacity: 0.3;
+/* Parıltı: elmasın üstünden çapraz geçen ışık şeridi */
+.elmas-tasi::after {
+  content: "";
+  position: absolute;
+  inset: -20% auto -20% -60%;
+  width: 40%;
+  background: rgba(255, 255, 255, 0.85);
+  transform: skewX(-20deg);
+  animation: elmas-parilti 0.5s steps(6) 0.55s both;
+}
+
+@keyframes elmas-gel {
+  0% {
+    transform: translateY(-160%) scale(0.3);
+    opacity: 0;
+  }
+  35% {
+    transform: none;
+    opacity: 1;
+  }
+  85% {
+    transform: scale(1.08);
+    opacity: 1;
+    filter: brightness(1.4);
+  }
+  100% {
+    transform: scale(1.4);
+    opacity: 0;
   }
 }
 
-@keyframes elmas-parla {
+@keyframes elmas-parilti {
+  to {
+    left: 120%;
+  }
+}
+
+.elmas-kirigi {
+  position: absolute;
+  left: 50%;
+  top: 20%;
+  width: var(--boy);
+  height: var(--boy);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  background: linear-gradient(135deg, #fff 0 30%, var(--renk) 30%);
+  opacity: 0;
+  animation: elmas-dagil 1.5s cubic-bezier(0.2, 0.6, 0.4, 1) 1s both;
+}
+
+@keyframes elmas-dagil {
+  0% {
+    transform: translate(-50%, -50%) rotate(0);
+    opacity: 1;
+  }
+  55% {
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) rotate(var(--don));
+    opacity: 1;
+  }
+  100% {
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy) + var(--dusus, 180px))) rotate(calc(var(--don) * 2));
+    opacity: 0;
+  }
+}
+
+.elmas-isilti {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  background: #fffaf0;
+  opacity: 0;
+  animation: elmas-isilti 0.6s steps(4) var(--gecikme) 2 both;
+}
+
+@keyframes elmas-isilti {
   50% {
-    filter: brightness(1.8);
+    opacity: 1;
+    transform: scale(1.2) rotate(45deg);
+  }
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.2);
   }
 }
 
