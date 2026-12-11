@@ -253,7 +253,7 @@ async function hamleSonrasi() {
     });
     kilitli = false;
     butonlariGuncelle();
-    ogeler.dagit.focus();
+    ogeler.dagit.focus({ preventScroll: true });
     return;
   }
 
@@ -349,6 +349,8 @@ ogeler.devam.addEventListener('click', () => {
 
 function kataBasla() {
   ekraniGoster(ogeler.masaEkrani);
+  // HUD görünsün diye masa ekranı üstten gösterilir; odak kaydırmadan Dağıt'a verilir
+  ogeler.masaEkrani.scrollIntoView({ block: 'start', behavior: hareketAzMi() ? 'auto' : 'smooth' });
   masayiTemizle();
   hudGuncelle();
   const { patron } = kosu.kurallar;
@@ -359,7 +361,7 @@ function kataBasla() {
     sonucYaz(`KAT ${kosu.kat} · hedef ${kosu.hedef} puan · Dağıt (Enter)`, { yanipSon: true });
   }
   butonlariGuncelle();
-  ogeler.dagit.focus();
+  ogeler.dagit.focus({ preventScroll: true });
 }
 
 function kosuyaBasla() {
