@@ -24,20 +24,25 @@ test('magaza_verisi_gecerli', () => {
   assert.deepEqual(ucretsizler, [...UCRETSIZ_URUNLER].sort());
 });
 
-test('fiyatlar_5e_bolundu', () => {
+test('fiyatlar_olceklendi', () => {
+  // Saatte ~940 bilet kazanan iyi oyuncu bütün mağazayı ~5,5-6 saatte açar (önceki fiyatların 4 katı, 5'e yuvarlı)
   const fiyat = Object.fromEntries(katalog.map((u) => [u.id, u.fiyat]));
   assert.deepEqual(
     [fiyat['yuz-neon'], fiyat['yuz-altin'], fiyat['arka-synthwave'], fiyat['arka-uzayli'], fiyat['arka-ejderha']],
-    [12, 40, 6, 12, 30],
+    [50, 160, 25, 50, 120],
   );
   assert.deepEqual(
     [fiyat['cuha-kadife'], fiyat['cuha-gece'], fiyat['cuha-galaksi'], fiyat['efekt-havaifisek'], fiyat['efekt-jackpot']],
-    [8, 8, 50, 16, 24],
+    [30, 30, 200, 65, 95],
   );
   assert.deepEqual(
     [fiyat['salon-casino'], fiyat['salon-uzay'], fiyat['salon-sahil'], fiyat['salon-cati']],
-    [10, 20, 20, 30],
+    [40, 80, 80, 120],
   );
+  const ucretliler = katalog.filter((u) => !u.ucretsizMi);
+  const toplam = ucretliler.reduce((t, u) => t + u.fiyat, 0);
+  assert.ok(toplam >= 5000 && toplam <= 5600, `toplam ${toplam}`);
+  for (const urun of ucretliler) assert.ok(urun.fiyat >= 25 && urun.fiyat % 5 === 0, `${urun.id}: ${urun.fiyat}`);
 });
 
 test('yeni_urunler_var', () => {

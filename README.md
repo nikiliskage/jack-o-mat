@@ -219,6 +219,7 @@ Ek denetimler:
   - *Dağıtım stili:* klasik, fırıldak, sekme, ışınlanma, rüzgâr, takla, pat, tarama, Matrix, hayalet, şimşek, büyü
 
   Bir elden en fazla 5 bilet düşer (blackjack'te 10), bu yüzden all-in bilet için avantaj sağlamaz.
+  Fiyatlar (25–200 bilet, toplam 5310) iyi oynayan birinin her şeyi ~5,5–6 saatte açacağı biçimde ayarlandı.
   Bakiyeyi sıfırlamanın bedeli biletlerin yarısıdır; satın alınan kozmetikler korunur.
 - **8-bit ses efektleri:** kart dağıtma, çevirme, jeton, kazanma, blackjack fanfarı, kayıp, beraberlik,
   batma, ikiye katlama, satın alma, açılış; HiJack'te kat geçildi fanfarı, patron sireni, hack alma,

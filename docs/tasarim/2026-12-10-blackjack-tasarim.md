@@ -215,6 +215,10 @@ satılırsa anlamsızlaşır. Kullanıcı ayrı bir kozmetik para birimi istedi.
 **Katalog** (`data/magaza.json`, fetch ile okunur; fiyatlar bilet — tasarımcı kararı, ortalama
 75 jetonluk bahisle el başına ~3 bilet beklenir):
 
+> *Güncelleme (2026-12-11, oyuncu isteği):* fiyatlar 4 katına çıkarıldı (5'e yuvarlı; toplam 5310 bilet).
+> Benzetimde temel stratejiyle 250'lik bahis el başına 2,35, 50'lik bahis 0,50 bilet getiriyor; saatte
+> ~400 elle iyi oynayan biri her şeyi ~5,5–6 saatte açar (önceki fiyatlarla ~1,4 saat).
+
 | Kategori | Ücretsiz (başlangıçta sahip) | Satılık |
 |---|---|---|
 | Kart yüzü | Klasik (API görseli, varsayılan), Piksel (CSS) | Neon (60), Altın varak (200) |
