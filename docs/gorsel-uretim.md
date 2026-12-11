@@ -54,7 +54,7 @@ Ortak prompt kalıbı (salonlar):
 Oyun sayfası arka planları (`img/salon-*-arka.webp`): Blackjack ve HiJack sayfalarında masa CSS ile
 çizildiği için salonun masasız bir sürümü kullanılır. Aynı model, 1344×768, salon başına 3 deneme;
 ölçüt: sahnenin ayrıntıları kenarlarda ve üstte, ortası ve alt yarısı boş (masa oraya oturur).
-Ana sayfa vitrini ve mağaza önizlemesi masalı `img/salon-*.webp` görsellerini kullanmaya devam eder.
+Mağaza önizlemesi de bunları (önüne CSS ile küçük bir masa çizilerek) kullanır; ana sayfa vitrini masalı `img/salon-*.webp` görsellerini kullanmaya devam eder.
 Prompt kalıbı (yukarıdaki tablodaki {SAHNE} / {AYRINTI} ile):
 
 > pixel art, 16-bit retro video game background, wide view of {SAHNE}, {AYRINTI} placed along the left

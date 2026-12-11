@@ -2099,10 +2099,22 @@ article {
   min-height: auto;
 }
 
+/* Önizleme oyun sayfasındaki gibi görünür: masasız salon ve önünde küçük bir masa */
 .mini-salon {
-  aspect-ratio: 1216 / 832;
-  background: var(--salon-gorseli, none) center / cover no-repeat, #07060f;
+  position: relative;
+  aspect-ratio: 1344 / 768;
+  background: var(--salon-arka, var(--salon-gorseli, none)) center / cover no-repeat, #07060f;
   image-rendering: pixelated;
+}
+
+.mini-salon::after {
+  content: "";
+  position: absolute;
+  inset: 50% 24% 8%;
+  border: 3px solid #1b1b1b;
+  border-radius: 0 0 40% 40% / 0 0 30% 30%;
+  background: var(--cuha);
+  box-shadow: 0 0 0 3px var(--vurgu-2);
 }
 
 /* Satın alma animasyonu: biletler üst bardan ürüne uçar, kart sallanır, damga basılır */
