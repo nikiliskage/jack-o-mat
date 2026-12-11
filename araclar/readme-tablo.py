@@ -30,7 +30,7 @@ GEREKSINIMLER = [
     ("CSS", "CSS değişkenleri (:root)", "css/style.css", ":root {"),
     ("CSS", "Flexbox (menü)", "css/style.css", "  display: flex;\n  align-items: center;\n  flex-wrap: wrap;"),
     ("CSS", "CSS Grid (masa)", "css/style.css", "  display: grid;\n  gap: clamp(var(--bosluk-2), 1.6vh, var(--bosluk-4));"),
-    ("CSS", "Geniş ekranda masa + yan sütun düzeni", "css/style.css", "grid-template-columns: minmax(0, 1fr) 340px;"),
+    ("CSS", "Geniş ekranda masa + yan sütun düzeni", "css/style.css", "grid-template-columns: minmax(0, 1fr) 360px;"),
     ("CSS", "CSS Grid (skor/istatistik kartları)", "css/style.css", "  grid-template-columns: repeat(4, 1fr);"),
     ("CSS", "Kırılma noktası: tablet (1024px)", "css/style.css", "@media (max-width: 1024px)"),
     ("CSS", "Kırılma noktası: telefon (600px)", "css/style.css", "@media (max-width: 600px)"),
