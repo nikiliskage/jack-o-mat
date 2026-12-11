@@ -238,6 +238,34 @@ export function hijackGecmisiTemizle() {
   yaz('bj_hijackGecmis', []);
 }
 
+// Koşu başında sunulan hack üçlüsü: yeni üçlü ancak bir koşu normal bitince çekilir
+export function hijackSeceneklerAl() {
+  const kayit = oku('bj_hijackSecenekler', null);
+  return Array.isArray(kayit) ? kayit : null;
+}
+
+export function hijackSeceneklerYaz(idler) {
+  yaz('bj_hijackSecenekler', idler);
+}
+
+export function hijackSecenekleriSil() {
+  sil('bj_hijackSecenekler');
+}
+
+// Süren koşunun özeti: sayfa kapanırsa koşu bir sonraki açılışta "yarıda bırakıldı" olarak kaydedilir
+export function hijackAktifAl() {
+  const kayit = oku('bj_hijackAktif', null);
+  return kayit && typeof kayit === 'object' ? kayit : null;
+}
+
+export function hijackAktifYaz(kayit) {
+  yaz('bj_hijackAktif', kayit);
+}
+
+export function hijackAktifSil() {
+  sil('bj_hijackAktif');
+}
+
 // --- Tema ---
 
 export function temaAl() {

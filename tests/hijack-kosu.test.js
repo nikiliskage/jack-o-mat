@@ -1,8 +1,10 @@
 // HiJack koşu motoru: sabit bir kart kuyruğuyla kat, market, ödül ve kayıt akışı.
 import { test, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
-import { kosuOlustur } from '../js/hijack-kosu.js';
-import { biletAl, hijackEnIyiAl, hijackGecmisAl, hijackGecmiseEkle, oyuncuAdiYaz, _testIcinSifirla } from '../js/depo.js';
+import { kosuOlustur, yarimKalanKosuyuKapat } from '../js/hijack-kosu.js';
+import {
+  biletAl, hijackEnIyiAl, hijackGecmisAl, hijackGecmiseEkle, oyuncuAdiYaz, hijackSeceneklerAl, hijackSeceneklerYaz, _testIcinSifirla,
+} from '../js/depo.js';
 
 const kart = (deger) => ({ kod: '??', deger: String(deger), renk: 'SPADES', gorsel: null });
 
@@ -199,4 +201,40 @@ test('hijack_gecmisi_100_kayit', () => {
   const gecmis = hijackGecmisAl();
   assert.equal(gecmis.length, 100);
   assert.equal(gecmis[0].puan, 104); // en yeni başta
+});
+
+test('yarida_birakilan_kosu_bitmis_sayilir', () => {
+  const kosu = kosuKur([...Array(4).fill(KAZAN), ...Array(4).fill(KAYBET)], { baslangicHackleri: ['seri'] });
+  durarakOyna(kosu, 4);
+  kosu.marketDevam();
+  durarakOyna(kosu, 1); // 2. katın ortasında sayfa kapandı
+  const kayit = yarimKalanKosuyuKapat(() => new Date('2026-12-11T12:00:00Z'));
+  assert.equal(kayit.yarida, true);
+  assert.equal(kayit.gecilenKat, 1);
+  assert.equal(kayit.ulasilanKat, 2);
+  assert.equal(kayit.odul, 0);
+  assert.equal(kayit.puan, 202); // Seri: 29 + 43 + 58 + 72
+  assert.deepEqual(kayit.hackler, ['seri']);
+  assert.equal(biletAl(), 0); // yarım koşu bilet getirmez
+  assert.equal(hijackGecmisAl()[0].yarida, true);
+  assert.equal(yarimKalanKosuyuKapat(), null); // ikinci kez kaydedilmez
+});
+
+test('biten_kosu_yarim_sayilmaz', () => {
+  const kosu = kosuKur(Array(4).fill(KAYBET));
+  durarakOyna(kosu, 4);
+  assert.equal(kosu.durum, 'BITTI');
+  assert.equal(yarimKalanKosuyuKapat(), null);
+  assert.equal(hijackGecmisAl().length, 1);
+});
+
+test('secenekler_yalnizca_normal_bitiste_yenilenir', () => {
+  hijackSeceneklerYaz(['seri', 'onsezi', 'sizinti']);
+  const kosu = kosuKur(Array(4).fill(KAZAN));
+  durarakOyna(kosu, 4); // markette, koşu sürüyor
+  yarimKalanKosuyuKapat();
+  assert.deepEqual(hijackSeceneklerAl(), ['seri', 'onsezi', 'sizinti']); // yarım koşu yeni seçenek getirmez
+  const ikinci = kosuKur(Array(4).fill(KAYBET));
+  durarakOyna(ikinci, 4);
+  assert.equal(hijackSeceneklerAl(), null); // normal bitiş: sonraki açılışta yeni üçlü
 });

@@ -138,6 +138,18 @@ export function marketSunumu(sahipIdler, rastgele = Math.random) {
   return karistir(adaylar, rastgele).slice(0, 3);
 }
 
+/**
+ * Koşu başında sunulan üç hack. Kayıtlı üçlü geçerliyse (üç farklı, bilinen hack) aynısı döner:
+ * sayfayı yenileyip daha iyi seçenek çekmek mümkün olmasın. Kayıt yoksa ya da bozuksa yeni üçlü çekilir.
+ */
+export function baslangicSecenekleri(kayitliIdler, rastgele = Math.random) {
+  if (Array.isArray(kayitliIdler) && kayitliIdler.length === 3 && new Set(kayitliIdler).size === 3) {
+    const hackler = kayitliIdler.map((id) => HACKLER.find((hack) => hack.id === id));
+    if (hackler.every(Boolean)) return hackler;
+  }
+  return marketSunumu([], rastgele);
+}
+
 /** Koşu sonu ödülü (bilet): geçilen her kat için 1, altı katın hepsi geçildiyse +10. */
 export function kosuOdulu(gecilenKat) {
   return gecilenKat + (gecilenKat === KAT_SAYISI ? 10 : 0);

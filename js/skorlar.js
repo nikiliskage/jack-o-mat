@@ -89,8 +89,8 @@ function hijackSatiriOlustur(kayit) {
   const tarih = new Date(kayit.tarih);
   const sonucHucresi = document.createElement('td');
   const rozet = document.createElement('span');
-  rozet.className = `rozet ${kayit.kazandiMi ? 'rozet-kazanc' : 'rozet-kayip'}`;
-  rozet.textContent = kayit.kazandiMi ? 'Tamamlandı' : `${kayit.ulasilanKat}. katta bitti`;
+  rozet.className = `rozet ${kayit.kazandiMi ? 'rozet-kazanc' : kayit.yarida ? 'rozet-berabere' : 'rozet-kayip'}`;
+  rozet.textContent = kayit.kazandiMi ? 'Tamamlandı' : kayit.yarida ? `Yarıda bırakıldı (${kayit.ulasilanKat}. kat)` : `${kayit.ulasilanKat}. katta bitti`;
   sonucHucresi.append(rozet);
   satir.append(
     hucre(Number.isNaN(tarih.getTime()) ? '—' : tarihBicimi.format(tarih)),

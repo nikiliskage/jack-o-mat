@@ -6,7 +6,24 @@ import {
   KAT_SAYISI, YUVA_SAYISI, katKurallari, oyuncuToplami, elSonucu, elPuani, krediHesapla,
   marketSunumu, kosuOdulu,
 } from './hijack-kurallar.js';
-import { biletAl, biletYaz, hijackEnIyiAl, hijackEnIyiYaz, hijackGecmiseEkle, oyuncuAdiAl } from './depo.js';
+import {
+  biletAl, biletYaz, hijackEnIyiAl, hijackEnIyiYaz, hijackGecmiseEkle, oyuncuAdiAl, hijackAktifAl, hijackAktifYaz,
+  hijackAktifSil, hijackSecenekleriSil,
+} from './depo.js';
+
+/**
+ * Sayfa koşu ortasında kapanmışsa o koşuyu "yarıda bırakıldı" olarak geçmişe yazar (bilet verilmez).
+ * Başlangıç seçenekleri değişmez: yenileyerek daha iyi hack çekmek ya da kötü koşuyu silmek mümkün olmaz.
+ * Kayıt yoksa null döner.
+ */
+export function yarimKalanKosuyuKapat(simdi = () => new Date()) {
+  const aktif = hijackAktifAl();
+  if (!aktif) return null;
+  hijackAktifSil();
+  const kayit = { ...aktif, tarih: simdi().toISOString(), odul: 0, kazandiMi: false, yarida: true };
+  hijackGecmiseEkle(kayit);
+  return kayit;
+}
 
 /**
  * Yeni bir koşu oluşturur.
@@ -42,6 +59,13 @@ export function kosuOlustur({
   const kurallar = () => katKurallari(kat, hackler);
   const yay = (olay) => dinleyiciler.forEach((fn) => fn(olay));
 
+  // Süren koşunun özeti saklanır; koşu normal biterse silinir (bkz. yarimKalanKosuyuKapat)
+  function aktifiKaydet() {
+    hijackAktifYaz({
+      oyuncu: oyuncuAdiAl() || 'Oyuncu', ulasilanKat: kat, gecilenKat, puan: toplamPuan, hackler: [...hackler],
+    });
+  }
+
   function durumuAyarla(yeni) {
     durum = yeni;
     yay({ tur: 'durum', durum });
@@ -66,6 +90,8 @@ export function kosuOlustur({
   }
 
   function kosuyuBitir(son) {
+    hijackAktifSil();
+    hijackSecenekleriSil(); // normal bitiş: bir sonraki koşuda yeni başlangıç üçlüsü
     odul = kosuOdulu(gecilenKat);
     biletYaz(biletAl() + odul);
     const tarih = simdi().toISOString();
@@ -121,6 +147,7 @@ export function kosuOlustur({
     yay({ tur: 'elSonu', ...sonEl });
     if (elNo >= kurallar().elSayisi) katiBitir();
     else durumuAyarla('HAZIR');
+    if (durum !== 'BITTI' && durum !== 'KAZANDI') aktifiKaydet();
   }
 
   function krupiyeOynasin() {
@@ -180,6 +207,7 @@ export function kosuOlustur({
     kredi -= hack.fiyat;
     hackler.push(hack.id);
     market = market.filter((h) => h.id !== hackId);
+    aktifiKaydet();
     yay({ tur: 'durum', durum });
     return { basarili: true, hata: '' };
   }
@@ -193,8 +221,11 @@ export function kosuOlustur({
     seri = 0;
     ikinciSansKullanildi = false;
     market = [];
+    aktifiKaydet();
     durumuAyarla('HAZIR');
   }
+
+  aktifiKaydet();
 
   return {
     get durum() { return durum; },

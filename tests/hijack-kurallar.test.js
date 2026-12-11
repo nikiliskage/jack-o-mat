@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   HEDEFLER, HACKLER, PATRONLAR, katKurallari, oyuncuToplami, elSonucu, elPuani, seriCarpani,
-  krediHesapla, marketSunumu, kosuOdulu,
+  krediHesapla, marketSunumu, kosuOdulu, baslangicSecenekleri,
 } from '../js/hijack-kurallar.js';
 
 const k = (deger, renk = 'SPADES') => ({ kod: '??', deger: String(deger), renk, gorsel: null });
@@ -124,4 +124,15 @@ test('her_hackin_kendi_simgesi_var', async () => {
     return readFileSync(yol, 'utf8');
   });
   assert.equal(new Set(icerikler).size, HACKLER.length, 'iki hack aynı simgeyi kullanıyor');
+});
+
+test('baslangic_secenekleri_kayitliysa_ayni_kalir', () => {
+  const ilk = baslangicSecenekleri(null, () => 0);
+  assert.equal(ilk.length, 3);
+  const ikinci = baslangicSecenekleri(ilk.map((h) => h.id), () => 0.99);
+  assert.deepEqual(ikinci.map((h) => h.id), ilk.map((h) => h.id));
+  // Bozuk ya da eksik kayıt yeniden çekilir
+  assert.equal(baslangicSecenekleri(['olmayan', 'seri', 'onsezi']).length, 3);
+  assert.ok(!baslangicSecenekleri(['olmayan', 'seri', 'onsezi']).some((h) => h.id === 'olmayan'));
+  assert.equal(baslangicSecenekleri(['seri', 'seri', 'onsezi']).length, 3);
 });

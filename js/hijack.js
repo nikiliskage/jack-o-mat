@@ -3,10 +3,10 @@
 // sırayla dağıtılmasını, puan dökümünü, kara marketi ve klavyeyi yönetir.
 import { yerelDesteYukle } from './api.js';
 import { karistir, cokluDesteOlustur, elDegeri } from './kurallar.js';
-import { HACKLER, YUVA_SAYISI, KAT_SAYISI, oyuncuToplami, marketSunumu } from './hijack-kurallar.js';
-import { kosuOlustur } from './hijack-kosu.js';
+import { HACKLER, YUVA_SAYISI, KAT_SAYISI, oyuncuToplami, baslangicSecenekleri } from './hijack-kurallar.js';
+import { kosuOlustur, yarimKalanKosuyuKapat } from './hijack-kosu.js';
 import { kartElemaniOlustur, kartiAc, kartAdi } from './kart-cizim.js';
-import { biletAl, hijackEnIyiAl } from './depo.js';
+import { biletAl, hijackEnIyiAl, hijackSeceneklerAl, hijackSeceneklerYaz } from './depo.js';
 import { kusanilanKartYuzu, kusanilanEfekt } from './kozmetik.js';
 import { sonucEfektiOynat, ustSayaciCanlandir, hareketAzMi } from './efektler.js';
 import { sesCal } from './ses.js';
@@ -390,7 +390,10 @@ function kataBasla() {
 function baslangicEkraniniGoster() {
   ekraniGoster(ogeler.baslangic);
   enIyiyiYaz();
-  const kartlar = marketSunumu([]).map((hack) => hackKartiOlustur(hack, '▶ Bununla başla', 'ücretsiz'));
+  // Kayıtlı üçlü varsa o gösterilir: sayfayı yenileyerek daha iyi hack çekilemez
+  const secenekler = baslangicSecenekleri(hijackSeceneklerAl());
+  hijackSeceneklerYaz(secenekler.map((hack) => hack.id));
+  const kartlar = secenekler.map((hack) => hackKartiOlustur(hack, '▶ Bununla başla', 'ücretsiz'));
   kartlar.forEach((kart) => { kart.querySelector('button').disabled = !desteTabani; });
   ogeler.baslangicSecimi.replaceChildren(...kartlar);
 }
@@ -469,6 +472,13 @@ document.addEventListener('keydown', (olay) => {
 // ---------------------------------------------------------------------------
 
 async function baslat() {
+  // Sayfa koşu ortasında kapanmışsa o koşu bitmiş sayılır (bilet yok), oyuncuya söylenir
+  const yarim = yarimKalanKosuyuKapat();
+  if (yarim) {
+    const uyari = $('hjYarimUyari');
+    uyari.textContent = `Yarıda bırakılan koşun bitmiş sayıldı: ${yarim.gecilenKat}/${KAT_SAYISI} kat · bilet yok. Seçenekler aynı kaldı.`;
+    uyari.hidden = false;
+  }
   muzikDugmesiniKur($('muzikDugmesi'), 'hijack');
   muzikCal('hijack');
   baslangicEkraniniGoster();

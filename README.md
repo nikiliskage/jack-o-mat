@@ -63,7 +63,9 @@ Görüntüler `node araclar/ekran-goruntusu.mjs` ile (Edge, görünmez mod) örn
 - Jeton ve bahis yok. Koşu 6 kattan oluşur; her katta 4 el oynanır ve katın puan hedefi
   (30, 40, 50, 60, 70, 85) geçilmelidir. Geçilemezse koşu biter. Hedefler, koşuları binlerce kez
   oynatan bir benzetimle ayarlandı.
-- Koşuya, rastgele sunulan üç hack'ten biri ücretsiz seçilerek başlanır.
+- Koşuya, rastgele sunulan üç hack'ten biri ücretsiz seçilerek başlanır. Seçenekler kaydedilir ve bir koşu
+  normal bitene kadar değişmez; sayfayı yenileyerek daha iyi hack çekilemez. Yarıda bırakılan koşu
+  (sayfa yenilenir ya da kapanırsa) bitmiş sayılır, bilet vermez ve skorlarda "yarıda bırakıldı" görünür.
 - Puan: kazanç 10 + el toplamı (tam 21 +10), blackjack 50, beraberlik 10, kayıp 0; ikiye katla ×2.
 - Kat geçilince **Kara Market** açılır: kredi = 3 + hedefin her 10 puan aşımı için 1. Market 3 rastgele
   **hack** sunar; en çok 4 hack taşınır, yuvalar doluysa biri bırakılır.
@@ -86,7 +88,7 @@ Görüntüler `node araclar/ekran-goruntusu.mjs` ile (Edge, görünmez mod) örn
     da çalışır, ama önbellek başlığı göndermediği için Chrome güncellenen JS dosyalarının eskisini
     kullanabilir; o durumda Ctrl+Shift+R ile yenileyin)
 - **Testler** (Node 22+): `npm test` — kurallar, bahis/bilet hesapları, localStorage, API ve oyun
-  akışı, HiJack ve istatistikler için 127 test. Kurulacak paket yoktur.
+  akışı, HiJack ve istatistikler için 131 test. Kurulacak paket yoktur.
 
 ## Gereksinimlerin karşılandığı yerler
 
@@ -161,10 +163,10 @@ satırın hâlâ doğru yeri gösterdiğini denetler.
 | Ekstra | Dağıtım stili (kartların masaya geliş animasyonu) | [css/style.css:2697](css/style.css#L2697) | `.dagitim-firildak {` |
 | HiJack | Puanlama (taban, hack bonusları, ×2, Seri) | [js/hijack-kurallar.js:81](js/hijack-kurallar.js#L81) | `export function elPuani(` |
 | HiJack | Kara market (sahip olunmayan 3 hack) | [js/hijack-kurallar.js:136](js/hijack-kurallar.js#L136) | `export function marketSunumu(` |
-| HiJack | DOM'suz koşu durum makinesi | [js/hijack-kosu.js:18](js/hijack-kosu.js#L18) | `export function kosuOlustur(` |
-| HiJack | Ödül yalnızca koşu sonunda (bilet + en iyi koşu) | [js/hijack-kosu.js:68](js/hijack-kosu.js#L68) | `function kosuyuBitir(son) {` |
+| HiJack | DOM'suz koşu durum makinesi | [js/hijack-kosu.js:35](js/hijack-kosu.js#L35) | `export function kosuOlustur(` |
+| HiJack | Ödül yalnızca koşu sonunda (bilet + en iyi koşu) | [js/hijack-kosu.js:92](js/hijack-kosu.js#L92) | `function kosuyuBitir(son) {` |
 | HiJack | Hack kartları createElement ile | [js/hijack.js:304](js/hijack.js#L304) | `const kart = olustur('article', 'urun-karti hack-karti');` |
-| HiJack | Klavye: A / S / D / Space | [js/hijack.js:449](js/hijack.js#L449) | `document.addEventListener('keydown'` |
+| HiJack | Klavye: A / S / D / Space | [js/hijack.js:452](js/hijack.js#L452) | `document.addEventListener('keydown'` |
 | Erişilebilirlik | Hamburger menüde aria-expanded | [js/ortak.js:36](js/ortak.js#L36) | `dugme.setAttribute('aria-expanded', String(acikMi));` |
 
 Ek denetimler:
@@ -203,6 +205,7 @@ Ek denetimler:
 | `bj_bilet`, `bj_envanter`, `bj_kusanilan` | Bilet, satın alınan ve kuşanılan kozmetikler |
 | `bj_sonBahis`, `bj_aktifEl` | Son bahis, yarım kalan el |
 | `bj_hijackEnIyi`, `bj_hijackGecmis` | HiJack'te en iyi koşu ve koşu geçmişi (en çok 100 koşu) |
+| `bj_hijackSecenekler`, `bj_hijackAktif` | HiJack başlangıç hack üçlüsü ve süren koşunun özeti (yarıda bırakılanı yakalamak için) |
 
 ## Şartname dışı ekstralar
 
@@ -239,7 +242,7 @@ Ek denetimler:
 - **Karanlık/açık tema**, sistem temasına uyum, hatırlanan tercih.
 - **Yarım kalan el** kayıp sayılır (sayfa yenilenerek kaybeden el kaçırılamaz).
 - **HiJack roguelike modu** (yukarıda): Balatro'dan esinlenen kat/market/hack döngüsü.
-- **Otomatik testler** (`node --test`, 127 test) ve denetim betikleri.
+- **Otomatik testler** (`node --test`, 131 test) ve denetim betikleri.
 
 ## Klasör yapısı
 
