@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ana Sayfa · Blackjack</title>
-  <meta name="description" content="Tarayıcıda oynanan retro Blackjack. Sanal jetonla oyna, gerçek para yok.">
+  <meta name="description" content="Retro 21: klasik Blackjack ve roguelike HiJack modu. Sanal jetonla oyna, gerçek para yok.">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -64,14 +64,64 @@
   <div id="bildirim" class="bildirim" role="status" aria-live="polite"></div>
 
   <main id="ana" class="ana-sayfa" tabindex="-1">
-    <section class="hero" aria-labelledby="baslik">
-      <div class="hero-sahne masa-alani">
-        <div class="hero-yazi">
-          <h1 id="baslik">BLACKJACK</h1>
-          <p class="hero-alt">21'e en yakın olan kazanır · sanal jeton, gerçek para yok</p>
-          <a class="dugme dugme-birincil hero-oyna" href="oyun.html">▶ Oyna</a>
-        </div>
-        <div id="heroEli" class="hero-el" aria-hidden="true"></div>
+    <section class="vitrin" aria-labelledby="baslik">
+      <div class="sayfa-basligi vitrin-basligi">
+        <h1 id="baslik">OYUN SEÇ</h1>
+        <p>21'e en yakın olan kazanır. İki mod, tek masa · sanal jeton, gerçek para yok.</p>
+      </div>
+      <div class="mod-kartlari">
+        <article class="mod-karti mod-karti-blackjack" aria-labelledby="modBlackjackBaslik">
+          <div class="hero-sahne masa-alani mod-sahnesi" aria-hidden="true">
+            <div id="heroEli" class="hero-el"></div>
+          </div>
+          <div class="mod-karti-govde">
+            <p class="mod-etiketi mod-etiketi-blackjack">OYUN MODU · KLASİK</p>
+            <h2 id="modBlackjackBaslik"><span class="bj-vurgu">BLACK</span>JACK</h2>
+            <p>Krupiyeye karşı klasik 21. Jetonla bahis yap, kazandıkça bilet topla.</p>
+            <ul class="mod-kurallari">
+              <li>21'i geçmeden krupiyeden yüksek olan kazanır.</li>
+              <li>Blackjack 3:2, kazanç 1:1 öder; krupiye 17'de durur.</li>
+              <li>Bahisler 50'nin katı; her 50 jeton bahis kazancı 1 bilet.</li>
+            </ul>
+            <div class="mod-eylemleri">
+              <a class="dugme dugme-birincil" href="oyun.html">♠ Blackjack oyna</a>
+              <a class="dugme" href="ogretici.html#blackjack">Nasıl oynanır?</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="mod-karti mod-karti-hijack" aria-labelledby="modHijackBaslik">
+          <div class="mod-sahnesi hijack-sahnesi" aria-hidden="true">
+            <ol class="kat-kulesi">
+              <li class="kule-kati patron-kati">6</li>
+              <li class="kule-kati">5</li>
+              <li class="kule-kati">4</li>
+              <li class="kule-kati patron-kati">3</li>
+              <li class="kule-kati">2</li>
+              <li class="kule-kati">1</li>
+            </ol>
+            <ul class="sahne-yuvalari">
+              <li>SIZINTI</li>
+              <li>SERİ</li>
+              <li>ÖNSEZİ</li>
+              <li>22=21</li>
+            </ul>
+          </div>
+          <div class="mod-karti-govde">
+            <p class="mod-etiketi mod-etiketi-hijack">OYUN MODU · ROGUELIKE</p>
+            <h2 id="modHijackBaslik"><span class="hi-vurgu">HI</span>JACK</h2>
+            <p>Jeton yok, puan var. Altı katı tırman, kuralları büken hack'leri topla.</p>
+            <ul class="mod-kurallari">
+              <li>Her katta 4 el; katın puan hedefini geç.</li>
+              <li>Kat arası Kara Market: en çok 4 hack taşı.</li>
+              <li>3. ve 6. kat patron; geçtiğin her kat 1 bilet.</li>
+            </ul>
+            <div class="mod-eylemleri">
+              <a class="dugme dugme-birincil dugme-hijack" href="hijack.html">⌘ HiJack oyna</a>
+              <a class="dugme" href="ogretici.html#hijack">Nasıl oynanır?</a>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -97,47 +147,36 @@
 
     <section class="istatistik-bolumu" aria-labelledby="ozetBaslik">
       <h2 id="ozetBaslik">Özet</h2>
-      <dl class="istatistik-izgara">
-        <div class="istatistik-karti"><dt>Bakiye</dt><dd id="ozetBakiye">1.000</dd></div>
-        <div class="istatistik-karti"><dt>Kazanma oranı</dt><dd id="ozetOran">%0</dd></div>
-        <div class="istatistik-karti"><dt>Oynanan el</dt><dd id="ozetEl">0</dd></div>
-        <div class="istatistik-karti"><dt>En yüksek bakiye</dt><dd id="ozetEnYuksek">1.000</dd></div>
-      </dl>
-    </section>
-
-    <section id="kurallar" class="kurallar" aria-labelledby="kurallarBaslik">
-      <h2 id="kurallarBaslik">Oyun kuralları</h2>
-      <div class="kurallar-izgara">
-        <article>
-          <h3>Amaç</h3>
-          <p>Elindeki kartların toplamını krupiyeninkinden yüksek yap, ama 21'i geçme. 21'i geçen el "batar" ve kaybeder.</p>
-        </article>
-        <article>
-          <h3>Kart değerleri</h3>
-          <p>2–10 arası kartlar üzerindeki sayı kadar, Vale, Kız ve Papaz 10 sayılır. As, elini en iyi yapacak şekilde 1 ya da 11 sayılır.</p>
-        </article>
-        <article>
-          <h3>Hamleler</h3>
-          <p>Bahisler 50 jetonun katlarıdır, en az 50. <strong>Kart Çek</strong> yeni kart alır, <strong>Dur</strong> sırayı krupiyeye verir. <strong>İkiye Katla</strong> ilk iki kartta bahsi ikiye katlar, tek kart çeker ve durur.</p>
-        </article>
-        <article>
-          <h3>Krupiye</h3>
-          <p>Oyun 6 desteyle oynanır. Krupiye 16 ve altında kart çeker, 17 ve üstünde durur. Açık kartı As ya da 10 ise blackjack'i hemen kontrol edilir.</p>
-        </article>
-        <article>
-          <h3>Ödemeler</h3>
-          <p>Blackjack (ilk iki kartla 21) 3:2, normal kazanç 1:1 öder; beraberlikte bahis iade edilir. Kazandığın her elde her 50 jeton bahis için 1 <strong>bilet</strong> kazanırsın (en fazla 5), blackjack'te iki katı. Bakiyeni sıfırlarsan biletlerinin yarısı gider. Biletlerle mağazadan kozmetik alabilirsin.</p>
-        </article>
-        <article>
-          <h3>Klavye kısayolları</h3>
-          <p><kbd>A</kbd> kart çek, <kbd>S</kbd> dur, <kbd>D</kbd> ikiye katla, <kbd>Enter</kbd> dağıt. Bahsi kaydırıcıda ok tuşlarıyla değiştirebilirsin.</p>
-        </article>
-        <article>
-          <h3>HiJack modu</h3>
-          <p>Jetonsuz roguelike 21: altı katın her birinde 4 elde puan hedefini geç, katlar arasında <strong>Kara Market</strong>'ten kuralları büken hack'ler al. 3. ve 6. kat patron katıdır. Geçtiğin her kat 1 bilet kazandırır. <a href="hijack.html">HiJack'e git</a></p>
-        </article>
+      <div class="ozet-gruplari">
+        <section class="ozet-grubu ozet-grubu-blackjack" aria-labelledby="ozetBjBaslik">
+          <h3 id="ozetBjBaslik">♠ Blackjack</h3>
+          <dl class="istatistik-izgara">
+            <div class="istatistik-karti"><dt>Bakiye</dt><dd id="ozetBakiye">1.000</dd></div>
+            <div class="istatistik-karti"><dt>Kazanma oranı</dt><dd id="ozetOran">%0</dd></div>
+            <div class="istatistik-karti"><dt>Oynanan el</dt><dd id="ozetEl">0</dd></div>
+            <div class="istatistik-karti"><dt>En yüksek bakiye</dt><dd id="ozetEnYuksek">1.000</dd></div>
+          </dl>
+        </section>
+        <section class="ozet-grubu ozet-grubu-hijack" aria-labelledby="ozetHjBaslik">
+          <h3 id="ozetHjBaslik">⌘ HiJack</h3>
+          <dl class="istatistik-izgara">
+            <div class="istatistik-karti"><dt>En iyi koşu</dt><dd id="ozetHjEnIyi">—</dd></div>
+            <div class="istatistik-karti"><dt>Koşu</dt><dd id="ozetHjKosu">0</dd></div>
+            <div class="istatistik-karti"><dt>Tamamlanan</dt><dd id="ozetHjTamam">0</dd></div>
+            <div class="istatistik-karti"><dt>Ortalama kat</dt><dd id="ozetHjOrtalama">0</dd></div>
+          </dl>
+        </section>
+        <section class="ozet-grubu ozet-grubu-genel" aria-labelledby="ozetGenelBaslik">
+          <h3 id="ozetGenelBaslik">Genel</h3>
+          <dl class="istatistik-izgara">
+            <div class="istatistik-karti"><dt>Bilet</dt><dd id="ozetBilet">0</dd></div>
+            <div class="istatistik-karti"><dt>Kozmetik</dt><dd id="ozetKozmetik">0</dd></div>
+          </dl>
+          <p class="ozet-baglantilari"><a href="skorlar.html">Skorlar →</a> <a href="magaza.html">Mağaza →</a></p>
+        </section>
       </div>
     </section>
+
   </main>
 
   <footer class="alt-bilgi">

@@ -16,9 +16,10 @@ KOK = Path(__file__).resolve().parent.parent
 
 # (bölüm, gereksinim, dosya, aranan kod parçası)
 GEREKSINIMLER = [
-    ("HTML", "En az 3 sayfa ve ortak gezinme menüsü (6 sayfa)", "index.html", '<nav id="anaMenu"'),
+    ("HTML", "En az 3 sayfa ve ortak gezinme menüsü (8 sayfa)", "index.html", '<nav id="anaMenu"'),
     ("HTML", "Anlamsal etiketler: header", "oyun.html", '<header class="ust-bar">'),
-    ("HTML", "Anlamsal etiketler: main / section / article", "index.html", '<section id="kurallar"'),
+    ("HTML", "Anlamsal etiketler: main / section / article", "index.html", '<article class="mod-karti mod-karti-blackjack"'),
+    ("HTML", "Oyun kuralları article bölümleri hâlinde (öğretici)", "ogretici.html", '<div class="kurallar-izgara">'),
     ("HTML", "Anlamsal etiketler: footer", "skorlar.html", '<footer class="alt-bilgi">'),
     ("HTML", "meta viewport (her sayfada)", "iletisim.html", '<meta name="viewport"'),
     ("HTML", "Doğrulama nitelikli form: required + minlength", "iletisim.html", 'required minlength="2"'),

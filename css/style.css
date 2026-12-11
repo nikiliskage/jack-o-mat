@@ -1320,46 +1320,234 @@ article {
   font-size: 14px;
 }
 
-/* Ana sayfa hero: görselle aynı en-boy oranındaki sahnede kartlar masanın üstüne düşer */
+/* Ana sayfa vitrini: iki oyun modu eşit kartlarda. Her kartın üstünde aynı en-boy oranında bir sahne. */
+.mod-kartlari {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  gap: var(--bosluk-5);
+}
+
+.mod-karti {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  padding: 0;
+  overflow: hidden;
+}
+
+.mod-karti-blackjack {
+  border-color: var(--vurgu-2);
+  box-shadow: 6px 6px 0 var(--vurgu-2);
+}
+
+.mod-karti-hijack {
+  border-color: var(--neon);
+  box-shadow: 6px 6px 0 var(--neon);
+}
+
+.mod-karti-govde {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: var(--bosluk-2);
+  padding: var(--bosluk-4);
+}
+
+.mod-karti-govde h2 {
+  margin: 0;
+  font-size: clamp(20px, 3vw, 30px);
+  color: var(--vurgu);
+  text-shadow: 3px 3px 0 var(--neon);
+}
+
+.mod-karti-govde p {
+  margin: 0;
+}
+
+.mod-kurallari {
+  display: grid;
+  gap: var(--bosluk-1);
+  margin: 0;
+  padding-left: var(--bosluk-5);
+  color: var(--soluk);
+}
+
+.mod-eylemleri {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bosluk-3);
+  margin-top: var(--bosluk-2);
+}
+
+.dugme-hijack {
+  background: var(--neon);
+  color: var(--vurgu-metin);
+}
+
+.mod-sahnesi {
+  position: relative;
+  aspect-ratio: 1216 / 832;
+  border: 0;
+  border-bottom: 4px solid var(--golge);
+  box-shadow: none;
+}
+
+.mod-sahnesi .efekt-sayac {
+  display: none;
+}
+
 .hero-sahne {
   display: block;
   padding: 0;
-  aspect-ratio: 1216 / 832;
-  max-height: 78vh;
-  margin: 0 auto;
-  width: min(100%, calc(78vh * 1216 / 832));
   background: linear-gradient(rgba(7, 6, 15, 0.15), rgba(7, 6, 15, 0.55)), var(--salon-gorseli, none) center / 100% 100% no-repeat, #07060f;
 }
 
-.hero-yazi {
-  position: absolute;
-  top: 6%;
-  left: 0;
-  right: 0;
-  z-index: 6;
-  text-align: center;
-  padding: 0 var(--bosluk-3);
+/* HiJack sahnesi: 6 katlı kule; işaretçi kat kat tırmanır, patron katları pembe, hack yuvaları yanıp söner */
+.hijack-sahnesi {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 8%;
+  padding: 6% 10%;
+  background:
+    linear-gradient(rgba(255, 61, 242, 0.12) 2px, transparent 2px) 0 0 / 100% 24px,
+    linear-gradient(90deg, rgba(0, 229, 255, 0.1) 2px, transparent 2px) 0 0 / 24px 100%,
+    radial-gradient(ellipse at 50% 120%, #3b0a45, #07060f 70%);
 }
 
-.hero-yazi h1 {
+.kat-kulesi {
+  display: grid;
+  gap: 6%;
+  height: 100%;
   margin: 0;
-  font-size: clamp(20px, 5vw, 52px);
-  color: #ffe600;
-  text-shadow: 0.08em 0.08em 0 #ff3df2;
+  padding: 0;
+  list-style: none;
 }
 
-.hero-alt {
-  margin: var(--bosluk-2) 0 0;
-  color: #fff;
-  font-family: var(--font-arayuz);
-  font-size: clamp(16px, 2.2vw, 24px);
-  text-shadow: 2px 2px 0 #000;
+.kule-kati {
+  display: grid;
+  place-items: center;
+  border: 3px solid var(--vurgu-2);
+  background: rgba(7, 6, 15, 0.8);
+  --kat-rengi: #9aa5d8;
+  color: var(--kat-rengi);
+  font-family: var(--font-baslik);
+  font-size: clamp(9px, 1.4vw, 14px);
+  animation: kule-tirman 6s steps(1) infinite;
 }
 
-.hero-oyna {
-  margin-top: var(--bosluk-3);
-  background: #ffe600;
-  color: #07060f;
+.kule-kati.patron-kati {
+  --kat-rengi: #ff3df2;
+  border-color: #ff3df2;
+}
+
+/* Alttan üste: her kat sırayla 1 saniye yanar (1. kat listede en altta) */
+.kule-kati:nth-child(6) { animation-delay: 0s; }
+.kule-kati:nth-child(5) { animation-delay: 1s; }
+.kule-kati:nth-child(4) { animation-delay: 2s; }
+.kule-kati:nth-child(3) { animation-delay: 3s; }
+.kule-kati:nth-child(2) { animation-delay: 4s; }
+.kule-kati:nth-child(1) { animation-delay: 5s; }
+
+@keyframes kule-tirman {
+  0% {
+    background: #ffe600;
+    color: #07060f;
+    box-shadow: 0 0 16px #ffe600;
+  }
+
+  16.66%,
+  100% {
+    background: rgba(7, 6, 15, 0.8);
+    color: var(--kat-rengi);
+    box-shadow: none;
+  }
+}
+
+.sahne-yuvalari {
+  display: grid;
+  gap: 10%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sahne-yuvalari li {
+  padding: 8% 4%;
+  border: 2px solid #ff3df2;
+  background: #1d1a44;
+  color: #e8e6ff;
+  font-family: var(--font-baslik);
+  font-size: clamp(8px, 1.1vw, 11px);
+  text-align: center;
+  box-shadow: 3px 3px 0 #ff3df2;
+  animation: yuva-titre 4s steps(2) infinite;
+}
+
+.sahne-yuvalari li:nth-child(2) { animation-delay: 1s; }
+.sahne-yuvalari li:nth-child(3) { animation-delay: 2s; }
+.sahne-yuvalari li:nth-child(4) { animation-delay: 3s; }
+
+@keyframes yuva-titre {
+  0%,
+  90%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+
+  94% {
+    opacity: 0.3;
+    transform: translateX(3px);
+  }
+}
+
+/* Özet: Blackjack, HiJack ve Genel grupları */
+.ozet-gruplari {
+  display: grid;
+  grid-template-columns: 2fr 2fr 1fr;
+  gap: var(--bosluk-4);
+}
+
+.ozet-grubu .istatistik-izgara {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.ozet-grubu-genel .istatistik-izgara {
+  grid-template-columns: 1fr;
+}
+
+.ozet-grubu-blackjack h3 {
+  color: var(--vurgu-2);
+}
+
+.ozet-grubu-hijack h3 {
+  color: var(--neon);
+}
+
+.ozet-baglantilari {
+  display: flex;
+  gap: var(--bosluk-3);
+  margin: var(--bosluk-3) 0 0;
+}
+
+@media (max-width: 1024px) {
+  .ozet-gruplari {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .ozet-grubu-genel {
+    grid-column: 1 / -1;
+  }
+
+  .ozet-grubu-genel .istatistik-izgara {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .ozet-gruplari {
+    grid-template-columns: 1fr;
+  }
 }
 
 .hero-el {
@@ -1692,11 +1880,11 @@ article {
   letter-spacing: 1px;
 }
 
-.sayfa-basligi .mod-etiketi-blackjack {
+.mod-etiketi-blackjack {
   color: var(--vurgu-2);
 }
 
-.sayfa-basligi .mod-etiketi-hijack {
+.mod-etiketi-hijack {
   color: var(--neon);
 }
 
@@ -3577,23 +3765,8 @@ body::after {
     padding: 0;
   }
 
-  .hero-yazi {
-    top: 4%;
-  }
-
-  .hero-alt {
-    font-size: 15px;
-    line-height: 1.2;
-  }
-
   .hero-sahne .efekt-sayac {
     display: none;
-  }
-
-  .hero-oyna {
-    min-height: 44px;
-    padding: var(--bosluk-2) var(--bosluk-3);
-    font-size: 10px;
   }
 
   .masa {

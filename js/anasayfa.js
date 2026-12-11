@@ -1,6 +1,10 @@
-// anasayfa.js — index.html: animasyonlu hero, oyuncu adı formu ve istatistik özeti.
-import { oyuncuAdiAl, oyuncuAdiYaz, bakiyeAl, enYuksekBakiyeAl, gecmisAl } from './depo.js';
-import { istatistikHesapla, oranSeviyesi } from './istatistik.js';
+// anasayfa.js — index.html: iki modun vitrini (Blackjack masa sahnesi), oyuncu adı formu ve
+// Blackjack / HiJack / genel istatistik özeti. HiJack sahnesi yalnızca CSS ile canlanır.
+import {
+  oyuncuAdiAl, oyuncuAdiYaz, bakiyeAl, enYuksekBakiyeAl, gecmisAl, biletAl, envanterAl, hijackGecmisAl,
+  hijackEnIyiAl, UCRETSIZ_URUNLER,
+} from './depo.js';
+import { istatistikHesapla, oranSeviyesi, hijackIstatistik } from './istatistik.js';
 import { kartElemaniOlustur, kartiAc } from './kart-cizim.js';
 import { sonucEfektiOynat, hareketAzMi, oranGoster } from './efektler.js';
 import { kusanilanKartYuzu } from './kozmetik.js';
@@ -9,7 +13,7 @@ import { acilisOynat } from './acilis.js';
 const sayiBicimi = new Intl.NumberFormat('tr-TR');
 const $ = (id) => document.getElementById(id);
 
-// --- Hero: A♠ ve K♥ masaya dağıtılır, çevrilir ve blackjack sahnesi oynar (8 sn döngü) ---
+// --- Blackjack kartının sahnesi: A♠ ve K♥ masaya dağıtılır, çevrilir ve blackjack efekti oynar (8 sn döngü) ---
 const heroKartlari = [
   { kod: 'AS', deger: 'ACE', renk: 'SPADES', gorsel: 'https://deckofcardsapi.com/static/img/AS.png' },
   { kod: 'KH', deger: 'KING', renk: 'HEARTS', gorsel: 'https://deckofcardsapi.com/static/img/KH.png' },
@@ -34,9 +38,8 @@ function heroDongusu() {
   const elemanlar = heroElDagit(true);
   setTimeout(() => elemanlar.forEach((eleman, sira) => kartiAc(eleman, heroKartlari[sira])), 900);
   // Görsel bir gösteri: gerçek bakiyeye dokunmaz
-  // Dar ekranda büyük yazı başlığın üstüne bineceği için yalnızca ışık ve paralar oynar
-  const genisEkranMi = window.matchMedia('(min-width: 601px)').matches;
-  setTimeout(() => sonucEfektiOynat(sahne, { sonuc: 'kazanc', blackjackMi: true, net: 150, bilet: 4, yaziGoster: genisEkranMi }), 1400);
+  // Kart içindeki sahne küçük: büyük yazı ve sayaç yerine yalnızca ışık ve paralar oynar
+  setTimeout(() => sonucEfektiOynat(sahne, { sonuc: 'kazanc', blackjackMi: true, net: 150, bilet: 4, yaziGoster: false }), 1400);
 }
 
 function heroBaslat() {
@@ -92,10 +95,20 @@ function ozetiYaz() {
   oranGoster($('ozetOran'), istatistik.kazanmaOrani, oranSeviyesi(istatistik.kazanmaOrani, istatistik.toplamEl));
   $('ozetEl').textContent = sayiBicimi.format(istatistik.toplamEl);
   $('ozetEnYuksek').textContent = sayiBicimi.format(enYuksekBakiyeAl());
+
+  const hijack = hijackIstatistik(hijackGecmisAl());
+  const enIyi = hijackEnIyiAl();
+  $('ozetHjEnIyi').textContent = enIyi ? `${enIyi.kat}/6 kat` : '—';
+  $('ozetHjKosu').textContent = sayiBicimi.format(hijack.kosu);
+  $('ozetHjTamam').textContent = sayiBicimi.format(hijack.tamamlanan);
+  $('ozetHjOrtalama').textContent = sayiBicimi.format(hijack.ortalamaKat);
+
+  $('ozetBilet').textContent = sayiBicimi.format(biletAl());
+  $('ozetKozmetik').textContent = sayiBicimi.format(new Set([...UCRETSIZ_URUNLER, ...envanterAl()]).size);
 }
 
 adiGoster();
-// Açılış animasyonu bitince istatistikler sayar ve hero sahnesi başlar
+// Açılış animasyonu bitince istatistikler yazılır ve Blackjack sahnesi başlar
 acilisOynat().then(() => {
   ozetiYaz();
   heroBaslat();
