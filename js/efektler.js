@@ -217,8 +217,12 @@ function yildirimCak(katman) {
 /**
  * Sonuca göre efekt oynatır. Şiddet: blackjack tam sahne, kazanç orta, kayıp kısa kırmızı
  * titreme, berabere sade yazı. En geç EFEKT_SURESI_MS sonra çözülür (animationend beklenmez).
+ * sayacMetni ve afis: HiJack sayacı "PUAN" diye yazar ve kat afişini değiştirir.
  */
-export function sonucEfektiOynat(sahne, { sonuc, blackjackMi = false, net = 0, bilet = 0, efekt = 'efekt-jeton', yaziGoster = true }) {
+export function sonucEfektiOynat(sahne, {
+  sonuc, blackjackMi = false, net = 0, bilet = 0, efekt = 'efekt-jeton', yaziGoster = true,
+  sayacMetni = (n) => `+${sayiBicimi.format(n)} JETON · +${bilet} BİLET`, afis = null,
+}) {
   if (!sahne || hareketAzMi()) return Promise.resolve();
   const katman = katmanHazirla(sahne);
   sahne.classList.remove('efekt-sars', 'efekt-neon', 'efekt-kayip');
@@ -226,10 +230,10 @@ export function sonucEfektiOynat(sahne, { sonuc, blackjackMi = false, net = 0, b
 
   if (sonuc === 'kazanc') {
     katman.append(olustur('div', 'efekt-huzme'));
-    if (yaziGoster) afisEkle(katman, blackjackMi ? 'BLACKJACK!' : 'KAZANDIN!', 'kazanc');
-    const sayac = olustur('p', 'efekt-sayac', '+0 JETON');
+    if (yaziGoster) afisEkle(katman, afis ?? (blackjackMi ? 'BLACKJACK!' : 'KAZANDIN!'), 'kazanc');
+    const sayac = olustur('p', 'efekt-sayac', sayacMetni(0));
     katman.append(sayac);
-    setTimeout(() => sayacArtir(sayac, 0, net, 900, (n) => `+${sayiBicimi.format(n)} JETON · +${bilet} BİLET`), 500);
+    setTimeout(() => sayacArtir(sayac, 0, net, 900, sayacMetni), 500);
 
     // Mağazadan kuşanılan kazanma efekti
     if (efekt === 'efekt-havaifisek') havaiFisekPatlat(katman, blackjackMi ? 5 : 3);
@@ -258,7 +262,7 @@ export function sonucEfektiOynat(sahne, { sonuc, blackjackMi = false, net = 0, b
     }
   } else if (sonuc === 'kayip') {
     sahne.classList.add('efekt-kayip');
-    if (yaziGoster) afisEkle(katman, 'KAYBETTİN', 'kayip');
+    if (yaziGoster) afisEkle(katman, afis ?? 'KAYBETTİN', 'kayip');
   } else if (yaziGoster) {
     afisEkle(katman, 'BERABERE', 'berabere');
   }

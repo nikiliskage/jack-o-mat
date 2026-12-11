@@ -149,6 +149,18 @@ export async function katalogYukle() {
   }
 }
 
+/**
+ * HiJack için: data/deste.json'daki 52 kartı yükler (API kullanılmaz; koşu kendi destesini karıştırır).
+ */
+export async function yerelDesteYukle() {
+  if (!yedekTaban) {
+    const yanit = await fetch('data/deste.json');
+    if (!yanit.ok) throw new Error(`deste.json okunamadı (${yanit.status})`);
+    yedekTaban = await yanit.json();
+  }
+  return yedekTaban;
+}
+
 export function cevrimdisiMi() {
   return cevrimdisi;
 }

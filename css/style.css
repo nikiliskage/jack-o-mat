@@ -2,7 +2,7 @@
    Blackjack — Arcade '85 teması
    Tek stil dosyası. Bölümler:
    1 Değişkenler · 2 Temel · 3 Erişilebilirlik · 4 Üst bar ve menü
-   5 Butonlar · 6 Kartlar · 7 Masa · 8 Mağaza · 9 Skorlar · 10 Form
+   5 Butonlar · 6 Kartlar · 7 Masa · 8 Mağaza · 8b HiJack · 9 Skorlar · 10 Form
    11 Efektler ve animasyonlar · 12 CRT katmanı · 13 Medya sorguları
    14 Hareket azaltma
    ========================================================================= */
@@ -1649,6 +1649,166 @@ article {
   }
 }
 
+/* ---------- 8b. HiJack ---------- */
+.hijack-basligi h1 {
+  letter-spacing: 2px;
+}
+
+.hi-vurgu {
+  color: var(--neon);
+  text-shadow: 3px 3px 0 var(--vurgu-2);
+}
+
+.hijack-ekran {
+  display: grid;
+  gap: var(--bosluk-4);
+}
+
+.hijack-kurallar {
+  display: grid;
+  gap: var(--bosluk-2);
+  margin: 0 0 var(--bosluk-4);
+  padding-left: var(--bosluk-5);
+}
+
+.hijack-en-iyi {
+  font-family: var(--font-baslik);
+  font-size: 11px;
+  color: var(--vurgu);
+}
+
+.hijack-hud {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--bosluk-2) var(--bosluk-4);
+  padding: var(--bosluk-3) var(--bosluk-4);
+  border: var(--kenar);
+  background: var(--yuzey-2);
+  box-shadow: var(--sert-golge);
+}
+
+.hijack-hud p {
+  margin: 0;
+  font-family: var(--font-baslik);
+  font-size: 11px;
+  color: var(--soluk);
+}
+
+.hijack-hud strong {
+  font-size: 16px;
+  color: var(--vurgu);
+}
+
+.hijack-hud .hedef-tamam strong {
+  color: var(--kazanc);
+}
+
+.hijack-patron {
+  margin: 0;
+  padding: var(--bosluk-2) var(--bosluk-3);
+  border: var(--kenar);
+  background: var(--kayip);
+  color: var(--vurgu-metin);
+  font-family: var(--font-baslik);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.hijack-yuvalar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--bosluk-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hack-yuvasi {
+  padding: var(--bosluk-2);
+  border: 2px dashed var(--cizgi);
+  color: var(--soluk);
+  font-family: var(--font-arayuz);
+  font-size: 18px;
+  text-align: center;
+}
+
+.hack-yuvasi.dolu {
+  border: 2px solid var(--neon);
+  background: var(--yuzey-2);
+  color: var(--metin);
+  box-shadow: 3px 3px 0 var(--neon);
+  cursor: help;
+}
+
+.hijack-onsezi {
+  margin: 0;
+  font-family: var(--font-arayuz);
+  font-size: 20px;
+  color: var(--vurgu-2);
+}
+
+/* Sızıntı hack'i: baştan açık dağıtılan kapalı kart mor bir çerçeveyle belli olur */
+.kart.sizdirilmis .yuz.on {
+  box-shadow: 0 0 0 3px var(--neon);
+}
+
+.hijack-dokum {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bosluk-2);
+  min-height: 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-arayuz);
+  font-size: 20px;
+}
+
+.hijack-dokum li {
+  padding: 2px var(--bosluk-2);
+  border: 2px solid var(--cizgi);
+  background: var(--yuzey-2);
+}
+
+.hijack-dokum .dokum-toplam {
+  border-color: var(--vurgu);
+  color: var(--vurgu);
+}
+
+.hack-karti {
+  padding: var(--bosluk-4);
+  border: var(--kenar);
+  background: var(--yuzey-2);
+  box-shadow: 0 0 0 3px var(--neon), 6px 6px 0 var(--golge);
+}
+
+.hack-simgesi {
+  margin: 0;
+  font-size: 28px;
+  color: var(--neon);
+}
+
+.hijack-birak {
+  max-width: 360px;
+}
+
+.hijack-sonuc {
+  text-align: center;
+}
+
+.hijack-odul {
+  font-family: var(--font-baslik);
+  font-size: 16px;
+  color: var(--vurgu);
+}
+
+@media (max-width: 600px) {
+  .hijack-yuvalar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 /* ---------- 9. Skorlar ---------- */
 .skor-istatistikleri {
   grid-template-columns: repeat(5, 1fr);
@@ -3208,9 +3368,13 @@ body::after {
     white-space: nowrap;
   }
 
+  .ana-menu ul {
+    gap: 0;
+  }
+
   .ana-menu a {
     padding: var(--bosluk-2) var(--bosluk-1);
-    font-size: 19px;
+    font-size: 18px;
   }
 
   .ust-bar-sag {

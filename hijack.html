@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HiJack · Blackjack</title>
+  <meta name="description" content="HiJack: Balatro'dan esinlenen roguelike 21 modu. Katları geç, hack topla, kuralları ele geçir.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Press+Start+2P&family=VT323&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/tema-erken.js"></script>
+  <script type="module" src="js/ortak.js"></script>
+  <script type="module" src="js/hijack.js"></script>
+</head>
+<body>
+  <a class="icerige-atla" href="#ana">İçeriğe atla</a>
+
+  <header class="ust-bar">
+    <a class="logo" href="index.html">
+      <img src="img/logo.svg" alt="" width="64" height="32">
+      <span>BLACKJACK</span>
+    </a>
+    <button class="menu-dugmesi" type="button" aria-expanded="false" aria-controls="anaMenu" aria-label="Menüyü aç">
+      <span class="menu-ikonu" aria-hidden="true"></span>
+    </button>
+    <nav id="anaMenu" class="ana-menu" aria-label="Ana menü">
+      <ul>
+        <li><a href="index.html">Ana Sayfa</a></li>
+        <li><a href="oyun.html">Oyna</a></li>
+        <li><a href="hijack.html">HiJack</a></li>
+        <li><a href="magaza.html">Mağaza</a></li>
+        <li><a href="skorlar.html">Skorlar</a></li>
+        <li><a href="iletisim.html">İletişim</a></li>
+      </ul>
+    </nav>
+    <div class="ust-bar-sag">
+      <p class="sayac" title="Jeton bakiyesi">
+        <img class="ikon" src="img/ikon-jeton.svg" alt="" width="16" height="16">
+        <span class="gorsel-gizli">Bakiye:</span>
+        <span id="ustBakiye">1.000</span>
+      </p>
+      <p class="sayac sayac-bilet" title="Bilet">
+        <img class="ikon" src="img/ikon-bilet.svg" alt="" width="16" height="16">
+        <span class="gorsel-gizli">Bilet:</span>
+        <span id="ustBilet">0</span>
+      </p>
+      <button id="sesDugmesi" class="ikon-dugme" type="button" aria-pressed="true" aria-label="Ses efektleri">
+        <span id="sesIkonu" aria-hidden="true">♪</span>
+      </button>
+      <button id="temaDugmesi" class="ikon-dugme" type="button" aria-label="Temayı değiştir">
+        <span aria-hidden="true">◐</span>
+      </button>
+    </div>
+  </header>
+
+  <div id="bildirim" class="bildirim" role="status" aria-live="polite"></div>
+
+  <main id="ana" class="hijack-sayfasi" tabindex="-1">
+    <section class="sayfa-basligi hijack-basligi" aria-labelledby="baslik">
+      <h1 id="baslik"><span class="hi-vurgu">HI</span>JACK</h1>
+      <p>Roguelike 21: altı katı geç, hack topla, kuralları ele geçir. Jeton yok; puan ve hack var.</p>
+    </section>
+
+    <!-- Başlangıç ekranı -->
+    <section id="hjBaslangic" class="hijack-ekran" aria-labelledby="hjBaslangicBaslik">
+      <article class="kutu">
+        <h2 id="hjBaslangicBaslik">Nasıl oynanır?</h2>
+        <ul class="hijack-kurallar">
+          <li>6 kat var. Her katta 4 el oynarsın ve katın <strong>puan hedefini</strong> geçmelisin.</li>
+          <li>Kazandığın el: 10 + el toplamı (tam 21 +10). Blackjack 50, beraberlik 10, kayıp 0. İkiye katla puanı ×2 yapar.</li>
+          <li>Katı geçince <strong>Kara Market</strong> açılır: kredinle kuralları büken <strong>hack</strong>'ler al (en çok 4).</li>
+          <li>3. ve 6. kat <strong>patron</strong>: kurallar bozulur.</li>
+          <li>Koşu bitince geçtiğin her kat için 1 bilet; altı katın hepsi +10 bilet.</li>
+        </ul>
+        <p id="hjEnIyi" class="hijack-en-iyi">Henüz koşu yok.</p>
+        <p id="hjYukleniyor" role="status">Deste hazırlanıyor…</p>
+        <button id="hjBaslaDugmesi" class="dugme dugme-birincil" type="button" disabled>▶ Koşuya başla</button>
+      </article>
+    </section>
+
+    <!-- Masa -->
+    <section id="hjMasaEkrani" class="hijack-ekran" aria-label="HiJack masası" hidden>
+      <div class="hijack-hud" aria-live="polite">
+        <p>KAT <strong id="hjKat">1</strong>/6</p>
+        <p>HEDEF <strong id="hjHedef">40</strong></p>
+        <p>PUAN <strong id="hjPuan">0</strong></p>
+        <p>EL <strong id="hjEl">0</strong>/<span id="hjElSayisi">4</span></p>
+        <p>KREDİ <strong id="hjKredi">0</strong></p>
+      </div>
+      <p id="hjPatron" class="hijack-patron" hidden></p>
+      <ul id="hjYuvalar" class="hijack-yuvalar" aria-label="Hack yuvaları"></ul>
+      <p id="hjOnsezi" class="hijack-onsezi" hidden></p>
+
+      <div class="masa-alani">
+        <div class="masa">
+          <div class="masa-el">
+            <p class="el-baslik">Krupiye <span id="hjKrupiyeToplam" class="toplam">0</span></p>
+            <div id="hjKrupiyeEli" class="el-kartlari" role="group" aria-label="Krupiyenin kartları"></div>
+          </div>
+          <div class="masa-orta">
+            <p id="hjSonucBandi" class="sonuc-bandi" aria-live="polite">DAĞIT (Enter)</p>
+          </div>
+          <div class="masa-el">
+            <div id="hjOyuncuEli" class="el-kartlari" role="group" aria-label="Senin kartların"></div>
+            <p class="el-baslik">Sen <span id="hjOyuncuToplam" class="toplam">0</span></p>
+          </div>
+        </div>
+      </div>
+
+      <ol id="hjDokum" class="hijack-dokum" aria-label="Son elin puan dökümü"></ol>
+
+      <div class="hamleler hijack-hamleler">
+        <button id="hjKartCek" class="dugme" type="button" disabled>Kart Çek <kbd>A</kbd></button>
+        <button id="hjDur" class="dugme" type="button" disabled>Dur <kbd>S</kbd></button>
+        <button id="hjKatla" class="dugme" type="button" disabled>İkiye Katla <kbd>D</kbd></button>
+        <button id="hjDagit" class="dugme dugme-birincil dugme-dagit" type="button">Dağıt <kbd>Enter</kbd></button>
+      </div>
+    </section>
+
+    <!-- Kara Market -->
+    <section id="hjMarketEkrani" class="hijack-ekran" aria-labelledby="hjMarketBaslik" hidden>
+      <h2 id="hjMarketBaslik" tabindex="-1">KARA MARKET</h2>
+      <p>Kat geçildi! Kredin: <strong id="hjMarketKredi">0</strong>. Yuvalar: <strong id="hjMarketYuva">0</strong>/4.</p>
+      <div class="alan hijack-birak" id="hjBirakAlani" hidden>
+        <label for="hjBirak">Yuvalar dolu: almak için bırakılacak hack</label>
+        <select id="hjBirak"></select>
+      </div>
+      <p id="hjMarketMesaj" class="gorsel-gizli" aria-live="polite"></p>
+      <div id="hjMarketUrunleri" class="urun-izgarasi"></div>
+      <button id="hjDevam" class="dugme dugme-birincil" type="button">Sonraki kata geç ▶</button>
+    </section>
+
+    <!-- Koşu sonu -->
+    <section id="hjSonucEkrani" class="hijack-ekran" aria-labelledby="hjSonucBaslik" hidden>
+      <article class="kutu hijack-sonuc">
+        <h2 id="hjSonucBaslik">KOŞU BİTTİ</h2>
+        <p id="hjSonucOzet"></p>
+        <p id="hjSonucOdul" class="hijack-odul"></p>
+        <button id="hjYeniKosu" class="dugme dugme-birincil" type="button">↺ Yeni koşu</button>
+      </article>
+    </section>
+  </main>
+
+  <footer class="alt-bilgi">
+    <p><strong>Sanal jeton · gerçek para yok.</strong> Bu site bir okul projesidir; kumar içermez.</p>
+    <p>CEN303 Web Mobil Programlama · <span id="footerYil">2026</span></p>
+  </footer>
+</body>
+</html>
