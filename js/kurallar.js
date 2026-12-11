@@ -19,11 +19,11 @@ export function karistir(dizi, rastgele = Math.random) {
   return kopya;
 }
 
-/** 52 kartlık desteden desteSayisi kadar kopya içeren tek bir "ayakkabı" oluşturur. */
+/** 52 kartlık desteden desteSayisi kadar kopya içeren tek bir "ayakkabı" oluşturur (kart resmi varsa korunur). */
 export function cokluDesteOlustur(kartlar, desteSayisi) {
   const ayakkabi = [];
   for (let i = 0; i < desteSayisi; i++) {
-    for (const kart of kartlar) ayakkabi.push({ ...kart, gorsel: null });
+    for (const kart of kartlar) ayakkabi.push({ ...kart, gorsel: kart.gorsel ?? null });
   }
   return ayakkabi;
 }

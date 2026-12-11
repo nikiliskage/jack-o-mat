@@ -64,7 +64,8 @@ async function yedekDesteyiYukle() {
 }
 
 function yedekAyakkabiyiYenile() {
-  yedekDeste = karistir(cokluDesteOlustur(yedekTaban, DESTE_SAYISI));
+  // API'ye ulaşılamıyorsa aynı sunucudaki kart resimleri de büyük olasılıkla yüklenmez: kartlar CSS ile çizilir
+  yedekDeste = karistir(cokluDesteOlustur(yedekTaban, DESTE_SAYISI)).map((kart) => ({ ...kart, gorsel: null }));
 }
 
 async function cevrimdisinaGec() {

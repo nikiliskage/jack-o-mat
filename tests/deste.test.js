@@ -12,14 +12,25 @@ test('deste_json_52_benzersiz_kart', () => {
   for (const renk of ['SPADES', 'HEARTS', 'DIAMONDS', 'CLUBS']) {
     assert.equal(deste.filter((k) => k.renk === renk).length, 13, renk);
   }
-  assert.deepEqual(deste.find((k) => k.kod === '0H'), { kod: '0H', deger: '10', renk: 'HEARTS' });
+  assert.deepEqual(deste.find((k) => k.kod === '0H'), {
+    kod: '0H', deger: '10', renk: 'HEARTS', gorsel: 'https://deckofcardsapi.com/static/img/0H.png',
+  });
+});
+
+// HiJack yerel desteyi kullanır; "Klasik" kart yüzü API'nin aynı resimlerini göstersin diye
+// her kartta Deck of Cards resim adresi vardır (karo ası API'de aceDiamonds.png adını taşır)
+test('deste_json_kart_gorselleri_api_ile_ayni', () => {
+  for (const kart of deste) {
+    const dosya = kart.kod === 'AD' ? 'aceDiamonds' : kart.kod;
+    assert.equal(kart.gorsel, `https://deckofcardsapi.com/static/img/${dosya}.png`, kart.kod);
+  }
 });
 
 test('alti_deste_312_kart', () => {
   const ayakkabi = cokluDesteOlustur(deste, 6);
   assert.equal(ayakkabi.length, 312);
   assert.equal(ayakkabi.filter((k) => k.kod === 'AS').length, 6);
-  assert.equal(ayakkabi[0].gorsel, null);
+  assert.equal(ayakkabi[0].gorsel, deste[0].gorsel);
 });
 
 test('karistir_ayni_elemanlar', () => {

@@ -80,7 +80,8 @@ Görüntüler `node araclar/ekran-goruntusu.mjs` ile (Edge, görünmez mod) örn
 - Patron katları: 3. kat *Açgözlü Krupiye* (krupiye 18'de durur), 6. kat *Tek As* (As yalnızca 1).
 - Ödül: geçilen katlar sırayla 5, 10, 15, 20, 30, 40 bilet; altı katın hepsi +60 (tam koşu 180). Ortalama
   bir koşu ~40 bilet getirir, iyi Blackjack oyunuyla başa baş. En iyi koşu saklanır. Deste yereldir
-  (`data/deste.json`, 6 deste); koşu sayfa yenilenince sıfırlanır ve ödül yalnızca koşu sonunda verilir.
+  (`data/deste.json`, 6 deste; "Klasik" kart yüzünde kartlar Deck of Cards'ın resimleriyle
+  görünür, resim yüklenemezse CSS ile çizilir); koşu sayfa yenilenince sıfırlanır ve ödül yalnızca koşu sonunda verilir.
 - Koşu sonunda özet ekranı: kat kat puan/hedef çubukları, taşınan hack'ler, sayarak gelen bilet, rekor
   kırıldıysa "YENİ REKOR" rozeti; 6/6'da arkada kazanma efekti.
 - Kurallar saf fonksiyonlar ([js/hijack-kurallar.js](js/hijack-kurallar.js)), koşu akışı DOM'suz bir
@@ -283,7 +284,7 @@ Ayrıca sessionStorage'da `bj_acilisGoruldu` tutulur: açılış ekranı her otu
 index.html  oyun.html  hijack.html  ogretici.html  magaza.html  skorlar.html  iletisim.html  404.html
 css/style.css            tek stil dosyası
 js/                      ES modülleri (api, depo, kurallar, oyun-motoru, kart-cizim, efektler, ...)
-data/deste.json          çevrimdışı deste (52 kart)
+data/deste.json          yerel deste (52 kart ve Deck of Cards resim adresleri; HiJack ve çevrimdışı Blackjack)
 data/magaza.json         mağaza kataloğu
 img/                     logo, ikonlar, hack simgeleri, kart arkaları (SVG), salonlar (WebP), ekran görüntüleri
 tests/                   node --test testleri ve geliştirme önizleme sayfaları
