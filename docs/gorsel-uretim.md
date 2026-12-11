@@ -51,6 +51,20 @@ Ortak prompt kalıbı (salonlar):
 | salon-misir.webp | an ancient Egyptian temple hall / huge stone columns, burning torches, golden cat statues | salon-misir_00003 |
 | salon-korsan.webp | the deck of a pirate ship at night on the sea / masts and ropes, lanterns, full moon, treasure chests | salon-korsan_00002 |
 
+Oyun sayfası arka planları (`img/salon-*-arka.webp`): Blackjack ve HiJack sayfalarında masa CSS ile
+çizildiği için salonun masasız bir sürümü kullanılır. Aynı model, 1344×768, salon başına 3 deneme;
+ölçüt: sahnenin ayrıntıları kenarlarda ve üstte, ortası ve alt yarısı boş (masa oraya oturur).
+Ana sayfa vitrini ve mağaza önizlemesi masalı `img/salon-*.webp` görsellerini kullanmaya devam eder.
+Prompt kalıbı (yukarıdaki tablodaki {SAHNE} / {AYRINTI} ile):
+
+> pixel art, 16-bit retro video game background, wide view of {SAHNE}, {AYRINTI} placed along the left
+> and right edges and in the upper part of the image, the center and the lower half of the image are a
+> calm empty dark floor with a soft spotlight, nothing in the middle, no table, no furniture in the
+> center, limited color palette, crisp hard pixel edges, no playing cards, no text, no letters, no people
+
+Seçilenler: salon2-neon_00003, -casino_00001, -uzay_00001, -sahil_00003, -cati_00001, -magara_00001,
+-denizalti_00003, -dag_00003, -bati_00003, -tokyo_00003, -misir_00002, -korsan_00002.
+
 404 görseli (`img/404.webp`) prompt'u: *pixel art, 16-bit retro video game background, a dark empty
 1980s arcade hall at night, a single old arcade cabinet in the center with a blank dark glowing screen,
 small electric sparks, scattered poker chips on the floor, abstract magenta and cyan neon light shapes

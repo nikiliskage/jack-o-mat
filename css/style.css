@@ -100,15 +100,15 @@ body {
    Hafif bir perde yazıları okunur tutar; kutular ve üst bar kendi zeminlerini korur. */
 body.oyun-govdesi {
   background:
-    linear-gradient(rgba(7, 6, 15, 0.5), rgba(7, 6, 15, 0.82)),
-    var(--salon-gorseli, none) center / cover fixed no-repeat,
+    linear-gradient(rgba(7, 6, 15, 0.3), rgba(7, 6, 15, 0.7)),
+    var(--salon-arka, var(--salon-gorseli, none)) center / cover fixed no-repeat,
     var(--zemin);
 }
 
 .tema-acik body.oyun-govdesi {
   background:
-    linear-gradient(rgba(247, 243, 230, 0.72), rgba(247, 243, 230, 0.9)),
-    var(--salon-gorseli, none) center / cover fixed no-repeat,
+    linear-gradient(rgba(247, 243, 230, 0.6), rgba(247, 243, 230, 0.85)),
+    var(--salon-arka, var(--salon-gorseli, none)) center / cover fixed no-repeat,
     var(--zemin);
 }
 
@@ -1026,50 +1026,62 @@ article {
 /* Salon (arka plan) ve masa çuhası çeşitleri (mağaza) */
 .salon-neon {
   --salon-gorseli: url("../img/salon-neon.webp");
+  --salon-arka: url("../img/salon-neon-arka.webp");
 }
 
 .salon-casino {
   --salon-gorseli: url("../img/salon-casino.webp");
+  --salon-arka: url("../img/salon-casino-arka.webp");
 }
 
 .salon-uzay {
   --salon-gorseli: url("../img/salon-uzay.webp");
+  --salon-arka: url("../img/salon-uzay-arka.webp");
 }
 
 .salon-sahil {
   --salon-gorseli: url("../img/salon-sahil.webp");
+  --salon-arka: url("../img/salon-sahil-arka.webp");
 }
 
 .salon-cati {
   --salon-gorseli: url("../img/salon-cati.webp");
+  --salon-arka: url("../img/salon-cati-arka.webp");
 }
 
 .salon-magara {
   --salon-gorseli: url("../img/salon-magara.webp");
+  --salon-arka: url("../img/salon-magara-arka.webp");
 }
 
 .salon-denizalti {
   --salon-gorseli: url("../img/salon-denizalti.webp");
+  --salon-arka: url("../img/salon-denizalti-arka.webp");
 }
 
 .salon-dag {
   --salon-gorseli: url("../img/salon-dag.webp");
+  --salon-arka: url("../img/salon-dag-arka.webp");
 }
 
 .salon-bati {
   --salon-gorseli: url("../img/salon-bati.webp");
+  --salon-arka: url("../img/salon-bati-arka.webp");
 }
 
 .salon-tokyo {
   --salon-gorseli: url("../img/salon-tokyo.webp");
+  --salon-arka: url("../img/salon-tokyo-arka.webp");
 }
 
 .salon-misir {
   --salon-gorseli: url("../img/salon-misir.webp");
+  --salon-arka: url("../img/salon-misir-arka.webp");
 }
 
 .salon-korsan {
   --salon-gorseli: url("../img/salon-korsan.webp");
+  --salon-arka: url("../img/salon-korsan-arka.webp");
 }
 
 /* Çuha dokusu (galaksi, lav, matrix) masanın arkasında ayrı bir katmanda durur;
@@ -1204,7 +1216,7 @@ article {
   padding: var(--bosluk-4);
   border: 4px solid var(--golge);
   box-shadow: 0 0 0 4px var(--vurgu-2), 8px 8px 0 4px var(--golge);
-  background: linear-gradient(rgba(7, 6, 15, 0.15), rgba(7, 6, 15, 0.45)), var(--salon-gorseli, none) center / cover no-repeat, #07060f;
+  background: linear-gradient(rgba(7, 6, 15, 0.1), rgba(7, 6, 15, 0.35)), var(--salon-arka, var(--salon-gorseli, none)) center / cover no-repeat, #07060f;
   image-rendering: pixelated;
 }
 
