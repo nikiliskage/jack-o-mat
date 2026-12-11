@@ -20,8 +20,9 @@ test('hedefler_ve_hackler', () => {
   assert.deepEqual(HEDEFLER, [30, 40, 50, 60, 70, 85]);
   assert.deepEqual(HACKLER.map((h) => h.id), [
     'sizinti', 'onsezi', 'yumusak22', 'asFabrikasi', 'resimGucu', 'kirmiziAlarm', 'seri', 'yorgunKrupiye', 'ikinciSans', 'ekstraEl',
+    'cokenKrupiye', 'karaPara',
   ]);
-  assert.deepEqual(HACKLER.map((h) => h.fiyat), [4, 5, 6, 4, 4, 3, 6, 5, 5, 6]);
+  assert.deepEqual(HACKLER.map((h) => h.fiyat), [4, 5, 6, 4, 4, 3, 6, 5, 5, 6, 4, 5]);
   assert.ok(PATRONLAR[3] && PATRONLAR[6]);
 });
 
@@ -103,10 +104,10 @@ test('market_sahip_olunanlari_sunmaz', () => {
   const sunum = marketSunumu([], () => 0);
   assert.equal(sunum.length, 3);
   assert.equal(new Set(sunum.map((h) => h.id)).size, 3);
-  const sekiz = hepsi.slice(0, 8);
-  const ikili = marketSunumu(sekiz);
+  const onu = hepsi.slice(0, 10);
+  const ikili = marketSunumu(onu);
   assert.equal(ikili.length, 2);
-  assert.ok(ikili.every((h) => !sekiz.includes(h.id)));
+  assert.ok(ikili.every((h) => !onu.includes(h.id)));
   assert.deepEqual(marketSunumu(hepsi), []);
 });
 
@@ -139,4 +140,13 @@ test('baslangic_secenekleri_kayitliysa_ayni_kalir', () => {
   assert.equal(baslangicSecenekleri(['olmayan', 'seri', 'onsezi']).length, 3);
   assert.ok(!baslangicSecenekleri(['olmayan', 'seri', 'onsezi']).some((h) => h.id === 'olmayan'));
   assert.equal(baslangicSecenekleri(['seri', 'seri', 'onsezi']).length, 3);
+});
+
+test('coken_krupiye_bonusu', () => {
+  // Krupiye batınca kazanılan el +20; krupiye batmadan kazanılan elde bonus yok
+  assert.equal(puanla(el(10, 8), el(10, 6, 'KING'), ['cokenKrupiye']).puan, 48);
+  assert.equal(puanla(el('KING', 9), el(10, 8), ['cokenKrupiye']).puan, 29);
+  assert.equal(puanla(el(10, 8), el(10, 6, 'KING'), []).puan, 28);
+  // Oyuncu da battıysa kayıp: bonus yok
+  assert.equal(puanla(el(10, 6, 'KING'), el(10, 6, 'KING'), ['cokenKrupiye']).puan, 0);
 });

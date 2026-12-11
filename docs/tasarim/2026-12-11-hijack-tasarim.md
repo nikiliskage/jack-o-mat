@@ -16,7 +16,7 @@ fark yaratır; ana oyun hiç etkilenmez; mod hocaya "kurallar ortak, iki mod ayr
 
 **Hedefler**
 - Yeni sayfa `hijack.html`, menüde "HiJack".
-- 6 katlık koşu, kat başına 4 el, puan hedefi, 10 hack, kara market, 2 patron katı.
+- 6 katlık koşu, kat başına 4 el, puan hedefi, 10 hack (sonradan 12: Çöken Krupiye, Kara Para), kara market, 2 patron katı.
 - Koşu sonunda mağaza bileti ödülü ve en iyi koşu kaydı.
 
 **Hedef dışı**

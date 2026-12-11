@@ -2276,6 +2276,24 @@ article {
   justify-self: stretch;
 }
 
+/* Hack listesi: 12 hack 4 sütun × 3 satır; dar ekranda 2, telefonda 1 sütun */
+.ogretici-paneli #hackListesi {
+  justify-self: stretch;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 900px) {
+  .ogretici-paneli #hackListesi {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .ogretici-paneli #hackListesi {
+    grid-template-columns: 1fr;
+  }
+}
+
 .adimlar {
   display: grid;
   gap: var(--bosluk-2);

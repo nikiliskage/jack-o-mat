@@ -3,7 +3,7 @@
 // Kurallar ve puanlama hijack-kurallar.js'te; burada yalnızca akış ve koşunun durumu tutulur.
 import { krupiyeCekmeli } from './kurallar.js';
 import {
-  KAT_SAYISI, YUVA_SAYISI, katKurallari, oyuncuToplami, elSonucu, elPuani, krediHesapla,
+  KAT_SAYISI, YUVA_SAYISI, KARA_PARA_KREDISI, katKurallari, oyuncuToplami, elSonucu, elPuani, krediHesapla,
   marketSunumu, kosuOdulu,
 } from './hijack-kurallar.js';
 import {
@@ -116,7 +116,7 @@ export function kosuOlustur({
         kosuyuBitir('KAZANDI');
         return;
       }
-      kredi += krediHesapla(puan, hedef);
+      kredi += krediHesapla(puan, hedef) + (hackler.includes('karaPara') ? KARA_PARA_KREDISI : 0);
       market = marketSunumu(hackler, rastgele);
       durumuAyarla('MARKET');
     } else {

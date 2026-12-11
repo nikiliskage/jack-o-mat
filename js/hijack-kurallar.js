@@ -20,7 +20,13 @@ export const HACKLER = [
   { id: 'yorgunKrupiye', ad: 'Yorgun Krupiye', fiyat: 5, aciklama: 'Krupiye bir puan erken durur (16).' },
   { id: 'ikinciSans', ad: 'İkinci Şans', fiyat: 5, aciklama: 'Her katta ilk kaybettiğin el beraberlik sayılır.' },
   { id: 'ekstraEl', ad: 'Ekstra El', fiyat: 6, aciklama: 'Her katta 4 yerine 5 el oynarsın.' },
+  { id: 'cokenKrupiye', ad: 'Çöken Krupiye', fiyat: 4, aciklama: 'Krupiye batınca kazandığın el +20 puan.' },
+  { id: 'karaPara', ad: 'Kara Para', fiyat: 5, aciklama: 'Her kat sonunda markete +3 kredi getirirsin.' },
 ];
+
+/** Kara Para hack'inin kat sonunda eklediği kredi. */
+export const KARA_PARA_KREDISI = 3;
+const COKEN_KRUPIYE_BONUSU = 20;
 
 /** Patron katları: kural bozulur. */
 export const PATRONLAR = {
@@ -78,7 +84,7 @@ export function seriCarpani(seri) {
  * Elin puanı ve satır satır dökümü. Sıra: taban → kartlara göre bonuslar → ×2 ikiye katla →
  * Seri çarpanı → aşağı yuvarla.
  */
-export function elPuani({ sonuc, blackjackMi: bjMi, oyuncuToplam, oyuncuKartlari, ikiyeKatlandiMi, seri = 1 }, hackIdleri) {
+export function elPuani({ sonuc, blackjackMi: bjMi, oyuncuToplam, krupiyeToplam = 0, oyuncuKartlari, ikiyeKatlandiMi, seri = 1 }, hackIdleri) {
   if (sonuc === 'kayip') return { puan: 0, dokum: [{ ad: 'Kayıp', deger: 0 }] };
   const dokum = [];
   let puan = 0;
@@ -104,6 +110,7 @@ export function elPuani({ sonuc, blackjackMi: bjMi, oyuncuToplam, oyuncuKartlari
       ['asFabrikasi', 'As Fabrikası', say((k) => k.deger === 'ACE') * 15],
       ['resimGucu', 'Resim Gücü', say((k) => ['JACK', 'QUEEN', 'KING'].includes(k.deger)) * 5],
       ['kirmiziAlarm', 'Kırmızı Alarm', say((k) => k.renk === 'HEARTS' || k.renk === 'DIAMONDS') * 5],
+      ['cokenKrupiye', 'Çöken Krupiye', krupiyeToplam > 21 ? COKEN_KRUPIYE_BONUSU : 0],
     ];
     for (const [id, ad, deger] of bonuslar) {
       if (hackIdleri.includes(id) && deger > 0) {

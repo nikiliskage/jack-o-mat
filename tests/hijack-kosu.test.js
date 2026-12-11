@@ -238,3 +238,10 @@ test('secenekler_yalnizca_normal_bitiste_yenilenir', () => {
   durarakOyna(ikinci, 4);
   assert.equal(hijackSeceneklerAl(), null); // normal bitiş: sonraki açılışta yeni üçlü
 });
+
+test('kara_para_kat_sonu_kredisi', () => {
+  const kosu = kosuKur(Array(4).fill(KAZAN), { baslangicHackleri: ['karaPara'] });
+  durarakOyna(kosu, 4);
+  assert.equal(kosu.durum, 'MARKET');
+  assert.equal(kosu.kredi, 14); // 3 + floor((116 - 30) / 10) = 11, Kara Para +3
+});
