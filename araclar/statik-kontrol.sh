@@ -10,7 +10,7 @@ bildir() { echo "HATA: $*"; hata=1; }
 grep -rn "innerHTML" js/ "${SAYFALAR[@]}" && bildir "innerHTML kullanılmış"
 # 2) HTML'de satır içi olay yok (onclick=, onsubmit= ...)
 grep -nE '\son[a-z]+=' "${SAYFALAR[@]}" && bildir "satır içi olay niteliği var"
-# 3) Başında / olan yol yok (alt yol /blackjack-web/ için)
+# 3) Başında / olan yol yok (GitHub Pages alt yolu /jack-o-mat/ için)
 grep -nE '(href|src)="/' "${SAYFALAR[@]}" && bildir "mutlak (/ ile başlayan) yol var"
 grep -nE 'url\(\s*"?/' css/style.css && bildir "CSS'te mutlak yol var"
 # 4) Sayfalarda <style> ve style="" yok; tek harici CSS

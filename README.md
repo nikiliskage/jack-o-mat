@@ -1,7 +1,7 @@
-# Blackjack — Arcade '85
+# JACK-O-MAT — Blackjack ve HiJack (Arcade '85)
 
-- **Canlı site:** https://KULLANICI.github.io/blackjack-web/
-- **GitHub deposu:** https://github.com/KULLANICI/blackjack-web
+- **Canlı site:** https://nikiliskage.github.io/jack-o-mat/
+- **GitHub deposu:** https://github.com/nikiliskage/jack-o-mat
 
 > **Sanal jetonla oynanır, gerçek para içermez.** Bu site bir okul projesidir; ödeme, para yatırma
 > ya da kumar yoktur. Jetonlar ve biletler yalnızca tarayıcında saklanan oyun puanlarıdır.

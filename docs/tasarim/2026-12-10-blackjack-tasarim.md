@@ -6,7 +6,7 @@ Görsel taslak: `tasarim/taslak-retro.html` (D · Arcade '85 yönü)
 ## 1. Amaç ve neden
 
 Tarayıcıda oynanan, Türkçe, retro arcade görünümlü bir Blackjack sitesi. GitHub Pages'te
-`/blackjack-web/` alt yolunda yayınlanır. Oyuncu **sanal jetonla** oynar (başlangıç 1000);
+`/jack-o-mat/` alt yolunda yayınlanır (depo adı sonradan blackjack-web yerine jack-o-mat oldu). Oyuncu **sanal jetonla** oynar (başlangıç 1000);
 gerçek para, ödeme ya da kumar içermez.
 
 Projenin amacı bir ders finalinde değerlendirilmek: her şartnamenin maddesi görünür ve
@@ -397,7 +397,7 @@ tablosu bu listeden üretilir; her madde en az bir satıra bağlanmalı.
 - G3 JS dosyaları js/ altında, ES modülü (`type="module"`)
 - G4 Satır içi olay yok; tüm olaylar addEventListener
 - G5 Kullanıcı girdisi ve API verisi yalnızca textContent; innerHTML yok
-- G6 Tüm yollar göreli (alt yol /blackjack-web/)
+- G6 Tüm yollar göreli (alt yol /jack-o-mat/)
 - G7 Klasörler css/, js/, img/, data/; açıklayıcı adlar
 - G8 Conventional Commits, her anlamlı adımda commit
 - G9 Site Türkçe; sanal jeton, başlangıç 1000, gerçek para yok
