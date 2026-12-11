@@ -96,6 +96,30 @@ body {
   line-height: 1.6;
 }
 
+/* Oyun sayfalarında (Blackjack, HiJack) mağazadan kuşanılan salon bütün sayfanın arka planıdır.
+   Hafif bir perde yazıları okunur tutar; kutular ve üst bar kendi zeminlerini korur. */
+body.oyun-govdesi {
+  background:
+    linear-gradient(rgba(7, 6, 15, 0.5), rgba(7, 6, 15, 0.82)),
+    var(--salon-gorseli, none) center / cover fixed no-repeat,
+    var(--zemin);
+}
+
+.tema-acik body.oyun-govdesi {
+  background:
+    linear-gradient(rgba(247, 243, 230, 0.72), rgba(247, 243, 230, 0.9)),
+    var(--salon-gorseli, none) center / cover fixed no-repeat,
+    var(--zemin);
+}
+
+/* Telefonda sabit (fixed) arka plan kaydırmayı yavaşlatır ve bazı tarayıcılarda çalışmaz */
+@media (max-width: 900px) {
+  body.oyun-govdesi,
+  .tema-acik body.oyun-govdesi {
+    background-attachment: scroll;
+  }
+}
+
 main {
   flex: 1;
   width: min(100%, var(--icerik-genisligi));
@@ -1180,7 +1204,7 @@ article {
   padding: var(--bosluk-4);
   border: 4px solid var(--golge);
   box-shadow: 0 0 0 4px var(--vurgu-2), 8px 8px 0 4px var(--golge);
-  background: linear-gradient(rgba(7, 6, 15, 0.45), rgba(7, 6, 15, 0.8)), var(--salon-gorseli, none) center / cover no-repeat, #07060f;
+  background: linear-gradient(rgba(7, 6, 15, 0.15), rgba(7, 6, 15, 0.45)), var(--salon-gorseli, none) center / cover no-repeat, #07060f;
   image-rendering: pixelated;
 }
 

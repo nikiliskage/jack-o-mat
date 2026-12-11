@@ -113,20 +113,20 @@ satırın hâlâ doğru yeri gösterdiğini denetler.
 | HTML | Kart görsellerinde alt metin ("Maça Ası", "Kupa 10") | [js/kart-cizim.js:52](js/kart-cizim.js#L52) | `gorsel.alt = kartAdi(kart);` |
 | CSS | Tek harici stil dosyası | [index.html:12](index.html#L12) | `<link rel="stylesheet" href="css/style.css">` |
 | CSS | CSS değişkenleri (:root) | [css/style.css:11](css/style.css#L11) | `:root {` |
-| CSS | Flexbox (menü) | [css/style.css:372](css/style.css#L372) | `display: flex;` |
-| CSS | CSS Grid (masa) | [css/style.css:1190](css/style.css#L1190) | `display: grid;` |
-| CSS | Geniş ekranda masa + yan sütun düzeni | [css/style.css:4577](css/style.css#L4577) | `grid-template-columns: minmax(0, 1fr) 360px;` |
-| CSS | CSS Grid (skor/istatistik kartları) | [css/style.css:1718](css/style.css#L1718) | `grid-template-columns: repeat(4, 1fr);` |
-| CSS | Kırılma noktası: tablet (1024px) | [css/style.css:1819](css/style.css#L1819) | `@media (max-width: 1024px)` |
-| CSS | Kırılma noktası: telefon (600px) | [css/style.css:1833](css/style.css#L1833) | `@media (max-width: 600px)` |
-| CSS | Mobilde açılıp kapanan menü | [css/style.css:4458](css/style.css#L4458) | `.ana-menu.acik {` |
-| CSS | Geçiş (transition) | [css/style.css:607](css/style.css#L607) | `transition: transform var(--gecis-hizli), box-shadow var(--gecis-hizli), background` |
-| CSS | Animasyon: kart dağıtma @keyframes | [css/style.css:3169](css/style.css#L3169) | `@keyframes kart-dagit` |
-| CSS | Animasyon: kapalı kartın çevrilmesi | [css/style.css:665](css/style.css#L665) | `.kart.kapali .kart-ic {` |
-| CSS | :hover durumu | [css/style.css:610](css/style.css#L610) | `.dugme:hover {` |
-| CSS | :focus-visible durumu | [css/style.css:319](css/style.css#L319) | `:focus-visible {` |
+| CSS | Flexbox (menü) | [css/style.css:396](css/style.css#L396) | `display: flex;` |
+| CSS | CSS Grid (masa) | [css/style.css:1214](css/style.css#L1214) | `display: grid;` |
+| CSS | Geniş ekranda masa + yan sütun düzeni | [css/style.css:4601](css/style.css#L4601) | `grid-template-columns: minmax(0, 1fr) 360px;` |
+| CSS | CSS Grid (skor/istatistik kartları) | [css/style.css:1742](css/style.css#L1742) | `grid-template-columns: repeat(4, 1fr);` |
+| CSS | Kırılma noktası: tablet (1024px) | [css/style.css:1843](css/style.css#L1843) | `@media (max-width: 1024px)` |
+| CSS | Kırılma noktası: telefon (600px) | [css/style.css:1857](css/style.css#L1857) | `@media (max-width: 600px)` |
+| CSS | Mobilde açılıp kapanan menü | [css/style.css:4482](css/style.css#L4482) | `.ana-menu.acik {` |
+| CSS | Geçiş (transition) | [css/style.css:631](css/style.css#L631) | `transition: transform var(--gecis-hizli), box-shadow var(--gecis-hizli), background` |
+| CSS | Animasyon: kart dağıtma @keyframes | [css/style.css:3193](css/style.css#L3193) | `@keyframes kart-dagit` |
+| CSS | Animasyon: kapalı kartın çevrilmesi | [css/style.css:689](css/style.css#L689) | `.kart.kapali .kart-ic {` |
+| CSS | :hover durumu | [css/style.css:634](css/style.css#L634) | `.dugme:hover {` |
+| CSS | :focus-visible durumu | [css/style.css:343](css/style.css#L343) | `:focus-visible {` |
 | CSS | Karanlık/açık tema renkleri | [css/style.css:51](css/style.css#L51) | `.tema-acik {` |
-| CSS | prefers-reduced-motion | [css/style.css:4714](css/style.css#L4714) | `@media (prefers-reduced-motion: reduce)` |
+| CSS | prefers-reduced-motion | [css/style.css:4738](css/style.css#L4738) | `@media (prefers-reduced-motion: reduce)` |
 | JS: DOM | Harici .js, ES modülü (satır içi olay yok) | [oyun.html:15](oyun.html#L15) | `<script type="module" src="js/oyun.js">` |
 | JS: DOM | addEventListener: click | [js/oyun.js:250](js/oyun.js#L250) | `ogeler.dagit.addEventListener('click', dagit);` |
 | JS: DOM | addEventListener: submit | [js/iletisim.js:33](js/iletisim.js#L33) | `form.addEventListener('submit'` |
@@ -164,7 +164,7 @@ satırın hâlâ doğru yeri gösterdiğini denetler.
 | Ekstra | 8-bit ses efektleri (Web Audio API, dosyasız) | [js/ses.js:203](js/ses.js#L203) | `export function sesCal(` |
 | Ekstra | Oyun modlarına özgün müzik (adım sıralayıcı) | [js/muzik.js:189](js/muzik.js#L189) | `export function muzikCal(` |
 | Ekstra | Bakiye sıfırlamanın bilet bedeli | [js/kurallar.js:153](js/kurallar.js#L153) | `export function sifirlamaCezasi(` |
-| Ekstra | Dağıtım stili (kartların masaya geliş animasyonu) | [css/style.css:2855](css/style.css#L2855) | `.dagitim-firildak {` |
+| Ekstra | Dağıtım stili (kartların masaya geliş animasyonu) | [css/style.css:2879](css/style.css#L2879) | `.dagitim-firildak {` |
 | HiJack | Puanlama (taban, hack bonusları, ×2, Seri) | [js/hijack-kurallar.js:87](js/hijack-kurallar.js#L87) | `export function elPuani(` |
 | HiJack | Kara market (sahip olunmayan 3 hack) | [js/hijack-kurallar.js:143](js/hijack-kurallar.js#L143) | `export function marketSunumu(` |
 | HiJack | DOM'suz koşu durum makinesi | [js/hijack-kosu.js:35](js/hijack-kosu.js#L35) | `export function kosuOlustur(` |
@@ -219,7 +219,7 @@ Ek denetimler:
   - *Kart arkası:* dama, synthwave, uzaylı, ejderha, roket, zar, 21 amblemi; animasyonlu Matrix, plazma, alev, yıldız tüneli, sinyal yok
   - *Çuha:* yeşil, kadife, gece mavisi, ahşap; animasyonlu galaksi, Matrix, lav, disko, okyanus, neon ızgara, kuzey ışıkları, kar
   - *Kazanma efekti:* jeton yağmuru, havai fişek, JACKPOT, konfeti, patlama, yıldırım, kalpler, yıldız kayması, baloncuklar, gökkuşağı, elmas patlaması, lazer
-  - *Salon:* 12 farklı mekân (atari salonu, casino, uzay barı, sahil, çatı, mağara, deniz altı, dağ kulübesi, Vahşi Batı, Tokyo, Mısır, korsan gemisi)
+  - *Salon:* Blackjack ve HiJack sayfalarının arka planı; 12 farklı mekân (atari salonu, casino, uzay barı, sahil, çatı, mağara, deniz altı, dağ kulübesi, Vahşi Batı, Tokyo, Mısır, korsan gemisi)
   - *Dağıtım stili:* klasik, fırıldak, sekme, ışınlanma, rüzgâr, takla, pat, tarama, Matrix, hayalet, şimşek, büyü
 
   Bir elden en fazla 5 bilet düşer (blackjack'te 10), bu yüzden all-in bilet için avantaj sağlamaz.
