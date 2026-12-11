@@ -106,6 +106,29 @@ function aktifSayfayiIsaretle() {
   }
 }
 
+// Oyun modu sayfalarında logodaki yazı modun adını harf harf dalgalanarak yazar
+const MOD_ADLARI = { 'oyun.html': ['BLACKJACK', 'blackjack'], 'hijack.html': ['HIJACK', 'hijack'] };
+
+function modLogosunuKur() {
+  const dosya = location.pathname.split('/').pop() || 'index.html';
+  const mod = MOD_ADLARI[dosya];
+  const logo = document.querySelector('.logo');
+  const yazi = logo?.querySelector('span');
+  if (!mod || !yazi) return;
+  const [ad, sinif] = mod;
+  logo.setAttribute('aria-label', `Ana sayfa (${ad === 'HIJACK' ? 'HiJack' : 'Blackjack'} modu)`);
+  yazi.classList.add('logo-mod', `logo-mod-${sinif}`);
+  yazi.setAttribute('aria-hidden', 'true');
+  const harfler = [...ad].map((harf, sira) => {
+    const harfEl = document.createElement('span');
+    harfEl.className = 'logo-harf';
+    harfEl.textContent = harf;
+    harfEl.style.setProperty('--sira', String(sira));
+    return harfEl;
+  });
+  yazi.replaceChildren(...harfler);
+}
+
 function footerYiliniYaz() {
   const alan = document.getElementById('footerYil');
   if (alan) alan.textContent = String(new Date().getFullYear());
@@ -115,6 +138,7 @@ menuyuKur();
 temaDugmesiniKur();
 sesDugmesiniKur();
 aktifSayfayiIsaretle();
+modLogosunuKur();
 footerYiliniYaz();
 kozmetikleriUygula();
 ustBariGuncelle();

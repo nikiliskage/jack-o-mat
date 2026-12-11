@@ -95,35 +95,35 @@ satırın hâlâ doğru yeri gösterdiğini denetler.
 |---|---|---|---|
 | HTML | En az 3 sayfa ve ortak gezinme menüsü (6 sayfa) | [index.html:28](index.html#L28) | `<nav id="anaMenu"` |
 | HTML | Anlamsal etiketler: header | [oyun.html:20](oyun.html#L20) | `<header class="ust-bar">` |
-| HTML | Anlamsal etiketler: main / section / article | [index.html:102](index.html#L102) | `<section id="kurallar"` |
-| HTML | Anlamsal etiketler: footer | [skorlar.html:123](skorlar.html#L123) | `<footer class="alt-bilgi">` |
+| HTML | Anlamsal etiketler: main / section / article | [index.html:107](index.html#L107) | `<section id="kurallar"` |
+| HTML | Anlamsal etiketler: footer | [skorlar.html:128](skorlar.html#L128) | `<footer class="alt-bilgi">` |
 | HTML | meta viewport (her sayfada) | [iletisim.html:5](iletisim.html#L5) | `<meta name="viewport"` |
-| HTML | Doğrulama nitelikli form: required + minlength | [iletisim.html:73](iletisim.html#L73) | `required minlength="2"` |
-| HTML | Doğrulama nitelikli form: type="email" | [iletisim.html:78](iletisim.html#L78) | `type="email"` |
-| HTML | Görsellerde anlamlı alt metin | [404.html:61](404.html#L61) | `alt="Karanlık bir atari salonunda` |
+| HTML | Doğrulama nitelikli form: required + minlength | [iletisim.html:78](iletisim.html#L78) | `required minlength="2"` |
+| HTML | Doğrulama nitelikli form: type="email" | [iletisim.html:83](iletisim.html#L83) | `type="email"` |
+| HTML | Görsellerde anlamlı alt metin | [404.html:66](404.html#L66) | `alt="Karanlık bir atari salonunda` |
 | HTML | Kart görsellerinde alt metin ("Maça Ası", "Kupa 10") | [js/kart-cizim.js:52](js/kart-cizim.js#L52) | `gorsel.alt = kartAdi(kart);` |
 | CSS | Tek harici stil dosyası | [index.html:12](index.html#L12) | `<link rel="stylesheet" href="css/style.css">` |
 | CSS | CSS değişkenleri (:root) | [css/style.css:11](css/style.css#L11) | `:root {` |
 | CSS | Flexbox (menü) | [css/style.css:272](css/style.css#L272) | `display: flex;` |
-| CSS | CSS Grid (masa) | [css/style.css:1036](css/style.css#L1036) | `display: grid;` |
-| CSS | Geniş ekranda masa + yan sütun düzeni | [css/style.css:3536](css/style.css#L3536) | `grid-template-columns: minmax(0, 1fr) 340px;` |
-| CSS | CSS Grid (skor/istatistik kartları) | [css/style.css:1382](css/style.css#L1382) | `grid-template-columns: repeat(4, 1fr);` |
-| CSS | Kırılma noktası: tablet (1024px) | [css/style.css:3349](css/style.css#L3349) | `@media (max-width: 1024px)` |
-| CSS | Kırılma noktası: telefon (600px) | [css/style.css:1808](css/style.css#L1808) | `@media (max-width: 600px)` |
-| CSS | Mobilde açılıp kapanan menü | [css/style.css:3424](css/style.css#L3424) | `.ana-menu.acik {` |
-| CSS | Geçiş (transition) | [css/style.css:453](css/style.css#L453) | `transition: transform var(--gecis-hizli), box-shadow var(--gecis-hizli), background` |
-| CSS | Animasyon: kart dağıtma @keyframes | [css/style.css:2317](css/style.css#L2317) | `@keyframes kart-dagit` |
-| CSS | Animasyon: kapalı kartın çevrilmesi | [css/style.css:511](css/style.css#L511) | `.kart.kapali .kart-ic {` |
-| CSS | :hover durumu | [css/style.css:456](css/style.css#L456) | `.dugme:hover {` |
+| CSS | CSS Grid (masa) | [css/style.css:1037](css/style.css#L1037) | `display: grid;` |
+| CSS | Geniş ekranda masa + yan sütun düzeni | [css/style.css:3627](css/style.css#L3627) | `grid-template-columns: minmax(0, 1fr) 340px;` |
+| CSS | CSS Grid (skor/istatistik kartları) | [css/style.css:1383](css/style.css#L1383) | `grid-template-columns: repeat(4, 1fr);` |
+| CSS | Kırılma noktası: tablet (1024px) | [css/style.css:3440](css/style.css#L3440) | `@media (max-width: 1024px)` |
+| CSS | Kırılma noktası: telefon (600px) | [css/style.css:1899](css/style.css#L1899) | `@media (max-width: 600px)` |
+| CSS | Mobilde açılıp kapanan menü | [css/style.css:3515](css/style.css#L3515) | `.ana-menu.acik {` |
+| CSS | Geçiş (transition) | [css/style.css:454](css/style.css#L454) | `transition: transform var(--gecis-hizli), box-shadow var(--gecis-hizli), background` |
+| CSS | Animasyon: kart dağıtma @keyframes | [css/style.css:2408](css/style.css#L2408) | `@keyframes kart-dagit` |
+| CSS | Animasyon: kapalı kartın çevrilmesi | [css/style.css:512](css/style.css#L512) | `.kart.kapali .kart-ic {` |
+| CSS | :hover durumu | [css/style.css:457](css/style.css#L457) | `.dugme:hover {` |
 | CSS | :focus-visible durumu | [css/style.css:219](css/style.css#L219) | `:focus-visible {` |
 | CSS | Karanlık/açık tema renkleri | [css/style.css:51](css/style.css#L51) | `.tema-acik {` |
-| CSS | prefers-reduced-motion | [css/style.css:3600](css/style.css#L3600) | `@media (prefers-reduced-motion: reduce)` |
+| CSS | prefers-reduced-motion | [css/style.css:3729](css/style.css#L3729) | `@media (prefers-reduced-motion: reduce)` |
 | JS: DOM | Harici .js, ES modülü (satır içi olay yok) | [oyun.html:15](oyun.html#L15) | `<script type="module" src="js/oyun.js">` |
-| JS: DOM | addEventListener: click | [js/oyun.js:240](js/oyun.js#L240) | `ogeler.dagit.addEventListener('click', dagit);` |
+| JS: DOM | addEventListener: click | [js/oyun.js:248](js/oyun.js#L248) | `ogeler.dagit.addEventListener('click', dagit);` |
 | JS: DOM | addEventListener: submit | [js/iletisim.js:33](js/iletisim.js#L33) | `form.addEventListener('submit'` |
 | JS: DOM | addEventListener: input | [js/skorlar.js:83](js/skorlar.js#L83) | `$('oyuncuArama').addEventListener('input'` |
 | JS: DOM | addEventListener: change | [js/skorlar.js:82](js/skorlar.js#L82) | `$('sonucFiltresi').addEventListener('change'` |
-| JS: DOM | addEventListener: keydown (A / S / D / Enter) | [js/oyun.js:270](js/oyun.js#L270) | `document.addEventListener('keydown'` |
+| JS: DOM | addEventListener: keydown (A / S / D / Enter) | [js/oyun.js:278](js/oyun.js#L278) | `document.addEventListener('keydown'` |
 | JS: DOM | JSON verisinden createElement ile öğe (mağaza) | [js/magaza.js:73](js/magaza.js#L73) | `const kart = olustur('article', 'urun-karti');` |
 | JS: DOM | Diziden createElement ile tablo satırı (skorlar) | [js/skorlar.js:29](js/skorlar.js#L29) | `const satir = document.createElement('tr');` |
 | JS: DOM | Arama ve filtreleme | [js/istatistik.js:22](js/istatistik.js#L22) | `export function gecmisiSuz(` |
@@ -145,16 +145,16 @@ satırın hâlâ doğru yeri gösterdiğini denetler.
 | Oyun | Blackjack 3:2, kazanç 1:1, beraberlik iade | [js/kurallar.js:104](js/kurallar.js#L104) | `if (sonuc === 'kazanc') return blackjackMi` |
 | Oyun | Fisher-Yates karıştırma | [js/kurallar.js:13](js/kurallar.js#L13) | `export function karistir(` |
 | Oyun | deck_id localStorage'da | [js/api.js:50](js/api.js#L50) | `deckIdYaz(deckId);` |
-| Oyun | Çevrimdışı bildirimi | [oyun.html:63](oyun.html#L63) | `Sunucuya ulaşılamadı, çevrimdışı desteyle oynanıyor` |
+| Oyun | Çevrimdışı bildirimi | [oyun.html:73](oyun.html#L73) | `Sunucuya ulaşılamadı, çevrimdışı desteyle oynanıyor` |
 | Oyun | Bakiye bitince sıfırlama önerisi | [js/oyun.js:202](js/oyun.js#L202) | `sonucYaz('Bakiyen bitti — Bakiyeyi sıfırla'` |
 | Oyun | Oyuncu adı formu (localStorage) | [js/anasayfa.js:69](js/anasayfa.js#L69) | `oyuncuAdiYaz(ad);` |
-| Erişilebilirlik | aria-live sonuç bölgesi | [oyun.html:76](oyun.html#L76) | `aria-live="polite">Masa hazırlanıyor` |
+| Erişilebilirlik | aria-live sonuç bölgesi | [oyun.html:86](oyun.html#L86) | `aria-live="polite">Masa hazırlanıyor` |
 | Erişilebilirlik | İçeriğe atla bağlantısı | [index.html:18](index.html#L18) | `<a class="icerige-atla" href="#ana">` |
 | Ekstra | Kazanma oranı seviyesi (soğuk/ılık/sıcak/ateş) | [js/istatistik.js:38](js/istatistik.js#L38) | `export function oranSeviyesi(` |
 | Ekstra | Ana sayfa açılış animasyonu | [js/acilis.js:36](js/acilis.js#L36) | `export function acilisOynat(` |
 | Ekstra | 8-bit ses efektleri (Web Audio API, dosyasız) | [js/ses.js:123](js/ses.js#L123) | `export function sesCal(` |
 | Ekstra | Bakiye sıfırlamanın bilet bedeli | [js/kurallar.js:153](js/kurallar.js#L153) | `export function sifirlamaCezasi(` |
-| Ekstra | Dağıtım stili (kartların masaya geliş animasyonu) | [css/style.css:2003](css/style.css#L2003) | `.dagitim-firildak {` |
+| Ekstra | Dağıtım stili (kartların masaya geliş animasyonu) | [css/style.css:2094](css/style.css#L2094) | `.dagitim-firildak {` |
 | HiJack | Puanlama (taban, hack bonusları, ×2, Seri) | [js/hijack-kurallar.js:81](js/hijack-kurallar.js#L81) | `export function elPuani(` |
 | HiJack | Kara market (sahip olunmayan 3 hack) | [js/hijack-kurallar.js:136](js/hijack-kurallar.js#L136) | `export function marketSunumu(` |
 | HiJack | DOM'suz koşu durum makinesi | [js/hijack-kosu.js:18](js/hijack-kosu.js#L18) | `export function kosuOlustur(` |

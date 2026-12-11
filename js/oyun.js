@@ -7,7 +7,7 @@ import { elDegeri, bahisiSinirla, doubleYapilabilirMi, sifirlamaCezasi, BAHIS_AD
 import { bakiyeAl, biletAl, sonBahisAl, oyuncuAdiAl, bakiyeyiSifirla } from './depo.js';
 import { ustBariGuncelle } from './ortak.js';
 import { kusanilanKartYuzu, kusanilanEfekt } from './kozmetik.js';
-import { sonucEfektiOynat, ustSayaciCanlandir } from './efektler.js';
+import { sonucEfektiOynat, ustSayaciCanlandir, hareketAzMi } from './efektler.js';
 import { sesCal } from './ses.js';
 
 const sayiBicimi = new Intl.NumberFormat('tr-TR');
@@ -209,8 +209,16 @@ function sonucBittiginde(olay) {
 // Kullanıcı olayları
 // ---------------------------------------------------------------------------
 
+// Geniş ekranda kontroller ekranın altında kalıyorsa masa üste kaydırılır (başlık yukarıda kalır)
+function masayiGorunurYap() {
+  if (!window.matchMedia('(min-width: 1000px)').matches) return;
+  if (ogeler.dagit.getBoundingClientRect().bottom <= window.innerHeight) return;
+  ogeler.masaAlani.scrollIntoView({ block: 'start', behavior: hareketAzMi() ? 'auto' : 'smooth' });
+}
+
 async function dagit() {
   if (ogeler.dagit.disabled) return;
+  masayiGorunurYap();
   const bahis = bahisiSinirla(ogeler.bahisSayi.value, bakiyeAl());
   if (motor.durum === 'SONUC') await motor.siradakiEl();
   await motor.yeniEl(bahis);

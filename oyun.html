@@ -28,8 +28,13 @@
     <nav id="anaMenu" class="ana-menu" aria-label="Ana menü">
       <ul>
         <li><a href="index.html">Ana Sayfa</a></li>
-        <li><a href="oyun.html">Oyna</a></li>
-        <li><a href="hijack.html">HiJack</a></li>
+        <li class="mod-grubu">
+          <span class="gorsel-gizli">Oyun modları:</span>
+          <ul>
+            <li><a class="mod-baglantisi mod-blackjack" href="oyun.html"><span aria-hidden="true">♠</span> Blackjack</a></li>
+            <li><a class="mod-baglantisi mod-hijack" href="hijack.html"><span aria-hidden="true">⌘</span> HiJack</a></li>
+          </ul>
+        </li>
         <li><a href="magaza.html">Mağaza</a></li>
         <li><a href="skorlar.html">Skorlar</a></li>
         <li><a href="iletisim.html">İletişim</a></li>
@@ -58,8 +63,13 @@
   <div id="bildirim" class="bildirim" role="status" aria-live="polite"></div>
 
   <main id="ana" class="oyun-sayfasi" tabindex="-1">
-    <section class="masa-alani" aria-labelledby="baslik">
-      <h1 id="baslik" class="gorsel-gizli">Oyun Masası</h1>
+    <section class="sayfa-basligi oyun-basligi" aria-labelledby="baslik">
+      <p class="mod-etiketi mod-etiketi-blackjack">OYUN MODU · KLASİK</p>
+      <h1 id="baslik"><span class="bj-vurgu">BLACK</span>JACK</h1>
+      <p class="oyun-basligi-alt">Klasik 21: krupiyeyi yen, bahsini büyüt, bilet topla. Sanal jeton, gerçek para yok.</p>
+    </section>
+
+    <section class="masa-alani" aria-label="Oyun masası">
       <p id="cevrimdisiBandi" class="bant bant-uyari" hidden>Sunucuya ulaşılamadı, çevrimdışı desteyle oynanıyor</p>
       <div id="hataBandi" class="bant bant-hata" role="alert" hidden>
         <span id="hataMetni"></span>
