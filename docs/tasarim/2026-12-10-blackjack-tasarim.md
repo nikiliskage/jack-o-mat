@@ -30,7 +30,7 @@ masaüstünde ve telefonda akıcı oynanıyor; API kapalıyken bile oyun kesinti
 **Hedef dışı (yapılmayacak)**
 - Split (bölme), sigorta, teslim olma (surrender), çok elli oyun.
 - Ortak/çevrimiçi skor tablosu, sunucu, hesap sistemi.
-- Ses efektleri (istenirse sonra eklenebilir; şartnamede yok).
+- ~~Ses efektleri~~ → kullanıcı isteğiyle eklendi: js/ses.js, Web Audio API ile üretilen 8-bit sesler, üst barda aç/kapa (bj_ses).
 - İletişim formunun gerçekten bir yere gönderilmesi (sunucu yok).
 
 **Anti-hedefler (çalışsa bile başarısızlık sayılır)**

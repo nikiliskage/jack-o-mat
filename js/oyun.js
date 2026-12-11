@@ -8,6 +8,7 @@ import { bakiyeAl, biletAl, sonBahisAl, oyuncuAdiAl, bakiyeyiSifirla } from './d
 import { ustBariGuncelle } from './ortak.js';
 import { kusanilanKartYuzu, kusanilanEfekt } from './kozmetik.js';
 import { sonucEfektiOynat, ustSayaciCanlandir } from './efektler.js';
+import { sesCal } from './ses.js';
 
 const sayiBicimi = new Intl.NumberFormat('tr-TR');
 const $ = (id) => document.getElementById(id);
@@ -137,6 +138,7 @@ motor.dinle((olay) => {
       eleman.classList.add('dagit');
       const gecikme = motor.durum === 'DAGITIM' ? dagitimSirasi++ * 150 : 0;
       eleman.style.setProperty('--gecikme', `${gecikme}ms`);
+      setTimeout(() => sesCal('kart'), gecikme);
       if (olay.kapaliMi) kapaliKartElemani = eleman;
       (olay.kime === 'oyuncu' ? ogeler.oyuncuEli : ogeler.krupiyeEli).append(eleman);
       toplamlariGuncelle();
@@ -144,6 +146,7 @@ motor.dinle((olay) => {
     }
     case 'krupiyeAcildi':
       if (kapaliKartElemani) kartiAc(kapaliKartElemani, olay.kart);
+      sesCal('cevir');
       toplamlariGuncelle();
       break;
     case 'durum':
@@ -193,6 +196,8 @@ function sonucBittiginde(olay) {
   bahisAlanlariniGuncelle();
   sonucYaz(sonucMetni(olay), { tur: olay.sonuc });
   sonucEfektiOynat(ogeler.masaAlani, { ...olay, efekt: kusanilanEfekt() });
+  const sonucSesi = { kazanc: 'kazan', kayip: 'kaybet', berabere: 'berabere' };
+  sesCal(olay.blackjackMi ? 'blackjack' : sonucSesi[olay.sonuc]);
   if (bakiyeAl() < BAHIS_ADIMI) {
     sonucYaz('Bakiyen bitti — Bakiyeyi sıfırla', { tur: 'kayip' });
     // Odak, hamle bitip butonlar yeniden etkinleşince verilir
@@ -228,6 +233,7 @@ for (const dugme of ogeler.hizliBahisler) {
     const deger = dugme.dataset.bahis === 'max' ? bakiyeAl() : Number(dugme.dataset.bahis);
     ogeler.bahisSayi.value = String(bahisiSinirla(deger, bakiyeAl()));
     ogeler.bahisKaydirici.value = ogeler.bahisSayi.value;
+    sesCal('jeton');
   });
 }
 
@@ -252,6 +258,7 @@ ogeler.bakiyeSifirla.addEventListener('click', () => {
   if (!onay) return;
   const eskiBilet = biletAl();
   bakiyeyiSifirla();
+  sesCal('jetonAt');
   ustBariGuncelle();
   ustSayaciCanlandir('ustBilet', eskiBilet, biletAl());
   bahisAlanlariniGuncelle();

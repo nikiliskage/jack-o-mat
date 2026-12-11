@@ -74,6 +74,8 @@ GEREKSINIMLER = [
     ("Erişilebilirlik", "İçeriğe atla bağlantısı", "index.html", '<a class="icerige-atla" href="#ana">'),
     ("Ekstra", "Kazanma oranı seviyesi (soğuk/ılık/sıcak/ateş)", "js/istatistik.js", "export function oranSeviyesi("),
     ("Ekstra", "Ana sayfa açılış animasyonu", "js/acilis.js", "export function acilisOynat("),
+    ("Ekstra", "8-bit ses efektleri (Web Audio API, dosyasız)", "js/ses.js", "export function sesCal("),
+    ("Ekstra", "Bakiye sıfırlamanın bilet bedeli", "js/kurallar.js", "export function sifirlamaCezasi("),
     ("Ekstra", "Dağıtım stili (kartların masaya geliş animasyonu)", "css/style.css", ".dagitim-firildak {"),
     ("Erişilebilirlik", "Hamburger menüde aria-expanded", "js/ortak.js", "dugme.setAttribute('aria-expanded', String(acikMi));"),
 ]

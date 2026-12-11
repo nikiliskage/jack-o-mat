@@ -2,6 +2,7 @@
 // üst bardaki bakiye/bilet, bildirim alanı, footer yılı ve kuşanılan kozmetikler.
 import { temaAl, temaYaz, bakiyeAl, biletAl } from './depo.js';
 import { kozmetikleriUygula } from './kozmetik.js';
+import { sesKilidiniAc, sesAcikMi, sesiAyarla, sesCal } from './ses.js';
 
 const sayiBicimi = new Intl.NumberFormat('tr-TR');
 let bildirimZamanlayici;
@@ -75,6 +76,28 @@ function temaDugmesiniKur() {
   dugmeyiGuncelle();
 }
 
+// Ses düğmesi: aria-pressed="true" ses açık demektir; tercih hatırlanır
+function sesDugmesiniKur() {
+  // Tarayıcılar ses motorunu ancak bir kullanıcı etkileşiminden sonra başlatmaya izin verir
+  document.addEventListener('pointerdown', sesKilidiniAc);
+  document.addEventListener('keydown', sesKilidiniAc);
+
+  const dugme = document.getElementById('sesDugmesi');
+  if (!dugme) return;
+  function guncelle() {
+    const acik = sesAcikMi();
+    dugme.setAttribute('aria-pressed', String(acik));
+    dugme.title = acik ? 'Sesi kapat' : 'Sesi aç';
+    document.getElementById('sesIkonu').textContent = acik ? '♪' : '✕';
+  }
+  dugme.addEventListener('click', () => {
+    sesiAyarla(!sesAcikMi());
+    guncelle();
+    sesCal('kusan');
+  });
+  guncelle();
+}
+
 // Menüde bulunulan sayfanın bağlantısını aria-current ile işaretler
 function aktifSayfayiIsaretle() {
   const dosya = location.pathname.split('/').pop() || 'index.html';
@@ -90,6 +113,7 @@ function footerYiliniYaz() {
 
 menuyuKur();
 temaDugmesiniKur();
+sesDugmesiniKur();
 aktifSayfayiIsaretle();
 footerYiliniYaz();
 kozmetikleriUygula();

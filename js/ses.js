@@ -1,0 +1,132 @@
+// ses.js — 8-bit ses efektleri. Ses dosyası ya da kütüphane yoktur: bütün sesler tarayıcının
+// Web Audio API'siyle anında üretilir (kare/üçgen dalga tonları ve kısa bir hışırtı).
+// Tarayıcılar kullanıcı bir şeye tıklamadan ses çalmaya izin vermediği için ses motoru
+// ilk tıklama ya da tuş basışında başlatılır (sesKilidiniAc). Tercih localStorage'da tutulur.
+import { oku, yaz } from './depo.js';
+
+const ANA_SES = 0.14; // genel ses seviyesi (0–1)
+let baglam = null; // AudioContext
+let anaKazanc = null;
+
+export function sesAcikMi() {
+  return oku('bj_ses', true) !== false;
+}
+
+export function sesiAyarla(acik) {
+  yaz('bj_ses', Boolean(acik));
+}
+
+function motoruHazirla() {
+  if (baglam) return baglam;
+  const Motor = globalThis.AudioContext || globalThis.webkitAudioContext;
+  if (!Motor) return null; // Node testleri ya da eski tarayıcı
+  baglam = new Motor();
+  anaKazanc = baglam.createGain();
+  anaKazanc.gain.value = ANA_SES;
+  anaKazanc.connect(baglam.destination);
+  return baglam;
+}
+
+/** İlk kullanıcı etkileşiminde çağrılır: ses motorunu oluşturur ya da uyandırır. */
+export function sesKilidiniAc() {
+  const motor = motoruHazirla();
+  if (motor && motor.state === 'suspended') motor.resume();
+}
+
+// Tek bir ton: frekans (Hz), süre (sn), dalga tipi; bitisFrekansi verilirse ton kayar.
+function ton(frekans, sure, { tip = 'square', baslangic = 0, bitisFrekansi = null, seviye = 1 } = {}) {
+  const zaman = baglam.currentTime + baslangic;
+  const osilator = baglam.createOscillator();
+  const kazanc = baglam.createGain();
+  osilator.type = tip;
+  osilator.frequency.setValueAtTime(frekans, zaman);
+  if (bitisFrekansi) osilator.frequency.exponentialRampToValueAtTime(bitisFrekansi, zaman + sure);
+  // Kısa atak ve sönüm: tıkırtısız, "bip" gibi bir zarf
+  kazanc.gain.setValueAtTime(0.0001, zaman);
+  kazanc.gain.exponentialRampToValueAtTime(seviye, zaman + 0.008);
+  kazanc.gain.exponentialRampToValueAtTime(0.0001, zaman + sure);
+  osilator.connect(kazanc).connect(anaKazanc);
+  osilator.start(zaman);
+  osilator.stop(zaman + sure + 0.02);
+}
+
+// Kısa beyaz gürültü (kartın keçe üstünde kayma sesi)
+function hisirti(sure, { baslangic = 0, seviye = 0.6 } = {}) {
+  const zaman = baglam.currentTime + baslangic;
+  const ornek = Math.floor(baglam.sampleRate * sure);
+  const tampon = baglam.createBuffer(1, ornek, baglam.sampleRate);
+  const veri = tampon.getChannelData(0);
+  for (let i = 0; i < ornek; i++) veri[i] = (Math.random() * 2 - 1) * (1 - i / ornek);
+  const kaynak = baglam.createBufferSource();
+  kaynak.buffer = tampon;
+  const suzgec = baglam.createBiquadFilter();
+  suzgec.type = 'highpass';
+  suzgec.frequency.value = 1800;
+  const kazanc = baglam.createGain();
+  kazanc.gain.value = seviye;
+  kaynak.connect(suzgec).connect(kazanc).connect(anaKazanc);
+  kaynak.start(zaman);
+}
+
+// Notalar arka arkaya: [frekans, süre] listesi
+function melodi(notalar, { tip = 'square', aralik = null } = {}) {
+  let baslangic = 0;
+  for (const [frekans, sure] of notalar) {
+    if (frekans > 0) ton(frekans, sure, { tip, baslangic });
+    baslangic += aralik ?? sure;
+  }
+}
+
+const N = { C4: 262, E4: 330, G4: 392, A4: 440, C5: 523, D5: 587, E5: 659, G5: 784, A5: 880, C6: 1047, E6: 1319 };
+
+const SESLER = {
+  kart: () => {
+    hisirti(0.06, { seviye: 0.5 });
+    ton(1800, 0.02, { tip: 'square', baslangic: 0.04, seviye: 0.25 });
+  },
+  cevir: () => {
+    ton(600, 0.04, { tip: 'triangle' });
+    ton(900, 0.05, { tip: 'triangle', baslangic: 0.045 });
+  },
+  jeton: () => {
+    ton(1200, 0.05, { seviye: 0.5 });
+    ton(1800, 0.08, { baslangic: 0.05, seviye: 0.5 });
+  },
+  kazan: () => melodi([[N.C5, 0.08], [N.E5, 0.08], [N.G5, 0.08], [N.C6, 0.18]]),
+  blackjack: () => {
+    melodi([[N.G4, 0.08], [N.C5, 0.08], [N.E5, 0.08], [N.G5, 0.14], [0, 0.06], [N.E5, 0.08], [N.G5, 0.08], [N.C6, 0.3]]);
+    melodi([[N.C4, 0.3], [N.G4, 0.3], [N.C5, 0.3]], { tip: 'triangle', aralik: 0.3 });
+  },
+  kaybet: () => melodi([[N.G4, 0.14], [N.E4, 0.14], [N.C4, 0.14], [196, 0.3]], { tip: 'sawtooth' }),
+  berabere: () => melodi([[N.A4, 0.1], [0, 0.05], [N.A4, 0.14]], { tip: 'triangle' }),
+  satinAl: () => {
+    ton(1200, 0.05);
+    ton(1800, 0.06, { baslangic: 0.05 });
+    ton(300, 0.3, { tip: 'triangle', baslangic: 0.12, bitisFrekansi: 1400 });
+  },
+  kusan: () => {
+    ton(N.E5, 0.06, { tip: 'triangle' });
+    ton(N.A5, 0.1, { tip: 'triangle', baslangic: 0.06 });
+  },
+  hata: () => ton(150, 0.15, { tip: 'square', seviye: 0.6 }),
+  jetonAt: () => {
+    ton(1200, 0.05);
+    ton(1800, 0.06, { baslangic: 0.05 });
+    ton(800, 0.35, { tip: 'triangle', baslangic: 0.15, bitisFrekansi: 120 });
+  },
+  basla: () => melodi([[N.C5, 0.06], [N.E5, 0.06], [N.G5, 0.06], [N.C6, 0.06], [N.E6, 0.2]]),
+};
+
+export const SES_ADLARI = Object.keys(SESLER);
+
+/** Adı verilen sesi çalar. Ses kapalıysa, motor yoksa ya da ad bilinmiyorsa hiçbir şey yapmaz. */
+export function sesCal(ad) {
+  if (!sesAcikMi() || !SESLER[ad]) return;
+  const motor = motoruHazirla();
+  if (!motor || motor.state !== 'running') return;
+  try {
+    SESLER[ad]();
+  } catch {
+    /* ses çalınamazsa oyun etkilenmesin */
+  }
+}

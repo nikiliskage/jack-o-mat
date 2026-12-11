@@ -7,6 +7,7 @@ import { kozmetikleriUygula } from './kozmetik.js';
 import { kartElemaniOlustur } from './kart-cizim.js';
 import { sonucEfektiOynat, sayacArtir, ustSayaciCanlandir, hareketAzMi } from './efektler.js';
 import { bildirimGoster } from './ortak.js';
+import { sesCal } from './ses.js';
 
 const sayiBicimi = new Intl.NumberFormat('tr-TR');
 const $ = (id) => document.getElementById(id);
@@ -173,11 +174,13 @@ function satinAl(urun) {
   const eskiBilet = biletAl();
   const sonuc = satinAlmaSonucu(urun, eskiBilet, envanterAl());
   if (!sonuc.basarili) {
+    sesCal('hata');
     bildirimGoster(sonuc.hata === 'yetersiz-bilet' ? 'Biletin yetmiyor.' : 'Bu ürün zaten sende.', 'hata');
     return;
   }
   biletYaz(sonuc.yeniBilet);
   envantereEkle(urun.id);
+  sesCal('satinAl');
 
   const kartEski = document.querySelector(`.urun-karti[data-id="${urun.id}"]`);
   if (kartEski) biletleriUcur(kartEski);
@@ -192,6 +195,7 @@ function satinAl(urun) {
 function kusanUrun(urun) {
   kusan(urun.kategori, urun.id);
   kozmetikleriUygula();
+  sesCal('kusan');
   panelleriCiz();
   duyur(`${urun.ad} kuşanıldı.`);
   bildirimGoster(`${urun.ad} kuşanıldı`, 'basari');

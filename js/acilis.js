@@ -5,6 +5,7 @@
 // 3) Tekrar basınca ekran kapanır ve site açılır. Esc her an açılışı geçer.
 // Oturum başına bir kez oynar; hareket azaltma tercihinde hiç oynamaz.
 import { hareketAzMi } from './efektler.js';
+import { sesCal } from './ses.js';
 
 const OTURUM_ANAHTARI = 'bj_acilisGoruldu';
 
@@ -93,6 +94,7 @@ export function acilisOynat() {
       if (asama === 'jeton') {
         // Jeton yuvaya düşer; ardından logo sahnesi gelir ve başlatmak için yeniden beklenir
         asama = 'bekle';
+        sesCal('jetonAt');
         perde.classList.add('acilis-jeton-atildi');
         dugme.textContent = '…';
         setTimeout(() => {
@@ -101,6 +103,7 @@ export function acilisOynat() {
           asama = 'basla';
         }, 1100);
       } else if (asama === 'basla') {
+        sesCal('basla');
         bitir();
       }
     }

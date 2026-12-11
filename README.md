@@ -58,7 +58,7 @@ Görüntüler `node araclar/ekran-goruntusu.mjs` ile (Edge, görünmez mod) örn
   - VS Code **Live Server** eklentisi → `index.html` → "Open with Live Server", ya da
   - proje klasöründe `python -m http.server 8080` → http://localhost:8080
 - **Testler** (Node 22+): `npm test` — kurallar, bahis/bilet hesapları, localStorage, API ve oyun
-  akışı için 81 test. Kurulacak paket yoktur.
+  akışı için 84 test. Kurulacak paket yoktur.
 
 ## Gereksinimlerin karşılandığı yerler
 
@@ -69,12 +69,12 @@ satırın hâlâ doğru yeri gösterdiğini denetler.
 |---|---|---|---|
 | HTML | En az 3 sayfa ve ortak gezinme menüsü (6 sayfa) | [index.html:28](index.html#L28) | `<nav id="anaMenu"` |
 | HTML | Anlamsal etiketler: header | [oyun.html:20](oyun.html#L20) | `<header class="ust-bar">` |
-| HTML | Anlamsal etiketler: main / section / article | [index.html:98](index.html#L98) | `<section id="kurallar"` |
-| HTML | Anlamsal etiketler: footer | [skorlar.html:119](skorlar.html#L119) | `<footer class="alt-bilgi">` |
+| HTML | Anlamsal etiketler: main / section / article | [index.html:101](index.html#L101) | `<section id="kurallar"` |
+| HTML | Anlamsal etiketler: footer | [skorlar.html:122](skorlar.html#L122) | `<footer class="alt-bilgi">` |
 | HTML | meta viewport (her sayfada) | [iletisim.html:5](iletisim.html#L5) | `<meta name="viewport"` |
-| HTML | Doğrulama nitelikli form: required + minlength | [iletisim.html:69](iletisim.html#L69) | `required minlength="2"` |
-| HTML | Doğrulama nitelikli form: type="email" | [iletisim.html:74](iletisim.html#L74) | `type="email"` |
-| HTML | Görsellerde anlamlı alt metin | [404.html:57](404.html#L57) | `alt="Karanlık bir atari salonunda` |
+| HTML | Doğrulama nitelikli form: required + minlength | [iletisim.html:72](iletisim.html#L72) | `required minlength="2"` |
+| HTML | Doğrulama nitelikli form: type="email" | [iletisim.html:77](iletisim.html#L77) | `type="email"` |
+| HTML | Görsellerde anlamlı alt metin | [404.html:60](404.html#L60) | `alt="Karanlık bir atari salonunda` |
 | HTML | Kart görsellerinde alt metin ("Maça Ası", "Kupa 10") | [js/kart-cizim.js:52](js/kart-cizim.js#L52) | `gorsel.alt = kartAdi(kart);` |
 | CSS | Tek harici stil dosyası | [index.html:12](index.html#L12) | `<link rel="stylesheet" href="css/style.css">` |
 | CSS | CSS değişkenleri (:root) | [css/style.css:11](css/style.css#L11) | `:root {` |
@@ -92,20 +92,20 @@ satırın hâlâ doğru yeri gösterdiğini denetler.
 | CSS | Karanlık/açık tema renkleri | [css/style.css:51](css/style.css#L51) | `.tema-acik {` |
 | CSS | prefers-reduced-motion | [css/style.css:3349](css/style.css#L3349) | `@media (prefers-reduced-motion: reduce)` |
 | JS: DOM | Harici .js, ES modülü (satır içi olay yok) | [oyun.html:15](oyun.html#L15) | `<script type="module" src="js/oyun.js">` |
-| JS: DOM | addEventListener: click | [js/oyun.js:234](js/oyun.js#L234) | `ogeler.dagit.addEventListener('click', dagit);` |
+| JS: DOM | addEventListener: click | [js/oyun.js:240](js/oyun.js#L240) | `ogeler.dagit.addEventListener('click', dagit);` |
 | JS: DOM | addEventListener: submit | [js/iletisim.js:33](js/iletisim.js#L33) | `form.addEventListener('submit'` |
 | JS: DOM | addEventListener: input | [js/skorlar.js:83](js/skorlar.js#L83) | `$('oyuncuArama').addEventListener('input'` |
 | JS: DOM | addEventListener: change | [js/skorlar.js:82](js/skorlar.js#L82) | `$('sonucFiltresi').addEventListener('change'` |
-| JS: DOM | addEventListener: keydown (A / S / D / Enter) | [js/oyun.js:263](js/oyun.js#L263) | `document.addEventListener('keydown'` |
-| JS: DOM | JSON verisinden createElement ile öğe (mağaza) | [js/magaza.js:72](js/magaza.js#L72) | `const kart = olustur('article', 'urun-karti');` |
+| JS: DOM | addEventListener: keydown (A / S / D / Enter) | [js/oyun.js:270](js/oyun.js#L270) | `document.addEventListener('keydown'` |
+| JS: DOM | JSON verisinden createElement ile öğe (mağaza) | [js/magaza.js:73](js/magaza.js#L73) | `const kart = olustur('article', 'urun-karti');` |
 | JS: DOM | Diziden createElement ile tablo satırı (skorlar) | [js/skorlar.js:29](js/skorlar.js#L29) | `const satir = document.createElement('tr');` |
 | JS: DOM | Arama ve filtreleme | [js/istatistik.js:22](js/istatistik.js#L22) | `export function gecmisiSuz(` |
-| JS: DOM | classList ile görünüm (tema) | [js/ortak.js:65](js/ortak.js#L65) | `kok.classList.toggle('tema-acik', acikOlacak);` |
-| JS: DOM | classList ile görünüm (menü) | [js/ortak.js:34](js/ortak.js#L34) | `menu.classList.toggle('acik', acikMi);` |
+| JS: DOM | classList ile görünüm (tema) | [js/ortak.js:66](js/ortak.js#L66) | `kok.classList.toggle('tema-acik', acikOlacak);` |
+| JS: DOM | classList ile görünüm (menü) | [js/ortak.js:35](js/ortak.js#L35) | `menu.classList.toggle('acik', acikMi);` |
 | JS: Veri | fetch + async/await (API) | [js/api.js:28](js/api.js#L28) | `const yanit = await fetch(adres, { signal: denetleyici.signal });` |
 | JS: Veri | fetch ile yerel JSON (çevrimdışı deste) | [js/api.js:57](js/api.js#L57) | `const yanit = await fetch('data/deste.json');` |
-| JS: Veri | Yükleniyor göstergesi | [js/oyun.js:171](js/oyun.js#L171) | `ogeler.yukleniyor.hidden = !olay.mesgul;` |
-| JS: Veri | Hata durumu ekranda | [js/oyun.js:178](js/oyun.js#L178) | `hataGoster('Kart çekilemedi.` |
+| JS: Veri | Yükleniyor göstergesi | [js/oyun.js:174](js/oyun.js#L174) | `ogeler.yukleniyor.hidden = !olay.mesgul;` |
+| JS: Veri | Hata durumu ekranda | [js/oyun.js:181](js/oyun.js#L181) | `hataGoster('Kart çekilemedi.` |
 | JS: Veri | localStorage (tek modül) | [js/depo.js:52](js/depo.js#L52) | `depo.setItem(anahtar, metin);` |
 | JS: Form | Gönderimde preventDefault ile doğrulama | [js/iletisim.js:34](js/iletisim.js#L34) | `olay.preventDefault();` |
 | JS: Form | Hata mesajı ilgili alanın yanında | [js/iletisim.js:39](js/iletisim.js#L39) | `hataAlani(ad).textContent = hatalar[ad];` |
@@ -118,15 +118,17 @@ satırın hâlâ doğru yeri gösterdiğini denetler.
 | Oyun | Blackjack 3:2, kazanç 1:1, beraberlik iade | [js/kurallar.js:96](js/kurallar.js#L96) | `if (sonuc === 'kazanc') return blackjackMi` |
 | Oyun | Fisher-Yates karıştırma | [js/kurallar.js:13](js/kurallar.js#L13) | `export function karistir(` |
 | Oyun | deck_id localStorage'da | [js/api.js:50](js/api.js#L50) | `deckIdYaz(deckId);` |
-| Oyun | Çevrimdışı bildirimi | [oyun.html:59](oyun.html#L59) | `Sunucuya ulaşılamadı, çevrimdışı desteyle oynanıyor` |
-| Oyun | Bakiye bitince sıfırlama önerisi | [js/oyun.js:197](js/oyun.js#L197) | `sonucYaz('Bakiyen bitti — Bakiyeyi sıfırla'` |
+| Oyun | Çevrimdışı bildirimi | [oyun.html:62](oyun.html#L62) | `Sunucuya ulaşılamadı, çevrimdışı desteyle oynanıyor` |
+| Oyun | Bakiye bitince sıfırlama önerisi | [js/oyun.js:202](js/oyun.js#L202) | `sonucYaz('Bakiyen bitti — Bakiyeyi sıfırla'` |
 | Oyun | Oyuncu adı formu (localStorage) | [js/anasayfa.js:69](js/anasayfa.js#L69) | `oyuncuAdiYaz(ad);` |
-| Erişilebilirlik | aria-live sonuç bölgesi | [oyun.html:72](oyun.html#L72) | `aria-live="polite">Masa hazırlanıyor` |
+| Erişilebilirlik | aria-live sonuç bölgesi | [oyun.html:75](oyun.html#L75) | `aria-live="polite">Masa hazırlanıyor` |
 | Erişilebilirlik | İçeriğe atla bağlantısı | [index.html:18](index.html#L18) | `<a class="icerige-atla" href="#ana">` |
 | Ekstra | Kazanma oranı seviyesi (soğuk/ılık/sıcak/ateş) | [js/istatistik.js:38](js/istatistik.js#L38) | `export function oranSeviyesi(` |
-| Ekstra | Ana sayfa açılış animasyonu | [js/acilis.js:35](js/acilis.js#L35) | `export function acilisOynat(` |
+| Ekstra | Ana sayfa açılış animasyonu | [js/acilis.js:36](js/acilis.js#L36) | `export function acilisOynat(` |
+| Ekstra | 8-bit ses efektleri (Web Audio API, dosyasız) | [js/ses.js:123](js/ses.js#L123) | `export function sesCal(` |
+| Ekstra | Bakiye sıfırlamanın bilet bedeli | [js/kurallar.js:145](js/kurallar.js#L145) | `export function sifirlamaCezasi(` |
 | Ekstra | Dağıtım stili (kartların masaya geliş animasyonu) | [css/style.css:1841](css/style.css#L1841) | `.dagitim-firildak {` |
-| Erişilebilirlik | Hamburger menüde aria-expanded | [js/ortak.js:35](js/ortak.js#L35) | `dugme.setAttribute('aria-expanded', String(acikMi));` |
+| Erişilebilirlik | Hamburger menüde aria-expanded | [js/ortak.js:36](js/ortak.js#L36) | `dugme.setAttribute('aria-expanded', String(acikMi));` |
 
 Ek denetimler:
 
@@ -159,6 +161,7 @@ Ek denetimler:
 | `bj_deckId` | API deste kimliği |
 | `bj_gecmis` | El geçmişi (en çok 500 kayıt) |
 | `bj_tema` | Karanlık / açık tema tercihi |
+| `bj_ses` | Ses efektleri açık/kapalı |
 | `bj_formTaslak` | İletişim formu taslağı |
 | `bj_bilet`, `bj_envanter`, `bj_kusanilan` | Bilet, satın alınan ve kuşanılan kozmetikler |
 | `bj_sonBahis`, `bj_aktifEl` | Son bahis, yarım kalan el |
@@ -176,6 +179,9 @@ Ek denetimler:
 
   Bir elden en fazla 5 bilet düşer (blackjack'te 10), bu yüzden all-in bilet için avantaj sağlamaz.
   Bakiyeyi sıfırlamanın bedeli biletlerin yarısıdır; satın alınan kozmetikler korunur.
+- **8-bit ses efektleri:** kart dağıtma, çevirme, jeton, kazanma, blackjack fanfarı, kayıp, beraberlik,
+  satın alma ve açılış sesleri. Ses dosyası ya da kütüphane yoktur; hepsi Web Audio API ile anında
+  üretilir ([js/ses.js](js/ses.js)). Üst bardaki ♪ düğmesiyle kapatılır, tercih hatırlanır.
 - **Ana sayfa açılışı:** atari makinesi gibi bir giriş: "INSERT COIN" ile jeton atılmasını, ardından
   "PRESS START" ile başlatılmasını bekler (tıklama ya da herhangi bir tuş; Esc geçer; oturumda bir kez).
 - **Kazanma oranı animasyonu:** oran yükseldikçe sayı dalgalanır, ısınır ve %70 üstünde alev alır
@@ -184,7 +190,7 @@ Ek denetimler:
   sayaç; sonucun büyüklüğüne göre şiddeti değişir. Hareket azaltma tercihinde kapanır.
 - **Karanlık/açık tema**, sistem temasına uyum, hatırlanan tercih.
 - **Yarım kalan el** kayıp sayılır (sayfa yenilenerek kaybeden el kaçırılamaz).
-- **Otomatik testler** (`node --test`, 81 test) ve denetim betikleri.
+- **Otomatik testler** (`node --test`, 84 test) ve denetim betikleri.
 
 ## Klasör yapısı
 
