@@ -1,5 +1,5 @@
 # Yerel ayarlar ve geçici dosyalar
-.claude/settings.local.json
+.claude/
 .superpowers/
 node_modules/
 *.zip

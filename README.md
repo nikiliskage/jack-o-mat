@@ -7,15 +7,18 @@
 > ya da kumar yoktur. Jetonlar ve biletler yalnızca tarayıcında saklanan oyun puanlarıdır.
 
 CEN303 Web Mobil Programlama dersi final projesi. Yalnızca **HTML, CSS ve vanilla JavaScript** ile
-yazılmış, 1980'lerin atari salonlarından esinlenen, Türkçe, çok sayfalı ve duyarlı bir Blackjack
-oyunu. Hiçbir framework ya da kütüphane kullanılmadı (yalnızca Google Fonts).
+yazılmış, 1980'lerin atari salonlarından esinlenen, Türkçe, çok sayfalı ve duyarlı bir oyun sitesi.
+JACK-O-MAT adlı tek bir "atari makinesinde" iki oyun var: klasik **Blackjack** ve Blackjack
+kurallarını roguelike bir koşuya çeviren **HiJack**. Hiçbir framework ya da kütüphane kullanılmadı
+(yalnızca Google Fonts).
 
 ## Amaç
 
-Tarayıcıda, telefonda da rahat oynanabilen eğlenceli bir Blackjack masası yapmak ve dersin bütün
-teknik gereksinimlerini görünür ve kanıtlanabilir biçimde karşılamak. Kartlar
-[Deck of Cards API](https://deckofcardsapi.com/)'den çekilir; API'ye ulaşılamazsa oyun yerel bir
-desteyle kesintisiz sürer.
+Tarayıcıda, telefonda da rahat oynanabilen eğlenceli bir Blackjack masası yapmak, bunun üstüne aynı
+masada oynanan ikinci bir mod (HiJack) ve biletle açılan kozmetiklerle tekrar oynanabilirlik
+katmak; dersin bütün teknik gereksinimlerini de görünür ve kanıtlanabilir biçimde karşılamak.
+Kartlar [Deck of Cards API](https://deckofcardsapi.com/)'den çekilir; API'ye ulaşılamazsa oyun
+yerel bir desteyle kesintisiz sürer.
 
 ## Sayfalar
 
@@ -277,7 +280,7 @@ Nerede ve nasıl kullanıldığı:
     ([tasarim/](tasarim/)) hazırlandı. Görsel yön (Arcade '85), bahis kaydırıcısı, bilet ekonomisi,
     mağaza, bahislerin 50'nin katı olması gibi kararları ben verdim; asistan seçenekleri ve
     artı/eksilerini sundu.
-  - *Plan:* 9 adımlık uygulama planı ([docs/superpowers/plans](docs/superpowers/plans/2026-12-10-blackjack.md)).
+  - *Plan:* 9 adımlık uygulama planı ([docs/planlar](docs/planlar/2026-12-10-blackjack.md)).
     Her adımın sonunda yapılanları inceleyip onayladım.
   - *Kod ve testler:* HTML, CSS ve JavaScript dosyaları ile `tests/` altındaki testler asistanla
     birlikte yazıldı. Oyun kuralları önce test yazılarak (TDD) geliştirildi.
@@ -285,7 +288,7 @@ Nerede ve nasıl kullanıldığı:
     hatalar düzeltildi.
   - *HiJack modu:* Fikri ve adını ben önerdim (Balatro'dan esinlenme). Asistanla birlikte ayrı bir
     tasarım belgesi ([docs/tasarim](docs/tasarim/2026-12-11-hijack-tasarim.md)) ve plan
-    ([docs/superpowers/plans](docs/superpowers/plans/2026-12-11-hijack.md)) yazıldı; kurallar ve
+    ([docs/planlar](docs/planlar/2026-12-11-hijack.md)) yazıldı; kurallar ve
     koşu motoru önce testle geliştirildi.
   - *README:* Bu belge ve gereksinim tablosunun üretim betiği.
 - **Yerel görsel üretimi — ComfyUI + Z-Image-Turbo** (kendi bilgisayarımda çalışan, Apache-2.0
