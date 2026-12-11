@@ -40,7 +40,7 @@ test('ilk_el', () => {
   assert.equal(kosu.krupiyeKartlari.length, 2);
   assert.equal(kosu.krupiyeKapaliMi, true);
   assert.equal(kosu.kat, 1);
-  assert.equal(kosu.hedef, 40);
+  assert.equal(kosu.hedef, 30);
 });
 
 test('kat_gecilir_markete_gecer', () => {
@@ -48,7 +48,7 @@ test('kat_gecilir_markete_gecer', () => {
   durarakOyna(kosu, 4);
   assert.equal(kosu.puan, 116);
   assert.equal(kosu.durum, 'MARKET');
-  assert.equal(kosu.kredi, 10);
+  assert.equal(kosu.kredi, 11); // 3 + floor((116 - 30) / 10)
   assert.equal(kosu.market.length, 3);
 });
 
@@ -131,10 +131,12 @@ test('yuva_doluyken_birakmadan_alinamaz', () => {
 
 test('yetersiz_kredi', () => {
   const kosu = kosuKur(Array(4).fill(KAZAN));
-  durarakOyna(kosu, 4); // 10 kredi
-  const [birinci, ikinci] = kosu.market; // sabit rastgele: Önsezi (5), Yumuşak 22 (6)
+  durarakOyna(kosu, 4); // 11 kredi
+  const [birinci, ikinci, ucuncu] = kosu.market; // sabit rastgele: Önsezi (5), Yumuşak 22 (6), ...
   assert.equal(kosu.marketAl(birinci.id).basarili, true);
-  assert.deepEqual(kosu.marketAl(ikinci.id), { basarili: false, hata: 'yetersiz-kredi' });
+  assert.equal(kosu.marketAl(ikinci.id).basarili, true);
+  assert.equal(kosu.kredi, 0);
+  assert.deepEqual(kosu.marketAl(ucuncu.id), { basarili: false, hata: 'yetersiz-kredi' });
 });
 
 test('deste_bitince_yenilenir', () => {

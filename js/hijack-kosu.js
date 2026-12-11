@@ -12,7 +12,8 @@ import { biletAl, biletYaz, hijackEnIyiAl, hijackEnIyiYaz } from './depo.js';
  * Yeni bir koşu oluşturur.
  * desteOlustur: karıştırılmış kart dizisi döndüren fonksiyon (her çağrıda yeni deste).
  * yenilemeEsigi: el başında destede bundan az kart kaldıysa deste yenilenir.
- * baslangicKati / baslangicHackleri: yalnızca testlerde kullanılır.
+ * baslangicHackleri: koşu başında seçilen ücretsiz hack (arayüz) ya da testlerin hack'leri.
+ * baslangicKati: yalnızca testlerde kullanılır.
  */
 export function kosuOlustur({
   desteOlustur, rastgele = Math.random, simdi = () => new Date(), yenilemeEsigi = 30,

@@ -3,7 +3,7 @@
 // sırayla dağıtılmasını, puan dökümünü, kara marketi ve klavyeyi yönetir.
 import { yerelDesteYukle } from './api.js';
 import { karistir, cokluDesteOlustur, elDegeri } from './kurallar.js';
-import { HACKLER, YUVA_SAYISI, KAT_SAYISI, oyuncuToplami } from './hijack-kurallar.js';
+import { HACKLER, YUVA_SAYISI, KAT_SAYISI, oyuncuToplami, marketSunumu } from './hijack-kurallar.js';
 import { kosuOlustur } from './hijack-kosu.js';
 import { kartElemaniOlustur, kartiAc, kartAdi } from './kart-cizim.js';
 import { biletAl, hijackEnIyiAl } from './depo.js';
@@ -24,7 +24,7 @@ const ogeler = {
   sonucEkrani: $('hjSonucEkrani'),
   enIyi: $('hjEnIyi'),
   yukleniyor: $('hjYukleniyor'),
-  basla: $('hjBaslaDugmesi'),
+  baslangicSecimi: $('hjBaslangicSecimi'),
   kat: $('hjKat'),
   hedef: $('hjHedef'),
   puan: $('hjPuan'),
@@ -283,6 +283,23 @@ function marketiGoster() {
   sesCal('basla');
 }
 
+/** Market ve başlangıç seçimi için hack kartı (createElement; metinler textContent ile). */
+function hackKartiOlustur(hack, dugmeMetni, altMetin) {
+  const kart = olustur('article', 'urun-karti hack-karti');
+  kart.dataset.id = hack.id;
+  const dugme = olustur('button', 'dugme dugme-birincil', dugmeMetni);
+  dugme.type = 'button';
+  dugme.dataset.id = hack.id;
+  kart.append(
+    olustur('p', 'hack-simgesi', '⌘'),
+    olustur('h3', 'urun-adi', hack.ad),
+    olustur('p', 'urun-aciklama', hack.aciklama),
+    olustur('p', 'urun-fiyat', altMetin),
+    dugme,
+  );
+  return kart;
+}
+
 function marketiCiz() {
   const yuvaDolu = kosu.hackler.length >= YUVA_SAYISI;
   ogeler.marketKredi.textContent = String(kosu.kredi);
@@ -298,19 +315,8 @@ function marketiCiz() {
   }
 
   const kartlar = kosu.market.map((hack) => {
-    const kart = olustur('article', 'urun-karti hack-karti');
-    kart.dataset.id = hack.id;
-    const dugme = olustur('button', 'dugme dugme-birincil', `Al (${hack.fiyat} kredi)`);
-    dugme.type = 'button';
-    dugme.dataset.id = hack.id;
-    dugme.disabled = kosu.kredi < hack.fiyat;
-    kart.append(
-      olustur('p', 'hack-simgesi', '⌘'),
-      olustur('h3', 'urun-adi', hack.ad),
-      olustur('p', 'urun-aciklama', hack.aciklama),
-      olustur('p', 'urun-fiyat', `${hack.fiyat} kredi`),
-      dugme,
-    );
+    const kart = hackKartiOlustur(hack, `Al (${hack.fiyat} kredi)`, `${hack.fiyat} kredi`);
+    kart.querySelector('button').disabled = kosu.kredi < hack.fiyat;
     return kart;
   });
   if (kartlar.length === 0) kartlar.push(olustur('p', 'hack-bos', 'Bütün hack\'ler sende. Market boş.'));
@@ -364,10 +370,20 @@ function kataBasla() {
   ogeler.dagit.focus({ preventScroll: true });
 }
 
-function kosuyaBasla() {
+// Başlangıç ekranı: rastgele üç hack sunulur; biri seçilince koşu o hack'le başlar
+function baslangicEkraniniGoster() {
+  ekraniGoster(ogeler.baslangic);
+  enIyiyiYaz();
+  const kartlar = marketSunumu([]).map((hack) => hackKartiOlustur(hack, '▶ Bununla başla', 'ücretsiz'));
+  kartlar.forEach((kart) => { kart.querySelector('button').disabled = !desteTabani; });
+  ogeler.baslangicSecimi.replaceChildren(...kartlar);
+}
+
+function kosuyaBasla(baslangicHackId) {
   if (!desteTabani) return;
   kosu = kosuOlustur({
     desteOlustur: () => karistir(cokluDesteOlustur(desteTabani, DESTE_SAYISI)),
+    baslangicHackleri: [baslangicHackId],
   });
   kosu.dinle(olayiIsle);
   kilitli = false;
@@ -393,8 +409,14 @@ function kosuSonunuGoster(sonuc) {
 // Kullanıcı olayları
 // ---------------------------------------------------------------------------
 
-ogeler.basla.addEventListener('click', kosuyaBasla);
-ogeler.yeniKosu.addEventListener('click', kosuyaBasla);
+ogeler.baslangicSecimi.addEventListener('click', (olay) => {
+  const dugme = olay.target.closest('button[data-id]');
+  if (dugme && !dugme.disabled) kosuyaBasla(dugme.dataset.id);
+});
+ogeler.yeniKosu.addEventListener('click', () => {
+  baslangicEkraniniGoster();
+  ogeler.baslangicSecimi.querySelector('button')?.focus();
+});
 ogeler.dagit.addEventListener('click', () => {
   if (ogeler.dagit.disabled) return;
   masayiTemizle();
@@ -428,12 +450,11 @@ document.addEventListener('keydown', (olay) => {
 // ---------------------------------------------------------------------------
 
 async function baslat() {
-  enIyiyiYaz();
-  ekraniGoster(ogeler.baslangic);
+  baslangicEkraniniGoster();
   try {
     desteTabani = await yerelDesteYukle();
     ogeler.yukleniyor.hidden = true;
-    ogeler.basla.disabled = false;
+    ogeler.baslangicSecimi.querySelectorAll('button').forEach((dugme) => { dugme.disabled = false; });
   } catch {
     ogeler.yukleniyor.textContent = 'Kartlar yüklenemedi. Sayfayı yenileyip tekrar dene.';
   }

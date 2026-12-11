@@ -17,7 +17,7 @@ function puanla(oyuncu, krupiye, hackler = [], { kat = 1, ikiyeKatlandiMi = fals
 }
 
 test('hedefler_ve_hackler', () => {
-  assert.deepEqual(HEDEFLER, [40, 55, 70, 85, 105, 130]);
+  assert.deepEqual(HEDEFLER, [30, 40, 50, 60, 70, 85]);
   assert.deepEqual(HACKLER.map((h) => h.id), [
     'sizinti', 'onsezi', 'yumusak22', 'asFabrikasi', 'resimGucu', 'kirmiziAlarm', 'seri', 'yorgunKrupiye', 'ikinciSans', 'ekstraEl',
   ]);
@@ -27,7 +27,7 @@ test('hedefler_ve_hackler', () => {
 
 test('kat_kurallari', () => {
   const k1 = katKurallari(1, []);
-  assert.equal(k1.hedef, 40);
+  assert.equal(k1.hedef, 30);
   assert.equal(k1.krupiyeEsigi, 17);
   assert.equal(k1.elSayisi, 4);
   assert.equal(k1.asDegeri, 11);

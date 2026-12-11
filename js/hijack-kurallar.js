@@ -6,7 +6,7 @@ import { elDegeri, karistir } from './kurallar.js';
 export const KAT_SAYISI = 6;
 export const YUVA_SAYISI = 4;
 export const TABAN_EL_SAYISI = 4;
-export const HEDEFLER = [40, 55, 70, 85, 105, 130];
+export const HEDEFLER = [30, 40, 50, 60, 70, 85]; // benzetimle ayarlandı (README: HiJack modu)
 
 /** Kuralları oyuncu lehine büken hack'ler (kara markette kredi ile alınır). */
 export const HACKLER = [

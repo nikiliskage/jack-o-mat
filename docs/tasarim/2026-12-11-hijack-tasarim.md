@@ -64,7 +64,12 @@ tests/hijack-kurallar.test.js, tests/hijack-kosu.test.js
 ### Koşu
 - 6 kat. Her katta **4 el** (Ekstra El hack'i ile 5). Katın el sayısı bitince kat puanı hedefle
   karşılaştırılır: **puan ≥ hedef** → kat geçildi → Kara Market → sonraki kat. Değilse koşu biter.
-- Hedefler: **40, 55, 70 (patron), 85, 105, 130 (patron)**. Kat puanı her katta sıfırlanır.
+- Hedefler: **30, 40, 50 (patron), 60, 70, 85 (patron)**. Kat puanı her katta sıfırlanır.
+  *(Güncelleme 2026-12-11: ilk değerler 40, 55, 70, 85, 105, 130 idi; oyuncu testi "çok zor" dedi,
+  benzetimde 3. kata ulaşma ~%16'ydı. Yeni değerlerle basit bir bot koşuların ~%84'ünde 1. katı,
+  ~%48'inde 3. katı geçiyor, ~%10'unda koşuyu bitiriyor.)*
+- Koşu başında rastgele 3 hack sunulur; oyuncu birini ücretsiz seçer ve koşu o hack'le başlar
+  (oyuncu isteğiyle eklendi).
 - 6. katı geçmek = koşuyu kazanmak.
 
 ### El

@@ -59,7 +59,9 @@ Görüntüler `node araclar/ekran-goruntusu.mjs` ile (Edge, görünmez mod) örn
 > özgüdür; Balatro'dan hiçbir içerik, görsel ya da ses kullanılmadı. Mod bilerek küçük tutuldu.
 
 - Jeton ve bahis yok. Koşu 6 kattan oluşur; her katta 4 el oynanır ve katın puan hedefi
-  (40, 55, 70, 85, 105, 130) geçilmelidir. Geçilemezse koşu biter.
+  (30, 40, 50, 60, 70, 85) geçilmelidir. Geçilemezse koşu biter. Hedefler, koşuları binlerce kez
+  oynatan bir benzetimle ayarlandı.
+- Koşuya, rastgele sunulan üç hack'ten biri ücretsiz seçilerek başlanır.
 - Puan: kazanç 10 + el toplamı (tam 21 +10), blackjack 50, beraberlik 10, kayıp 0; ikiye katla ×2.
 - Kat geçilince **Kara Market** açılır: kredi = 3 + hedefin her 10 puan aşımı için 1. Market 3 rastgele
   **hack** sunar; en çok 4 hack taşınır, yuvalar doluysa biri bırakılır.
@@ -154,10 +156,10 @@ satırın hâlâ doğru yeri gösterdiğini denetler.
 | Ekstra | Dağıtım stili (kartların masaya geliş animasyonu) | [css/style.css:2002](css/style.css#L2002) | `.dagitim-firildak {` |
 | HiJack | Puanlama (taban, hack bonusları, ×2, Seri) | [js/hijack-kurallar.js:81](js/hijack-kurallar.js#L81) | `export function elPuani(` |
 | HiJack | Kara market (sahip olunmayan 3 hack) | [js/hijack-kurallar.js:136](js/hijack-kurallar.js#L136) | `export function marketSunumu(` |
-| HiJack | DOM'suz koşu durum makinesi | [js/hijack-kosu.js:17](js/hijack-kosu.js#L17) | `export function kosuOlustur(` |
-| HiJack | Ödül yalnızca koşu sonunda (bilet + en iyi koşu) | [js/hijack-kosu.js:67](js/hijack-kosu.js#L67) | `function kosuyuBitir(son) {` |
-| HiJack | Hack kartları createElement ile | [js/hijack.js:301](js/hijack.js#L301) | `const kart = olustur('article', 'urun-karti hack-karti');` |
-| HiJack | Klavye: A / S / D / Enter | [js/hijack.js:408](js/hijack.js#L408) | `document.addEventListener('keydown'` |
+| HiJack | DOM'suz koşu durum makinesi | [js/hijack-kosu.js:18](js/hijack-kosu.js#L18) | `export function kosuOlustur(` |
+| HiJack | Ödül yalnızca koşu sonunda (bilet + en iyi koşu) | [js/hijack-kosu.js:68](js/hijack-kosu.js#L68) | `function kosuyuBitir(son) {` |
+| HiJack | Hack kartları createElement ile | [js/hijack.js:288](js/hijack.js#L288) | `const kart = olustur('article', 'urun-karti hack-karti');` |
+| HiJack | Klavye: A / S / D / Enter | [js/hijack.js:430](js/hijack.js#L430) | `document.addEventListener('keydown'` |
 | Erişilebilirlik | Hamburger menüde aria-expanded | [js/ortak.js:36](js/ortak.js#L36) | `dugme.setAttribute('aria-expanded', String(acikMi));` |
 
 Ek denetimler:
