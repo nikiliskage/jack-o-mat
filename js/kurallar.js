@@ -42,11 +42,16 @@ export function kartDegeri(deger) {
 /**
  * Elin toplamı. Aslar önce 11 sayılır; toplam 21'i geçtikçe bir as 1'e düşürülür.
  * yumusakMi: hâlâ 11 sayılan bir as var mı (ör. A+6 = "yumuşak 17").
+ * asDegeri: 1 verilirse As her zaman 1 sayılır (HiJack'in "Tek As" patron katı).
  */
-export function elDegeri(kartlar) {
+export function elDegeri(kartlar, { asDegeri = 11 } = {}) {
   let toplam = 0;
   let onBirSayilanAs = 0;
   for (const kart of kartlar) {
+    if (kart.deger === 'ACE' && asDegeri === 1) {
+      toplam += 1;
+      continue;
+    }
     toplam += kartDegeri(kart.deger);
     if (kart.deger === 'ACE') onBirSayilanAs++;
   }
@@ -62,9 +67,12 @@ export function blackjackMi(kartlar) {
   return kartlar.length === 2 && elDegeri(kartlar).toplam === 21;
 }
 
-/** Krupiye 17'nin altında kart çeker; 17 ve üstünde (yumuşak 17 dahil) durur. */
-export function krupiyeCekmeli(kartlar) {
-  return elDegeri(kartlar).toplam < 17;
+/**
+ * Krupiye 17'nin altında kart çeker; 17 ve üstünde (yumuşak 17 dahil) durur.
+ * HiJack farklı bir eşik (16, 18) ve As değeri verebilir.
+ */
+export function krupiyeCekmeli(kartlar, esik = 17, secenek = {}) {
+  return elDegeri(kartlar, secenek).toplam < esik;
 }
 
 /** Krupiyenin açık kartı As ya da 10 değerliyse dağıtımdan hemen sonra blackjack kontrol edilir. */

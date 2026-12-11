@@ -67,3 +67,14 @@ test('odeme', () => {
   assert.equal(odemeHesapla(100, 'berabere', false), 100);
   assert.equal(odemeHesapla(100, 'kayip', false), 0);
 });
+
+test('as_degeri_1', () => {
+  assert.deepEqual(elDegeri(el('ACE', 'KING'), { asDegeri: 1 }), { toplam: 11, yumusakMi: false });
+  assert.deepEqual(elDegeri(el('ACE', 'ACE', 9), { asDegeri: 1 }), { toplam: 11, yumusakMi: false });
+});
+
+test('krupiye_esigi', () => {
+  assert.equal(krupiyeCekmeli(el(10, 6), 16), false);
+  assert.equal(krupiyeCekmeli(el(10, 7), 18), true);
+  assert.equal(krupiyeCekmeli(el('ACE', 6), 17, { asDegeri: 1 }), true);
+});
