@@ -1081,6 +1081,7 @@ article {
 }
 
 .masa-orta {
+  position: relative;
   display: grid;
   justify-items: center;
   gap: var(--bosluk-2);
@@ -1122,7 +1123,14 @@ article {
   font-size: 20px;
 }
 
+/* Yer kaplamaz: görünüp kaybolurken masa kısalıp uzamasın (bandın hemen altında yüzer) */
 .yukleniyor {
+  position: absolute;
+  top: calc(100% + var(--bosluk-1));
+  left: 50%;
+  z-index: 3;
+  translate: -50% 0;
+  white-space: nowrap;
   margin: 0;
   display: flex;
   align-items: center;
@@ -1595,6 +1603,14 @@ article {
   font-variant-numeric: tabular-nums;
 }
 
+.istatistik-alt {
+  display: block;
+  margin-top: var(--bosluk-1);
+  color: var(--soluk);
+  font-family: var(--font-arayuz);
+  font-size: 18px;
+}
+
 .kurallar-izgara {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -1880,11 +1896,11 @@ article {
   letter-spacing: 1px;
 }
 
-.mod-etiketi-blackjack {
+.mod-etiketi.mod-etiketi-blackjack {
   color: var(--vurgu-2);
 }
 
-.mod-etiketi-hijack {
+.mod-etiketi.mod-etiketi-hijack {
   color: var(--neon);
 }
 
@@ -1958,11 +1974,25 @@ article {
   display: grid;
   gap: var(--bosluk-2);
   margin: 0;
-  padding-left: var(--bosluk-5);
+  padding: 0;
+  list-style: none;
+  counter-reset: adim;
 }
 
-.adimlar li::marker {
+/* Adım numarası kutunun içinde, metnin solunda sabit bir sütunda */
+.adimlar li {
+  position: relative;
+  padding-left: 2.6em;
+  counter-increment: adim;
+}
+
+.adimlar li::before {
+  content: counter(adim) ".";
+  position: absolute;
+  left: 0;
+  top: 0.15em;
   font-family: var(--font-baslik);
+  font-size: 13px;
   color: var(--vurgu);
 }
 
@@ -2100,6 +2130,12 @@ article {
   padding: 2px var(--bosluk-2);
   border: 2px solid var(--cizgi);
   background: var(--yuzey-2);
+}
+
+/* İlk elden önce boş durmasın: soluk bir açıklama */
+.hijack-dokum:empty::before {
+  content: "Elin puan dökümü burada görünür";
+  color: var(--soluk);
 }
 
 .hijack-dokum .dokum-toplam {
@@ -3916,9 +3952,22 @@ body::after {
     padding-top: var(--bosluk-4);
   }
 
+  /* Masa çerçevesi yan sütunla aynı yükseklikte biter; masa çerçevenin ortasında durur */
   .oyun-sayfasi {
-    grid-template-columns: minmax(0, 1fr) 340px;
-    align-items: start;
+    grid-template-columns: minmax(0, 1fr) 360px;
+    align-items: stretch;
+  }
+
+  .oyun-sayfasi > .oyun-basligi {
+    align-self: start;
+  }
+
+  .oyun-sayfasi .masa-alani {
+    align-content: center;
+  }
+
+  .oyun-sayfasi .kutu {
+    box-shadow: 4px 4px 0 var(--cizgi);
   }
 
   .oyun-sayfasi > .oyun-basligi {
@@ -3946,7 +3995,9 @@ body::after {
 
   .oyun-sayfasi .hamleler .dugme,
   .hijack-hamleler .dugme {
-    padding: var(--bosluk-1) var(--bosluk-2);
+    padding: var(--bosluk-1);
+    white-space: nowrap;
+    font-size: 9px;
   }
 
   /* Aynı not alt bilgide de var; yan sütunda yer kazanmak için gizlenir */
@@ -3954,15 +4005,24 @@ body::after {
     display: none;
   }
 
+  /* Yan sütundaki iki grup üst üste; masa üç satırı kaplar, artan yükseklik son (boş) satıra gider */
   .hijack-masa-ekrani {
-    grid-template-columns: minmax(0, 1fr) 340px;
-    grid-template-rows: auto 1fr;
+    grid-template-columns: minmax(0, 1fr) 360px;
+    grid-template-rows: auto auto 1fr;
     align-items: start;
   }
 
   .hijack-masa-ekrani > .masa-alani {
     grid-column: 1;
-    grid-row: 1 / span 2;
+    grid-row: 1 / span 3;
+  }
+
+  .hijack-yan-ust {
+    grid-row: 1;
+  }
+
+  .hijack-yan-alt {
+    grid-row: 2;
   }
 
   .hijack-yan {

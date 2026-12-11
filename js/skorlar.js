@@ -120,7 +120,15 @@ function hijackTablosunuCiz() {
   const ist = hijackIstatistik(gecmis);
   const enIyi = hijackEnIyiAl();
   $('hjIstKosu').textContent = sayiBicimi.format(ist.kosu);
-  $('hjIstEnIyi').textContent = enIyi ? `${enIyi.kat}/6 · ${sayiBicimi.format(enIyi.puan)}` : '—';
+  // En iyi koşu: büyük yazıyla kat, altında küçük yazıyla puan (tek satıra sığsın)
+  const enIyiAlani = $('hjIstEnIyi');
+  enIyiAlani.textContent = enIyi ? `${enIyi.kat}/6 kat` : '—';
+  if (enIyi) {
+    const alt = document.createElement('span');
+    alt.className = 'istatistik-alt';
+    alt.textContent = `${sayiBicimi.format(enIyi.puan)} puan`;
+    enIyiAlani.append(alt);
+  }
   $('hjIstTamam').textContent = sayiBicimi.format(ist.tamamlanan);
   $('hjIstOrtalama').textContent = sayiBicimi.format(ist.ortalamaKat);
   $('hjIstBilet').textContent = sayiBicimi.format(ist.toplamOdul);
