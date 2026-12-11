@@ -22,7 +22,7 @@ desteyle kesintisiz sürer.
 | Sayfa | Ne var? |
 |---|---|
 | [index.html](index.html) | Atari açılışı ve mod seçimi, iki oyun modunun vitrini (`article` kartlarında temel kurallar ve animasyonlu sahneler), oyuncu adı formu, Blackjack / HiJack / genel özet |
-| [oyun.html](oyun.html) | Oyun masası: bahis (50'nin katları; sayı alanı + kaydırıcı + 50/100/250/MAX), Kart Çek / Dur / İkiye Katla, krupiye ve oyuncu elleri, toplamlar, sonuç mesajı, bakiyeyi sıfırlama, klavye kısayolları (A, S, D, Enter) |
+| [oyun.html](oyun.html) | Oyun masası: bahis (50'nin katları; sayı alanı + kaydırıcı + 50/100/250/MAX), Kart Çek / Dur / İkiye Katla, krupiye ve oyuncu elleri, toplamlar, sonuç mesajı, bakiyeyi sıfırlama, klavye kısayolları (A, S, D, Space; tek elle oynanır) |
 | [hijack.html](hijack.html) | **HiJack**: Balatro'dan esinlenen roguelike 21 modu; 6 kat, puan hedefleri, kara market ve hack'ler, patron katları |
 | [ogretici.html](ogretici.html) | Öğretici: Blackjack ve HiJack sekmeleri; adım adım anlatım, `article` bölümleri hâlinde kurallar, HiJack kat tablosu ve hack listesi (oyun verisinden üretilir) |
 | [magaza.html](magaza.html) | Bilet mağazası: 6 kategoride 72 kozmetik (her kategoride 12) (kart yüzü, kart arkası, çuha, kazanma efekti, salon, dağıtım stili) |
@@ -126,7 +126,7 @@ satırın hâlâ doğru yeri gösterdiğini denetler.
 | JS: DOM | addEventListener: submit | [js/iletisim.js:33](js/iletisim.js#L33) | `form.addEventListener('submit'` |
 | JS: DOM | addEventListener: input | [js/skorlar.js:142](js/skorlar.js#L142) | `$('oyuncuArama').addEventListener('input'` |
 | JS: DOM | addEventListener: change | [js/skorlar.js:141](js/skorlar.js#L141) | `$('sonucFiltresi').addEventListener('change'` |
-| JS: DOM | addEventListener: keydown (A / S / D / Enter) | [js/oyun.js:278](js/oyun.js#L278) | `document.addEventListener('keydown'` |
+| JS: DOM | addEventListener: keydown (A / S / D / Space) | [js/oyun.js:279](js/oyun.js#L279) | `document.addEventListener('keydown'` |
 | JS: DOM | JSON verisinden createElement ile öğe (mağaza) | [js/magaza.js:73](js/magaza.js#L73) | `const kart = olustur('article', 'urun-karti');` |
 | JS: DOM | Diziden createElement ile tablo satırı (skorlar) | [js/skorlar.js:33](js/skorlar.js#L33) | `const satir = document.createElement('tr');` |
 | JS: DOM | Arama ve filtreleme | [js/istatistik.js:22](js/istatistik.js#L22) | `export function gecmisiSuz(` |
@@ -163,7 +163,7 @@ satırın hâlâ doğru yeri gösterdiğini denetler.
 | HiJack | DOM'suz koşu durum makinesi | [js/hijack-kosu.js:18](js/hijack-kosu.js#L18) | `export function kosuOlustur(` |
 | HiJack | Ödül yalnızca koşu sonunda (bilet + en iyi koşu) | [js/hijack-kosu.js:68](js/hijack-kosu.js#L68) | `function kosuyuBitir(son) {` |
 | HiJack | Hack kartları createElement ile | [js/hijack.js:288](js/hijack.js#L288) | `const kart = olustur('article', 'urun-karti hack-karti');` |
-| HiJack | Klavye: A / S / D / Enter | [js/hijack.js:430](js/hijack.js#L430) | `document.addEventListener('keydown'` |
+| HiJack | Klavye: A / S / D / Space | [js/hijack.js:430](js/hijack.js#L430) | `document.addEventListener('keydown'` |
 | Erişilebilirlik | Hamburger menüde aria-expanded | [js/ortak.js:36](js/ortak.js#L36) | `dugme.setAttribute('aria-expanded', String(acikMi));` |
 
 Ek denetimler:

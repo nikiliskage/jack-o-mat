@@ -274,7 +274,8 @@ ogeler.bakiyeSifirla.addEventListener('click', () => {
   sonucYaz('Bakiyen 1000 jetona sıfırlandı. BAHSİNİ KOY', { yanipSon: true });
 });
 
-// Klavye kısayolları: A = kart çek, S = dur, D = ikiye katla, Enter = dağıt (A-S-D yan yana, tek elle oynanır)
+// Klavye kısayolları: A = kart çek, S = dur, D = ikiye katla, Space (ya da Enter) = dağıt.
+// A-S-D yan yana ve Space başparmağın altında: oyun tek elle oynanır.
 document.addEventListener('keydown', (olay) => {
   if (olay.repeat || olay.ctrlKey || olay.metaKey || olay.altKey) return;
   const hedef = olay.target;
@@ -287,9 +288,11 @@ document.addEventListener('keydown', (olay) => {
     if (!harfDugmeleri[tus].disabled) harfDugmeleri[tus].click();
     return;
   }
-  // Enter, odak bir buton ya da bağlantıdayken onun kendi işini yapsın
-  if (olay.key === 'Enter' && hedef.tagName !== 'BUTTON' && hedef.tagName !== 'A') {
-    olay.preventDefault();
+  // Space / Enter, odak bir buton ya da bağlantıdayken onun kendi işini yapsın.
+  // Space sayı alanında dağıtmaz (yazma alanı); kaydırıcıdayken dağıtır.
+  const dagitTusuMu = olay.key === 'Enter' || (olay.key === ' ' && hedef !== ogeler.bahisSayi);
+  if (dagitTusuMu && hedef.tagName !== 'BUTTON' && hedef.tagName !== 'A') {
+    olay.preventDefault(); // Space sayfayı kaydırmasın
     if (hedef === ogeler.bahisSayi) ogeler.bahisSayi.dispatchEvent(new Event('change'));
     dagit();
   }

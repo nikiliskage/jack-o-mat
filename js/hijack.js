@@ -361,10 +361,10 @@ function kataBasla() {
   hudGuncelle();
   const { patron } = kosu.kurallar;
   if (patron) {
-    sonucYaz(`PATRON KATI: ${patron.ad.toLocaleUpperCase('tr')} · Dağıt (Enter)`, { yanipSon: true, tur: 'kayip' });
+    sonucYaz(`PATRON KATI: ${patron.ad.toLocaleUpperCase('tr')} · Dağıt (Space)`, { yanipSon: true, tur: 'kayip' });
     sesCal('hata');
   } else {
-    sonucYaz(`KAT ${kosu.kat} · hedef ${kosu.hedef} puan · Dağıt (Enter)`, { yanipSon: true });
+    sonucYaz(`KAT ${kosu.kat} · hedef ${kosu.hedef} puan · Dağıt (Space)`, { yanipSon: true });
   }
   butonlariGuncelle();
   ogeler.dagit.focus({ preventScroll: true });
@@ -426,7 +426,7 @@ ogeler.kartCek.addEventListener('click', () => hamleYap(() => kosu.kartAl()));
 ogeler.dur.addEventListener('click', () => hamleYap(() => kosu.dur()));
 ogeler.katla.addEventListener('click', () => hamleYap(() => kosu.ikiyeKatla()));
 
-// Klavye: A = kart çek, S = dur, D = ikiye katla, Enter = dağıt (ana oyundaki gibi)
+// Klavye: A = kart çek, S = dur, D = ikiye katla, Space (ya da Enter) = dağıt (ana oyundaki gibi)
 document.addEventListener('keydown', (olay) => {
   if (olay.repeat || olay.ctrlKey || olay.metaKey || olay.altKey) return;
   if (ogeler.masaEkrani.hidden) return;
@@ -439,8 +439,8 @@ document.addEventListener('keydown', (olay) => {
     if (!harfDugmeleri[tus].disabled) harfDugmeleri[tus].click();
     return;
   }
-  if (olay.key === 'Enter' && hedef.tagName !== 'BUTTON' && hedef.tagName !== 'A') {
-    olay.preventDefault();
+  if ((olay.key === ' ' || olay.key === 'Enter') && hedef.tagName !== 'BUTTON' && hedef.tagName !== 'A') {
+    olay.preventDefault(); // Space sayfayı kaydırmasın
     ogeler.dagit.click();
   }
 });

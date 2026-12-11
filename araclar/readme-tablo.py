@@ -47,7 +47,7 @@ GEREKSINIMLER = [
     ("JS: DOM", "addEventListener: submit", "js/iletisim.js", "form.addEventListener('submit'"),
     ("JS: DOM", "addEventListener: input", "js/skorlar.js", "$('oyuncuArama').addEventListener('input'"),
     ("JS: DOM", "addEventListener: change", "js/skorlar.js", "$('sonucFiltresi').addEventListener('change'"),
-    ("JS: DOM", "addEventListener: keydown (A / S / D / Enter)", "js/oyun.js", "document.addEventListener('keydown'"),
+    ("JS: DOM", "addEventListener: keydown (A / S / D / Space)", "js/oyun.js", "document.addEventListener('keydown'"),
     ("JS: DOM", "JSON verisinden createElement ile öğe (mağaza)", "js/magaza.js", "const kart = olustur('article', 'urun-karti');"),
     ("JS: DOM", "Diziden createElement ile tablo satırı (skorlar)", "js/skorlar.js", "const satir = document.createElement('tr');"),
     ("JS: DOM", "Arama ve filtreleme", "js/istatistik.js", "export function gecmisiSuz("),
@@ -84,7 +84,7 @@ GEREKSINIMLER = [
     ("HiJack", "DOM'suz koşu durum makinesi", "js/hijack-kosu.js", "export function kosuOlustur("),
     ("HiJack", "Ödül yalnızca koşu sonunda (bilet + en iyi koşu)", "js/hijack-kosu.js", "function kosuyuBitir(son) {"),
     ("HiJack", "Hack kartları createElement ile", "js/hijack.js", "const kart = olustur('article', 'urun-karti hack-karti');"),
-    ("HiJack", "Klavye: A / S / D / Enter", "js/hijack.js", "document.addEventListener('keydown'"),
+    ("HiJack", "Klavye: A / S / D / Space", "js/hijack.js", "document.addEventListener('keydown'"),
     ("Erişilebilirlik", "Hamburger menüde aria-expanded", "js/ortak.js", "dugme.setAttribute('aria-expanded', String(acikMi));"),
 ]
 
