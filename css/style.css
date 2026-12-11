@@ -384,6 +384,16 @@ article {
   image-rendering: pixelated;
 }
 
+/* Logo görselinin açık tema sürümü: renkleri logo yazısıyla aynı (koyu kırmızı 21, mavi ♠, mor gölge) */
+.logo .logo-acik,
+.tema-acik .logo .logo-koyu {
+  display: none;
+}
+
+.tema-acik .logo .logo-acik {
+  display: block;
+}
+
 .logo {
   white-space: nowrap;
   display: flex;
@@ -3115,6 +3125,7 @@ article {
 /* Harf harf yukarıdan düşen afiş */
 .efekt-afis {
   position: absolute;
+  z-index: 3; /* sonuç yazısı her efektte parçaların (ışın, halka, gökkuşağı...) önünde kalır */
   left: 0;
   right: 0;
   top: 30%;
@@ -3162,6 +3173,7 @@ article {
 /* Kazanç sayacı */
 .efekt-sayac {
   position: absolute;
+  z-index: 3;
   left: 50%;
   top: 50%;
   translate: -50% 0;
