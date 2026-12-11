@@ -463,11 +463,16 @@ document.addEventListener('keydown', (olay) => {
 
 async function baslat() {
   baslangicEkraniniGoster();
+  // Deste genelde anında gelir; yazı yalnızca yükleme 300 ms'yi aşarsa görünür (göz kırpıp kutuyu zıplatmasın)
+  const yaziZamanlayici = setTimeout(() => { ogeler.yukleniyor.hidden = false; }, 300);
   try {
     desteTabani = await yerelDesteYukle();
+    clearTimeout(yaziZamanlayici);
     ogeler.yukleniyor.hidden = true;
     ogeler.baslangicSecimi.querySelectorAll('button').forEach((dugme) => { dugme.disabled = false; });
   } catch {
+    clearTimeout(yaziZamanlayici);
+    ogeler.yukleniyor.hidden = false;
     ogeler.yukleniyor.textContent = 'Kartlar yüklenemedi. Sayfayı yenileyip tekrar dene.';
   }
 }

@@ -1354,9 +1354,9 @@ article {
 }
 
 .mod-karti-govde {
-  display: grid;
-  align-content: start;
-  justify-items: start;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   gap: var(--bosluk-2);
   padding: var(--bosluk-4);
 }
@@ -1384,7 +1384,16 @@ article {
   display: flex;
   flex-wrap: wrap;
   gap: var(--bosluk-3);
-  margin-top: var(--bosluk-2);
+  margin-top: auto; /* iki mod kartında düğmeler aynı hizada, kartın altında */
+  padding-top: var(--bosluk-2);
+}
+
+.hack-karti > button {
+  margin-top: auto;
+}
+
+.hack-karti > .urun-fiyat {
+  margin-bottom: var(--bosluk-2);
 }
 
 .dugme-hijack {
@@ -2260,6 +2269,10 @@ article {
 }
 
 .hack-karti {
+  /* Düğme her kartta en altta: açıklaması kısa olan kartta da aynı hizada durur */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   padding: var(--bosluk-4);
   border: var(--kenar);
   background: var(--yuzey-2);
