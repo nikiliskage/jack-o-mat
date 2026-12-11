@@ -3,8 +3,8 @@
 // 2) Tıklayınca ya da bir tuşa basınca jeton yuvaya düşer, "CREDIT 01", makinenin adı JACK-O-MAT
 //    harf harf düşer ("2 OYUN · 1 MAKİNE"), "PRESS START" yanıp söner ve bekler.
 // 3) Tekrar basınca "OYUN SEÇ" listesi gelir: ok tuşlarıyla Blackjack ya da HiJack seçilir.
-// 4) Seçilen oyunun adı kendi renginde dev harflerle düşer, "GAME START" yanıp söner ve o oyunun
-//    sayfası açılır. Esc her an açılışı geçer ve ana sayfada kalır.
+// 4) Seçilen oyunun adı kendi renginde dev harflerle düşer, "GAME START" yanıp söner ve açılış
+//    kapanmadan o oyunun sayfası açılır (ana sayfa arada görünmez). Esc her an açılışı geçer ve ana sayfada kalır.
 // Oturum başına bir kez oynar; hareket azaltma tercihinde hiç oynamaz.
 import { hareketAzMi } from './efektler.js';
 import { sesCal } from './ses.js';
@@ -184,10 +184,12 @@ export function acilisOynat() {
       oyunDuyurusu.textContent = `${secenek.dataset.okunur} başlıyor`;
       perde.classList.add('acilis-oyun-goster');
       ipucu.textContent = '';
+      // Açılış kapanmadan doğrudan oyuna gidilir; arada ana sayfa görünmez
       setTimeout(() => {
         sesCal('jetonAt');
-        bitir();
-        setTimeout(() => location.assign(secenek.dataset.adres), 460);
+        asama = 'bitti';
+        document.removeEventListener('keydown', tusaBasildi);
+        location.assign(secenek.dataset.adres);
       }, OYUN_ADI_SURESI_MS);
     }
 
@@ -221,6 +223,14 @@ export function acilisOynat() {
       }
       ilerle();
     }
+
+    // Oyundan "Geri" ile dönülürse tarayıcı sayfayı önbellekten açar: açılış ekranı kalmasın
+    window.addEventListener('pageshow', (olay) => {
+      if (olay.persisted && perde.isConnected) {
+        perde.remove();
+        coz();
+      }
+    });
 
     document.addEventListener('keydown', tusaBasildi);
     perde.addEventListener('click', () => {

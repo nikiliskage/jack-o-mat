@@ -4812,3 +4812,70 @@ body::after {
     scroll-behavior: auto !important;
   }
 }
+
+/* ---------- Geçiş animasyonları ---------- */
+/* Sayfalar arası geçiş (menü sekmeleri): eski sayfa tüp ekran gibi kararıp aşağı kayar, yenisi
+   basamaklı (steps) olarak yukarıdan gelir. Destekleyen tarayıcılarda (View Transitions) çalışır,
+   desteklemeyenlerde sayfa her zamanki gibi açılır. Üst bar sabit kalır. */
+@view-transition {
+  navigation: auto;
+}
+
+.ust-bar {
+  view-transition-name: ust-bar;
+}
+
+::view-transition-old(ust-bar) {
+  display: none;
+}
+
+::view-transition-new(ust-bar) {
+  animation: none;
+}
+
+::view-transition-old(root) {
+  animation: sayfa-cik 0.22s steps(4) both;
+}
+
+::view-transition-new(root) {
+  animation: sayfa-gel 0.34s steps(6) 0.08s both;
+}
+
+@keyframes sayfa-cik {
+  to {
+    opacity: 0;
+    filter: brightness(1.8) saturate(0.4);
+    transform: translateY(16px);
+  }
+}
+
+@keyframes sayfa-gel {
+  from {
+    opacity: 0;
+    filter: brightness(1.8) saturate(0.4);
+    transform: translateY(-16px);
+  }
+}
+
+/* Sayfa içi sekmeler (mağaza, öğretici, skorlar): açılan panel basamaklı olarak belirir */
+[role="tabpanel"]:not([hidden]) {
+  animation: panel-gel 0.28s steps(5) both;
+}
+
+@keyframes panel-gel {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+    clip-path: inset(0 0 60% 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+
+  [role="tabpanel"]:not([hidden]) {
+    animation: none;
+  }
+}
