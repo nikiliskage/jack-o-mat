@@ -2151,9 +2151,26 @@ article {
 }
 
 .hack-simgesi {
-  margin: 0;
-  font-size: 28px;
-  color: var(--neon);
+  width: 40px;
+  height: 40px;
+  image-rendering: pixelated;
+}
+
+/* HiJack'in maskeli Vale simgesi: menü, düğme ve sekmelerde yazıyla aynı boyda */
+.mod-ikonu {
+  display: inline-block;
+  width: 1.1em;
+  height: 1.1em;
+  vertical-align: -0.2em;
+  image-rendering: pixelated;
+}
+
+.hack-yuvasi .hack-simgesi {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  margin-right: var(--bosluk-1);
+  vertical-align: -4px;
 }
 
 .hijack-birak {

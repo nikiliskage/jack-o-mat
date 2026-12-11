@@ -112,6 +112,7 @@ function hudGuncelle() {
   for (let i = 0; i < YUVA_SAYISI; i++) {
     const id = kosu.hackler[i];
     const yuva = olustur('li', id ? 'hack-yuvasi dolu' : 'hack-yuvasi', id ? hackAdi(id) : 'boş yuva');
+    if (id) yuva.prepend(hackSimgesi(id));
     if (id) {
       yuva.title = hackAciklamasi(id);
       yuva.setAttribute('aria-label', `${hackAdi(id)}: ${hackAciklamasi(id)}`);
@@ -283,6 +284,17 @@ function marketiGoster() {
   sesCal('basla');
 }
 
+/** Her hack'in kendi piksel simgesi (img/hack-<id>.svg). */
+function hackSimgesi(id) {
+  const simge = document.createElement('img');
+  simge.className = 'hack-simgesi';
+  simge.src = `img/hack-${id}.svg`;
+  simge.alt = '';
+  simge.width = 16;
+  simge.height = 16;
+  return simge;
+}
+
 /** Market ve başlangıç seçimi için hack kartı (createElement; metinler textContent ile). */
 function hackKartiOlustur(hack, dugmeMetni, altMetin) {
   const kart = olustur('article', 'urun-karti hack-karti');
@@ -291,7 +303,7 @@ function hackKartiOlustur(hack, dugmeMetni, altMetin) {
   dugme.type = 'button';
   dugme.dataset.id = hack.id;
   kart.append(
-    olustur('p', 'hack-simgesi', '⌘'),
+    hackSimgesi(hack.id),
     olustur('h3', 'urun-adi', hack.ad),
     olustur('p', 'urun-aciklama', hack.aciklama),
     olustur('p', 'urun-fiyat', altMetin),

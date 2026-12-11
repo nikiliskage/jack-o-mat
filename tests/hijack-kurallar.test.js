@@ -115,3 +115,13 @@ test('odul', () => {
   assert.equal(kosuOdulu(3), 3);
   assert.equal(kosuOdulu(6), 16);
 });
+
+test('her_hackin_kendi_simgesi_var', async () => {
+  const { existsSync, readFileSync } = await import('node:fs');
+  const icerikler = HACKLER.map((hack) => {
+    const yol = new URL(`../img/hack-${hack.id}.svg`, import.meta.url);
+    assert.ok(existsSync(yol), `img/hack-${hack.id}.svg yok`);
+    return readFileSync(yol, 'utf8');
+  });
+  assert.equal(new Set(icerikler).size, HACKLER.length, 'iki hack aynı simgeyi kullanıyor');
+});

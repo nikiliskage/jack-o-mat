@@ -10,6 +10,16 @@ function olustur(etiket, sinif, metin) {
   return eleman;
 }
 
+function hackSimgesi(id) {
+  const simge = document.createElement('img');
+  simge.className = 'hack-simgesi';
+  simge.src = `img/hack-${id}.svg`;
+  simge.alt = '';
+  simge.width = 16;
+  simge.height = 16;
+  return simge;
+}
+
 function katTablosunuDoldur() {
   const satirlar = HEDEFLER.map((hedef, sira) => {
     const kat = sira + 1;
@@ -29,7 +39,7 @@ function hackListesiniDoldur() {
   const kartlar = HACKLER.map((hack) => {
     const kart = olustur('article', 'urun-karti hack-karti');
     kart.append(
-      olustur('p', 'hack-simgesi', '⌘'),
+      hackSimgesi(hack.id),
       olustur('h3', 'urun-adi', hack.ad),
       olustur('p', 'urun-aciklama', hack.aciklama),
       olustur('p', 'urun-fiyat', `${hack.fiyat} kredi`),
