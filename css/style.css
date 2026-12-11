@@ -3227,6 +3227,77 @@ article {
   animation: belir 0s 0.8s both, yanip-son 0.5s steps(1) 0.8s infinite;
 }
 
+/* Mod seçimi: logo sahnesinin yerini alır */
+.acilis-mod-sahnesi {
+  visibility: hidden;
+}
+
+.acilis-mod-goster .acilis-logo-sahnesi {
+  visibility: hidden;
+}
+
+.acilis-mod-goster .acilis-mod-sahnesi {
+  visibility: visible;
+  animation: belir 0.2s steps(2) both;
+}
+
+.acilis-modlar {
+  display: grid;
+  gap: var(--bosluk-3);
+  width: min(86vw, 420px);
+}
+
+.acilis-mod {
+  display: grid;
+  gap: var(--bosluk-1);
+  padding: var(--bosluk-3) var(--bosluk-4) var(--bosluk-3) var(--bosluk-6);
+  position: relative;
+  background: #07060f;
+  border: 3px solid #3b35a0;
+  color: #9aa5d8;
+  text-align: left;
+  cursor: pointer;
+}
+
+.acilis-mod-adi {
+  font-family: var(--font-baslik);
+  font-size: clamp(14px, 3vw, 22px);
+}
+
+.acilis-mod-alt {
+  font-family: var(--font-arayuz);
+  font-size: 18px;
+}
+
+/* Seçili mod: renkli çerçeve ve yanıp sönen ▶ imleci */
+.acilis-mod.secili::before {
+  content: "▶";
+  position: absolute;
+  left: var(--bosluk-3);
+  top: 50%;
+  translate: 0 -50%;
+  color: #ffe600;
+  font-family: var(--font-baslik);
+  animation: yanip-son 0.5s steps(1) infinite;
+}
+
+.acilis-mod-blackjack.secili {
+  border-color: #00e5ff;
+  color: #00e5ff;
+  box-shadow: 4px 4px 0 #00e5ff;
+}
+
+.acilis-mod-hijack.secili {
+  border-color: #ff3df2;
+  color: #ff3df2;
+  box-shadow: 4px 4px 0 #ff3df2;
+}
+
+.acilis-mod:focus-visible {
+  outline: 3px solid #ffe600;
+  outline-offset: 3px;
+}
+
 .acilis-alt {
   position: absolute;
   bottom: var(--bosluk-3);

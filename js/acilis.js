@@ -2,7 +2,8 @@
 // 1) Tüplü ekran açılır, "INSERT COIN" yanıp söner ve bekler.
 // 2) Tıklayınca ya da bir tuşa basınca jeton yuvaya düşer, "CREDIT 01", BLACKJACK harf harf düşer,
 //    "PRESS START" yanıp söner ve bekler.
-// 3) Tekrar basınca ekran kapanır ve site açılır. Esc her an açılışı geçer.
+// 3) Tekrar basınca "OYUN SEÇ" listesi gelir: ok tuşlarıyla Blackjack ya da HiJack seçilir,
+//    Enter / tıklama o moda götürür. Esc her an açılışı geçer ve ana sayfada kalır.
 // Oturum başına bir kez oynar; hareket azaltma tercihinde hiç oynamaz.
 import { hareketAzMi } from './efektler.js';
 import { sesCal } from './ses.js';
@@ -65,19 +66,39 @@ export function acilisOynat() {
   const basla = olustur('p', 'acilis-yazi acilis-basla', 'PRESS START');
   logoSahnesi.append(logo, basla);
 
+  // Mod seçimi: atari menüsü gibi, seçili satırın önünde ▶ imleci
+  const modSahnesi = olustur('div', 'acilis-sahne acilis-mod-sahnesi');
+  const modBasligi = olustur('p', 'acilis-yazi acilis-mod-basligi', 'OYUN SEÇ');
+  const modListesi = olustur('div', 'acilis-modlar');
+  modListesi.setAttribute('role', 'group');
+  modListesi.setAttribute('aria-label', 'Oyun modu seç');
+  const modlar = [
+    { metin: '♠ BLACKJACK', alt: 'Klasik 21', adres: 'oyun.html', sinif: 'acilis-mod-blackjack' },
+    { metin: '⌘ HIJACK', alt: 'Roguelike 21', adres: 'hijack.html', sinif: 'acilis-mod-hijack' },
+  ].map((mod) => {
+    const secenek = olustur('button', `acilis-mod ${mod.sinif}`);
+    secenek.type = 'button';
+    secenek.tabIndex = -1;
+    secenek.dataset.adres = mod.adres;
+    secenek.append(olustur('span', 'acilis-mod-adi', mod.metin), olustur('span', 'acilis-mod-alt', mod.alt));
+    modListesi.append(secenek);
+    return secenek;
+  });
+  modSahnesi.append(modBasligi, modListesi);
+
   const alt = olustur('div', 'acilis-alt');
   const dugme = olustur('button', 'acilis-dugme', '▶ Jeton at');
   dugme.type = 'button';
   const ipucu = olustur('p', 'acilis-ipucu', 'Tıkla ya da bir tuşa bas · Esc: geç');
   alt.append(dugme, ipucu);
 
-  ekran.append(jetonSahnesi, logoSahnesi, alt);
+  ekran.append(jetonSahnesi, logoSahnesi, modSahnesi, alt);
   perde.append(ekran);
   document.body.append(perde);
   dugme.focus();
 
   return new Promise((coz) => {
-    let asama = 'jeton'; // jeton -> bekle -> basla -> bitti
+    let asama = 'jeton'; // jeton -> bekle -> basla -> mod -> bitti
 
     function bitir() {
       if (asama === 'bitti') return;
@@ -103,10 +124,40 @@ export function acilisOynat() {
           asama = 'basla';
         }, 1100);
       } else if (asama === 'basla') {
+        // Mod seçimine geçilir; odak ilk modda
+        asama = 'mod';
         sesCal('basla');
-        bitir();
+        perde.classList.add('acilis-mod-goster');
+        dugme.hidden = true;
+        ipucu.textContent = '↑ ↓ seç · Enter: oyna · Esc: ana sayfa';
+        modSec(0);
       }
     }
+
+    function modSec(sira) {
+      modlar.forEach((secenek, i) => {
+        secenek.classList.toggle('secili', i === sira);
+        secenek.tabIndex = i === sira ? 0 : -1;
+      });
+      modlar[sira].focus();
+    }
+
+    function moduAc(secenek) {
+      if (asama !== 'mod') return;
+      sesCal('jetonAt');
+      bitir();
+      setTimeout(() => location.assign(secenek.dataset.adres), 460);
+    }
+
+    modlar.forEach((secenek, sira) => {
+      secenek.addEventListener('click', (olay) => {
+        olay.stopPropagation();
+        moduAc(secenek);
+      });
+      secenek.addEventListener('mouseenter', () => {
+        if (asama === 'mod') modSec(sira);
+      });
+    });
 
     function tusaBasildi(olay) {
       if (olay.key === 'Escape') {
@@ -120,10 +171,18 @@ export function acilisOynat() {
       }
       if (olay.repeat || olay.ctrlKey || olay.metaKey || olay.altKey) return;
       olay.preventDefault();
+      if (asama === 'mod') {
+        const sira = modlar.findIndex((secenek) => secenek.classList.contains('secili'));
+        if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(olay.key)) modSec(1 - sira);
+        else if (olay.key === 'Enter' || olay.key === ' ') moduAc(modlar[sira]);
+        return;
+      }
       ilerle();
     }
 
     document.addEventListener('keydown', tusaBasildi);
-    perde.addEventListener('click', ilerle);
+    perde.addEventListener('click', () => {
+      if (asama !== 'mod') ilerle();
+    });
   });
 }
