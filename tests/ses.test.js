@@ -12,6 +12,12 @@ test('butun_sesler_tanimli', () => {
   }
 });
 
+test('yeni_sesler_tanimli', () => {
+  for (const ad of ['bat', 'ikiyeKatla', 'katGecildi', 'patron', 'hackAl', 'kosuBitti', 'kosuTamam', 'menuSec', 'geriSayim', 'gameOver']) {
+    assert.ok(SES_ADLARI.includes(ad), ad);
+  }
+});
+
 test('ses_motoru_yokken_hata_vermez', () => {
   for (const ad of SES_ADLARI) assert.doesNotThrow(() => sesCal(ad));
   assert.doesNotThrow(() => sesCal('olmayan-ses'));

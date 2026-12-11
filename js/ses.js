@@ -27,6 +27,11 @@ function motoruHazirla() {
   return baglam;
 }
 
+/** Müzik modülü aynı ses motorunu kullanır; motor yoksa (Node, eski tarayıcı) null döner. */
+export function sesMotoru() {
+  return motoruHazirla();
+}
+
 /** İlk kullanıcı etkileşiminde çağrılır: ses motorunu oluşturur ya da uyandırır. */
 export function sesKilidiniAc() {
   const motor = motoruHazirla();
@@ -77,7 +82,10 @@ function melodi(notalar, { tip = 'square', aralik = null } = {}) {
   }
 }
 
-const N = { C4: 262, E4: 330, G4: 392, A4: 440, C5: 523, D5: 587, E5: 659, G5: 784, A5: 880, C6: 1047, E6: 1319 };
+const N = {
+  C4: 262, D4: 294, E4: 330, F4: 349, G4: 392, A4: 440, B4: 494,
+  C5: 523, D5: 587, E5: 659, F5: 698, G5: 784, A5: 880, B5: 988, C6: 1047, E6: 1319, G6: 1568,
+};
 
 const SESLER = {
   kart: () => {
@@ -115,6 +123,53 @@ const SESLER = {
     ton(800, 0.35, { tip: 'triangle', baslangic: 0.15, bitisFrekansi: 120 });
   },
   basla: () => melodi([[N.C5, 0.06], [N.E5, 0.06], [N.G5, 0.06], [N.C6, 0.06], [N.E6, 0.2]]),
+
+  // --- Blackjack ---
+  // Batma: 21'i geçen el düşer gibi kayan bir ton ve boğuk bir çarpma
+  bat: () => {
+    ton(700, 0.35, { tip: 'sawtooth', bitisFrekansi: 90, seviye: 0.7 });
+    hisirti(0.12, { baslangic: 0.3, seviye: 0.5 });
+    ton(70, 0.18, { tip: 'square', baslangic: 0.3, seviye: 0.8 });
+  },
+  // İkiye katla: üst üste konan iki jeton
+  ikiyeKatla: () => {
+    ton(1200, 0.05, { seviye: 0.5 });
+    ton(1800, 0.06, { baslangic: 0.05, seviye: 0.5 });
+    ton(1350, 0.05, { baslangic: 0.14, seviye: 0.5 });
+    ton(2000, 0.08, { baslangic: 0.19, seviye: 0.5 });
+  },
+
+  // --- HiJack ---
+  katGecildi: () => {
+    melodi([[N.E5, 0.07], [N.G5, 0.07], [N.B5, 0.07], [N.E6, 0.25]]);
+    melodi([[N.E4, 0.21], [N.B4, 0.25]], { tip: 'triangle', aralik: 0.21 });
+  },
+  // Patron katı: iki tonlu, dalgalanan uyarı sireni
+  patron: () => {
+    for (let i = 0; i < 3; i++) {
+      ton(440, 0.16, { tip: 'sawtooth', baslangic: i * 0.32, bitisFrekansi: 880, seviye: 0.6 });
+      ton(880, 0.16, { tip: 'sawtooth', baslangic: i * 0.32 + 0.16, bitisFrekansi: 440, seviye: 0.6 });
+    }
+  },
+  // Hack alındı: yükselen güçlenme arpeji
+  hackAl: () => {
+    melodi([[N.C5, 0.04], [N.E5, 0.04], [N.G5, 0.04], [N.C6, 0.04], [N.E6, 0.04], [N.G6, 0.12]], { tip: 'square' });
+    ton(200, 0.3, { tip: 'triangle', bitisFrekansi: 1600, seviye: 0.5 });
+  },
+  kosuBitti: () => {
+    melodi([[N.B4, 0.16], [N.G4, 0.16], [N.E4, 0.16], [N.D4, 0.16], [N.E4, 0.45]], { tip: 'square' });
+    melodi([[N.E4 / 2, 0.64], [N.E4 / 4, 0.45]], { tip: 'triangle', aralik: 0.64 });
+  },
+  kosuTamam: () => {
+    melodi([[N.E5, 0.1], [N.E5, 0.1], [N.E5, 0.1], [N.C5, 0.1], [N.E5, 0.1], [N.G5, 0.2], [0, 0.05],
+      [N.A5, 0.1], [N.B5, 0.1], [N.C6, 0.1], [N.E6, 0.4]]);
+    melodi([[N.C4, 0.4], [N.G4, 0.4], [N.A4, 0.3], [N.C5, 0.5]], { tip: 'triangle', aralik: 0.4 });
+  },
+
+  // --- Arayüz ---
+  menuSec: () => ton(1500, 0.03, { tip: 'square', seviye: 0.35 }),
+  geriSayim: () => ton(N.A5, 0.08, { tip: 'square', seviye: 0.4 }),
+  gameOver: () => melodi([[N.C5, 0.18], [N.G4, 0.18], [N.E4, 0.18], [N.A4, 0.14], [N.B4, 0.14], [N.A4, 0.14], [262 * 0.8909, 0.14], [N.C4 * 0.9439, 0.5]], { tip: 'square' }),
 };
 
 export const SES_ADLARI = Object.keys(SESLER);
