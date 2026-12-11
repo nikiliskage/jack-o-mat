@@ -1917,11 +1917,6 @@ article {
     logo-harf-dalga 2.4s ease-in-out calc(0.8s + var(--sira) * 120ms) infinite;
 }
 
-.logo-mod-hijack {
-  color: var(--neon);
-  text-shadow: 2px 2px 0 var(--vurgu-2);
-}
-
 @keyframes logo-harf-dus {
   from {
     opacity: 0;
