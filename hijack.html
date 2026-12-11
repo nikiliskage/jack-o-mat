@@ -146,10 +146,21 @@
 
     <!-- Koşu sonu -->
     <section id="hjSonucEkrani" class="hijack-ekran" aria-labelledby="hjSonucBaslik" hidden>
-      <article class="kutu hijack-sonuc">
-        <h2 id="hjSonucBaslik">KOŞU BİTTİ</h2>
-        <p id="hjSonucOzet"></p>
-        <p id="hjSonucOdul" class="hijack-odul"></p>
+      <article id="hjSonucKutusu" class="kutu hijack-sonuc">
+        <p id="hjRekor" class="rekor-rozeti" hidden>★ YENİ REKOR ★</p>
+        <h2 id="hjSonucBaslik" class="hijack-sonuc-baslik">KOŞU BİTTİ</h2>
+        <p id="hjSonucOzet" class="hijack-sonuc-ozet"></p>
+        <div class="sonuc-ayrinti">
+          <section aria-labelledby="hjKatOzetiBaslik">
+            <h3 id="hjKatOzetiBaslik">Kat kat</h3>
+            <ol id="hjKatOzeti" class="kat-ozeti"></ol>
+          </section>
+          <section aria-labelledby="hjSonucHackBaslik">
+            <h3 id="hjSonucHackBaslik">Hack'lerin</h3>
+            <ul id="hjSonucHackleri" class="sonuc-hackleri"></ul>
+          </section>
+        </div>
+        <p id="hjSonucOdul" class="hijack-odul" aria-live="polite"></p>
         <button id="hjYeniKosu" class="dugme dugme-birincil" type="button">↺ Yeni koşu</button>
       </article>
     </section>

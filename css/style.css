@@ -2507,8 +2507,148 @@ article {
   max-width: 360px;
 }
 
+/* Koşu sonu özeti: başlık, kat kat puanlar, hack'ler, sayarak artan bilet; kazanınca arkada efekt */
 .hijack-sonuc {
+  position: relative;
+  overflow: hidden;
+  justify-items: center;
+  gap: var(--bosluk-3);
   text-align: center;
+}
+
+.hijack-sonuc .efekt-sayac {
+  display: none;
+}
+
+.hijack-sonuc-baslik {
+  margin: 0;
+  font-size: clamp(22px, 5vw, 44px);
+  color: var(--vurgu);
+  text-shadow: 4px 4px 0 var(--neon);
+}
+
+.hijack-sonuc.kazandi .hijack-sonuc-baslik {
+  color: #4ade80;
+}
+
+.tema-acik .hijack-sonuc.kazandi .hijack-sonuc-baslik {
+  color: #166534;
+}
+
+.hijack-sonuc-ozet {
+  margin: 0;
+  color: var(--soluk);
+}
+
+.rekor-rozeti {
+  margin: 0;
+  padding: var(--bosluk-1) var(--bosluk-3);
+  border: 3px solid var(--golge);
+  background: var(--vurgu);
+  color: var(--vurgu-metin);
+  font-family: var(--font-baslik);
+  font-size: 12px;
+  box-shadow: 4px 4px 0 var(--neon);
+  animation: rekor-titre 0.6s steps(2) infinite;
+}
+
+@keyframes rekor-titre {
+  50% {
+    transform: rotate(-3deg) scale(1.06);
+  }
+}
+
+.sonuc-ayrinti {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: var(--bosluk-5);
+  width: min(100%, 760px);
+  text-align: left;
+}
+
+.sonuc-ayrinti h3 {
+  margin-bottom: var(--bosluk-2);
+}
+
+.kat-ozeti,
+.sonuc-hackleri {
+  display: grid;
+  gap: var(--bosluk-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Her kat: etiket, puan/hedef çubuğu (geçilen yeşil, kalınan kırmızı) ve sayı */
+.kat-ozeti li {
+  display: grid;
+  grid-template-columns: 9em minmax(0, 1fr) 7em;
+  align-items: center;
+  gap: var(--bosluk-2);
+  font-family: var(--font-arayuz);
+  font-size: 18px;
+  opacity: 0;
+  animation: belir 0.2s steps(2) calc(0.3s + var(--sira) * 0.15s) both;
+}
+
+.kat-cubugu {
+  height: 12px;
+  border: 2px solid var(--cizgi);
+  background: var(--yuzey-2);
+}
+
+.kat-cubugu span {
+  display: block;
+  height: 100%;
+  background: var(--kazanc);
+}
+
+.kat-ozeti li.kalinan .kat-cubugu span {
+  background: var(--kayip);
+}
+
+.kat-ozeti li.kalinan {
+  color: var(--kayip);
+}
+
+.kat-ozeti .patron-etiketi {
+  color: var(--neon);
+}
+
+.kat-ozeti .kat-sayisi {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.sonuc-hackleri li {
+  display: flex;
+  align-items: center;
+  gap: var(--bosluk-2);
+  font-family: var(--font-arayuz);
+  font-size: 18px;
+}
+
+.sonuc-hackleri img {
+  width: 24px;
+  height: 24px;
+  image-rendering: pixelated;
+}
+
+.hijack-sonuc .hijack-odul {
+  margin: 0;
+  font-size: clamp(18px, 3vw, 26px);
+}
+
+.hijack-sonuc .hijack-odul.odul-yok {
+  color: var(--soluk);
+  font-family: var(--font-arayuz);
+  font-size: 20px;
+}
+
+@media (max-width: 700px) {
+  .sonuc-ayrinti {
+    grid-template-columns: 1fr;
+  }
 }
 
 .hijack-odul {
@@ -3155,6 +3295,7 @@ article {
 
 .efekt-harf {
   display: inline-block;
+  white-space: pre; /* "KAT 6 GEÇİLDİ!" gibi afişlerde kelime arası boşluk kaybolmasın */
   color: #ffe600;
   text-shadow: 0.06em 0.06em 0 #ff3df2, 0.12em 0.12em 0 #000;
   animation: harf-dus 0.5s cubic-bezier(0.2, 1.8, 0.4, 1) calc(var(--sira) * 55ms) both,

@@ -245,3 +245,30 @@ test('kara_para_kat_sonu_kredisi', () => {
   assert.equal(kosu.durum, 'MARKET');
   assert.equal(kosu.kredi, 14); // 3 + floor((116 - 30) / 10) = 11, Kara Para +3
 });
+
+test('kosu_sonu_ozeti_kat_kat_ve_rekor', () => {
+  const olaylar = [];
+  const ilk = kosuKur([...Array(8).fill(KAZAN), ...Array(4).fill(KAYBET)], { baslangicHackleri: ['karaPara'] });
+  ilk.dinle((olay) => { if (olay.tur === 'kosuSonu') olaylar.push(olay); });
+  durarakOyna(ilk, 4);
+  ilk.marketDevam();
+  durarakOyna(ilk, 4);
+  ilk.marketDevam();
+  durarakOyna(ilk, 4);
+  const [sonuc] = olaylar;
+  assert.deepEqual(sonuc.katlar.map((k) => [k.kat, k.hedef, k.puan, k.gecildi, k.patron]), [
+    [1, 30, 116, true, false],
+    [2, 40, 116, true, false],
+    [3, 50, 0, false, true],
+  ]);
+  assert.deepEqual(sonuc.hackler, ['karaPara']);
+  assert.equal(sonuc.yeniRekor, true);
+  assert.deepEqual(ilk.katGecmisi.map((k) => k.kat), [1, 2, 3]);
+
+  // Daha kötü bir koşu rekor kırmaz
+  const ikinci = kosuKur(Array(4).fill(KAYBET));
+  let ikinciSonuc = null;
+  ikinci.dinle((olay) => { if (olay.tur === 'kosuSonu') ikinciSonuc = olay; });
+  durarakOyna(ikinci, 4);
+  assert.equal(ikinciSonuc.yeniRekor, false);
+});

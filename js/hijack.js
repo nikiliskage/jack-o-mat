@@ -8,7 +8,7 @@ import { kosuOlustur, yarimKalanKosuyuKapat } from './hijack-kosu.js';
 import { kartElemaniOlustur, kartiAc, kartAdi } from './kart-cizim.js';
 import { biletAl, hijackEnIyiAl, hijackSeceneklerAl, hijackSeceneklerYaz } from './depo.js';
 import { kusanilanKartYuzu, kusanilanEfekt } from './kozmetik.js';
-import { sonucEfektiOynat, ustSayaciCanlandir, hareketAzMi } from './efektler.js';
+import { sonucEfektiOynat, ustSayaciCanlandir, hareketAzMi, sayacArtir } from './efektler.js';
 import { sesCal } from './ses.js';
 import { muzikCal, muzikDugmesiniKur } from './muzik.js';
 
@@ -53,6 +53,10 @@ const ogeler = {
   marketMesaj: $('hjMarketMesaj'),
   marketUrunleri: $('hjMarketUrunleri'),
   devam: $('hjDevam'),
+  sonucKutusu: $('hjSonucKutusu'),
+  rekor: $('hjRekor'),
+  katOzeti: $('hjKatOzeti'),
+  sonucHackleri: $('hjSonucHackleri'),
   sonucBaslik: $('hjSonucBaslik'),
   sonucOzet: $('hjSonucOzet'),
   sonucOdul: $('hjSonucOdul'),
@@ -410,18 +414,78 @@ function kosuyaBasla(baslangicHackId) {
   kataBasla();
 }
 
+// Başlık harf harf düşer; erişilebilir adı düz metin olarak kalır
+function basligiYaz(metin) {
+  ogeler.sonucBaslik.setAttribute('aria-label', metin);
+  if (hareketAzMi()) {
+    ogeler.sonucBaslik.textContent = metin;
+    return;
+  }
+  const harfler = [...metin].map((harf, sira) => {
+    const harfEl = olustur('span', harf === ' ' ? 'go-harf go-bosluk' : 'go-harf', harf);
+    harfEl.setAttribute('aria-hidden', 'true');
+    harfEl.style.setProperty('--sira', String(sira));
+    return harfEl;
+  });
+  ogeler.sonucBaslik.replaceChildren(...harfler);
+}
+
+// Kat kat özet: her kat için puan/hedef çubuğu; geçilen yeşil, kalınan kırmızı, patron işaretli
+function katOzetiniCiz(katlar) {
+  const satirlar = katlar.map((kayit, sira) => {
+    const satir = olustur('li', kayit.gecildi ? 'gecilen' : 'kalinan');
+    satir.style.setProperty('--sira', String(sira));
+    const etiket = olustur('span', '', `KAT ${kayit.kat}${kayit.gecildi ? ' ✓' : ' ✕'}`);
+    if (kayit.patron) etiket.append(olustur('span', 'patron-etiketi', ' PATRON'));
+    const cubuk = olustur('span', 'kat-cubugu');
+    const dolu = olustur('span');
+    dolu.style.width = `${Math.min(100, Math.round((kayit.puan / kayit.hedef) * 100))}%`;
+    cubuk.append(dolu);
+    satir.append(etiket, cubuk, olustur('span', 'kat-sayisi', `${kayit.puan} / ${kayit.hedef}`));
+    satir.setAttribute('aria-label', `Kat ${kayit.kat}${kayit.patron ? ' (patron)' : ''}: ${kayit.puan} puan, hedef ${kayit.hedef}, ${kayit.gecildi ? 'geçildi' : 'kalındı'}`);
+    return satir;
+  });
+  ogeler.katOzeti.replaceChildren(...satirlar);
+}
+
+function sonucHackleriniCiz(hackIdleri) {
+  const satirlar = hackIdleri.map((id) => {
+    const satir = olustur('li');
+    satir.append(hackSimgesi(id), olustur('span', '', hackAdi(id)));
+    return satir;
+  });
+  if (satirlar.length === 0) satirlar.push(olustur('li', '', 'Hack yok'));
+  ogeler.sonucHackleri.replaceChildren(...satirlar);
+}
+
 function kosuSonunuGoster(sonuc) {
   ekraniGoster(ogeler.sonucEkrani);
-  ogeler.sonucBaslik.textContent = sonuc.kazandiMi ? 'HIJACK TAMAM!' : 'KOŞU BİTTİ';
+  ogeler.sonucEkrani.scrollIntoView({ block: 'start', behavior: hareketAzMi() ? 'auto' : 'smooth' });
+  ogeler.sonucKutusu.classList.toggle('kazandi', sonuc.kazandiMi);
+  basligiYaz(sonuc.kazandiMi ? 'HIJACK TAMAM!' : 'KOŞU BİTTİ');
+  ogeler.rekor.hidden = !sonuc.yeniRekor;
   ogeler.sonucOzet.textContent = sonuc.kazandiMi
     ? `Altı katın hepsini geçtin. Toplam ${sonuc.toplamPuan} puan.`
     : `${kosu.kat}. katta kaldın. Geçilen kat: ${sonuc.gecilenKat}/${KAT_SAYISI} · toplam ${sonuc.toplamPuan} puan.`;
-  ogeler.sonucOdul.textContent = sonuc.odul > 0 ? `+${sonuc.odul} BİLET` : 'Bu koşuda bilet yok.';
+  katOzetiniCiz(sonuc.katlar);
+  sonucHackleriniCiz(sonuc.hackler);
+
+  // Bilet ödülü sayarak artar; kazanınca arkada kuşanılan kazanma efekti oynar
+  ogeler.sonucOdul.classList.toggle('odul-yok', sonuc.odul === 0);
+  if (sonuc.odul > 0) {
+    ogeler.sonucOdul.textContent = '+0 BİLET';
+    sayacArtir(ogeler.sonucOdul, 0, sonuc.odul, 1200, (n) => `+${n} BİLET`);
+  } else {
+    ogeler.sonucOdul.textContent = 'Bu koşuda bilet yok.';
+  }
+  if (sonuc.kazandiMi) {
+    sonucEfektiOynat(ogeler.sonucKutusu, { sonuc: 'kazanc', blackjackMi: true, efekt: kusanilanEfekt(), yaziGoster: false });
+  }
   const yeniBilet = biletAl();
   ustSayaciCanlandir('ustBilet', yeniBilet - sonuc.odul, yeniBilet);
   sesCal(sonuc.kazandiMi ? 'kosuTamam' : 'kosuBitti');
   enIyiyiYaz();
-  ogeler.yeniKosu.focus();
+  ogeler.yeniKosu.focus({ preventScroll: true });
 }
 
 // ---------------------------------------------------------------------------

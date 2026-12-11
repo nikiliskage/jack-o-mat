@@ -54,6 +54,7 @@ export function kosuOlustur({
   let market = [];
   let sonEl = null;
   let odul = null;
+  const katGecmisi = []; // koşu sonu özeti için: her katın puanı, hedefi, sonucu
   const dinleyiciler = [];
 
   const kurallar = () => katKurallari(kat, hackler);
@@ -96,19 +97,22 @@ export function kosuOlustur({
     biletYaz(biletAl() + odul);
     const tarih = simdi().toISOString();
     const eski = hijackEnIyiAl();
-    if (!eski || gecilenKat > eski.kat || (gecilenKat === eski.kat && toplamPuan > eski.puan)) {
-      hijackEnIyiYaz({ kat: gecilenKat, puan: toplamPuan, tarih });
-    }
+    const yeniRekor = !eski || gecilenKat > eski.kat || (gecilenKat === eski.kat && toplamPuan > eski.puan);
+    if (yeniRekor) hijackEnIyiYaz({ kat: gecilenKat, puan: toplamPuan, tarih });
     hijackGecmiseEkle({
       tarih, oyuncu: oyuncuAdiAl() || 'Oyuncu', ulasilanKat: kat, gecilenKat,
       puan: toplamPuan, odul, kazandiMi: son === 'KAZANDI', hackler: [...hackler],
     });
     durumuAyarla(son);
-    yay({ tur: 'kosuSonu', kazandiMi: son === 'KAZANDI', gecilenKat, odul, toplamPuan });
+    yay({
+      tur: 'kosuSonu', kazandiMi: son === 'KAZANDI', gecilenKat, odul, toplamPuan, yeniRekor,
+      katlar: katGecmisi.map((kayit) => ({ ...kayit })), hackler: [...hackler],
+    });
   }
 
   function katiBitir() {
-    const { hedef } = kurallar();
+    const { hedef, patron } = kurallar();
+    katGecmisi.push({ kat, hedef, puan, gecildi: puan >= hedef, patron: Boolean(patron) });
     if (puan >= hedef) {
       gecilenKat = kat;
       yay({ tur: 'katSonu', gecildi: true, kat, puan, hedef });
@@ -249,6 +253,7 @@ export function kosuOlustur({
     get sonEl() { return sonEl; },
     get odul() { return odul; },
     get gecilenKat() { return gecilenKat; },
+    get katGecmisi() { return katGecmisi.map((kayit) => ({ ...kayit })); },
     dinle(fn) { dinleyiciler.push(fn); },
     elDagit,
     kartAl,
