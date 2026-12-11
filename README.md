@@ -23,6 +23,7 @@ desteyle kesintisiz sürer.
 |---|---|
 | [index.html](index.html) | Atari açılış animasyonu, animasyonlu tanıtım sahnesi, oyuncu adı formu, istatistik özeti, `article` bölümleri hâlinde oyun kuralları |
 | [oyun.html](oyun.html) | Oyun masası: bahis (50'nin katları; sayı alanı + kaydırıcı + 50/100/250/MAX), Kart Çek / Dur / İkiye Katla, krupiye ve oyuncu elleri, toplamlar, sonuç mesajı, bakiyeyi sıfırlama, klavye kısayolları (A, S, D, Enter) |
+| [hijack.html](hijack.html) | **HiJack**: Balatro'dan esinlenen roguelike 21 modu; 6 kat, puan hedefleri, kara market ve hack'ler, patron katları |
 | [magaza.html](magaza.html) | Bilet mağazası: 6 kategoride 72 kozmetik (her kategoride 12) (kart yüzü, kart arkası, çuha, kazanma efekti, salon, dağıtım stili) |
 | [skorlar.html](skorlar.html) | El geçmişi tablosu, sonuç filtresi, oyuncu adına göre arama, istatistikler (kazanma oranı yükseldikçe ısınan ve alev alan sayı), geçmişi temizleme |
 | [iletisim.html](iletisim.html) | Ad / e-posta / mesaj formu; JavaScript doğrulaması, alan yanında hata, başarı bildirimi, taslak saklama |
@@ -34,6 +35,7 @@ desteyle kesintisiz sürer.
 |---|---|---|
 | Ana sayfa | <img src="img/ekran/anasayfa-masaustu.png" width="420" alt="Ana sayfa masaüstü görünümü"> | <img src="img/ekran/anasayfa-telefon.png" width="160" alt="Ana sayfa telefon görünümü"> |
 | Oyun masası | <img src="img/ekran/oyun-masaustu.png" width="420" alt="Oyun masası masaüstü görünümü"> | <img src="img/ekran/oyun-telefon.png" width="160" alt="Oyun masası telefon görünümü"> |
+| HiJack | <img src="img/ekran/hijack-masaustu.png" width="420" alt="HiJack masaüstü görünümü"> | <img src="img/ekran/hijack-telefon.png" width="160" alt="HiJack telefon görünümü"> |
 | Mağaza | <img src="img/ekran/magaza-masaustu.png" width="420" alt="Mağaza masaüstü görünümü"> | <img src="img/ekran/magaza-telefon.png" width="160" alt="Mağaza telefon görünümü"> |
 | Skorlar | <img src="img/ekran/skorlar-masaustu.png" width="420" alt="Skorlar masaüstü görünümü"> | <img src="img/ekran/skorlar-telefon.png" width="160" alt="Skorlar telefon görünümü"> |
 | İletişim | <img src="img/ekran/iletisim-masaustu.png" width="420" alt="İletişim masaüstü görünümü"> | <img src="img/ekran/iletisim-telefon.png" width="160" alt="İletişim telefon görünümü"> |
@@ -50,6 +52,26 @@ Görüntüler `node araclar/ekran-goruntusu.mjs` ile (Edge, görünmez mod) örn
 - Başlangıç bakiyesi 1000 sanal jeton; bahisler 50'nin katlarıdır (en az 50). Bakiye bitince "Bakiyeyi sıfırla" önerilir.
 - Oyun yarıda kalırsa (sayfa yenilenir ya da kapanırsa) o el kayıp sayılır.
 
+## HiJack modu
+
+> **Balatro'dan esinlenilmiştir.** Koşu → kat → market döngüsü ve "kuralları bozan güçlendirmeler"
+> fikri Balatro'dan (LocalThunk, 2024) geliyor. Kurallar, hack'ler, adlar, görseller ve kod bu projeye
+> özgüdür; Balatro'dan hiçbir içerik, görsel ya da ses kullanılmadı. Mod bilerek küçük tutuldu.
+
+- Jeton ve bahis yok. Koşu 6 kattan oluşur; her katta 4 el oynanır ve katın puan hedefi
+  (40, 55, 70, 85, 105, 130) geçilmelidir. Geçilemezse koşu biter.
+- Puan: kazanç 10 + el toplamı (tam 21 +10), blackjack 50, beraberlik 10, kayıp 0; ikiye katla ×2.
+- Kat geçilince **Kara Market** açılır: kredi = 3 + hedefin her 10 puan aşımı için 1. Market 3 rastgele
+  **hack** sunar; en çok 4 hack taşınır, yuvalar doluysa biri bırakılır.
+- 10 hack: Sızıntı (krupiyenin kapalı kartı görünür), Önsezi (sıradaki kart görünür), Yumuşak 22,
+  As Fabrikası, Resim Gücü, Kırmızı Alarm, Seri (×2.5'e kadar çarpan), Yorgun Krupiye (16'da durur),
+  İkinci Şans (katta ilk kayıp beraberlik sayılır), Ekstra El.
+- Patron katları: 3. kat *Açgözlü Krupiye* (krupiye 18'de durur), 6. kat *Tek As* (As yalnızca 1).
+- Ödül: geçilen her kat 1 bilet, altı katın hepsi +10 bilet. En iyi koşu saklanır. Deste yereldir
+  (`data/deste.json`, 6 deste); koşu sayfa yenilenince sıfırlanır ve ödül yalnızca koşu sonunda verilir.
+- Kurallar saf fonksiyonlar ([js/hijack-kurallar.js](js/hijack-kurallar.js)), koşu akışı DOM'suz bir
+  durum makinesi ([js/hijack-kosu.js](js/hijack-kosu.js)), arayüz [js/hijack.js](js/hijack.js).
+
 ## Nasıl çalıştırılır?
 
 - **Canlı:** yukarıdaki site bağlantısı.
@@ -58,7 +80,7 @@ Görüntüler `node araclar/ekran-goruntusu.mjs` ile (Edge, görünmez mod) örn
   - VS Code **Live Server** eklentisi → `index.html` → "Open with Live Server", ya da
   - proje klasöründe `python -m http.server 8080` → http://localhost:8080
 - **Testler** (Node 22+): `npm test` — kurallar, bahis/bilet hesapları, localStorage, API ve oyun
-  akışı için 84 test. Kurulacak paket yoktur.
+  akışı ve HiJack için 112 test. Kurulacak paket yoktur.
 
 ## Gereksinimlerin karşılandığı yerler
 
@@ -69,28 +91,28 @@ satırın hâlâ doğru yeri gösterdiğini denetler.
 |---|---|---|---|
 | HTML | En az 3 sayfa ve ortak gezinme menüsü (6 sayfa) | [index.html:28](index.html#L28) | `<nav id="anaMenu"` |
 | HTML | Anlamsal etiketler: header | [oyun.html:20](oyun.html#L20) | `<header class="ust-bar">` |
-| HTML | Anlamsal etiketler: main / section / article | [index.html:101](index.html#L101) | `<section id="kurallar"` |
-| HTML | Anlamsal etiketler: footer | [skorlar.html:122](skorlar.html#L122) | `<footer class="alt-bilgi">` |
+| HTML | Anlamsal etiketler: main / section / article | [index.html:102](index.html#L102) | `<section id="kurallar"` |
+| HTML | Anlamsal etiketler: footer | [skorlar.html:123](skorlar.html#L123) | `<footer class="alt-bilgi">` |
 | HTML | meta viewport (her sayfada) | [iletisim.html:5](iletisim.html#L5) | `<meta name="viewport"` |
-| HTML | Doğrulama nitelikli form: required + minlength | [iletisim.html:72](iletisim.html#L72) | `required minlength="2"` |
-| HTML | Doğrulama nitelikli form: type="email" | [iletisim.html:77](iletisim.html#L77) | `type="email"` |
-| HTML | Görsellerde anlamlı alt metin | [404.html:60](404.html#L60) | `alt="Karanlık bir atari salonunda` |
+| HTML | Doğrulama nitelikli form: required + minlength | [iletisim.html:73](iletisim.html#L73) | `required minlength="2"` |
+| HTML | Doğrulama nitelikli form: type="email" | [iletisim.html:78](iletisim.html#L78) | `type="email"` |
+| HTML | Görsellerde anlamlı alt metin | [404.html:61](404.html#L61) | `alt="Karanlık bir atari salonunda` |
 | HTML | Kart görsellerinde alt metin ("Maça Ası", "Kupa 10") | [js/kart-cizim.js:52](js/kart-cizim.js#L52) | `gorsel.alt = kartAdi(kart);` |
 | CSS | Tek harici stil dosyası | [index.html:12](index.html#L12) | `<link rel="stylesheet" href="css/style.css">` |
 | CSS | CSS değişkenleri (:root) | [css/style.css:11](css/style.css#L11) | `:root {` |
 | CSS | Flexbox (menü) | [css/style.css:272](css/style.css#L272) | `display: flex;` |
 | CSS | CSS Grid (masa) | [css/style.css:1035](css/style.css#L1035) | `display: grid;` |
 | CSS | CSS Grid (skor/istatistik kartları) | [css/style.css:1381](css/style.css#L1381) | `grid-template-columns: repeat(4, 1fr);` |
-| CSS | Kırılma noktası: tablet (1024px) | [css/style.css:3187](css/style.css#L3187) | `@media (max-width: 1024px)` |
-| CSS | Kırılma noktası: telefon (600px) | [css/style.css:3227](css/style.css#L3227) | `@media (max-width: 600px)` |
-| CSS | Mobilde açılıp kapanan menü | [css/style.css:3258](css/style.css#L3258) | `.ana-menu.acik {` |
+| CSS | Kırılma noktası: tablet (1024px) | [css/style.css:3348](css/style.css#L3348) | `@media (max-width: 1024px)` |
+| CSS | Kırılma noktası: telefon (600px) | [css/style.css:1807](css/style.css#L1807) | `@media (max-width: 600px)` |
+| CSS | Mobilde açılıp kapanan menü | [css/style.css:3423](css/style.css#L3423) | `.ana-menu.acik {` |
 | CSS | Geçiş (transition) | [css/style.css:453](css/style.css#L453) | `transition: transform var(--gecis-hizli), box-shadow var(--gecis-hizli), background` |
-| CSS | Animasyon: kart dağıtma @keyframes | [css/style.css:2155](css/style.css#L2155) | `@keyframes kart-dagit` |
+| CSS | Animasyon: kart dağıtma @keyframes | [css/style.css:2316](css/style.css#L2316) | `@keyframes kart-dagit` |
 | CSS | Animasyon: kapalı kartın çevrilmesi | [css/style.css:511](css/style.css#L511) | `.kart.kapali .kart-ic {` |
 | CSS | :hover durumu | [css/style.css:456](css/style.css#L456) | `.dugme:hover {` |
 | CSS | :focus-visible durumu | [css/style.css:219](css/style.css#L219) | `:focus-visible {` |
 | CSS | Karanlık/açık tema renkleri | [css/style.css:51](css/style.css#L51) | `.tema-acik {` |
-| CSS | prefers-reduced-motion | [css/style.css:3349](css/style.css#L3349) | `@media (prefers-reduced-motion: reduce)` |
+| CSS | prefers-reduced-motion | [css/style.css:3514](css/style.css#L3514) | `@media (prefers-reduced-motion: reduce)` |
 | JS: DOM | Harici .js, ES modülü (satır içi olay yok) | [oyun.html:15](oyun.html#L15) | `<script type="module" src="js/oyun.js">` |
 | JS: DOM | addEventListener: click | [js/oyun.js:240](js/oyun.js#L240) | `ogeler.dagit.addEventListener('click', dagit);` |
 | JS: DOM | addEventListener: submit | [js/iletisim.js:33](js/iletisim.js#L33) | `form.addEventListener('submit'` |
@@ -113,21 +135,27 @@ satırın hâlâ doğru yeri gösterdiğini denetler.
 | JS: Form | Form taslağı localStorage'da | [js/iletisim.js:28](js/iletisim.js#L28) | `taslakYaz(formVerisi());` |
 | Güvenli kod | Kullanıcı girdisi textContent ile (innerHTML yok) | [js/anasayfa.js:56](js/anasayfa.js#L56) | `$('selamAdi').textContent = ad;` |
 | Oyun | 6 desteli shoe | [js/api.js:8](js/api.js#L8) | `export const DESTE_SAYISI = 6;` |
-| Oyun | As 1 ya da 11 | [js/kurallar.js:46](js/kurallar.js#L46) | `export function elDegeri(` |
-| Oyun | Krupiye 17'de durur | [js/kurallar.js:67](js/kurallar.js#L67) | `return elDegeri(kartlar).toplam < 17;` |
-| Oyun | Blackjack 3:2, kazanç 1:1, beraberlik iade | [js/kurallar.js:96](js/kurallar.js#L96) | `if (sonuc === 'kazanc') return blackjackMi` |
+| Oyun | As 1 ya da 11 | [js/kurallar.js:47](js/kurallar.js#L47) | `export function elDegeri(` |
+| Oyun | Krupiye 17'de durur | [js/kurallar.js:74](js/kurallar.js#L74) | `export function krupiyeCekmeli(kartlar, esik = 17` |
+| Oyun | Blackjack 3:2, kazanç 1:1, beraberlik iade | [js/kurallar.js:104](js/kurallar.js#L104) | `if (sonuc === 'kazanc') return blackjackMi` |
 | Oyun | Fisher-Yates karıştırma | [js/kurallar.js:13](js/kurallar.js#L13) | `export function karistir(` |
 | Oyun | deck_id localStorage'da | [js/api.js:50](js/api.js#L50) | `deckIdYaz(deckId);` |
-| Oyun | Çevrimdışı bildirimi | [oyun.html:62](oyun.html#L62) | `Sunucuya ulaşılamadı, çevrimdışı desteyle oynanıyor` |
+| Oyun | Çevrimdışı bildirimi | [oyun.html:63](oyun.html#L63) | `Sunucuya ulaşılamadı, çevrimdışı desteyle oynanıyor` |
 | Oyun | Bakiye bitince sıfırlama önerisi | [js/oyun.js:202](js/oyun.js#L202) | `sonucYaz('Bakiyen bitti — Bakiyeyi sıfırla'` |
 | Oyun | Oyuncu adı formu (localStorage) | [js/anasayfa.js:69](js/anasayfa.js#L69) | `oyuncuAdiYaz(ad);` |
-| Erişilebilirlik | aria-live sonuç bölgesi | [oyun.html:75](oyun.html#L75) | `aria-live="polite">Masa hazırlanıyor` |
+| Erişilebilirlik | aria-live sonuç bölgesi | [oyun.html:76](oyun.html#L76) | `aria-live="polite">Masa hazırlanıyor` |
 | Erişilebilirlik | İçeriğe atla bağlantısı | [index.html:18](index.html#L18) | `<a class="icerige-atla" href="#ana">` |
 | Ekstra | Kazanma oranı seviyesi (soğuk/ılık/sıcak/ateş) | [js/istatistik.js:38](js/istatistik.js#L38) | `export function oranSeviyesi(` |
 | Ekstra | Ana sayfa açılış animasyonu | [js/acilis.js:36](js/acilis.js#L36) | `export function acilisOynat(` |
 | Ekstra | 8-bit ses efektleri (Web Audio API, dosyasız) | [js/ses.js:123](js/ses.js#L123) | `export function sesCal(` |
-| Ekstra | Bakiye sıfırlamanın bilet bedeli | [js/kurallar.js:145](js/kurallar.js#L145) | `export function sifirlamaCezasi(` |
-| Ekstra | Dağıtım stili (kartların masaya geliş animasyonu) | [css/style.css:1841](css/style.css#L1841) | `.dagitim-firildak {` |
+| Ekstra | Bakiye sıfırlamanın bilet bedeli | [js/kurallar.js:153](js/kurallar.js#L153) | `export function sifirlamaCezasi(` |
+| Ekstra | Dağıtım stili (kartların masaya geliş animasyonu) | [css/style.css:2002](css/style.css#L2002) | `.dagitim-firildak {` |
+| HiJack | Puanlama (taban, hack bonusları, ×2, Seri) | [js/hijack-kurallar.js:81](js/hijack-kurallar.js#L81) | `export function elPuani(` |
+| HiJack | Kara market (sahip olunmayan 3 hack) | [js/hijack-kurallar.js:136](js/hijack-kurallar.js#L136) | `export function marketSunumu(` |
+| HiJack | DOM'suz koşu durum makinesi | [js/hijack-kosu.js:17](js/hijack-kosu.js#L17) | `export function kosuOlustur(` |
+| HiJack | Ödül yalnızca koşu sonunda (bilet + en iyi koşu) | [js/hijack-kosu.js:67](js/hijack-kosu.js#L67) | `function kosuyuBitir(son) {` |
+| HiJack | Hack kartları createElement ile | [js/hijack.js:301](js/hijack.js#L301) | `const kart = olustur('article', 'urun-karti hack-karti');` |
+| HiJack | Klavye: A / S / D / Enter | [js/hijack.js:408](js/hijack.js#L408) | `document.addEventListener('keydown'` |
 | Erişilebilirlik | Hamburger menüde aria-expanded | [js/ortak.js:36](js/ortak.js#L36) | `dugme.setAttribute('aria-expanded', String(acikMi));` |
 
 Ek denetimler:
@@ -165,6 +193,7 @@ Ek denetimler:
 | `bj_formTaslak` | İletişim formu taslağı |
 | `bj_bilet`, `bj_envanter`, `bj_kusanilan` | Bilet, satın alınan ve kuşanılan kozmetikler |
 | `bj_sonBahis`, `bj_aktifEl` | Son bahis, yarım kalan el |
+| `bj_hijackEnIyi` | HiJack'te en iyi koşu (kat, puan, tarih) |
 
 ## Şartname dışı ekstralar
 
@@ -190,12 +219,13 @@ Ek denetimler:
   sayaç; sonucun büyüklüğüne göre şiddeti değişir. Hareket azaltma tercihinde kapanır.
 - **Karanlık/açık tema**, sistem temasına uyum, hatırlanan tercih.
 - **Yarım kalan el** kayıp sayılır (sayfa yenilenerek kaybeden el kaçırılamaz).
-- **Otomatik testler** (`node --test`, 84 test) ve denetim betikleri.
+- **HiJack roguelike modu** (yukarıda): Balatro'dan esinlenen kat/market/hack döngüsü.
+- **Otomatik testler** (`node --test`, 112 test) ve denetim betikleri.
 
 ## Klasör yapısı
 
 ```
-index.html  oyun.html  magaza.html  skorlar.html  iletisim.html  404.html
+index.html  oyun.html  hijack.html  magaza.html  skorlar.html  iletisim.html  404.html
 css/style.css            tek stil dosyası
 js/                      ES modülleri (api, depo, kurallar, oyun-motoru, kart-cizim, efektler, ...)
 data/deste.json          çevrimdışı deste (52 kart)
@@ -225,6 +255,10 @@ Nerede ve nasıl kullanıldığı:
     birlikte yazıldı. Oyun kuralları önce test yazılarak (TDD) geliştirildi.
   - *Doğrulama:* Tarayıcıda oynanarak, telefon/tablet boyutlarında ve klavyeyle denendi; bulunan
     hatalar düzeltildi.
+  - *HiJack modu:* Fikri ve adını ben önerdim (Balatro'dan esinlenme). Asistanla birlikte ayrı bir
+    tasarım belgesi ([docs/tasarim](docs/tasarim/2026-12-11-hijack-tasarim.md)) ve plan
+    ([docs/superpowers/plans](docs/superpowers/plans/2026-12-11-hijack.md)) yazıldı; kurallar ve
+    koşu motoru önce testle geliştirildi.
   - *README:* Bu belge ve gereksinim tablosunun üretim betiği.
 - **Yerel görsel üretimi — ComfyUI + Z-Image-Turbo** (kendi bilgisayarımda çalışan, Apache-2.0
   lisanslı model): salon arka planları, galaksi ve lav çuhaları ve 404 görseli. Prompt'lar ve seçilen

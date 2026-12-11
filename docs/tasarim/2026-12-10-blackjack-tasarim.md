@@ -26,6 +26,8 @@ masaüstünde ve telefonda akıcı oynanıyor; API kapalıyken bile oyun kesinti
 - Deck of Cards API + çevrimdışı yedek deste.
 - Tüm kalıcı veri localStorage'da.
 - Arcade '85 görsel dili, animasyonlar, karanlık/açık mod, mobil uyum, erişilebilirlik.
+- Sonradan eklenen **HiJack** roguelike modu (`hijack.html`, 7. sayfa): ayrı tasarım belgesi
+  [2026-12-11-hijack-tasarim.md](2026-12-11-hijack-tasarim.md).
 
 **Hedef dışı (yapılmayacak)**
 - Split (bölme), sigorta, teslim olma (surrender), çok elli oyun.

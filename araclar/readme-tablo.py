@@ -63,7 +63,7 @@ GEREKSINIMLER = [
     ("Güvenli kod", "Kullanıcı girdisi textContent ile (innerHTML yok)", "js/anasayfa.js", "$('selamAdi').textContent = ad;"),
     ("Oyun", "6 desteli shoe", "js/api.js", "export const DESTE_SAYISI = 6;"),
     ("Oyun", "As 1 ya da 11", "js/kurallar.js", "export function elDegeri("),
-    ("Oyun", "Krupiye 17'de durur", "js/kurallar.js", "return elDegeri(kartlar).toplam < 17;"),
+    ("Oyun", "Krupiye 17'de durur", "js/kurallar.js", "export function krupiyeCekmeli(kartlar, esik = 17"),
     ("Oyun", "Blackjack 3:2, kazanç 1:1, beraberlik iade", "js/kurallar.js", "if (sonuc === 'kazanc') return blackjackMi"),
     ("Oyun", "Fisher-Yates karıştırma", "js/kurallar.js", "export function karistir("),
     ("Oyun", "deck_id localStorage'da", "js/api.js", "deckIdYaz(deckId);"),
@@ -77,6 +77,12 @@ GEREKSINIMLER = [
     ("Ekstra", "8-bit ses efektleri (Web Audio API, dosyasız)", "js/ses.js", "export function sesCal("),
     ("Ekstra", "Bakiye sıfırlamanın bilet bedeli", "js/kurallar.js", "export function sifirlamaCezasi("),
     ("Ekstra", "Dağıtım stili (kartların masaya geliş animasyonu)", "css/style.css", ".dagitim-firildak {"),
+    ("HiJack", "Puanlama (taban, hack bonusları, ×2, Seri)", "js/hijack-kurallar.js", "export function elPuani("),
+    ("HiJack", "Kara market (sahip olunmayan 3 hack)", "js/hijack-kurallar.js", "export function marketSunumu("),
+    ("HiJack", "DOM'suz koşu durum makinesi", "js/hijack-kosu.js", "export function kosuOlustur("),
+    ("HiJack", "Ödül yalnızca koşu sonunda (bilet + en iyi koşu)", "js/hijack-kosu.js", "function kosuyuBitir(son) {"),
+    ("HiJack", "Hack kartları createElement ile", "js/hijack.js", "const kart = olustur('article', 'urun-karti hack-karti');"),
+    ("HiJack", "Klavye: A / S / D / Enter", "js/hijack.js", "document.addEventListener('keydown'"),
     ("Erişilebilirlik", "Hamburger menüde aria-expanded", "js/ortak.js", "dugme.setAttribute('aria-expanded', String(acikMi));"),
 ]
 
