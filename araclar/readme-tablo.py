@@ -77,6 +77,7 @@ GEREKSINIMLER = [
     ("Ekstra", "Kazanma oranı seviyesi (soğuk/ılık/sıcak/ateş)", "js/istatistik.js", "export function oranSeviyesi("),
     ("Ekstra", "Ana sayfa açılış animasyonu", "js/acilis.js", "export function acilisOynat("),
     ("Ekstra", "8-bit ses efektleri (Web Audio API, dosyasız)", "js/ses.js", "export function sesCal("),
+    ("Ekstra", "Oyun modlarına özgün müzik (adım sıralayıcı)", "js/muzik.js", "export function muzikCal("),
     ("Ekstra", "Bakiye sıfırlamanın bilet bedeli", "js/kurallar.js", "export function sifirlamaCezasi("),
     ("Ekstra", "Dağıtım stili (kartların masaya geliş animasyonu)", "css/style.css", ".dagitim-firildak {"),
     ("HiJack", "Puanlama (taban, hack bonusları, ×2, Seri)", "js/hijack-kurallar.js", "export function elPuani("),

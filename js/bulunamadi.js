@@ -3,6 +3,7 @@
 // atari oyunlarındaki "CONTINUE? 9…0" geri sayımı oynar; sıfırda "Ana sayfaya dön" düğmesi yanıp söner.
 // Başlık ekran okuyucuya düz metin olarak okunur; harfler ve sayaç yalnızca görseldir.
 import { hareketAzMi } from './efektler.js';
+import { sesCal } from './ses.js';
 
 const baslik = document.querySelector('.game-over');
 const sayac = document.getElementById('devamSayaci');
@@ -33,10 +34,12 @@ function geriSay() {
     kalan -= 1;
     if (kalan >= 0) {
       sayac.textContent = `CONTINUE? ${kalan}`;
+      sesCal('geriSayim');
       return;
     }
     clearInterval(zamanlayici);
     sayac.textContent = 'PRESS START';
+    sesCal('gameOver');
     sayac.classList.add('bitti');
     dugme.classList.add('dugme-cagir');
   }, 1000);

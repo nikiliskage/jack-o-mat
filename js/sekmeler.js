@@ -1,5 +1,6 @@
 // sekmeler.js — erişilebilir sekme grubu (WAI-ARIA tabs): tıklama, ok tuşları, Home/End ve
 // adres çubuğundaki #parça ile açılış. Öğretici ve Skorlar sayfaları kullanır.
+import { sesCal } from './ses.js';
 
 /**
  * listeEl içindeki [role="tab"] düğmelerini kurar. Her sekmenin aria-controls'u panelini gösterir.
@@ -22,7 +23,10 @@ export function sekmeleriKur(listeEl, { degisince = () => {} } = {}) {
   }
 
   for (const sekme of sekmeler) {
-    sekme.addEventListener('click', () => sec(sekme));
+    sekme.addEventListener('click', () => {
+      sesCal('menuSec');
+      sec(sekme);
+    });
     sekme.addEventListener('keydown', (olay) => {
       const sira = sekmeler.indexOf(sekme);
       const hedefler = {
@@ -33,6 +37,7 @@ export function sekmeleriKur(listeEl, { degisince = () => {} } = {}) {
       };
       if (hedefler[olay.key]) {
         olay.preventDefault();
+        sesCal('menuSec');
         sec(hedefler[olay.key], { odaklan: true });
       }
     });

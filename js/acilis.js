@@ -142,6 +142,7 @@ export function acilisOynat() {
     }
 
     function modSec(sira) {
+      if (modlar[sira] && !modlar[sira].classList.contains('secili')) sesCal('menuSec');
       modlar.forEach((secenek, i) => {
         secenek.classList.toggle('secili', i === sira);
         secenek.tabIndex = i === sira ? 0 : -1;

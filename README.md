@@ -86,7 +86,7 @@ Görüntüler `node araclar/ekran-goruntusu.mjs` ile (Edge, görünmez mod) örn
     da çalışır, ama önbellek başlığı göndermediği için Chrome güncellenen JS dosyalarının eskisini
     kullanabilir; o durumda Ctrl+Shift+R ile yenileyin)
 - **Testler** (Node 22+): `npm test` — kurallar, bahis/bilet hesapları, localStorage, API ve oyun
-  akışı, HiJack ve istatistikler için 116 test. Kurulacak paket yoktur.
+  akışı, HiJack ve istatistikler için 123 test. Kurulacak paket yoktur.
 
 ## Gereksinimlerin karşılandığı yerler
 
@@ -109,24 +109,24 @@ satırın hâlâ doğru yeri gösterdiğini denetler.
 | CSS | CSS değişkenleri (:root) | [css/style.css:11](css/style.css#L11) | `:root {` |
 | CSS | Flexbox (menü) | [css/style.css:372](css/style.css#L372) | `display: flex;` |
 | CSS | CSS Grid (masa) | [css/style.css:1138](css/style.css#L1138) | `display: grid;` |
-| CSS | Geniş ekranda masa + yan sütun düzeni | [css/style.css:4210](css/style.css#L4210) | `grid-template-columns: minmax(0, 1fr) 360px;` |
+| CSS | Geniş ekranda masa + yan sütun düzeni | [css/style.css:4232](css/style.css#L4232) | `grid-template-columns: minmax(0, 1fr) 360px;` |
 | CSS | CSS Grid (skor/istatistik kartları) | [css/style.css:1664](css/style.css#L1664) | `grid-template-columns: repeat(4, 1fr);` |
 | CSS | Kırılma noktası: tablet (1024px) | [css/style.css:1765](css/style.css#L1765) | `@media (max-width: 1024px)` |
 | CSS | Kırılma noktası: telefon (600px) | [css/style.css:1779](css/style.css#L1779) | `@media (max-width: 600px)` |
-| CSS | Mobilde açılıp kapanan menü | [css/style.css:4091](css/style.css#L4091) | `.ana-menu.acik {` |
+| CSS | Mobilde açılıp kapanan menü | [css/style.css:4113](css/style.css#L4113) | `.ana-menu.acik {` |
 | CSS | Geçiş (transition) | [css/style.css:555](css/style.css#L555) | `transition: transform var(--gecis-hizli), box-shadow var(--gecis-hizli), background` |
-| CSS | Animasyon: kart dağıtma @keyframes | [css/style.css:2935](css/style.css#L2935) | `@keyframes kart-dagit` |
+| CSS | Animasyon: kart dağıtma @keyframes | [css/style.css:2957](css/style.css#L2957) | `@keyframes kart-dagit` |
 | CSS | Animasyon: kapalı kartın çevrilmesi | [css/style.css:613](css/style.css#L613) | `.kart.kapali .kart-ic {` |
 | CSS | :hover durumu | [css/style.css:558](css/style.css#L558) | `.dugme:hover {` |
 | CSS | :focus-visible durumu | [css/style.css:319](css/style.css#L319) | `:focus-visible {` |
 | CSS | Karanlık/açık tema renkleri | [css/style.css:51](css/style.css#L51) | `.tema-acik {` |
-| CSS | prefers-reduced-motion | [css/style.css:4347](css/style.css#L4347) | `@media (prefers-reduced-motion: reduce)` |
+| CSS | prefers-reduced-motion | [css/style.css:4369](css/style.css#L4369) | `@media (prefers-reduced-motion: reduce)` |
 | JS: DOM | Harici .js, ES modülü (satır içi olay yok) | [oyun.html:15](oyun.html#L15) | `<script type="module" src="js/oyun.js">` |
-| JS: DOM | addEventListener: click | [js/oyun.js:248](js/oyun.js#L248) | `ogeler.dagit.addEventListener('click', dagit);` |
+| JS: DOM | addEventListener: click | [js/oyun.js:250](js/oyun.js#L250) | `ogeler.dagit.addEventListener('click', dagit);` |
 | JS: DOM | addEventListener: submit | [js/iletisim.js:33](js/iletisim.js#L33) | `form.addEventListener('submit'` |
 | JS: DOM | addEventListener: input | [js/skorlar.js:142](js/skorlar.js#L142) | `$('oyuncuArama').addEventListener('input'` |
 | JS: DOM | addEventListener: change | [js/skorlar.js:141](js/skorlar.js#L141) | `$('sonucFiltresi').addEventListener('change'` |
-| JS: DOM | addEventListener: keydown (A / S / D / Space) | [js/oyun.js:279](js/oyun.js#L279) | `document.addEventListener('keydown'` |
+| JS: DOM | addEventListener: keydown (A / S / D / Space) | [js/oyun.js:284](js/oyun.js#L284) | `document.addEventListener('keydown'` |
 | JS: DOM | JSON verisinden createElement ile öğe (mağaza) | [js/magaza.js:73](js/magaza.js#L73) | `const kart = olustur('article', 'urun-karti');` |
 | JS: DOM | Diziden createElement ile tablo satırı (skorlar) | [js/skorlar.js:33](js/skorlar.js#L33) | `const satir = document.createElement('tr');` |
 | JS: DOM | Arama ve filtreleme | [js/istatistik.js:22](js/istatistik.js#L22) | `export function gecmisiSuz(` |
@@ -134,8 +134,8 @@ satırın hâlâ doğru yeri gösterdiğini denetler.
 | JS: DOM | classList ile görünüm (menü) | [js/ortak.js:35](js/ortak.js#L35) | `menu.classList.toggle('acik', acikMi);` |
 | JS: Veri | fetch + async/await (API) | [js/api.js:28](js/api.js#L28) | `const yanit = await fetch(adres, { signal: denetleyici.signal });` |
 | JS: Veri | fetch ile yerel JSON (çevrimdışı deste) | [js/api.js:57](js/api.js#L57) | `const yanit = await fetch('data/deste.json');` |
-| JS: Veri | Yükleniyor göstergesi | [js/oyun.js:174](js/oyun.js#L174) | `ogeler.yukleniyor.hidden = !olay.mesgul;` |
-| JS: Veri | Hata durumu ekranda | [js/oyun.js:181](js/oyun.js#L181) | `hataGoster('Kart çekilemedi.` |
+| JS: Veri | Yükleniyor göstergesi | [js/oyun.js:175](js/oyun.js#L175) | `ogeler.yukleniyor.hidden = !olay.mesgul;` |
+| JS: Veri | Hata durumu ekranda | [js/oyun.js:182](js/oyun.js#L182) | `hataGoster('Kart çekilemedi.` |
 | JS: Veri | localStorage (tek modül) | [js/depo.js:52](js/depo.js#L52) | `depo.setItem(anahtar, metin);` |
 | JS: Form | Gönderimde preventDefault ile doğrulama | [js/iletisim.js:34](js/iletisim.js#L34) | `olay.preventDefault();` |
 | JS: Form | Hata mesajı ilgili alanın yanında | [js/iletisim.js:39](js/iletisim.js#L39) | `hataAlani(ad).textContent = hatalar[ad];` |
@@ -148,22 +148,23 @@ satırın hâlâ doğru yeri gösterdiğini denetler.
 | Oyun | Blackjack 3:2, kazanç 1:1, beraberlik iade | [js/kurallar.js:104](js/kurallar.js#L104) | `if (sonuc === 'kazanc') return blackjackMi` |
 | Oyun | Fisher-Yates karıştırma | [js/kurallar.js:13](js/kurallar.js#L13) | `export function karistir(` |
 | Oyun | deck_id localStorage'da | [js/api.js:50](js/api.js#L50) | `deckIdYaz(deckId);` |
-| Oyun | Çevrimdışı bildirimi | [oyun.html:74](oyun.html#L74) | `Sunucuya ulaşılamadı, çevrimdışı desteyle oynanıyor` |
-| Oyun | Bakiye bitince sıfırlama önerisi | [js/oyun.js:202](js/oyun.js#L202) | `sonucYaz('Bakiyen bitti — Bakiyeyi sıfırla'` |
+| Oyun | Çevrimdışı bildirimi | [oyun.html:77](oyun.html#L77) | `Sunucuya ulaşılamadı, çevrimdışı desteyle oynanıyor` |
+| Oyun | Bakiye bitince sıfırlama önerisi | [js/oyun.js:204](js/oyun.js#L204) | `sonucYaz('Bakiyen bitti — Bakiyeyi sıfırla'` |
 | Oyun | Oyuncu adı formu (localStorage) | [js/anasayfa.js:179](js/anasayfa.js#L179) | `oyuncuAdiYaz(ad);` |
-| Erişilebilirlik | aria-live sonuç bölgesi | [oyun.html:87](oyun.html#L87) | `aria-live="polite">Masa hazırlanıyor` |
+| Erişilebilirlik | aria-live sonuç bölgesi | [oyun.html:90](oyun.html#L90) | `aria-live="polite">Masa hazırlanıyor` |
 | Erişilebilirlik | İçeriğe atla bağlantısı | [index.html:18](index.html#L18) | `<a class="icerige-atla" href="#ana">` |
 | Ekstra | Kazanma oranı seviyesi (soğuk/ılık/sıcak/ateş) | [js/istatistik.js:64](js/istatistik.js#L64) | `export function oranSeviyesi(` |
 | Ekstra | Ana sayfa açılış animasyonu | [js/acilis.js:37](js/acilis.js#L37) | `export function acilisOynat(` |
-| Ekstra | 8-bit ses efektleri (Web Audio API, dosyasız) | [js/ses.js:123](js/ses.js#L123) | `export function sesCal(` |
+| Ekstra | 8-bit ses efektleri (Web Audio API, dosyasız) | [js/ses.js:178](js/ses.js#L178) | `export function sesCal(` |
+| Ekstra | Oyun modlarına özgün müzik (adım sıralayıcı) | [js/muzik.js:188](js/muzik.js#L188) | `export function muzikCal(` |
 | Ekstra | Bakiye sıfırlamanın bilet bedeli | [js/kurallar.js:153](js/kurallar.js#L153) | `export function sifirlamaCezasi(` |
-| Ekstra | Dağıtım stili (kartların masaya geliş animasyonu) | [css/style.css:2621](css/style.css#L2621) | `.dagitim-firildak {` |
+| Ekstra | Dağıtım stili (kartların masaya geliş animasyonu) | [css/style.css:2643](css/style.css#L2643) | `.dagitim-firildak {` |
 | HiJack | Puanlama (taban, hack bonusları, ×2, Seri) | [js/hijack-kurallar.js:81](js/hijack-kurallar.js#L81) | `export function elPuani(` |
 | HiJack | Kara market (sahip olunmayan 3 hack) | [js/hijack-kurallar.js:136](js/hijack-kurallar.js#L136) | `export function marketSunumu(` |
 | HiJack | DOM'suz koşu durum makinesi | [js/hijack-kosu.js:18](js/hijack-kosu.js#L18) | `export function kosuOlustur(` |
 | HiJack | Ödül yalnızca koşu sonunda (bilet + en iyi koşu) | [js/hijack-kosu.js:68](js/hijack-kosu.js#L68) | `function kosuyuBitir(son) {` |
-| HiJack | Hack kartları createElement ile | [js/hijack.js:300](js/hijack.js#L300) | `const kart = olustur('article', 'urun-karti hack-karti');` |
-| HiJack | Klavye: A / S / D / Space | [js/hijack.js:442](js/hijack.js#L442) | `document.addEventListener('keydown'` |
+| HiJack | Hack kartları createElement ile | [js/hijack.js:304](js/hijack.js#L304) | `const kart = olustur('article', 'urun-karti hack-karti');` |
+| HiJack | Klavye: A / S / D / Space | [js/hijack.js:449](js/hijack.js#L449) | `document.addEventListener('keydown'` |
 | Erişilebilirlik | Hamburger menüde aria-expanded | [js/ortak.js:36](js/ortak.js#L36) | `dugme.setAttribute('aria-expanded', String(acikMi));` |
 
 Ek denetimler:
@@ -197,7 +198,7 @@ Ek denetimler:
 | `bj_deckId` | API deste kimliği |
 | `bj_gecmis` | El geçmişi (en çok 500 kayıt) |
 | `bj_tema` | Karanlık / açık tema tercihi |
-| `bj_ses` | Ses efektleri açık/kapalı |
+| `bj_ses`, `bj_muzik` | Ses efektleri ve müzik açık/kapalı |
 | `bj_formTaslak` | İletişim formu taslağı |
 | `bj_bilet`, `bj_envanter`, `bj_kusanilan` | Bilet, satın alınan ve kuşanılan kozmetikler |
 | `bj_sonBahis`, `bj_aktifEl` | Son bahis, yarım kalan el |
@@ -217,8 +218,13 @@ Ek denetimler:
   Bir elden en fazla 5 bilet düşer (blackjack'te 10), bu yüzden all-in bilet için avantaj sağlamaz.
   Bakiyeyi sıfırlamanın bedeli biletlerin yarısıdır; satın alınan kozmetikler korunur.
 - **8-bit ses efektleri:** kart dağıtma, çevirme, jeton, kazanma, blackjack fanfarı, kayıp, beraberlik,
-  satın alma ve açılış sesleri. Ses dosyası ya da kütüphane yoktur; hepsi Web Audio API ile anında
-  üretilir ([js/ses.js](js/ses.js)). Üst bardaki ♪ düğmesiyle kapatılır, tercih hatırlanır.
+  batma, ikiye katlama, satın alma, açılış; HiJack'te kat geçildi fanfarı, patron sireni, hack alma,
+  koşu bitti ve 6/6 zafer melodisi; menü imleci ve 404 geri sayımı. Ses dosyası ya da kütüphane yoktur;
+  hepsi Web Audio API ile anında üretilir ([js/ses.js](js/ses.js)). Üst bardaki ♪ düğmesiyle kapatılır.
+- **Özgün müzik (dosyasız):** iki oyun modunun bu proje için bestelenmiş chiptune parçaları:
+  Blackjack "Neon Salon" (104 BPM, La minör) ve HiJack "Kara Market" (138 BPM, Mi minör).
+  Küçük bir adım sıralayıcı notaları Web Audio API ile döngüde çalar ([js/muzik.js](js/muzik.js)).
+  Oyun sayfalarındaki "♫ Müzik" düğmesiyle kapatılır; ♪ kapalıyken müzik de susar.
 - **Ana sayfa açılışı:** atari makinesi gibi bir giriş: "INSERT COIN" ile jeton atılmasını, ardından
   "PRESS START" ile başlatılmasını bekler, sonra "OYUN SEÇ" listesinde ok tuşlarıyla Blackjack ya da
   HiJack seçtirir (tıklama ya da tuş; Esc geçer ve ana sayfada kalır; oturumda bir kez).
@@ -231,7 +237,7 @@ Ek denetimler:
 - **Karanlık/açık tema**, sistem temasına uyum, hatırlanan tercih.
 - **Yarım kalan el** kayıp sayılır (sayfa yenilenerek kaybeden el kaçırılamaz).
 - **HiJack roguelike modu** (yukarıda): Balatro'dan esinlenen kat/market/hack döngüsü.
-- **Otomatik testler** (`node --test`, 116 test) ve denetim betikleri.
+- **Otomatik testler** (`node --test`, 123 test) ve denetim betikleri.
 
 ## Klasör yapısı
 

@@ -10,6 +10,7 @@ import { biletAl, hijackEnIyiAl } from './depo.js';
 import { kusanilanKartYuzu, kusanilanEfekt } from './kozmetik.js';
 import { sonucEfektiOynat, ustSayaciCanlandir, hareketAzMi } from './efektler.js';
 import { sesCal } from './ses.js';
+import { muzikCal, muzikDugmesiniKur } from './muzik.js';
 
 const DESTE_SAYISI = 6;
 const KART_ARALIGI_MS = 150; // kartlar sırayla bu arayla masaya gelir
@@ -244,7 +245,10 @@ async function hamleSonrasi() {
   const kurtarma = elSonu.ikinciSans ? ' · İkinci Şans!' : '';
   sonucYaz(`${baslik} · +${elSonu.puan} puan${kurtarma}`, { tur: elSonu.sonuc });
   const sesler = { kazanc: 'kazan', kayip: 'kaybet', berabere: 'berabere' };
-  sesCal(elSonu.blackjackMi ? 'blackjack' : sesler[elSonu.sonuc]);
+  const battiMi = elSonu.sonuc === 'kayip' && elSonu.oyuncuToplam > 21;
+  sesCal(elSonu.blackjackMi ? 'blackjack' : battiMi ? 'bat' : sesler[elSonu.sonuc]);
+  // Kat geçildiyse (ve koşu bitmediyse) el sesinin ardından kat fanfarı
+  if (katSonu?.gecildi && !kosuSonu) setTimeout(() => sesCal('katGecildi'), 500);
 
   if (!katSonu) {
     // Katın eli sürüyor: kısa el efekti, hamleler hemen açılır
@@ -342,7 +346,7 @@ ogeler.marketUrunleri.addEventListener('click', (olay) => {
   const birakilacak = yuvaDolu ? ogeler.birak.value : null;
   const { basarili, hata } = kosu.marketAl(dugme.dataset.id, birakilacak);
   if (basarili) {
-    sesCal('satinAl');
+    sesCal('hackAl');
     const ek = birakilacak ? ` (${hackAdi(birakilacak)} bırakıldı)` : '';
     ogeler.marketMesaj.textContent = `${hackAdi(dugme.dataset.id)} alındı${ek}.`;
     marketiCiz();
@@ -374,7 +378,7 @@ function kataBasla() {
   const { patron } = kosu.kurallar;
   if (patron) {
     sonucYaz(`PATRON KATI: ${patron.ad.toLocaleUpperCase('tr')} · Dağıt (Space)`, { yanipSon: true, tur: 'kayip' });
-    sesCal('hata');
+    sesCal('patron');
   } else {
     sonucYaz(`KAT ${kosu.kat} · hedef ${kosu.hedef} puan · Dağıt (Space)`, { yanipSon: true });
   }
@@ -412,7 +416,7 @@ function kosuSonunuGoster(sonuc) {
   ogeler.sonucOdul.textContent = sonuc.odul > 0 ? `+${sonuc.odul} BİLET` : 'Bu koşuda bilet yok.';
   const yeniBilet = biletAl();
   ustSayaciCanlandir('ustBilet', yeniBilet - sonuc.odul, yeniBilet);
-  sesCal(sonuc.kazandiMi ? 'blackjack' : 'kaybet');
+  sesCal(sonuc.kazandiMi ? 'kosuTamam' : 'kosuBitti');
   enIyiyiYaz();
   ogeler.yeniKosu.focus();
 }
@@ -436,7 +440,10 @@ ogeler.dagit.addEventListener('click', () => {
 });
 ogeler.kartCek.addEventListener('click', () => hamleYap(() => kosu.kartAl()));
 ogeler.dur.addEventListener('click', () => hamleYap(() => kosu.dur()));
-ogeler.katla.addEventListener('click', () => hamleYap(() => kosu.ikiyeKatla()));
+ogeler.katla.addEventListener('click', () => {
+  if (!ogeler.katla.disabled) sesCal('ikiyeKatla');
+  hamleYap(() => kosu.ikiyeKatla());
+});
 
 // Klavye: A = kart çek, S = dur, D = ikiye katla, Space (ya da Enter) = dağıt (ana oyundaki gibi)
 document.addEventListener('keydown', (olay) => {
@@ -462,6 +469,8 @@ document.addEventListener('keydown', (olay) => {
 // ---------------------------------------------------------------------------
 
 async function baslat() {
+  muzikDugmesiniKur($('muzikDugmesi'), 'hijack');
+  muzikCal('hijack');
   baslangicEkraniniGoster();
   // Deste genelde anında gelir; yazı yalnızca yükleme 300 ms'yi aşarsa görünür (göz kırpıp kutuyu zıplatmasın)
   const yaziZamanlayici = setTimeout(() => { ogeler.yukleniyor.hidden = false; }, 300);

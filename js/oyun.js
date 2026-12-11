@@ -9,6 +9,7 @@ import { ustBariGuncelle } from './ortak.js';
 import { kusanilanKartYuzu, kusanilanEfekt } from './kozmetik.js';
 import { sonucEfektiOynat, ustSayaciCanlandir, hareketAzMi } from './efektler.js';
 import { sesCal } from './ses.js';
+import { muzikCal, muzikDugmesiniKur } from './muzik.js';
 
 const sayiBicimi = new Intl.NumberFormat('tr-TR');
 const $ = (id) => document.getElementById(id);
@@ -197,7 +198,8 @@ function sonucBittiginde(olay) {
   sonucYaz(sonucMetni(olay), { tur: olay.sonuc });
   sonucEfektiOynat(ogeler.masaAlani, { ...olay, efekt: kusanilanEfekt() });
   const sonucSesi = { kazanc: 'kazan', kayip: 'kaybet', berabere: 'berabere' };
-  sesCal(olay.blackjackMi ? 'blackjack' : sonucSesi[olay.sonuc]);
+  const battiMi = olay.sonuc === 'kayip' && olay.kayit?.oyuncuToplam > 21;
+  sesCal(olay.blackjackMi ? 'blackjack' : battiMi ? 'bat' : sonucSesi[olay.sonuc]);
   if (bakiyeAl() < BAHIS_ADIMI) {
     sonucYaz('Bakiyen bitti — Bakiyeyi sıfırla', { tur: 'kayip' });
     // Odak, hamle bitip butonlar yeniden etkinleşince verilir
@@ -248,7 +250,10 @@ for (const dugme of ogeler.hizliBahisler) {
 ogeler.dagit.addEventListener('click', dagit);
 ogeler.kartCek.addEventListener('click', () => motor.kartAl());
 ogeler.dur.addEventListener('click', () => motor.dur());
-ogeler.ikiyeKatla.addEventListener('click', () => motor.ikiyeKatla());
+ogeler.ikiyeKatla.addEventListener('click', () => {
+  sesCal('ikiyeKatla');
+  motor.ikiyeKatla();
+});
 ogeler.tekrarDene.addEventListener('click', () => {
   hatayiGizle();
   if (!desteHazirMi) masayiHazirla();
@@ -320,6 +325,8 @@ async function masayiHazirla() {
 }
 
 function baslat() {
+  muzikDugmesiniKur($('muzikDugmesi'), 'blackjack');
+  muzikCal('blackjack');
   $('oyuncuAdi').textContent = oyuncuAdiAl() || 'Oyuncu';
   const yarimKalan = motor.yarimKalanEliKapat();
   if (yarimKalan) {
