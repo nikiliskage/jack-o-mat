@@ -476,6 +476,37 @@ article {
   transition: transform var(--gecis-hizli), box-shadow var(--gecis-hizli);
 }
 
+/* Ses düğmesi: üstte ♪, altta 5 kademe çubuğu (boyutu diğer ikon düğmeleriyle aynı) */
+#sesDugmesi {
+  grid-template-rows: 1fr auto;
+  gap: 1px;
+  padding: 4px 0 5px;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.ses-cubuklari {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 9px;
+}
+
+.ses-cubuklari span {
+  width: 3px;
+  background: var(--cizgi);
+}
+
+.ses-cubuklari span:nth-child(1) { height: 3px; }
+.ses-cubuklari span:nth-child(2) { height: 4px; }
+.ses-cubuklari span:nth-child(3) { height: 6px; }
+.ses-cubuklari span:nth-child(4) { height: 7px; }
+.ses-cubuklari span:nth-child(5) { height: 9px; }
+
+.ses-cubuklari span.dolu {
+  background: var(--vurgu);
+}
+
 .ikon-dugme:hover,
 .menu-dugmesi:hover {
   transform: translate(-1px, -1px);

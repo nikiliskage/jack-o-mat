@@ -1,19 +1,44 @@
 // ses.js — 8-bit ses efektleri. Ses dosyası ya da kütüphane yoktur: bütün sesler tarayıcının
 // Web Audio API'siyle anında üretilir (kare/üçgen dalga tonları ve kısa bir hışırtı).
 // Tarayıcılar kullanıcı bir şeye tıklamadan ses çalmaya izin vermediği için ses motoru
-// ilk tıklama ya da tuş basışında başlatılır (sesKilidiniAc). Tercih localStorage'da tutulur.
+// ilk tıklama ya da tuş basışında başlatılır (sesKilidiniAc). Ses seviyesi 5 kademelidir
+// (0 = kapalı, başlangıç 2) ve localStorage'da tutulur; efektler ve müzik birlikte etkilenir.
 import { oku, yaz } from './depo.js';
 
-const ANA_SES = 0.14; // genel ses seviyesi (0–1)
+export const SES_KADEMESI = 5;
+const VARSAYILAN_SEVIYE = 2;
+const KADEME_KAZANCLARI = [0, 0.05, 0.1, 0.16, 0.23, 0.3]; // kulak logaritmik duyar: aralıklar büyüyerek artar
 let baglam = null; // AudioContext
 let anaKazanc = null;
 
-export function sesAcikMi() {
-  return oku('bj_ses', true) !== false;
+const sinirla = (seviye) => (Number.isFinite(seviye) ? Math.min(SES_KADEMESI, Math.max(0, Math.round(seviye))) : VARSAYILAN_SEVIYE);
+
+/** Kademenin ses kazancı (0–1). */
+export function seviyeKazanci(seviye) {
+  return KADEME_KAZANCLARI[sinirla(seviye)];
 }
 
+/** Geçerli ses kademesi (0–5). Eski "ses kapalı" tercihi olan oyuncu 0'dan başlar. */
+export function sesSeviyesi() {
+  const kayitli = oku('bj_sesSeviyesi', null);
+  if (typeof kayitli === 'number') return sinirla(kayitli);
+  return oku('bj_ses', true) === false ? 0 : VARSAYILAN_SEVIYE;
+}
+
+export function sesSeviyesiniAyarla(seviye) {
+  const yeni = sinirla(seviye);
+  yaz('bj_sesSeviyesi', yeni);
+  if (yeni > 0) yaz('bj_sonSesSeviyesi', yeni);
+  if (anaKazanc) anaKazanc.gain.value = seviyeKazanci(yeni);
+}
+
+export function sesAcikMi() {
+  return sesSeviyesi() > 0;
+}
+
+/** Açınca kapatılmadan önceki kademeye döner. */
 export function sesiAyarla(acik) {
-  yaz('bj_ses', Boolean(acik));
+  sesSeviyesiniAyarla(acik ? oku('bj_sonSesSeviyesi', VARSAYILAN_SEVIYE) : 0);
 }
 
 function motoruHazirla() {
@@ -22,7 +47,7 @@ function motoruHazirla() {
   if (!Motor) return null; // Node testleri ya da eski tarayıcı
   baglam = new Motor();
   anaKazanc = baglam.createGain();
-  anaKazanc.gain.value = ANA_SES;
+  anaKazanc.gain.value = seviyeKazanci(sesSeviyesi());
   anaKazanc.connect(baglam.destination);
   return baglam;
 }

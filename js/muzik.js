@@ -7,9 +7,9 @@
 // Müzik, üst bardaki ana ses (♪) açıkken ve müzik tercihi açıkken çalar; ilk tıklamadan önce
 // tarayıcı ses motorunu başlatmaya izin vermediği için o ana kadar sessiz bekler.
 import { oku, yaz } from './depo.js';
-import { sesAcikMi, sesMotoru } from './ses.js';
+import { sesAcikMi, sesMotoru, sesSeviyesi, seviyeKazanci } from './ses.js';
 
-const MUZIK_SESI = 0.05; // efektlerin altında kalsın
+const MUZIK_ORANI = 0.36; // müzik, seçili ses kademesinde efektlerin altında kalsın
 const ONDEN_ZAMANLA = 0.12; // saniye: notalar bu kadar önceden zamanlanır (ritim kaymasın)
 const DONGU_ARALIGI = 25; // ms
 
@@ -172,9 +172,10 @@ function donguAdimi() {
   }
   if (!durum.kazanc) {
     durum.kazanc = baglam.createGain();
-    durum.kazanc.gain.value = MUZIK_SESI;
     durum.kazanc.connect(baglam.destination);
   }
+  // Ses kademesi değişince çalan müzik de hemen kısılır ya da açılır
+  durum.kazanc.gain.value = seviyeKazanci(sesSeviyesi()) * MUZIK_ORANI;
   const adimSuresi = 60 / durum.parca.bpm / 4; // 16'lık nota
   if (durum.sonrakiZaman < baglam.currentTime) durum.sonrakiZaman = baglam.currentTime + 0.05;
   while (durum.sonrakiZaman < baglam.currentTime + ONDEN_ZAMANLA) {

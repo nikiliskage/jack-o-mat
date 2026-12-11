@@ -2,7 +2,7 @@
 // üst bardaki bakiye/bilet, bildirim alanı, footer yılı ve kuşanılan kozmetikler.
 import { temaAl, temaYaz, bakiyeAl, biletAl } from './depo.js';
 import { kozmetikleriUygula } from './kozmetik.js';
-import { sesKilidiniAc, sesAcikMi, sesiAyarla, sesCal } from './ses.js';
+import { sesKilidiniAc, sesSeviyesi, sesSeviyesiniAyarla, sesCal, SES_KADEMESI } from './ses.js';
 
 const sayiBicimi = new Intl.NumberFormat('tr-TR');
 let bildirimZamanlayici;
@@ -82,18 +82,29 @@ function sesDugmesiniKur() {
   document.addEventListener('pointerdown', sesKilidiniAc);
   document.addEventListener('keydown', sesKilidiniAc);
 
+  // Ses düğmesi 5 kademeli: her tıklama bir kademe artırır, 5'ten sonra kapanır (1 → … → 5 → kapalı → 1)
   const dugme = document.getElementById('sesDugmesi');
   if (!dugme) return;
+  dugme.removeAttribute('aria-pressed');
+  const cubuklar = document.createElement('span');
+  cubuklar.className = 'ses-cubuklari';
+  cubuklar.setAttribute('aria-hidden', 'true');
+  for (let i = 0; i < SES_KADEMESI; i++) cubuklar.append(document.createElement('span'));
+  dugme.append(cubuklar);
+
   function guncelle() {
-    const acik = sesAcikMi();
-    dugme.setAttribute('aria-pressed', String(acik));
-    dugme.title = acik ? 'Sesi kapat' : 'Sesi aç';
-    document.getElementById('sesIkonu').textContent = acik ? '♪' : '✕';
+    const seviye = sesSeviyesi();
+    document.getElementById('sesIkonu').textContent = seviye > 0 ? '♪' : '✕';
+    [...cubuklar.children].forEach((cubuk, i) => cubuk.classList.toggle('dolu', i < seviye));
+    const metin = seviye > 0 ? `Ses seviyesi ${seviye}/${SES_KADEMESI}` : 'Ses kapalı';
+    dugme.setAttribute('aria-label', `${metin} (tıkla: değiştir)`);
+    dugme.title = `${metin} · tıkla: ${seviye === SES_KADEMESI ? 'kapat' : seviye === 0 ? 'aç' : 'artır'}`;
   }
   dugme.addEventListener('click', () => {
-    sesiAyarla(!sesAcikMi());
+    const seviye = sesSeviyesi();
+    sesSeviyesiniAyarla(seviye === SES_KADEMESI ? 0 : seviye + 1);
     guncelle();
-    sesCal('kusan');
+    sesCal('menuSec'); // yeni seviyeyi duyurur
   });
   guncelle();
 }
