@@ -12,7 +12,7 @@ export const HEDEFLER = [30, 40, 50, 60, 70, 85]; // benzetimle ayarlandı (READ
 export const HACKLER = [
   { id: 'sizinti', ad: 'Sızıntı', fiyat: 4, aciklama: "Krupiyenin kapalı kartını en baştan görürsün." },
   { id: 'onsezi', ad: 'Önsezi', fiyat: 5, aciklama: 'Desteden çekilecek sonraki kartı görürsün.' },
-  { id: 'yumusak22', ad: 'Yumuşak 22', fiyat: 6, aciklama: '22 yapınca batmazsın; 22 senin için 21 sayılır.' },
+  { id: 'yumusak22', ad: 'Yumuşak 22', fiyat: 6, aciklama: '22 yapınca batmazsın; 22 senin için 21 sayılır ama blackjack sayılmaz.' },
   { id: 'asFabrikasi', ad: 'As Fabrikası', fiyat: 4, aciklama: 'Kazandığın elde her Asın +15 puan.' },
   { id: 'resimGucu', ad: 'Resim Gücü', fiyat: 4, aciklama: 'Kazandığın elde her J, Q, K +5 puan.' },
   { id: 'kirmiziAlarm', ad: 'Kırmızı Alarm', fiyat: 3, aciklama: 'Kazandığın elde her ♥ ve ♦ kart +5 puan.' },
