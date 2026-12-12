@@ -115,7 +115,7 @@ test('patron_kati_esigi', () => {
   assert.equal(kosu.sonEl.sonuc, 'kazanc'); // krupiye 22 battı
 });
 
-test('yuva_doluyken_birakmadan_alinamaz', () => {
+test('yuva_doluyken_once_hack_kaldirilir', () => {
   const dort = ['sizinti', 'kirmiziAlarm', 'resimGucu', 'ikinciSans'];
   const kosu = kosuKur(Array(4).fill(KAZAN), { baslangicHackleri: dort });
   durarakOyna(kosu, 4);
@@ -124,11 +124,49 @@ test('yuva_doluyken_birakmadan_alinamaz', () => {
   const hedefHack = kosu.market[0];
   assert.deepEqual(kosu.marketAl(hedefHack.id), { basarili: false, hata: 'yuva-dolu' });
   assert.equal(kosu.kredi, kredi);
-  assert.deepEqual(kosu.marketAl(hedefHack.id, 'sizinti'), { basarili: true, hata: '' });
+  assert.equal(kosu.marketKaldir('yokBoyle'), false);
+  assert.equal(kosu.marketKaldir('sizinti'), true);
+  assert.equal(kosu.hackler.length, 3);
+  assert.equal(kosu.kredi, kredi); // kaldırmak bedava, kredi de geri gelmez
+  assert.deepEqual(kosu.marketAl(hedefHack.id), { basarili: true, hata: '' });
   assert.equal(kosu.hackler.length, 4);
   assert.ok(!kosu.hackler.includes('sizinti'));
   assert.ok(kosu.hackler.includes(hedefHack.id));
   assert.equal(kosu.kredi, kredi - hedefHack.fiyat);
+});
+
+test('kaldirilan_hack_markette_geri_alinabilir', () => {
+  const dort = ['sizinti', 'kirmiziAlarm', 'resimGucu', 'ikinciSans'];
+  const kosu = kosuKur(Array(8).fill(KAZAN), { baslangicHackleri: dort });
+  assert.equal(kosu.marketKaldir('sizinti'), false); // yalnızca markette
+  durarakOyna(kosu, 4);
+  assert.equal(kosu.marketGeriAl('resimGucu'), false); // zaten sende
+  kosu.marketKaldir('resimGucu');
+  assert.equal(kosu.marketGeriAl('resimGucu'), true);
+  assert.deepEqual([...kosu.hackler].sort(), [...dort].sort());
+
+  kosu.marketKaldir('resimGucu');
+  assert.equal(kosu.marketAl(kosu.market[0].id).basarili, true);
+  assert.equal(kosu.marketGeriAl('resimGucu'), false); // yuva doldu
+  kosu.marketKaldir('sizinti');
+  kosu.marketDevam();
+  assert.equal(kosu.marketGeriAl('sizinti'), false); // marketten çıkınca kalıcı
+  assert.ok(!kosu.hackler.includes('sizinti'));
+});
+
+// Önsezi'nin gösterdiği kart gerçekten gelmeli: deste azaldıysa el başında değil el sonunda yenilenir
+test('onsezi_deste_yenilense_de_dogru_karti_gosterir', () => {
+  let sira = 0;
+  const desteler = [[10, 9, 10, 8, 2, 3], [7, 5, 7, 5, 10, 10, 10, 10, 10, 10]];
+  const kosu = kosuOlustur({
+    desteOlustur: () => desteler[Math.min(sira++, 1)].map(kart), yenilemeEsigi: 5, baslangicHackleri: ['onsezi'],
+  });
+  kosu.elDagit();
+  kosu.dur();
+  assert.equal(kosu.durum, 'HAZIR');
+  const gosterilen = kosu.sonrakiKart.deger;
+  kosu.elDagit();
+  assert.equal(kosu.oyuncuKartlari[0].deger, gosterilen);
 });
 
 test('yetersiz_kredi', () => {

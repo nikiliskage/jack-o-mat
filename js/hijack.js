@@ -36,6 +36,7 @@ const ogeler = {
   patron: $('hjPatron'),
   yuvalar: $('hjYuvalar'),
   onsezi: $('hjOnsezi'),
+  onseziKarti: $('hjOnseziKarti'),
   masaAlani: document.querySelector('#hjMasaEkrani .masa-alani'),
   krupiyeEli: $('hjKrupiyeEli'),
   oyuncuEli: $('hjOyuncuEli'),
@@ -49,8 +50,8 @@ const ogeler = {
   dagit: $('hjDagit'),
   marketKredi: $('hjMarketKredi'),
   marketYuva: $('hjMarketYuva'),
-  birakAlani: $('hjBirakAlani'),
-  birak: $('hjBirak'),
+  marketYuvalari: $('hjMarketYuvalari'),
+  yuvaDolu: $('hjYuvaDolu'),
   marketMesaj: $('hjMarketMesaj'),
   marketUrunleri: $('hjMarketUrunleri'),
   devam: $('hjDevam'),
@@ -72,6 +73,7 @@ let kapaliKartElemani = null;
 let gosterilenOyuncu = []; // ekranda görünen kartlar (toplamlar bunlardan hesaplanır)
 let gosterilenKrupiye = [];
 let krupiyeKapaliGorunuyor = false;
+let marketYuvalari = []; // marketteki 4 yuva: { id, kaldirildiMi } ya da null (boş)
 let bekleyenOlaylar = {}; // bu hamlede motorun yaydığı elSonu / katSonu / kosuSonu
 
 // ---------------------------------------------------------------------------
@@ -134,10 +136,15 @@ function hudGuncelle() {
   onseziyiGuncelle();
 }
 
+// Önsezi: sıradaki kart masanın sağında durur; kapanıp açılması CSS animasyonudur (bkz. .onsezi-karti)
 function onseziyiGuncelle() {
   const sonraki = kosu.sonrakiKart;
   ogeler.onsezi.hidden = !sonraki;
-  if (sonraki) ogeler.onsezi.textContent = `Önsezi · sıradaki kart: ${kartAdi(sonraki)}`;
+  ogeler.onsezi.closest('.masa').classList.toggle('onsezi-var', Boolean(sonraki));
+  if (!sonraki) return;
+  const eleman = kartElemaniOlustur(sonraki, { kartYuzu: kusanilanKartYuzu() });
+  eleman.setAttribute('aria-label', `Önsezi: sıradaki kart ${kartAdi(sonraki)}`);
+  ogeler.onseziKarti.replaceChildren(eleman);
 }
 
 function butonlariGuncelle() {
@@ -287,6 +294,7 @@ async function hamleSonrasi() {
 // ---------------------------------------------------------------------------
 
 function marketiGoster() {
+  marketYuvalari = Array.from({ length: YUVA_SAYISI }, (_, i) => (kosu.hackler[i] ? { id: kosu.hackler[i], kaldirildiMi: false } : null));
   ekraniGoster(ogeler.marketEkrani);
   marketiCiz();
   ogeler.marketEkrani.querySelector('h2').focus();
@@ -322,44 +330,66 @@ function hackKartiOlustur(hack, dugmeMetni, altMetin) {
   return kart;
 }
 
+// Marketin üstündeki dört yuva: hack'in ne yaptığı yazar; kaldırılan hack yerinde soluk durur, geri alınabilir
+function marketYuvasiOlustur(yuva) {
+  if (!yuva) return olustur('li', 'market-yuvasi bos', 'boş yuva');
+  const { id, kaldirildiMi } = yuva;
+  const kutu = olustur('li', kaldirildiMi ? 'market-yuvasi kaldirildi' : 'market-yuvasi');
+  const dugme = olustur('button', 'dugme dugme-kucuk', kaldirildiMi ? '↺ Geri al' : '✕ Kaldır');
+  dugme.type = 'button';
+  dugme.dataset.id = id;
+  dugme.dataset.islem = kaldirildiMi ? 'geriAl' : 'kaldir';
+  dugme.setAttribute('aria-label', `${hackAdi(id)}: ${kaldirildiMi ? 'Geri al' : 'Kaldır'}`);
+  kutu.append(hackSimgesi(id), olustur('h4', 'urun-adi', hackAdi(id)), olustur('p', 'urun-aciklama', hackAciklamasi(id)), dugme);
+  return kutu;
+}
+
 function marketiCiz() {
   const yuvaDolu = kosu.hackler.length >= YUVA_SAYISI;
   ogeler.marketKredi.textContent = String(kosu.kredi);
   ogeler.marketYuva.textContent = String(kosu.hackler.length);
-  ogeler.birakAlani.hidden = !yuvaDolu;
-  if (yuvaDolu) {
-    const secenekler = kosu.hackler.map((id) => {
-      const secenek = olustur('option', '', hackAdi(id));
-      secenek.value = id;
-      return secenek;
-    });
-    ogeler.birak.replaceChildren(...secenekler);
-  }
+  ogeler.yuvaDolu.hidden = !yuvaDolu || kosu.market.length === 0;
+  ogeler.marketYuvalari.replaceChildren(...marketYuvalari.map(marketYuvasiOlustur));
 
   const kartlar = kosu.market.map((hack) => {
     const kart = hackKartiOlustur(hack, `Al (${hack.fiyat} kredi)`, `${hack.fiyat} kredi`);
-    kart.querySelector('button').disabled = kosu.kredi < hack.fiyat;
+    kart.querySelector('button').disabled = yuvaDolu || kosu.kredi < hack.fiyat;
     return kart;
   });
   if (kartlar.length === 0) kartlar.push(olustur('p', 'hack-bos', 'Bütün hack\'ler sende. Market boş.'));
   ogeler.marketUrunleri.replaceChildren(...kartlar);
 }
 
+// Yuvadaki hack'i kaldırır ya da geri alır
+ogeler.marketYuvalari.addEventListener('click', (olay) => {
+  const dugme = olay.target.closest('button[data-id]');
+  if (!dugme || !kosu) return;
+  const { id, islem } = dugme.dataset;
+  const oldu = islem === 'kaldir' ? kosu.marketKaldir(id) : kosu.marketGeriAl(id);
+  if (!oldu) return;
+  marketYuvalari.find((yuva) => yuva?.id === id).kaldirildiMi = islem === 'kaldir';
+  sesCal('menuSec');
+  ogeler.marketMesaj.textContent = `${hackAdi(id)} ${islem === 'kaldir' ? 'kaldırıldı' : 'geri alındı'}.`;
+  marketiCiz();
+  ogeler.marketYuvalari.querySelector(`button[data-id="${id}"]`).focus();
+});
+
 ogeler.marketUrunleri.addEventListener('click', (olay) => {
   const dugme = olay.target.closest('button[data-id]');
   if (!dugme || !kosu) return;
-  const yuvaDolu = kosu.hackler.length >= YUVA_SAYISI;
-  const birakilacak = yuvaDolu ? ogeler.birak.value : null;
-  const { basarili, hata } = kosu.marketAl(dugme.dataset.id, birakilacak);
+  const { basarili, hata } = kosu.marketAl(dugme.dataset.id);
   if (basarili) {
     sesCal('hackAl');
-    const ek = birakilacak ? ` (${hackAdi(birakilacak)} bırakıldı)` : '';
-    ogeler.marketMesaj.textContent = `${hackAdi(dugme.dataset.id)} alındı${ek}.`;
+    // Yeni hack önce boş yuvaya, yoksa kaldırılan hack'in yerine oturur
+    const bos = marketYuvalari.indexOf(null);
+    const yer = bos >= 0 ? bos : marketYuvalari.findIndex((yuva) => yuva.kaldirildiMi);
+    marketYuvalari[yer] = { id: dugme.dataset.id, kaldirildiMi: false };
+    ogeler.marketMesaj.textContent = `${hackAdi(dugme.dataset.id)} alındı.`;
     marketiCiz();
     ogeler.devam.focus();
   } else {
     sesCal('hata');
-    const hatalar = { 'yetersiz-kredi': 'Kredin yetmiyor.', 'yuva-dolu': 'Yuvalar dolu: bırakılacak hack\'i seç.' };
+    const hatalar = { 'yetersiz-kredi': 'Kredin yetmiyor.', 'yuva-dolu': 'Yuvalar dolu: önce birini kaldır.' };
     ogeler.marketMesaj.textContent = hatalar[hata] ?? 'Bu hack alınamadı.';
   }
 });

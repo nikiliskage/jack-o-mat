@@ -2765,11 +2765,54 @@ article {
   cursor: help;
 }
 
-.hijack-onsezi {
+/* Önsezi: sıradaki kart, iki elin sağında ve masanın ortasında; kapanıp açılarak dikkat çeker */
+.onsezi-karti {
+  --kart-genislik: clamp(44px, min(7vw, 9vh), 80px);
+  position: absolute;
+  top: 50%;
+  right: clamp(6px, 5%, 64px);
+  translate: 0 -50%;
+  display: grid;
+  justify-items: center;
+  gap: var(--bosluk-1);
+}
+
+.onsezi-etiketi {
   margin: 0;
+  padding: 2px var(--bosluk-1);
+  background: #07060f;
+  color: #00e5ff;
   font-family: var(--font-arayuz);
-  font-size: 20px;
-  color: var(--vurgu-2);
+  font-size: 18px;
+  line-height: 1;
+}
+
+.onsezi-karti .yuz {
+  box-shadow: 0 0 0 3px #00e5ff;
+}
+
+.onsezi-karti .kart-ic {
+  animation: onsezi-cevir 3.6s steps(6) infinite;
+}
+
+/* Çoğunlukla açık durur ki kart okunabilsin; kısa süre kapanır */
+@keyframes onsezi-cevir {
+  0%, 62% {
+    transform: rotateY(0deg);
+  }
+  72%, 90% {
+    transform: rotateY(180deg);
+  }
+  100% {
+    transform: rotateY(360deg);
+  }
+}
+
+/* Dar masada ortadaki yazı Önsezi kartının altına girmesin */
+@media (max-width: 600px) {
+  .masa.onsezi-var .masa-orta {
+    padding-right: 64px;
+  }
 }
 
 /* Sızıntı hack'i: baştan açık dağıtılan kapalı kart mor bir çerçeveyle belli olur */
@@ -2842,8 +2885,69 @@ article {
   vertical-align: -4px;
 }
 
-.hijack-birak {
-  max-width: 360px;
+/* Kara Market'in üstündeki dört yuva: hack'in açıklaması ve Kaldır / Geri al düğmesi */
+.market-ara-baslik {
+  margin: 0;
+}
+
+.market-yuvalari {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--bosluk-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.market-yuvasi {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto 1fr auto;
+  align-items: center;
+  gap: var(--bosluk-2);
+  padding: var(--bosluk-3);
+  border: 2px solid var(--neon);
+  background: var(--yuzey);
+}
+
+.market-yuvasi .hack-simgesi {
+  width: 32px;
+  height: 32px;
+}
+
+.market-yuvasi .urun-aciklama,
+.market-yuvasi .dugme {
+  grid-column: 1 / -1;
+}
+
+.market-yuvasi .urun-aciklama {
+  align-self: start;
+}
+
+.market-yuvasi.kaldirildi {
+  border-style: dashed;
+  border-color: var(--cizgi);
+}
+
+.market-yuvasi.kaldirildi > :not(.dugme) {
+  opacity: 0.45;
+}
+
+.market-yuvasi.bos {
+  display: grid;
+  place-items: center;
+  grid-template: none;
+  min-height: 96px;
+  border: 2px dashed var(--cizgi);
+  color: var(--soluk);
+  font-family: var(--font-arayuz);
+  font-size: 18px;
+}
+
+@media (max-width: 900px) {
+  .market-yuvalari {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 /* Koşu sonu özeti: başlık, kat kat puanlar, hack'ler, sayarak artan bilet; kazanınca arkada efekt */
@@ -2994,6 +3098,26 @@ article {
   font-family: var(--font-baslik);
   font-size: 16px;
   color: var(--vurgu);
+}
+
+/* Pano: üstte KAT, EL, KREDİ; altta HEDEF ile PUAN yan yana */
+@media (max-width: 999px) {
+  .hijack-hud {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+  }
+
+  .hijack-hud p:nth-child(n + 3) {
+    order: 2;
+  }
+
+  .hijack-hud p:last-child {
+    order: 1;
+  }
+
+  .hijack-hud p:nth-child(-n + 2) {
+    order: 0;
+  }
 }
 
 @media (max-width: 600px) {
@@ -5167,6 +5291,29 @@ body::after {
 
   .hijack-yuvalar {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Büyük ekran (Full HD ve 2K): oyun sayfaları oranını koruyarak topluca büyür, masa küçük kalmaz.
+   Yükseklik şartı, büyüyen masanın yine tek ekrana sığması içindir. */
+@media (min-width: 1800px) and (min-height: 880px) {
+  .oyun-sayfasi,
+  .hijack-sayfasi {
+    zoom: 1.22;
+  }
+}
+
+/* Full HD'de tarayıcı çubukları yükseklikten yer: alt yazı gizlenir, kontroller ekranda kalır */
+@media (min-width: 1800px) and (min-height: 880px) and (max-height: 1000px) {
+  .oyun-basligi-alt {
+    display: none;
+  }
+}
+
+@media (min-width: 2300px) and (min-height: 1100px) {
+  .oyun-sayfasi,
+  .hijack-sayfasi {
+    zoom: 1.5;
   }
 }
 

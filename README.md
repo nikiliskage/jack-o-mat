@@ -72,8 +72,9 @@ Görüntüler `node araclar/ekran-goruntusu.mjs` ile (Edge, görünmez mod) örn
   (sayfa yenilenir ya da kapanırsa) bitmiş sayılır, bilet vermez ve skorlarda "yarıda bırakıldı" görünür.
 - Puan: kazanç 10 + el toplamı (tam 21 +10), blackjack 50, beraberlik 10, kayıp 0; ikiye katla ×2.
 - Kat geçilince **Kara Market** açılır: kredi = 3 + hedefin her 10 puan aşımı için 1. Market 3 rastgele
-  **hack** sunar; en çok 4 hack taşınır, yuvalar doluysa biri bırakılır.
-- 12 hack: Sızıntı (krupiyenin kapalı kartı görünür), Önsezi (sıradaki kart görünür), Yumuşak 22,
+  **hack** sunar; en çok 4 hack taşınır. Marketin üstünde elindeki hack'ler açıklamalarıyla durur;
+  yenisine yer açmak için biri kaldırılır, marketten çıkmadan geri alınabilir.
+- 12 hack: Sızıntı (krupiyenin kapalı kartı görünür), Önsezi (sıradaki kart masanın sağında kapanıp açılarak görünür), Yumuşak 22,
   As Fabrikası, Resim Gücü, Kırmızı Alarm, Seri (×2.5'e kadar çarpan), Yorgun Krupiye (16'da durur),
   İkinci Şans (katta ilk kayıp beraberlik sayılır), Ekstra El, Çöken Krupiye (krupiye batınca +20 puan),
   Kara Para (kat sonunda +3 kredi). Her hack'in kendi piksel simgesi var.
@@ -97,7 +98,7 @@ Görüntüler `node araclar/ekran-goruntusu.mjs` ile (Edge, görünmez mod) örn
     da çalışır, ama önbellek başlığı göndermediği için Chrome güncellenen JS dosyalarının eskisini
     kullanabilir; o durumda Ctrl+Shift+R ile yenileyin)
 - **Testler** (Node 22+): `npm test` — kurallar, bahis/bilet hesapları, localStorage, API ve oyun
-  akışı, HiJack ve istatistikler için 150 test. Kurulacak paket yoktur.
+  akışı, HiJack ve istatistikler için 152 test. Kurulacak paket yoktur.
 
 ## Gereksinimlerin karşılandığı yerler
 
@@ -120,18 +121,18 @@ satırın hâlâ doğru yeri gösterdiğini denetler.
 | CSS | CSS değişkenleri (:root) | [css/style.css:11](css/style.css#L11) | `:root {` |
 | CSS | Flexbox (menü) | [css/style.css:406](css/style.css#L406) | `display: flex;` |
 | CSS | CSS Grid (masa) | [css/style.css:1409](css/style.css#L1409) | `display: grid;` |
-| CSS | Geniş ekranda masa + yan sütun düzeni | [css/style.css:5045](css/style.css#L5045) | `grid-template-columns: minmax(0, 1fr) 360px;` |
+| CSS | Geniş ekranda masa + yan sütun düzeni | [css/style.css:5169](css/style.css#L5169) | `grid-template-columns: minmax(0, 1fr) 360px;` |
 | CSS | CSS Grid (skor/istatistik kartları) | [css/style.css:1943](css/style.css#L1943) | `grid-template-columns: repeat(4, 1fr);` |
 | CSS | Kırılma noktası: tablet (1024px) | [css/style.css:2044](css/style.css#L2044) | `@media (max-width: 1024px)` |
 | CSS | Kırılma noktası: telefon (600px) | [css/style.css:2058](css/style.css#L2058) | `@media (max-width: 600px)` |
-| CSS | Mobilde açılıp kapanan menü | [css/style.css:4865](css/style.css#L4865) | `.ana-menu.acik {` |
+| CSS | Mobilde açılıp kapanan menü | [css/style.css:4989](css/style.css#L4989) | `.ana-menu.acik {` |
 | CSS | Geçiş (transition) | [css/style.css:699](css/style.css#L699) | `transition: transform var(--gecis-hizli), box-shadow var(--gecis-hizli), background` |
-| CSS | Animasyon: kart dağıtma @keyframes | [css/style.css:3508](css/style.css#L3508) | `@keyframes kart-dagit` |
+| CSS | Animasyon: kart dağıtma @keyframes | [css/style.css:3632](css/style.css#L3632) | `@keyframes kart-dagit` |
 | CSS | Animasyon: kapalı kartın çevrilmesi | [css/style.css:757](css/style.css#L757) | `.kart.kapali .kart-ic {` |
 | CSS | :hover durumu | [css/style.css:702](css/style.css#L702) | `.dugme:hover {` |
 | CSS | :focus-visible durumu | [css/style.css:353](css/style.css#L353) | `:focus-visible {` |
 | CSS | Karanlık/açık tema renkleri | [css/style.css:50](css/style.css#L50) | `.tema-acik {` |
-| CSS | prefers-reduced-motion | [css/style.css:5223](css/style.css#L5223) | `@media (prefers-reduced-motion: reduce)` |
+| CSS | prefers-reduced-motion | [css/style.css:5370](css/style.css#L5370) | `@media (prefers-reduced-motion: reduce)` |
 | JS: DOM | Harici .js, ES modülü (satır içi olay yok) | [oyun.html:15](oyun.html#L15) | `<script type="module" src="js/oyun.js">` |
 | JS: DOM | addEventListener: click | [js/oyun.js:251](js/oyun.js#L251) | `ogeler.dagit.addEventListener('click', dagit);` |
 | JS: DOM | addEventListener: submit | [js/iletisim.js:33](js/iletisim.js#L33) | `form.addEventListener('submit'` |
@@ -169,13 +170,13 @@ satırın hâlâ doğru yeri gösterdiğini denetler.
 | Ekstra | 8-bit ses efektleri (Web Audio API, dosyasız) | [js/ses.js:203](js/ses.js#L203) | `export function sesCal(` |
 | Ekstra | Oyun modlarına özgün müzik (adım sıralayıcı) | [js/muzik.js:196](js/muzik.js#L196) | `export function muzikCal(` |
 | Ekstra | Bakiye sıfırlamanın bilet bedeli | [js/kurallar.js:153](js/kurallar.js#L153) | `export function sifirlamaCezasi(` |
-| Ekstra | Dağıtım stili (kartların masaya geliş animasyonu) | [css/style.css:3194](css/style.css#L3194) | `.dagitim-firildak {` |
+| Ekstra | Dağıtım stili (kartların masaya geliş animasyonu) | [css/style.css:3318](css/style.css#L3318) | `.dagitim-firildak {` |
 | HiJack | Puanlama (taban, hack bonusları, ×2, Seri) | [js/hijack-kurallar.js:87](js/hijack-kurallar.js#L87) | `export function elPuani(` |
 | HiJack | Kara market (sahip olunmayan 3 hack) | [js/hijack-kurallar.js:143](js/hijack-kurallar.js#L143) | `export function marketSunumu(` |
 | HiJack | DOM'suz koşu durum makinesi | [js/hijack-kosu.js:35](js/hijack-kosu.js#L35) | `export function kosuOlustur(` |
-| HiJack | Ödül yalnızca koşu sonunda (bilet + en iyi koşu) | [js/hijack-kosu.js:93](js/hijack-kosu.js#L93) | `function kosuyuBitir(son) {` |
-| HiJack | Hack kartları createElement ile | [js/hijack.js:309](js/hijack.js#L309) | `const kart = olustur('article', 'urun-karti hack-karti');` |
-| HiJack | Klavye: A / S / D / Space | [js/hijack.js:518](js/hijack.js#L518) | `document.addEventListener('keydown'` |
+| HiJack | Ödül yalnızca koşu sonunda (bilet + en iyi koşu) | [js/hijack-kosu.js:94](js/hijack-kosu.js#L94) | `function kosuyuBitir(son) {` |
+| HiJack | Hack kartları createElement ile | [js/hijack.js:317](js/hijack.js#L317) | `const kart = olustur('article', 'urun-karti hack-karti');` |
+| HiJack | Klavye: A / S / D / Space | [js/hijack.js:548](js/hijack.js#L548) | `document.addEventListener('keydown'` |
 | Erişilebilirlik | Hamburger menüde aria-expanded | [js/ortak.js:37](js/ortak.js#L37) | `dugme.setAttribute('aria-expanded', String(acikMi));` |
 
 Ek denetimler:
@@ -260,7 +261,8 @@ Ayrıca sessionStorage'da `bj_acilisGoruldu` tutulur: açılış ekranı her otu
 - **Oyuncu adı rozeti:** üst barın en sağında piksel bir oyuncu simgesi ve ad; tıklanınca ad değiştirilir
   (telefonda menünün başında). Simgenin koyu ve açık tema için ayrı renkli sürümü vardır.
 - **Geniş ekran düzeni:** oyun sayfalarında kontroller masanın yanında bir sütundadır; HiJack başlangıcında
-  bilgi kutusu solda, başlangıç hack'leri sağda yan yana durur ve 1280×800'de kaydırmadan sığar.
+  bilgi kutusu solda, başlangıç hack'leri sağda yan yana durur ve 1280×800'de kaydırmadan sığar. Full HD ve
+  2K ekranlarda oyun alanı oranını koruyarak büyür (1,22 ve 1,5 kat).
 - **Oyun modu kimliği:** menüde iki mod kendi simgesi ve rengiyle ayrı bir grupta; mod sayfalarında logo
   o modun adını harf harf dalgalanarak yazar.
 - **Kazanma oranı animasyonu:** oran yükseldikçe sayı dalgalanır, ısınır ve %70 üstünde alev alır
@@ -270,7 +272,7 @@ Ayrıca sessionStorage'da `bj_acilisGoruldu` tutulur: açılış ekranı her otu
 - **Karanlık/açık tema**, sistem temasına uyum, hatırlanan tercih.
 - **Yarım kalan el** kayıp sayılır (sayfa yenilenerek kaybeden el kaçırılamaz).
 - **HiJack roguelike modu** (yukarıda): Balatro'dan esinlenen kat/market/hack döngüsü.
-- **Otomatik testler** (`node --test`, 150 test) ve denetim betikleri.
+- **Otomatik testler** (`node --test`, 152 test) ve denetim betikleri.
 
 ## Tarayıcı desteği ve sınırlamalar
 

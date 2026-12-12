@@ -28,7 +28,7 @@ export function yarimKalanKosuyuKapat(simdi = () => new Date()) {
 /**
  * Yeni bir koşu oluşturur.
  * desteOlustur: karıştırılmış kart dizisi döndüren fonksiyon (her çağrıda yeni deste).
- * yenilemeEsigi: el başında destede bundan az kart kaldıysa deste yenilenir.
+ * yenilemeEsigi: el bitince destede bundan az kart kaldıysa deste yenilenir.
  * baslangicHackleri: koşu başında seçilen ücretsiz hack (arayüz) ya da testlerin hack'leri.
  * baslangicKati: yalnızca testlerde kullanılır.
  */
@@ -52,6 +52,7 @@ export function kosuOlustur({
   let krupiyeKapali = true;
   let ikiyeKatlandi = false;
   let market = [];
+  let kaldirilanlar = []; // bu markette kaldırılan hack'ler: marketten çıkana kadar geri alınabilir
   let sonEl = null;
   let odul = null;
   const katGecmisi = []; // koşu sonu özeti için: her katın puanı, hedefi, sonucu
@@ -149,6 +150,8 @@ export function kosuOlustur({
     elNo++;
     sonEl = { ...sonuc, puan: elinPuani, dokum, ikinciSans: kurtarildi };
     yay({ tur: 'elSonu', ...sonEl });
+    // Deste sonraki elden önce yenilenir: Önsezi'nin gösterdiği kart gerçekten gelecek karttır
+    if (deste.length < yenilemeEsigi) deste = desteOlustur();
     if (elNo >= kurallar().elSayisi) katiBitir();
     else durumuAyarla('HAZIR');
     if (durum !== 'BITTI' && durum !== 'KAZANDI') aktifiKaydet();
@@ -163,7 +166,6 @@ export function kosuOlustur({
 
   function elDagit() {
     if (durum !== 'HAZIR') return;
-    if (deste.length < yenilemeEsigi) deste = desteOlustur();
     oyuncu = [];
     krupiye = [];
     krupiyeKapali = true;
@@ -199,21 +201,36 @@ export function kosuOlustur({
     else krupiyeOynasin();
   }
 
-  /** Marketten hack alır; yuvalar doluysa bırakılacak hack verilmelidir. */
-  function marketAl(hackId, birakilacakId = null) {
+  /** Marketten hack alır; yuvalar doluysa önce bir hack kaldırılmalıdır (marketKaldir). */
+  function marketAl(hackId) {
     const hack = market.find((h) => h.id === hackId);
     if (durum !== 'MARKET' || !hack) return { basarili: false, hata: 'sunulmuyor' };
     if (kredi < hack.fiyat) return { basarili: false, hata: 'yetersiz-kredi' };
-    if (hackler.length >= YUVA_SAYISI) {
-      if (!birakilacakId || !hackler.includes(birakilacakId)) return { basarili: false, hata: 'yuva-dolu' };
-      hackler = hackler.filter((id) => id !== birakilacakId);
-    }
+    if (hackler.length >= YUVA_SAYISI) return { basarili: false, hata: 'yuva-dolu' };
     kredi -= hack.fiyat;
     hackler.push(hack.id);
     market = market.filter((h) => h.id !== hackId);
     aktifiKaydet();
     yay({ tur: 'durum', durum });
     return { basarili: true, hata: '' };
+  }
+
+  /** Markette bir hack'i yuvadan kaldırır (kredi geri gelmez). Başarılıysa true döner. */
+  function marketKaldir(hackId) {
+    if (durum !== 'MARKET' || !hackler.includes(hackId)) return false;
+    hackler = hackler.filter((id) => id !== hackId);
+    kaldirilanlar.push(hackId);
+    aktifiKaydet();
+    return true;
+  }
+
+  /** Bu markette kaldırılan hack'i, boş yuva varsa geri koyar: yanlış seçim cezalandırılmaz. */
+  function marketGeriAl(hackId) {
+    if (durum !== 'MARKET' || !kaldirilanlar.includes(hackId) || hackler.length >= YUVA_SAYISI) return false;
+    kaldirilanlar = kaldirilanlar.filter((id) => id !== hackId);
+    hackler.push(hackId);
+    aktifiKaydet();
+    return true;
   }
 
   /** Marketten çıkıp sonraki kata geçer: kat puanı, el sayısı, seri ve İkinci Şans sıfırlanır. */
@@ -225,6 +242,7 @@ export function kosuOlustur({
     seri = 0;
     ikinciSansKullanildi = false;
     market = [];
+    kaldirilanlar = [];
     aktifiKaydet();
     durumuAyarla('HAZIR');
   }
@@ -260,6 +278,8 @@ export function kosuOlustur({
     dur,
     ikiyeKatla,
     marketAl,
+    marketKaldir,
+    marketGeriAl,
     marketDevam,
   };
 }
