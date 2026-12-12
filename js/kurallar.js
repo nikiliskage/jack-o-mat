@@ -164,3 +164,35 @@ export function satinAlmaSonucu(urun, bilet, envanter) {
   }
   return { basarili: true, yeniBilet: bilet - urun.fiyat, yeniEnvanter: [...envanter, urun.id], hata: '' };
 }
+
+/** Set alınınca eksik parçaların toplam fiyatından düşülen yüzde. */
+export const SET_INDIRIMI_YUZDE = 10;
+
+/**
+ * Bir setin oyuncuya göre durumu: eksik parçalar, onların normal ve indirimli fiyatı (yukarı yuvarlanır)
+ * ve dört parçanın da kuşanılı olup olmadığı. Sahip olunan parçalar fiyata girmez.
+ */
+export function setDurumu(set, katalog, envanter, kusanilan) {
+  const urunler = set.urunler.map((id) => katalog.find((urun) => urun.id === id));
+  const eksikler = urunler.filter((urun) => !envanter.includes(urun.id));
+  const normalFiyat = eksikler.reduce((toplam, urun) => toplam + urun.fiyat, 0);
+  const fiyat = Math.ceil((normalFiyat * (100 - SET_INDIRIMI_YUZDE)) / 100);
+  const kusanildiMi = urunler.every((urun) => kusanilan[urun.kategori] === urun.id);
+  return { urunler, eksikler, normalFiyat, fiyat, kusanildiMi };
+}
+
+/** Setin eksik parçalarını birlikte almaya çalışır: ya hepsi alınır ya hiçbiri. Depoya yazmaz. */
+export function setAlmaSonucu(durum, bilet, envanter) {
+  if (durum.eksikler.length === 0) {
+    return { basarili: false, yeniBilet: bilet, yeniEnvanter: envanter, hata: 'zaten-sahip' };
+  }
+  if (bilet < durum.fiyat) {
+    return { basarili: false, yeniBilet: bilet, yeniEnvanter: envanter, hata: 'yetersiz-bilet' };
+  }
+  return {
+    basarili: true,
+    yeniBilet: bilet - durum.fiyat,
+    yeniEnvanter: [...envanter, ...durum.eksikler.map((urun) => urun.id)],
+    hata: '',
+  };
+}

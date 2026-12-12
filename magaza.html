@@ -87,7 +87,8 @@
 
     <section class="magaza" aria-label="Ürünler">
       <div class="sekmeler" role="tablist" aria-label="Kategoriler">
-        <button id="sekme-kartYuzu" class="sekme" type="button" role="tab" aria-selected="true" aria-controls="panel-kartYuzu" data-kategori="kartYuzu">Kart yüzü</button>
+        <button id="sekme-set" class="sekme" type="button" role="tab" aria-selected="true" aria-controls="panel-set" data-kategori="set">Set</button>
+        <button id="sekme-kartYuzu" class="sekme" type="button" role="tab" aria-selected="false" aria-controls="panel-kartYuzu" data-kategori="kartYuzu" tabindex="-1">Kart yüzü</button>
         <button id="sekme-kartArkasi" class="sekme" type="button" role="tab" aria-selected="false" aria-controls="panel-kartArkasi" data-kategori="kartArkasi" tabindex="-1">Kart arkası</button>
         <button id="sekme-cuha" class="sekme" type="button" role="tab" aria-selected="false" aria-controls="panel-cuha" data-kategori="cuha" tabindex="-1">Çuha</button>
         <button id="sekme-efekt" class="sekme" type="button" role="tab" aria-selected="false" aria-controls="panel-efekt" data-kategori="efekt" tabindex="-1">Efekt</button>
@@ -101,7 +102,11 @@
         <button id="magazaTekrarDugmesi" class="dugme" type="button">Tekrar dene</button>
       </div>
 
-      <div id="panel-kartYuzu" class="urun-izgarasi" role="tabpanel" aria-labelledby="sekme-kartYuzu" tabindex="0"></div>
+      <div id="panel-set" role="tabpanel" aria-labelledby="sekme-set" tabindex="0">
+        <p class="set-notu">Birbirine uyan kart yüzü, kart arkası, çuha ve salon. Eksik parçaları birlikte alırsan %10 indirimli; sende olanlar yeniden ödenmez.</p>
+        <div id="setListesi" class="urun-izgarasi set-izgarasi"></div>
+      </div>
+      <div id="panel-kartYuzu" class="urun-izgarasi" role="tabpanel" aria-labelledby="sekme-kartYuzu" tabindex="0" hidden></div>
       <div id="panel-kartArkasi" class="urun-izgarasi" role="tabpanel" aria-labelledby="sekme-kartArkasi" tabindex="0" hidden></div>
       <div id="panel-cuha" class="urun-izgarasi" role="tabpanel" aria-labelledby="sekme-cuha" tabindex="0" hidden></div>
       <div id="panel-efekt" class="urun-izgarasi" role="tabpanel" aria-labelledby="sekme-efekt" tabindex="0" hidden></div>

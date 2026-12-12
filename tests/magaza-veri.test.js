@@ -8,8 +8,8 @@ const katalog = JSON.parse(readFileSync(new URL('../data/magaza.json', import.me
 const KATEGORILER = ['kartYuzu', 'kartArkasi', 'cuha', 'efekt', 'salon', 'dagitim'];
 
 test('magaza_verisi_gecerli', () => {
-  assert.equal(katalog.length, 72);
-  assert.equal(new Set(katalog.map((u) => u.id)).size, 72);
+  assert.equal(katalog.length, 77);
+  assert.equal(new Set(katalog.map((u) => u.id)).size, 77);
   for (const urun of katalog) {
     assert.ok(KATEGORILER.includes(urun.kategori), urun.id);
     assert.equal(typeof urun.ad, 'string');
@@ -81,10 +81,23 @@ test('her_dagitim_stilinin_animasyonu_var', () => {
   }
 });
 
-test('her_kategoride_12_urun', () => {
-  for (const kategori of KATEGORILER) {
-    assert.equal(katalog.filter((u) => u.kategori === kategori).length, 12, kategori);
+test('kategori_urun_sayilari', () => {
+  const sayilar = Object.fromEntries(KATEGORILER.map((k) => [k, katalog.filter((u) => u.kategori === k).length]));
+  assert.deepEqual(sayilar, { kartYuzu: 13, kartArkasi: 13, cuha: 14, efekt: 12, salon: 13, dagitim: 12 });
+});
+
+// data/setler.json: her set dört kategoriden birer ürün içerir ve hiçbir ürün iki sette geçmez
+test('setler_gecerli', () => {
+  const setler = JSON.parse(readFileSync(new URL('../data/setler.json', import.meta.url), 'utf-8'));
+  assert.equal(setler.length, 8);
+  assert.equal(new Set(setler.map((s) => s.id)).size, 8);
+  for (const set of setler) {
+    assert.ok(set.ad && set.aciklama, set.id);
+    const kategoriler = set.urunler.map((id) => katalog.find((u) => u.id === id)?.kategori);
+    assert.deepEqual(kategoriler, ['kartYuzu', 'kartArkasi', 'cuha', 'salon'], set.id);
   }
+  const hepsi = setler.flatMap((s) => s.urunler);
+  assert.equal(new Set(hepsi).size, hepsi.length);
 });
 
 // Her ürünün bir görünümü olmalı: CSS'te sınıfı ya da efektler.js'te dalı.

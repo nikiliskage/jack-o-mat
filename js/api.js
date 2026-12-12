@@ -139,15 +139,24 @@ export async function gerekirseKaristir() {
   }
 }
 
-/** Mağaza kataloğunu (data/magaza.json) okur. */
-export async function katalogYukle() {
+async function magazaDosyasiOku(adres) {
   try {
-    const yanit = await fetch('data/magaza.json');
-    if (!yanit.ok) throw new Error(`magaza.json okunamadı (${yanit.status})`);
+    const yanit = await fetch(adres);
+    if (!yanit.ok) throw new Error(`${adres} okunamadı (${yanit.status})`);
     return await yanit.json();
   } catch {
     throw new Error('Mağaza yüklenemedi');
   }
+}
+
+/** Mağaza kataloğunu (data/magaza.json) okur. */
+export function katalogYukle() {
+  return magazaDosyasiOku('data/magaza.json');
+}
+
+/** Birbirine uyan dörtlü setleri (data/setler.json) okur. */
+export function setleriYukle() {
+  return magazaDosyasiOku('data/setler.json');
 }
 
 /**

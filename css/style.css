@@ -849,7 +849,8 @@ article {
 .kart-yuzu-pastel,
 .kart-yuzu-cga,
 .kart-yuzu-gokkusagi,
-.kart-yuzu-glitch {
+.kart-yuzu-glitch,
+.kart-yuzu-terminal {
   --yuz-animasyonu: none;
 }
 
@@ -897,6 +898,17 @@ article {
   --yuz-kirmizi: #ff55ff;
   --yuz-kenar: #fff;
   --yuz-parilti: none;
+}
+
+/* Terminal: eski yeşil ekranlı bilgisayar; kart yüzünde tarama çizgisi kayar */
+.kart-yuzu-terminal {
+  --yuz-zemin: #03110a;
+  --yuz-renk: #39ff7a;
+  --yuz-kirmizi: #c8ffb0;
+  --yuz-kenar: #1fae53;
+  --yuz-parilti: 0 0 6px currentColor;
+  --yuz-katman: linear-gradient(180deg, transparent 44%, rgba(57, 255, 122, 0.22) 50%, transparent 56%);
+  --yuz-katman-animasyonu: hologram-kay 3.2s steps(40) infinite;
 }
 
 /* Gökkuşağı: doygun renk, ton döndürme ile durmadan değişir; beyaz zemin etkilenmez */
@@ -1042,6 +1054,11 @@ article {
   --arka-yazisi: none;
 }
 
+.kart-arkasi-serif {
+  --arka-gorseli: url("../img/arka-serif.svg");
+  --arka-yazisi: none;
+}
+
 .kart-arkasi-amblem {
   --arka-gorseli: url("../img/arka-amblem.svg");
   --arka-yazisi: none;
@@ -1138,6 +1155,11 @@ article {
   --salon-arka: url("../img/salon-bati-arka.webp");
 }
 
+.salon-sunucu {
+  --salon-gorseli: url("../img/salon-sunucu.webp");
+  --salon-arka: url("../img/salon-sunucu-arka.webp");
+}
+
 .salon-tokyo {
   --salon-gorseli: url("../img/salon-tokyo.webp");
   --salon-arka: url("../img/salon-tokyo-arka.webp");
@@ -1229,6 +1251,21 @@ article {
 .cuha-izgara {
   --cuha-rengi: #120a2e;
   --cuha-gorseli: url("../img/cuha-izgara.svg");
+  --cuha-boyutu: cover;
+  --cuha-animasyonu: none;
+}
+
+/* Neon yağmur ve atari halısı (araclar/cuha-animasyon-svg.py); halı hareketsizdir */
+.cuha-yagmur {
+  --cuha-rengi: #10122e;
+  --cuha-gorseli: url("../img/cuha-yagmur.svg");
+  --cuha-boyutu: cover;
+  --cuha-animasyonu: none;
+}
+
+.cuha-hali {
+  --cuha-rengi: #170d33;
+  --cuha-gorseli: url("../img/cuha-hali.svg");
   --cuha-boyutu: cover;
   --cuha-animasyonu: none;
 }
@@ -1372,6 +1409,12 @@ article {
 .sonuc-bandi[data-tur="berabere"] {
   color: #facc15;
   border-color: #facc15;
+}
+
+/* Masadaki yazılar hareketli ve açık renkli çuhalarda da okunsun: siyah piksel kontur */
+.masa-alani .el-baslik,
+.masa-bahis {
+  text-shadow: 2px 0 0 #000, -2px 0 0 #000, 0 2px 0 #000, 0 -2px 0 #000, 2px 2px 0 #000;
 }
 
 .masa-bahis {
@@ -2215,6 +2258,60 @@ article {
   border-radius: 0 0 40% 40% / 0 0 30% 30%;
   background: var(--cuha);
   box-shadow: 0 0 0 3px var(--vurgu-2);
+}
+
+/* Set kartı: dört parça bir arada. Önizleme oyun sayfası gibidir: salon, önünde setin masası */
+.set-notu {
+  margin: 0 0 var(--bosluk-4);
+  color: var(--soluk);
+}
+
+.set-izgarasi {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+}
+
+.mini-set {
+  aspect-ratio: 16 / 9;
+  align-items: end;
+  background: var(--salon-arka, none) center / cover no-repeat, #07060f;
+  image-rendering: pixelated;
+}
+
+.mini-set .mini-masa {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 78%;
+  margin-bottom: var(--bosluk-3);
+  border: 3px solid #07060f;
+}
+
+.set-parcalari {
+  display: grid;
+  gap: var(--bosluk-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+}
+
+.set-parcasi {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--bosluk-3);
+}
+
+.set-parca-durumu {
+  flex: none;
+  color: var(--soluk);
+}
+
+.set-parcasi.sahip .set-parca-durumu {
+  color: var(--kazanc);
+}
+
+.set-eski-fiyat {
+  color: var(--soluk);
 }
 
 /* Satın alma animasyonu: biletler üst bardan ürüne uçar, kart sallanır, damga basılır */
@@ -5066,6 +5163,10 @@ body::after {
 
   .kart-arkasi-parazit {
     --arka-gorseli: url("../img/arka-parazit-durgun.svg");
+  }
+
+  .cuha-yagmur {
+    --cuha-gorseli: url("../img/cuha-yagmur-durgun.svg");
   }
 
   .cuha-kar {

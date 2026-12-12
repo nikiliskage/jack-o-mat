@@ -1,7 +1,8 @@
 // magaza.js — magaza.html: kozmetik kataloğunu (data/magaza.json) createElement ile listeler,
-// biletle satın alma ve kuşanmayı yönetir. Kurallar kurallar.js'teki satinAlmaSonucu'ndadır.
-import { katalogYukle } from './api.js';
-import { satinAlmaSonucu } from './kurallar.js';
+// biletle satın alma ve kuşanmayı yönetir. "Set" sekmesi birbirine uyan dört parçayı (data/setler.json)
+// birlikte satar ve kuşandırır. Kurallar kurallar.js'teki satinAlmaSonucu ve setAlmaSonucu'ndadır.
+import { katalogYukle, setleriYukle } from './api.js';
+import { satinAlmaSonucu, setDurumu, setAlmaSonucu } from './kurallar.js';
 import { biletAl, biletYaz, envanterAl, envantereEkle, kusanilanAl, kusan } from './depo.js';
 import { kozmetikleriUygula } from './kozmetik.js';
 import { kartElemaniOlustur } from './kart-cizim.js';
@@ -13,6 +14,9 @@ const sayiBicimi = new Intl.NumberFormat('tr-TR');
 const $ = (id) => document.getElementById(id);
 const sekmeler = [...document.querySelectorAll('[role="tab"]')];
 let katalog = [];
+let setler = [];
+
+const KATEGORI_ADLARI = { kartYuzu: 'Kart yüzü', kartArkasi: 'Kart arkası', cuha: 'Çuha', salon: 'Salon' };
 
 const ornekKartlar = [
   { kod: 'AS', deger: 'ACE', renk: 'SPADES', gorsel: 'https://deckofcardsapi.com/static/img/AS.png' },
@@ -120,12 +124,96 @@ function urunKartiOlustur(urun, bilet, envanter, kusanilan) {
   return kart;
 }
 
+// ---------------------------------------------------------------------------
+// Set kartları
+// ---------------------------------------------------------------------------
+
+// Dört parçanın bir arada görünümü: salonun önünde setin çuhasıyla küçük bir masa, biri kapalı iki kart
+function setOnizlemesiOlustur(urunler) {
+  const kap = olustur('div', `urun-onizleme mini-set ${urunler.map(onizlemeSinifi).join(' ')}`);
+  kap.setAttribute('aria-hidden', 'true');
+  const masa = olustur('div', 'mini-masa');
+  const el = olustur('div', 'el-kartlari');
+  const kartYuzu = urunler[0].id;
+  el.append(
+    ...ornekKartlar.map((kart) => kartElemaniOlustur(kart, { kartYuzu })),
+    kartElemaniOlustur(ornekKartlar[0], { kapaliMi: true, kartYuzu }),
+  );
+  masa.append(el);
+  kap.append(masa);
+  return kap;
+}
+
+function setKartiOlustur(set, bilet, envanter, kusanilan) {
+  const durum = setDurumu(set, katalog, envanter, kusanilan);
+  const tamamMi = durum.eksikler.length === 0;
+
+  const kart = olustur('article', 'urun-karti set-karti');
+  kart.dataset.id = set.id;
+  kart.classList.toggle('kusanili', durum.kusanildiMi);
+
+  const parcalar = olustur('ul', 'set-parcalari');
+  for (const urun of durum.urunler) {
+    const sahipMi = !durum.eksikler.includes(urun);
+    const satir = olustur('li', sahipMi ? 'set-parcasi sahip' : 'set-parcasi');
+    satir.append(
+      olustur('span', 'set-parca-adi', `${KATEGORI_ADLARI[urun.kategori]}: ${urun.ad}`),
+      olustur('span', 'set-parca-durumu', sahipMi ? '✓ sende' : `${urun.fiyat} bilet`),
+    );
+    parcalar.append(satir);
+  }
+
+  const fiyat = olustur('p', 'urun-fiyat');
+  if (tamamMi) {
+    fiyat.textContent = 'Set tamam';
+  } else {
+    const eski = olustur('s', 'set-eski-fiyat', sayiBicimi.format(durum.normalFiyat));
+    fiyat.append(olustur('span', 'gorsel-gizli', 'Normal fiyat: '), eski, ` ${sayiBicimi.format(durum.fiyat)} bilet`);
+  }
+
+  const eylemler = olustur('div', 'urun-eylemleri');
+  const dugme = olustur('button', 'dugme urun-dugmesi');
+  dugme.type = 'button';
+  dugme.dataset.id = set.id;
+  eylemler.append(dugme);
+  if (durum.kusanildiMi) {
+    dugme.textContent = 'Kuşanıldı ✓';
+    dugme.disabled = true;
+  } else if (tamamMi) {
+    dugme.textContent = 'Seti kuşan';
+    dugme.dataset.islem = 'setKusan';
+  } else {
+    dugme.textContent = `${durum.eksikler.length === durum.urunler.length ? 'Seti al' : 'Seti tamamla'} (${sayiBicimi.format(durum.fiyat)} bilet)`;
+    dugme.dataset.islem = 'setAl';
+    dugme.classList.add('dugme-birincil');
+    if (bilet < durum.fiyat) {
+      dugme.disabled = true;
+      const eksik = olustur('p', 'urun-eksik', `${sayiBicimi.format(durum.fiyat - bilet)} bilet eksik`);
+      eksik.id = `eksik-${set.id}`;
+      dugme.setAttribute('aria-describedby', eksik.id);
+      eylemler.append(eksik);
+    }
+  }
+
+  kart.append(
+    setOnizlemesiOlustur(durum.urunler),
+    olustur('h3', 'urun-adi', set.ad),
+    olustur('p', 'urun-aciklama', set.aciklama),
+    parcalar,
+    fiyat,
+    eylemler,
+  );
+  return kart;
+}
+
 function panelleriCiz() {
   const bilet = biletAl();
   const envanter = envanterAl();
   const kusanilan = kusanilanAl();
+  $('setListesi').replaceChildren(...setler.map((set) => setKartiOlustur(set, bilet, envanter, kusanilan)));
   for (const sekme of sekmeler) {
     const kategori = sekme.dataset.kategori;
+    if (kategori === 'set') continue;
     const panel = $(`panel-${kategori}`);
     const urunler = katalog.filter((urun) => urun.kategori === kategori);
     panel.replaceChildren(...urunler.map((urun) => urunKartiOlustur(urun, bilet, envanter, kusanilan)));
@@ -170,37 +258,50 @@ function acildiDamgasi(kartId) {
   kart.append(olustur('span', 'acildi-damgasi', 'AÇILDI!'));
 }
 
-function satinAl(urun) {
-  const eskiBilet = biletAl();
-  const sonuc = satinAlmaSonucu(urun, eskiBilet, envanterAl());
+// Tek ürün ve set satın almanın ortak sonu: depoya yazar, biletleri uçurur, kartı yeniden çizer.
+// oge: ürün ya da set (kartı data-id ile bulunur); alinanlar: envantere girecek ürün kimlikleri
+function satinAlmayiTamamla(oge, alinanlar, eskiBilet, sonuc) {
   if (!sonuc.basarili) {
     sesCal('hata');
     bildirimGoster(sonuc.hata === 'yetersiz-bilet' ? 'Biletin yetmiyor.' : 'Bu ürün zaten sende.', 'hata');
     return;
   }
   biletYaz(sonuc.yeniBilet);
-  envantereEkle(urun.id);
+  alinanlar.forEach(envantereEkle);
   sesCal('satinAl');
 
-  const kartEski = document.querySelector(`.urun-karti[data-id="${urun.id}"]`);
+  const kartEski = document.querySelector(`.urun-karti[data-id="${oge.id}"]`);
   if (kartEski) biletleriUcur(kartEski);
   panelleriCiz();
-  acildiDamgasi(urun.id);
+  acildiDamgasi(oge.id);
   ustSayaciCanlandir('ustBilet', eskiBilet, sonuc.yeniBilet);
   sayacArtir($('magazaBilet'), eskiBilet, sonuc.yeniBilet, 700);
-  duyur(`${urun.ad} açıldı. Kalan bilet: ${sayiBicimi.format(sonuc.yeniBilet)}.`);
-  document.querySelector(`.urun-dugmesi[data-id="${urun.id}"]`)?.focus();
+  duyur(`${oge.ad} açıldı. Kalan bilet: ${sayiBicimi.format(sonuc.yeniBilet)}.`);
+  document.querySelector(`.urun-dugmesi[data-id="${oge.id}"]`)?.focus();
 }
 
-function kusanUrun(urun) {
-  kusan(urun.kategori, urun.id);
+function satinAl(urun) {
+  const eskiBilet = biletAl();
+  satinAlmayiTamamla(urun, [urun.id], eskiBilet, satinAlmaSonucu(urun, eskiBilet, envanterAl()));
+}
+
+function setiAl(set) {
+  const eskiBilet = biletAl();
+  const envanter = envanterAl();
+  const durum = setDurumu(set, katalog, envanter, kusanilanAl());
+  satinAlmayiTamamla(set, durum.eksikler.map((urun) => urun.id), eskiBilet, setAlmaSonucu(durum, eskiBilet, envanter));
+}
+
+// oge: ürün ya da set; urunler: kuşanılacak ürünler (sette dört parça birden)
+function kusandir(oge, urunler) {
+  for (const urun of urunler) kusan(urun.kategori, urun.id);
   kozmetikleriUygula();
   sesCal('kusan');
   panelleriCiz();
-  duyur(`${urun.ad} kuşanıldı.`);
-  bildirimGoster(`${urun.ad} kuşanıldı`, 'basari');
+  duyur(`${oge.ad} kuşanıldı.`);
+  bildirimGoster(`${oge.ad} kuşanıldı`, 'basari');
   // Kuşanınca düğme pasif olur; odak kartın kendisine taşınır
-  const kart = document.querySelector(`.urun-karti[data-id="${urun.id}"]`);
+  const kart = document.querySelector(`.urun-karti[data-id="${oge.id}"]`);
   if (kart) {
     kart.tabIndex = -1;
     kart.focus();
@@ -233,10 +334,16 @@ function efektOnizle(urun, dugme) {
 document.querySelector('.magaza').addEventListener('click', (olay) => {
   const dugme = olay.target.closest('button[data-islem]');
   if (!dugme) return;
+  const set = setler.find((s) => s.id === dugme.dataset.id);
+  if (set) {
+    if (dugme.dataset.islem === 'setAl') setiAl(set);
+    else kusandir(set, set.urunler.map((id) => katalog.find((u) => u.id === id)));
+    return;
+  }
   const urun = katalog.find((u) => u.id === dugme.dataset.id);
   if (!urun) return;
   if (dugme.dataset.islem === 'al') satinAl(urun);
-  else if (dugme.dataset.islem === 'kusan') kusanUrun(urun);
+  else if (dugme.dataset.islem === 'kusan') kusandir(urun, [urun]);
   else if (dugme.dataset.islem === 'onizle') efektOnizle(urun, dugme);
 });
 
@@ -280,7 +387,7 @@ async function magazayiYukle() {
   $('magazaDurum').hidden = false;
   $('magazaDurum').textContent = 'Mağaza yükleniyor…';
   try {
-    katalog = await katalogYukle();
+    [katalog, setler] = await Promise.all([katalogYukle(), setleriYukle()]);
     panelleriCiz();
     $('magazaDurum').hidden = true;
   } catch {

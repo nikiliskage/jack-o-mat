@@ -1,0 +1,10 @@
+[
+  {"id": "set-atari", "ad": "Atari salonu", "aciklama": "Mor neonlar, CGA kartlar ve 90'ların renkli halısı.", "urunler": ["yuz-cga", "arka-uzayli", "cuha-hali", "salon-neon"]},
+  {"id": "set-bati", "ad": "Vahşi Batı", "aciklama": "Eski kâğıt kartlar, şerif yıldızı ve ahşap bir bar masası.", "urunler": ["yuz-sepya", "arka-serif", "cuha-ahsap", "salon-bati"]},
+  {"id": "set-synthwave", "ad": "Synthwave", "aciklama": "Batan güneş, neon ızgara ve palmiyeler.", "urunler": ["yuz-neon", "arka-synthwave", "cuha-izgara", "salon-sahil"]},
+  {"id": "set-casino", "ad": "Altın casino", "aciklama": "Altın varak kartlar, kırmızı kadife ve avizeler.", "urunler": ["yuz-altin", "arka-amblem", "cuha-kadife", "salon-casino"]},
+  {"id": "set-tokyo", "ad": "Neon Tokyo", "aciklama": "Yağmurlu ara sokak, neon yansımaları ve bozuk sinyal.", "urunler": ["yuz-glitch", "arka-parazit", "cuha-yagmur", "salon-tokyo"]},
+  {"id": "set-matrix", "ad": "Matrix", "aciklama": "Baştan sona yeşil kod: terminal kartlar ve sunucu odası.", "urunler": ["yuz-terminal", "arka-matrix", "cuha-matrix", "salon-sunucu"]},
+  {"id": "set-ejderha", "ad": "Ejderha ini", "aciklama": "Kan kırmızısı kartlar, akan lav ve hazine mağarası.", "urunler": ["yuz-kan", "arka-ejderha", "cuha-lav", "salon-magara"]},
+  {"id": "set-uzay", "ad": "Uzay", "aciklama": "Hologram kartlar, dönen galaksi ve istasyon penceresi.", "urunler": ["yuz-hologram", "arka-tunel", "cuha-galaksi", "salon-uzay"]}
+]
