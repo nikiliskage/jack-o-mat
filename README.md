@@ -120,19 +120,19 @@ satırın hâlâ doğru yeri gösterdiğini denetler.
 | CSS | Tek harici stil dosyası | [index.html:12](index.html#L12) | `<link rel="stylesheet" href="css/style.css">` |
 | CSS | CSS değişkenleri (:root) | [css/style.css:11](css/style.css#L11) | `:root {` |
 | CSS | Flexbox (menü) | [css/style.css:406](css/style.css#L406) | `display: flex;` |
-| CSS | CSS Grid (masa) | [css/style.css:1409](css/style.css#L1409) | `display: grid;` |
-| CSS | Geniş ekranda masa + yan sütun düzeni | [css/style.css:5169](css/style.css#L5169) | `grid-template-columns: minmax(0, 1fr) 360px;` |
-| CSS | CSS Grid (skor/istatistik kartları) | [css/style.css:1943](css/style.css#L1943) | `grid-template-columns: repeat(4, 1fr);` |
-| CSS | Kırılma noktası: tablet (1024px) | [css/style.css:2044](css/style.css#L2044) | `@media (max-width: 1024px)` |
-| CSS | Kırılma noktası: telefon (600px) | [css/style.css:2058](css/style.css#L2058) | `@media (max-width: 600px)` |
-| CSS | Mobilde açılıp kapanan menü | [css/style.css:4989](css/style.css#L4989) | `.ana-menu.acik {` |
-| CSS | Geçiş (transition) | [css/style.css:699](css/style.css#L699) | `transition: transform var(--gecis-hizli), box-shadow var(--gecis-hizli), background` |
-| CSS | Animasyon: kart dağıtma @keyframes | [css/style.css:3632](css/style.css#L3632) | `@keyframes kart-dagit` |
-| CSS | Animasyon: kapalı kartın çevrilmesi | [css/style.css:757](css/style.css#L757) | `.kart.kapali .kart-ic {` |
-| CSS | :hover durumu | [css/style.css:702](css/style.css#L702) | `.dugme:hover {` |
+| CSS | CSS Grid (masa) | [css/style.css:1411](css/style.css#L1411) | `display: grid;` |
+| CSS | Geniş ekranda masa + yan sütun düzeni | [css/style.css:5173](css/style.css#L5173) | `grid-template-columns: minmax(0, 1fr) 360px;` |
+| CSS | CSS Grid (skor/istatistik kartları) | [css/style.css:1945](css/style.css#L1945) | `grid-template-columns: repeat(4, 1fr);` |
+| CSS | Kırılma noktası: tablet (1024px) | [css/style.css:2046](css/style.css#L2046) | `@media (max-width: 1024px)` |
+| CSS | Kırılma noktası: telefon (600px) | [css/style.css:2060](css/style.css#L2060) | `@media (max-width: 600px)` |
+| CSS | Mobilde açılıp kapanan menü | [css/style.css:4993](css/style.css#L4993) | `.ana-menu.acik {` |
+| CSS | Geçiş (transition) | [css/style.css:701](css/style.css#L701) | `transition: transform var(--gecis-hizli), box-shadow var(--gecis-hizli), background` |
+| CSS | Animasyon: kart dağıtma @keyframes | [css/style.css:3634](css/style.css#L3634) | `@keyframes kart-dagit` |
+| CSS | Animasyon: kapalı kartın çevrilmesi | [css/style.css:759](css/style.css#L759) | `.kart.kapali .kart-ic {` |
+| CSS | :hover durumu | [css/style.css:704](css/style.css#L704) | `.dugme:hover {` |
 | CSS | :focus-visible durumu | [css/style.css:353](css/style.css#L353) | `:focus-visible {` |
 | CSS | Karanlık/açık tema renkleri | [css/style.css:50](css/style.css#L50) | `.tema-acik {` |
-| CSS | prefers-reduced-motion | [css/style.css:5370](css/style.css#L5370) | `@media (prefers-reduced-motion: reduce)` |
+| CSS | prefers-reduced-motion | [css/style.css:5369](css/style.css#L5369) | `@media (prefers-reduced-motion: reduce)` |
 | JS: DOM | Harici .js, ES modülü (satır içi olay yok) | [oyun.html:15](oyun.html#L15) | `<script type="module" src="js/oyun.js">` |
 | JS: DOM | addEventListener: click | [js/oyun.js:251](js/oyun.js#L251) | `ogeler.dagit.addEventListener('click', dagit);` |
 | JS: DOM | addEventListener: submit | [js/iletisim.js:33](js/iletisim.js#L33) | `form.addEventListener('submit'` |
@@ -170,7 +170,7 @@ satırın hâlâ doğru yeri gösterdiğini denetler.
 | Ekstra | 8-bit ses efektleri (Web Audio API, dosyasız) | [js/ses.js:203](js/ses.js#L203) | `export function sesCal(` |
 | Ekstra | Oyun modlarına özgün müzik (adım sıralayıcı) | [js/muzik.js:196](js/muzik.js#L196) | `export function muzikCal(` |
 | Ekstra | Bakiye sıfırlamanın bilet bedeli | [js/kurallar.js:153](js/kurallar.js#L153) | `export function sifirlamaCezasi(` |
-| Ekstra | Dağıtım stili (kartların masaya geliş animasyonu) | [css/style.css:3318](css/style.css#L3318) | `.dagitim-firildak {` |
+| Ekstra | Dağıtım stili (kartların masaya geliş animasyonu) | [css/style.css:3320](css/style.css#L3320) | `.dagitim-firildak {` |
 | HiJack | Puanlama (taban, hack bonusları, ×2, Seri) | [js/hijack-kurallar.js:87](js/hijack-kurallar.js#L87) | `export function elPuani(` |
 | HiJack | Kara market (sahip olunmayan 3 hack) | [js/hijack-kurallar.js:143](js/hijack-kurallar.js#L143) | `export function marketSunumu(` |
 | HiJack | DOM'suz koşu durum makinesi | [js/hijack-kosu.js:35](js/hijack-kosu.js#L35) | `export function kosuOlustur(` |
@@ -261,8 +261,9 @@ Ayrıca sessionStorage'da `bj_acilisGoruldu` tutulur: açılış ekranı her otu
 - **Oyuncu adı rozeti:** üst barın en sağında piksel bir oyuncu simgesi ve ad; tıklanınca ad değiştirilir
   (telefonda menünün başında). Simgenin koyu ve açık tema için ayrı renkli sürümü vardır.
 - **Geniş ekran düzeni:** oyun sayfalarında kontroller masanın yanında bir sütundadır; HiJack başlangıcında
-  bilgi kutusu solda, başlangıç hack'leri sağda yan yana durur ve 1280×800'de kaydırmadan sığar. Full HD ve
-  2K ekranlarda oyun alanı oranını koruyarak büyür (1,22 ve 1,5 kat).
+  bilgi kutusu solda, başlangıç hack'leri sağda yan yana durur ve 1280×800'de kaydırmadan sığar. Oyun alanı
+  pencerenin genişliğine ve yüksekliğine göre kendiliğinden ölçeklenir (0,85–2,2 kat): küçük dizüstünde de
+  4K ekranda da masa ve düğmeler tek ekrana sığar.
 - **Oyun modu kimliği:** menüde iki mod kendi simgesi ve rengiyle ayrı bir grupta; mod sayfalarında logo
   o modun adını harf harf dalgalanarak yazar.
 - **Kazanma oranı animasyonu:** oran yükseldikçe sayı dalgalanır, ısınır ve %70 üstünde alev alır

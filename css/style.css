@@ -429,6 +429,7 @@ article {
 }
 
 .logo {
+  flex: none; /* menünün üstüne binmesin */
   white-space: nowrap;
   display: flex;
   align-items: center;
@@ -481,6 +482,7 @@ article {
 }
 
 .sayac {
+  flex: none; /* dar üst barda sayı çerçevesinden taşmasın */
   margin: 0;
   display: flex;
   align-items: center;
@@ -4942,11 +4944,13 @@ body::after {
   .panel {
     grid-template-columns: 1fr;
   }
+}
 
+/* Dar masaüstü: üst bar sıkışır, bütün bağlantılar tek satırda kalır */
+@media (max-width: 1140px) {
   .ust-bar {
     gap: var(--bosluk-2) var(--bosluk-3);
   }
-
 
   .ana-menu ul {
     gap: 0;
@@ -4967,8 +4971,8 @@ body::after {
   }
 }
 
-/* Telefon ve dikey tablet: hamburger menü (menüde 7 bağlantı var, 900px altında tek satıra sığmaz) */
-@media (max-width: 900px) {
+/* Telefon ve dikey tablet: hamburger menü (7 bağlantı ve sayaçlar 1024px altında tek satıra sığmaz) */
+@media (max-width: 1023px) {
   .menu-dugmesi {
     display: grid;
     order: 3;
@@ -5139,7 +5143,7 @@ body::after {
 }
 
 /* Dar ekranda rozet yalnızca simgedir (ad, pencerede görünür) */
-@media (max-width: 1100px) {
+@media (max-width: 1240px) {
   .ad-rozeti {
     justify-content: center;
     width: 44px;
@@ -5294,31 +5298,22 @@ body::after {
   }
 }
 
-/* Büyük ekran (Full HD ve 2K): oyun sayfaları oranını koruyarak topluca büyür, masa küçük kalmaz.
-   Yükseklik şartı, büyüyen masanın yine tek ekrana sığması içindir. */
-@media (min-width: 1800px) and (min-height: 880px) {
+/* Oyun alanı pencereye göre topluca büyür ya da küçülür: masa her ekranda tek sayfaya sığar.
+   tan(atan2(a, b)) iki uzunluğun oranını birimsiz sayı olarak verir (a / b); zoom böyle bir sayı ister.
+   78px üst barın, 656px oyun alanının doğal yüksekliğidir. Büyürken 740'a bölünür ki çevresinde boşluk
+   kalsın; küçülürken 680'e bölünür ki yazılar gereğinden fazla ufalmasın. */
+@media (min-width: 1000px) {
   .oyun-sayfasi,
   .hijack-sayfasi {
-    zoom: 1.22;
+    --yukseklik-orani: tan(atan2(100vh - 78px, 740px));
+    --genislik-orani: tan(atan2(100vw, 1545px));
+    --kucultme: min(1, tan(atan2(100vh - 78px, 680px)));
+    zoom: clamp(0.85, max(var(--kucultme), min(var(--yukseklik-orani), var(--genislik-orani))), 2.2);
   }
 }
 
-/* Full HD'de tarayıcı çubukları yükseklikten yer: alt yazı gizlenir, kontroller ekranda kalır */
-@media (min-width: 1800px) and (min-height: 880px) and (max-height: 1000px) {
-  .oyun-basligi-alt {
-    display: none;
-  }
-}
-
-@media (min-width: 2300px) and (min-height: 1100px) {
-  .oyun-sayfasi,
-  .hijack-sayfasi {
-    zoom: 1.5;
-  }
-}
-
-/* Menü 7 bağlantı: 1200px altında logo yazısı görsel olarak gizlenir, bağlantının adı olarak okunmaya devam eder */
-@media (max-width: 1200px) {
+/* Menü 7 bağlantı: 1366px altında logo yazısı görsel olarak gizlenir, bağlantının adı olarak okunmaya devam eder */
+@media (max-width: 1365px) {
   .logo span {
     position: absolute;
     width: 1px;
@@ -5329,14 +5324,18 @@ body::after {
   }
 }
 
-/* Menü göründüğünde (900px üstü) üst bar tek satır; 1025–1350px arasında menü yazısı biraz küçülür */
-@media (min-width: 901px) {
+/* Menü göründüğünde (1024px ve üstü) üst bar tek satır; 1141–1620px arasında menü yazısı biraz küçülür, uzun oyuncu adı kısalır */
+@media (min-width: 1024px) {
   .ust-bar {
     flex-wrap: nowrap;
   }
 }
 
-@media (min-width: 1025px) and (max-width: 1350px) {
+@media (min-width: 1141px) and (max-width: 1620px) {
+  .ad-rozeti-adi {
+    max-width: 8em;
+  }
+
   .ust-bar {
     gap: var(--bosluk-3) var(--bosluk-4);
   }
@@ -5347,8 +5346,8 @@ body::after {
   }
 }
 
-/* Kısa ekranda oyun başlığı sıkışır: alt yazı gizlenir, masa ve kontroller ekrana sığar */
-@media (min-width: 1000px) and (max-height: 820px) {
+/* Geniş ekranda oyun başlığı sıkışır: alt yazı gizlenir, yer masaya ve kontrollere kalır */
+@media (min-width: 1000px) {
   .oyun-basligi-alt {
     display: none;
   }
