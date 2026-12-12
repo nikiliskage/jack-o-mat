@@ -113,11 +113,15 @@ function urunKartiOlustur(urun, bilet, envanter, kusanilan) {
     eylemler.append(dugme);
   }
 
+  // Ekran okuyucu düğmenin hangi ürüne ait olduğunu da okusun ("Sepya: Al (30 bilet)")
+  dugme.setAttribute('aria-label', `${urun.ad}: ${dugme.textContent}`);
+
   if (urun.kategori === 'efekt' || urun.kategori === 'dagitim') {
     const onizle = olustur('button', 'dugme dugme-kucuk', 'Önizle');
     onizle.type = 'button';
     onizle.dataset.islem = 'onizle';
     onizle.dataset.id = urun.id;
+    onizle.setAttribute('aria-label', `${urun.ad}: Önizle`);
     eylemler.append(onizle);
   }
   kart.append(eylemler);
@@ -207,6 +211,8 @@ function setKartiOlustur(set, bilet, envanter, kusanilan) {
       eylemler.append(eksik);
     }
   }
+
+  dugme.setAttribute('aria-label', `${set.ad} seti: ${dugme.textContent}`);
 
   kart.append(
     setOnizlemesiOlustur(durum.urunler),

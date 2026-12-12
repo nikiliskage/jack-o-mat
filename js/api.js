@@ -83,7 +83,8 @@ async function yedektenCek(adet) {
 
 /**
  * Oyun başlamadan desteyi hazırlar. Kayıtlı deste varsa onu kullanır (count=0 ile
- * kart çekmeden doğrular); sunucuda yoksa yenisini açar. Ağ yoksa çevrimdışı moda geçer.
+ * kart çekmeden doğrular) ve az kart kaldıysa karıştırır; sunucuda yoksa yenisini açar.
+ * Ağ yoksa çevrimdışı moda geçer.
  */
 export async function desteHazirla() {
   try {
@@ -93,6 +94,7 @@ export async function desteHazirla() {
         const veri = await istek(`${API_KOK}/${kayitliId}/draw/?count=0`);
         deckId = kayitliId;
         apiKalan = veri.remaining;
+        await gerekirseKaristir();
         return;
       } catch (hata) {
         if (!hata.apiHatasi) throw hata; // ağ hatası: aşağıda çevrimdışına geç
@@ -122,7 +124,7 @@ export async function kartCek(adet) {
   return yedektenCek(adet);
 }
 
-/** Eller arasında çağrılır: desteye 60'tan az kart kaldıysa yeniden karıştırır. */
+/** Açılışta ve eller arasında çağrılır: desteye 60'tan az kart kaldıysa yeniden karıştırır. */
 export async function gerekirseKaristir() {
   if (kalanKart() >= KARISTIRMA_ESIGI) return;
   if (cevrimdisi) {

@@ -73,6 +73,26 @@ test('kayitli_deste_kullanilir', async () => {
   assert.equal(kalanKart(), 250);
 });
 
+// Her ziyarette tek el oynanıp sayfa kapatılırsa deste eller arasında hiç karıştırılmaz ve biter
+test('kayitli_destede_az_kart_varsa_acilista_karistirilir', async () => {
+  let kalan = 3;
+  deckIdYaz('abc');
+  sahteFetch((adres) => {
+    if (adres.includes('/abc/shuffle/')) {
+      kalan = 312;
+      return { govde: { success: true, remaining: kalan } };
+    }
+    const adet = Number(new URL(adres).searchParams.get('count'));
+    if (adet > kalan) return { govde: { success: false, error: 'Not enough cards remaining', cards: [], remaining: 0 } };
+    kalan -= adet;
+    return { govde: { success: true, cards: Array.from({ length: adet }, () => apiKarti('AS', 'ACE', 'SPADES')), remaining: kalan } };
+  });
+  await desteHazirla();
+  assert.equal(kalanKart(), 312);
+  assert.equal((await kartCek(4)).length, 4);
+  assert.equal(cevrimdisiMi(), false);
+});
+
 test('kayitli_deste_yoksa_yenisi_olusturulur', async () => {
   deckIdYaz('silinmis');
   sahteFetch((adres) => {
@@ -157,7 +177,11 @@ test('esik_altinda_karistirir', async () => {
     return calisanApi(adres);
   });
   deckIdYaz('abc');
+  kalan = 200; // açılışta yeterli kart var
   await desteHazirla();
+  assert.ok(!istekler.some((u) => u.includes('/shuffle/')));
+  kalan = 59; // el oynandı, eşiğin altına inildi
+  await kartCek(0);
   await gerekirseKaristir();
   assert.ok(istekler.some((u) => u.endsWith('/abc/shuffle/')));
 

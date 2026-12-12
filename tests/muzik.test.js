@@ -1,7 +1,7 @@
 // Müzik modülü: nota çözümleme, parçaların yapısı, tercih ve ses motoru yokken sessiz çalışma.
 import { test, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
-import { notaFrekansi, PARCALAR, muzikAcikMi, muzigiAyarla, muzikCal, muzikDurdur } from '../js/muzik.js';
+import { notaFrekansi, PARCALAR, muzikAcikMi, muzigiAyarla, muzikCal, muzikDurdur, calinabilirMi } from '../js/muzik.js';
 import { _testIcinSifirla } from '../js/depo.js';
 
 beforeEach(() => _testIcinSifirla());
@@ -46,4 +46,19 @@ test('ses_motoru_yokken_muzik_hata_vermez', () => {
   assert.doesNotThrow(() => muzikCal('blackjack'));
   assert.doesNotThrow(() => muzikCal('olmayan'));
   assert.doesNotThrow(() => muzikDurdur());
+});
+
+test('muzik_sayfa_gizliyken_calmaz', () => {
+  assert.equal(calinabilirMi('running'), true);
+  assert.equal(calinabilirMi('suspended'), false); // ilk tıklama henüz yok
+  globalThis.document = { hidden: true };
+  try {
+    assert.equal(calinabilirMi('running'), false);
+    globalThis.document.hidden = false;
+    assert.equal(calinabilirMi('running'), true);
+  } finally {
+    delete globalThis.document;
+  }
+  muzigiAyarla(false);
+  assert.equal(calinabilirMi('running'), false);
 });

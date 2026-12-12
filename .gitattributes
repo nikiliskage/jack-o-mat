@@ -1,0 +1,4 @@
+# Metin dosyaları her bilgisayarda LF satır sonuyla kalır; görseller ikilidir
+* text=auto eol=lf
+*.png binary
+*.webp binary

@@ -17,7 +17,6 @@
   --metin: #e8e6ff;
   --soluk: #9aa5d8;
   --cuha: #0a7a3a;
-  --cuha-koyu: #05451f;
   --vurgu: #ffe600;
   --vurgu-metin: #07060f;
   --vurgu-2: #00e5ff;
@@ -4327,13 +4326,6 @@ article {
   }
   to {
     opacity: 1;
-  }
-}
-
-@keyframes gizlen {
-  to {
-    opacity: 0;
-    visibility: hidden;
   }
 }
 

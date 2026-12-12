@@ -311,6 +311,7 @@ function hackKartiOlustur(hack, dugmeMetni, altMetin) {
   const dugme = olustur('button', 'dugme dugme-birincil', dugmeMetni);
   dugme.type = 'button';
   dugme.dataset.id = hack.id;
+  dugme.setAttribute('aria-label', `${hack.ad}: ${dugmeMetni.replace('▶ ', '')}`);
   kart.append(
     hackSimgesi(hack.id),
     olustur('h3', 'urun-adi', hack.ad),

@@ -161,12 +161,19 @@ function adimiZamanla(baglam, durum, zaman, adimSuresi) {
   if (vurus !== '.') davulCal(baglam, durum.kazanc, vurus, zaman);
 }
 
+/**
+ * Şu an nota zamanlanabilir mi? Ses motoru başlamadıysa (ilk tıklama yok), ses ya da müzik kapalıysa
+ * ve sayfa görünmüyorsa (başka sekme, telefonda başka uygulama) müzik bekler; dönünce kaldığı yerden sürer.
+ */
+export function calinabilirMi(motorDurumu) {
+  return motorDurumu === 'running' && !globalThis.document?.hidden && sesAcikMi() && muzikAcikMi();
+}
+
 function donguAdimi() {
   const durum = caliyor;
   const baglam = sesMotoru();
   if (!durum || !baglam) return;
-  // Ses motoru henüz başlamadıysa (ilk tıklama yok) ya da ses/müzik kapalıysa bekle
-  if (baglam.state !== 'running' || !sesAcikMi() || !muzikAcikMi()) {
+  if (!calinabilirMi(baglam.state)) {
     durum.sonrakiZaman = 0;
     return;
   }

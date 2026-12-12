@@ -1,4 +1,4 @@
-// README için ekran görüntüleri alır: 6 sayfa × (masaüstü 1280×800, telefon 390×844).
+// README için ekran görüntüleri alır: 8 sayfa × (masaüstü 1280×800, telefon 390×844).
 // Edge'i görünmez (headless) modda başlatır ve Chrome DevTools Protocol ile yönetir.
 // Bağımlılık yok: Node 24'ün yerleşik fetch ve WebSocket'i kullanılır.
 // Geçici bir tarayıcı profili kullanılır; kullanıcının Edge verisine dokunulmaz.
