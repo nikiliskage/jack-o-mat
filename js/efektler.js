@@ -10,6 +10,14 @@ export function hareketAzMi() {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
+// Her sayacın son sayma işlemi: yenisi başlayınca ya da değer doğrudan yazılınca eskisi durur
+const suranSayma = new WeakMap();
+
+/** Süren saymayı durdurur; değeri doğrudan yazmadan önce çağrılır (yoksa eski sayı üstüne yazardı). */
+export function sayaciDurdur(eleman) {
+  suranSayma.delete(eleman);
+}
+
 /**
  * Sayıyı baslangic'tan bitis'e sayarak yazar. requestAnimationFrame sekme gizliyken durduğu için
  * süre dolunca son değer setTimeout ile kesin olarak yazılır.
@@ -17,7 +25,10 @@ export function hareketAzMi() {
 export function sayacArtir(eleman, baslangic, bitis, sureMs, bicimle = (n) => sayiBicimi.format(n)) {
   if (!eleman) return;
   const basZamani = performance.now();
+  const bu = {};
+  suranSayma.set(eleman, bu);
   function adim(simdi) {
+    if (suranSayma.get(eleman) !== bu) return;
     // Zaman damgası başlangıçtan önce gelebilir; oran 0–1 arasında tutulur
     const oran = Math.min(1, Math.max(0, (simdi - basZamani) / sureMs));
     eleman.textContent = bicimle(Math.round(baslangic + (bitis - baslangic) * oran));
@@ -29,7 +40,7 @@ export function sayacArtir(eleman, baslangic, bitis, sureMs, bicimle = (n) => sa
   }
   requestAnimationFrame(adim);
   setTimeout(() => {
-    eleman.textContent = bicimle(bitis);
+    if (suranSayma.get(eleman) === bu) eleman.textContent = bicimle(bitis);
   }, sureMs + 50);
 }
 

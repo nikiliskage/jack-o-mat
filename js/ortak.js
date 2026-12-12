@@ -3,6 +3,7 @@
 import { temaAl, temaYaz, bakiyeAl, biletAl, oyuncuAdiAl } from './depo.js';
 import { adPenceresiniAc, AD_OLAYI } from './ad-sor.js';
 import { kozmetikleriUygula } from './kozmetik.js';
+import { sayaciDurdur } from './efektler.js';
 import { sesKilidiniAc, sesSeviyesi, sesSeviyesiniAyarla, sesCal, sesAcikMi, sesiAyarla, SES_KADEMESI } from './ses.js';
 
 const sayiBicimi = new Intl.NumberFormat('tr-TR');
@@ -12,8 +13,14 @@ let bildirimZamanlayici;
 export function ustBariGuncelle() {
   const bakiyeAlani = document.getElementById('ustBakiye');
   const biletAlani = document.getElementById('ustBilet');
-  if (bakiyeAlani) bakiyeAlani.textContent = sayiBicimi.format(bakiyeAl());
-  if (biletAlani) biletAlani.textContent = sayiBicimi.format(biletAl());
+  if (bakiyeAlani) {
+    sayaciDurdur(bakiyeAlani);
+    bakiyeAlani.textContent = sayiBicimi.format(bakiyeAl());
+  }
+  if (biletAlani) {
+    sayaciDurdur(biletAlani);
+    biletAlani.textContent = sayiBicimi.format(biletAl());
+  }
 }
 
 /** Sayfanın #bildirim alanında kısa bir mesaj gösterir (ekran okuyucular da duyar). */

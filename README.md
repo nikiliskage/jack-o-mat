@@ -142,8 +142,8 @@ satırın hâlâ doğru yeri gösterdiğini denetler.
 | JS: DOM | JSON verisinden createElement ile öğe (mağaza) | [js/magaza.js:77](js/magaza.js#L77) | `const kart = olustur('article', 'urun-karti');` |
 | JS: DOM | Diziden createElement ile tablo satırı (skorlar) | [js/skorlar.js:33](js/skorlar.js#L33) | `const satir = document.createElement('tr');` |
 | JS: DOM | Arama ve filtreleme | [js/istatistik.js:22](js/istatistik.js#L22) | `export function gecmisiSuz(` |
-| JS: DOM | classList ile görünüm (tema) | [js/ortak.js:67](js/ortak.js#L67) | `kok.classList.toggle('tema-acik', acikOlacak);` |
-| JS: DOM | classList ile görünüm (menü) | [js/ortak.js:36](js/ortak.js#L36) | `menu.classList.toggle('acik', acikMi);` |
+| JS: DOM | classList ile görünüm (tema) | [js/ortak.js:74](js/ortak.js#L74) | `kok.classList.toggle('tema-acik', acikOlacak);` |
+| JS: DOM | classList ile görünüm (menü) | [js/ortak.js:43](js/ortak.js#L43) | `menu.classList.toggle('acik', acikMi);` |
 | JS: Veri | fetch + async/await (API) | [js/api.js:28](js/api.js#L28) | `const yanit = await fetch(adres, { signal: denetleyici.signal });` |
 | JS: Veri | fetch ile yerel JSON (çevrimdışı deste) | [js/api.js:57](js/api.js#L57) | `const yanit = await fetch('data/deste.json');` |
 | JS: Veri | Yükleniyor göstergesi | [js/oyun.js:176](js/oyun.js#L176) | `ogeler.yukleniyor.hidden = !olay.mesgul;` |
@@ -153,7 +153,7 @@ satırın hâlâ doğru yeri gösterdiğini denetler.
 | JS: Form | Hata mesajı ilgili alanın yanında | [js/iletisim.js:39](js/iletisim.js#L39) | `hataAlani(ad).textContent = hatalar[ad];` |
 | JS: Form | Başarılı gönderimde geri bildirim | [js/iletisim.js:53](js/iletisim.js#L53) | `basariAlani.textContent = `Teşekkürler` |
 | JS: Form | Form taslağı localStorage'da | [js/iletisim.js:28](js/iletisim.js#L28) | `taslakYaz(formVerisi());` |
-| Güvenli kod | Kullanıcı girdisi textContent ile (innerHTML yok) | [js/ortak.js:237](js/ortak.js#L237) | `yazi.textContent = ad \|\| 'Ad gir';` |
+| Güvenli kod | Kullanıcı girdisi textContent ile (innerHTML yok) | [js/ortak.js:244](js/ortak.js#L244) | `yazi.textContent = ad \|\| 'Ad gir';` |
 | Oyun | 6 desteli shoe | [js/api.js:8](js/api.js#L8) | `export const DESTE_SAYISI = 6;` |
 | Oyun | As 1 ya da 11 | [js/kurallar.js:47](js/kurallar.js#L47) | `export function elDegeri(` |
 | Oyun | Krupiye 17'de durur | [js/kurallar.js:74](js/kurallar.js#L74) | `export function krupiyeCekmeli(kartlar, esik = 17` |
@@ -177,7 +177,7 @@ satırın hâlâ doğru yeri gösterdiğini denetler.
 | HiJack | Ödül yalnızca koşu sonunda (bilet + en iyi koşu) | [js/hijack-kosu.js:94](js/hijack-kosu.js#L94) | `function kosuyuBitir(son) {` |
 | HiJack | Hack kartları createElement ile | [js/hijack.js:317](js/hijack.js#L317) | `const kart = olustur('article', 'urun-karti hack-karti');` |
 | HiJack | Klavye: A / S / D / Space | [js/hijack.js:548](js/hijack.js#L548) | `document.addEventListener('keydown'` |
-| Erişilebilirlik | Hamburger menüde aria-expanded | [js/ortak.js:37](js/ortak.js#L37) | `dugme.setAttribute('aria-expanded', String(acikMi));` |
+| Erişilebilirlik | Hamburger menüde aria-expanded | [js/ortak.js:44](js/ortak.js#L44) | `dugme.setAttribute('aria-expanded', String(acikMi));` |
 
 Ek denetimler:
 
