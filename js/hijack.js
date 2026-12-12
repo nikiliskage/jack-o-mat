@@ -356,7 +356,7 @@ function marketiCiz() {
     kart.querySelector('button').disabled = yuvaDolu || kosu.kredi < hack.fiyat;
     return kart;
   });
-  if (kartlar.length === 0) kartlar.push(olustur('p', 'hack-bos', 'Bütün hack\'ler sende. Market boş.'));
+  if (kartlar.length === 0) kartlar.push(olustur('p', 'hack-bos', 'Satıştakilerin hepsini aldın.'));
   ogeler.marketUrunleri.replaceChildren(...kartlar);
 }
 
