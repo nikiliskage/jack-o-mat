@@ -29,7 +29,7 @@ yerel bir desteyle kesintisiz sürer.
 | [oyun.html](oyun.html) | Oyun masası: bahis (50'nin katları; sayı alanı + kaydırıcı + 50/100/250/MAX), Kart Çek / Dur / İkiye Katla, krupiye ve oyuncu elleri, toplamlar, sonuç mesajı, bakiyeyi sıfırlama, klavye kısayolları (A, S, D, Space; tek elle oynanır) |
 | [hijack.html](hijack.html) | **HiJack**: Balatro'dan esinlenen roguelike 21 modu; 6 kat, puan hedefleri, kara market ve hack'ler, patron katları |
 | [ogretici.html](ogretici.html) | Öğretici: Blackjack ve HiJack sekmeleri; adım adım anlatım, `article` bölümleri hâlinde kurallar, HiJack kat tablosu ve hack listesi (oyun verisinden üretilir) |
-| [magaza.html](magaza.html) | Bilet mağazası: birbirine uyan 8 set ve 6 kategoride 77 kozmetik (kart yüzü, kart arkası, çuha, kazanma efekti, salon, dağıtım stili) |
+| [magaza.html](magaza.html) | Bilet mağazası: birbirine uyan 12 set ve 6 kategoride 88 kozmetik (kart yüzü, kart arkası, çuha, kazanma efekti, salon, dağıtım stili) |
 | [skorlar.html](skorlar.html) | Blackjack ve HiJack sekmeleri: el geçmişi ve koşu geçmişi tabloları, sonuç filtresi, oyuncu adına göre arama, istatistikler (kazanma oranı yükseldikçe ısınan ve alev alan sayı), geçmişi temizleme |
 | [iletisim.html](iletisim.html) | Ad / e-posta / mesaj formu; JavaScript doğrulaması, alan yanında hata, başarı bildirimi, taslak saklama |
 | [404.html](404.html) | "GAME OVER" sayfası: düşen harfler, dönen jeton 0, atari tarzı "CONTINUE? 9…0" geri sayımı |
@@ -97,7 +97,7 @@ Görüntüler `node araclar/ekran-goruntusu.mjs` ile (Edge, görünmez mod) örn
     da çalışır, ama önbellek başlığı göndermediği için Chrome güncellenen JS dosyalarının eskisini
     kullanabilir; o durumda Ctrl+Shift+R ile yenileyin)
 - **Testler** (Node 22+): `npm test` — kurallar, bahis/bilet hesapları, localStorage, API ve oyun
-  akışı, HiJack ve istatistikler için 145 test. Kurulacak paket yoktur.
+  akışı, HiJack ve istatistikler için 148 test. Kurulacak paket yoktur.
 
 ## Gereksinimlerin karşılandığı yerler
 
@@ -119,19 +119,19 @@ satırın hâlâ doğru yeri gösterdiğini denetler.
 | CSS | Tek harici stil dosyası | [index.html:12](index.html#L12) | `<link rel="stylesheet" href="css/style.css">` |
 | CSS | CSS değişkenleri (:root) | [css/style.css:11](css/style.css#L11) | `:root {` |
 | CSS | Flexbox (menü) | [css/style.css:407](css/style.css#L407) | `display: flex;` |
-| CSS | CSS Grid (masa) | [css/style.css:1332](css/style.css#L1332) | `display: grid;` |
-| CSS | Geniş ekranda masa + yan sütun düzeni | [css/style.css:4969](css/style.css#L4969) | `grid-template-columns: minmax(0, 1fr) 360px;` |
-| CSS | CSS Grid (skor/istatistik kartları) | [css/style.css:1866](css/style.css#L1866) | `grid-template-columns: repeat(4, 1fr);` |
-| CSS | Kırılma noktası: tablet (1024px) | [css/style.css:1967](css/style.css#L1967) | `@media (max-width: 1024px)` |
-| CSS | Kırılma noktası: telefon (600px) | [css/style.css:1981](css/style.css#L1981) | `@media (max-width: 600px)` |
-| CSS | Mobilde açılıp kapanan menü | [css/style.css:4789](css/style.css#L4789) | `.ana-menu.acik {` |
+| CSS | CSS Grid (masa) | [css/style.css:1410](css/style.css#L1410) | `display: grid;` |
+| CSS | Geniş ekranda masa + yan sütun düzeni | [css/style.css:5053](css/style.css#L5053) | `grid-template-columns: minmax(0, 1fr) 360px;` |
+| CSS | CSS Grid (skor/istatistik kartları) | [css/style.css:1944](css/style.css#L1944) | `grid-template-columns: repeat(4, 1fr);` |
+| CSS | Kırılma noktası: tablet (1024px) | [css/style.css:2045](css/style.css#L2045) | `@media (max-width: 1024px)` |
+| CSS | Kırılma noktası: telefon (600px) | [css/style.css:2059](css/style.css#L2059) | `@media (max-width: 600px)` |
+| CSS | Mobilde açılıp kapanan menü | [css/style.css:4873](css/style.css#L4873) | `.ana-menu.acik {` |
 | CSS | Geçiş (transition) | [css/style.css:700](css/style.css#L700) | `transition: transform var(--gecis-hizli), box-shadow var(--gecis-hizli), background` |
-| CSS | Animasyon: kart dağıtma @keyframes | [css/style.css:3425](css/style.css#L3425) | `@keyframes kart-dagit` |
+| CSS | Animasyon: kart dağıtma @keyframes | [css/style.css:3509](css/style.css#L3509) | `@keyframes kart-dagit` |
 | CSS | Animasyon: kapalı kartın çevrilmesi | [css/style.css:758](css/style.css#L758) | `.kart.kapali .kart-ic {` |
 | CSS | :hover durumu | [css/style.css:703](css/style.css#L703) | `.dugme:hover {` |
 | CSS | :focus-visible durumu | [css/style.css:354](css/style.css#L354) | `:focus-visible {` |
 | CSS | Karanlık/açık tema renkleri | [css/style.css:51](css/style.css#L51) | `.tema-acik {` |
-| CSS | prefers-reduced-motion | [css/style.css:5147](css/style.css#L5147) | `@media (prefers-reduced-motion: reduce)` |
+| CSS | prefers-reduced-motion | [css/style.css:5231](css/style.css#L5231) | `@media (prefers-reduced-motion: reduce)` |
 | JS: DOM | Harici .js, ES modülü (satır içi olay yok) | [oyun.html:15](oyun.html#L15) | `<script type="module" src="js/oyun.js">` |
 | JS: DOM | addEventListener: click | [js/oyun.js:251](js/oyun.js#L251) | `ogeler.dagit.addEventListener('click', dagit);` |
 | JS: DOM | addEventListener: submit | [js/iletisim.js:33](js/iletisim.js#L33) | `form.addEventListener('submit'` |
@@ -169,7 +169,7 @@ satırın hâlâ doğru yeri gösterdiğini denetler.
 | Ekstra | 8-bit ses efektleri (Web Audio API, dosyasız) | [js/ses.js:203](js/ses.js#L203) | `export function sesCal(` |
 | Ekstra | Oyun modlarına özgün müzik (adım sıralayıcı) | [js/muzik.js:189](js/muzik.js#L189) | `export function muzikCal(` |
 | Ekstra | Bakiye sıfırlamanın bilet bedeli | [js/kurallar.js:153](js/kurallar.js#L153) | `export function sifirlamaCezasi(` |
-| Ekstra | Dağıtım stili (kartların masaya geliş animasyonu) | [css/style.css:3111](css/style.css#L3111) | `.dagitim-firildak {` |
+| Ekstra | Dağıtım stili (kartların masaya geliş animasyonu) | [css/style.css:3195](css/style.css#L3195) | `.dagitim-firildak {` |
 | HiJack | Puanlama (taban, hack bonusları, ×2, Seri) | [js/hijack-kurallar.js:87](js/hijack-kurallar.js#L87) | `export function elPuani(` |
 | HiJack | Kara market (sahip olunmayan 3 hack) | [js/hijack-kurallar.js:143](js/hijack-kurallar.js#L143) | `export function marketSunumu(` |
 | HiJack | DOM'suz koşu durum makinesi | [js/hijack-kosu.js:35](js/hijack-kosu.js#L35) | `export function kosuOlustur(` |
@@ -221,19 +221,20 @@ Ayrıca sessionStorage'da `bj_acilisGoruldu` tutulur: açılış ekranı her otu
 ## Şartname dışı ekstralar
 
 - **Bilet ekonomisi ve mağaza:** kazanılan ellerden bilet düşer (her 50 jeton bahis için 1,
-  blackjack'te iki katı), HiJack koşuları geçilen katlara göre bilet verir (tam koşu 180); biletle 6 kategoride 77 kozmetik alınıp kuşanılır:
-  - *Setler:* kart yüzü, kart arkası, çuha ve salonu birbirine uyan 8 dörtlü (Atari salonu, Vahşi Batı, Synthwave,
-    Altın casino, Neon Tokyo, Matrix, Ejderha ini, Uzay). Eksik parçalar birlikte %10 indirimle alınır, sahip
-    olunanlar yeniden ödenmez; tek düğmeyle dördü birden kuşanılır
-  - *Kart yüzü:* klasik, piksel, neon, altın, Game Boy, hologram, sepya, kan kırmızısı, pastel, CGA, animasyonlu gökkuşağı, glitch ve terminal
-  - *Kart arkası:* dama, synthwave, uzaylı, ejderha, roket, zar, 21 amblemi, şerif yıldızı; animasyonlu Matrix, plazma, alev, yıldız tüneli, sinyal yok
-  - *Çuha:* yeşil, kadife, gece mavisi, ahşap, atari halısı; animasyonlu galaksi, Matrix, lav, disko, okyanus, neon ızgara, kuzey ışıkları, kar, neon yağmur
+  blackjack'te iki katı), HiJack koşuları geçilen katlara göre bilet verir (tam koşu 180); biletle 6 kategoride 88 kozmetik alınıp kuşanılır:
+  - *Setler:* kart yüzü, kart arkası, çuha ve salonu birbirine uyan 12 dörtlü (Atari salonu, Vahşi Batı, Synthwave,
+    Altın casino, Disko, Neon Tokyo, Matrix, Firavun, Korsan, Ejderha ini, Deniz altı, Uzay). Eksik parçalar birlikte %10 indirimle alınır, sahip
+    olunanlar yeniden ödenmez; tek düğmeyle dördü birden kuşanılır.
+    Matrix seti, fiyatı değişmeden Matrix dağıtım stilini hediye eder
+  - *Kart yüzü:* klasik, piksel, neon, altın, Game Boy, hologram, sepya, kan kırmızısı, pastel, CGA, animasyonlu gökkuşağı, glitch, terminal, inci, papirüs ve kara bayrak
+  - *Kart arkası:* dama, synthwave, uzaylı, ejderha, roket, zar, 21 amblemi, şerif yıldızı, ahtapot, Firavun gözü, korsan bayrağı; animasyonlu Matrix, plazma, alev, yıldız tüneli, sinyal yok
+  - *Çuha:* yeşil, kadife, gece mavisi, ahşap, atari halısı; animasyonlu galaksi, Matrix, lav, disko, okyanus, neon ızgara, kuzey ışıkları, kar, neon yağmur, kum tepeleri, hazine haritası
   - *Kazanma efekti:* jeton yağmuru, havai fişek, JACKPOT, konfeti, patlama, yıldırım, kalpler, yıldız kayması, baloncuklar, gökkuşağı, elmas patlaması, lazer
-  - *Salon:* Blackjack ve HiJack sayfalarının arka planı; 13 farklı mekân (atari salonu, casino, uzay barı, sahil, çatı, mağara, deniz altı, dağ kulübesi, Vahşi Batı, Tokyo, Mısır, korsan gemisi, sunucu odası)
+  - *Salon:* Blackjack ve HiJack sayfalarının arka planı; 16 farklı mekân (atari salonu, casino, uzay barı, sahil, çatı, mağara, deniz altı, dağ kulübesi, Vahşi Batı, Tokyo, Mısır, korsan gemisi, sunucu odası, disko kulübü, 90'lar çocuk odası, buzul kampı)
   - *Dağıtım stili:* klasik, fırıldak, sekme, ışınlanma, rüzgâr, takla, pat, tarama, Matrix, hayalet, şimşek, büyü
 
   Bir elden en fazla 5 bilet düşer (blackjack'te 10), bu yüzden all-in bilet için avantaj sağlamaz.
-  Fiyatlar (25–200 bilet, toplam 5600; setler %10 indirimli) iyi oynayan birinin her şeyi ~6 saatte açacağı biçimde ayarlandı.
+  Fiyatlar (25–200 bilet, toplam 6230; setler %10 indirimli) iyi oynayan birinin her şeyi ~6–6,5 saatte açacağı biçimde ayarlandı.
   Bakiyeyi sıfırlamanın bedeli biletlerin yarısıdır; satın alınan kozmetikler korunur.
 - **8-bit ses efektleri:** kart dağıtma, çevirme, jeton, kazanma, blackjack fanfarı, kayıp, beraberlik,
   batma, ikiye katlama, satın alma, açılış; HiJack'te kat geçildi fanfarı, patron sireni, hack alma,
@@ -268,7 +269,7 @@ Ayrıca sessionStorage'da `bj_acilisGoruldu` tutulur: açılış ekranı her otu
 - **Karanlık/açık tema**, sistem temasına uyum, hatırlanan tercih.
 - **Yarım kalan el** kayıp sayılır (sayfa yenilenerek kaybeden el kaçırılamaz).
 - **HiJack roguelike modu** (yukarıda): Balatro'dan esinlenen kat/market/hack döngüsü.
-- **Otomatik testler** (`node --test`, 145 test) ve denetim betikleri.
+- **Otomatik testler** (`node --test`, 148 test) ve denetim betikleri.
 
 ## Tarayıcı desteği ve sınırlamalar
 
@@ -322,7 +323,7 @@ Nerede ve nasıl kullanıldığı:
   - *Ses ve müzik:* 8-bit ses efektleri ve iki chiptune parçası ("Neon Salon", "Kara Market")
     asistanla birlikte yazıldı: notalar ve ses tasarımı kod olarak (Web Audio API) üretildi; hazır
     bir ses dosyası, örnek ya da başka bir eserden alıntı kullanılmadı.
-  - *Sonradan eklenenler:* JACK-O-MAT açılış ekranı, mağaza ekonomisi ve fiyat ayarları, 77 kozmetik ve setler,
+  - *Sonradan eklenenler:* JACK-O-MAT açılış ekranı, mağaza ekonomisi ve fiyat ayarları, 88 kozmetik ve setler,
     kazanma efektleri, HiJack hack'leri ve sonuç ekranı, salonların oyun sayfası arka planı olması,
     sayfa geçiş animasyonları. Bunları ben istedim ve oynayarak yönlendirdim (ad, görünüm, denge,
     neyin beğenilip neyin değiştirileceği); kodu asistan yazdı, her değişikliği tarayıcıda denedim.

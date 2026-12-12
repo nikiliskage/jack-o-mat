@@ -162,6 +162,14 @@ function setKartiOlustur(set, bilet, envanter, kusanilan) {
     );
     parcalar.append(satir);
   }
+  if (durum.hediye) {
+    const satir = olustur('li', durum.hediyeBekliyorMu ? 'set-parcasi set-hediyesi' : 'set-parcasi set-hediyesi sahip');
+    satir.append(
+      olustur('span', 'set-parca-adi', `Hediye: ${durum.hediye.ad} dağıtımı`),
+      olustur('span', 'set-parca-durumu', durum.hediyeBekliyorMu ? 'bedava' : '✓ sende'),
+    );
+    parcalar.append(satir);
+  }
 
   const fiyat = olustur('p', 'urun-fiyat');
   if (tamamMi) {
@@ -176,7 +184,12 @@ function setKartiOlustur(set, bilet, envanter, kusanilan) {
   dugme.type = 'button';
   dugme.dataset.id = set.id;
   eylemler.append(dugme);
-  if (durum.kusanildiMi) {
+  if (tamamMi && durum.hediyeBekliyorMu) {
+    // Parçalar tek tek toplanmış: hediye yine de verilir
+    dugme.textContent = 'Hediyeni al';
+    dugme.dataset.islem = 'setAl';
+    dugme.classList.add('dugme-birincil');
+  } else if (durum.kusanildiMi) {
     dugme.textContent = 'Kuşanıldı ✓';
     dugme.disabled = true;
   } else if (tamamMi) {
@@ -289,10 +302,13 @@ function setiAl(set) {
   const eskiBilet = biletAl();
   const envanter = envanterAl();
   const durum = setDurumu(set, katalog, envanter, kusanilanAl());
-  satinAlmayiTamamla(set, durum.eksikler.map((urun) => urun.id), eskiBilet, setAlmaSonucu(durum, eskiBilet, envanter));
+  const sonuc = setAlmaSonucu(durum, eskiBilet, envanter);
+  const alinanlar = sonuc.yeniEnvanter.filter((id) => !envanter.includes(id));
+  satinAlmayiTamamla(set, alinanlar, eskiBilet, sonuc);
+  if (sonuc.basarili && durum.hediyeBekliyorMu) bildirimGoster(`Hediyen: ${durum.hediye.ad} dağıtım stili`, 'basari');
 }
 
-// oge: ürün ya da set; urunler: kuşanılacak ürünler (sette dört parça birden)
+// oge: ürün ya da set; urunler: kuşanılacak ürünler (sette dört parça ve varsa hediye)
 function kusandir(oge, urunler) {
   for (const urun of urunler) kusan(urun.kategori, urun.id);
   kozmetikleriUygula();
@@ -337,7 +353,7 @@ document.querySelector('.magaza').addEventListener('click', (olay) => {
   const set = setler.find((s) => s.id === dugme.dataset.id);
   if (set) {
     if (dugme.dataset.islem === 'setAl') setiAl(set);
-    else kusandir(set, set.urunler.map((id) => katalog.find((u) => u.id === id)));
+    else kusandir(set, [...set.urunler, set.hediye].filter(Boolean).map((id) => katalog.find((u) => u.id === id)));
     return;
   }
   const urun = katalog.find((u) => u.id === dugme.dataset.id);

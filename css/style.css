@@ -850,7 +850,10 @@ article {
 .kart-yuzu-cga,
 .kart-yuzu-gokkusagi,
 .kart-yuzu-glitch,
-.kart-yuzu-terminal {
+.kart-yuzu-terminal,
+.kart-yuzu-inci,
+.kart-yuzu-papirus,
+.kart-yuzu-karabayrak {
   --yuz-animasyonu: none;
 }
 
@@ -863,7 +866,9 @@ article {
 .kart-yuzu-pastel,
 .kart-yuzu-cga,
 .kart-yuzu-gokkusagi,
-.kart-yuzu-glitch {
+.kart-yuzu-glitch,
+.kart-yuzu-papirus,
+.kart-yuzu-karabayrak {
   --yuz-katman: none;
 }
 
@@ -898,6 +903,35 @@ article {
   --yuz-kirmizi: #ff55ff;
   --yuz-kenar: #fff;
   --yuz-parilti: none;
+}
+
+/* İnci: sedef zemin, mercan kenar; üstünden su yansıması geçer */
+.kart-yuzu-inci {
+  --yuz-zemin: linear-gradient(160deg, #f4fffb, #b9ecf0);
+  --yuz-renk: #0b3d6b;
+  --yuz-kirmizi: #d8402f;
+  --yuz-kenar: #ff7a59;
+  --yuz-parilti: none;
+  --yuz-katman: linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, 0.38) 48%, rgba(120, 220, 255, 0.3) 54%, transparent 62%);
+  --yuz-katman-animasyonu: hologram-kay 4s steps(48) infinite;
+}
+
+/* Papirüs: lifli sarı zemin, lacivert ve kiremit mürekkep, turkuaz kenar */
+.kart-yuzu-papirus {
+  --yuz-zemin: repeating-linear-gradient(90deg, rgba(150, 105, 40, 0.2) 0 2px, transparent 2px 6px), repeating-linear-gradient(0deg, rgba(150, 105, 40, 0.16) 0 2px, transparent 2px 8px), #f0d792;
+  --yuz-renk: #14315f;
+  --yuz-kirmizi: #b03a12;
+  --yuz-kenar: #16877a;
+  --yuz-parilti: none;
+}
+
+/* Kara bayrak: siyah zemin, kemik rengi ve kan kırmızısı, altın kenar */
+.kart-yuzu-karabayrak {
+  --yuz-zemin: #15100f;
+  --yuz-renk: #efe6cf;
+  --yuz-kirmizi: #ff5a4d;
+  --yuz-kenar: #c9a227;
+  --yuz-parilti: 1px 1px 0 #5c1512;
 }
 
 /* Terminal: eski yeşil ekranlı bilgisayar; kart yüzünde tarama çizgisi kayar */
@@ -1054,6 +1088,21 @@ article {
   --arka-yazisi: none;
 }
 
+.kart-arkasi-korsan {
+  --arka-gorseli: url("../img/arka-korsan.svg");
+  --arka-yazisi: none;
+}
+
+.kart-arkasi-goz {
+  --arka-gorseli: url("../img/arka-goz.svg");
+  --arka-yazisi: none;
+}
+
+.kart-arkasi-ahtapot {
+  --arka-gorseli: url("../img/arka-ahtapot.svg");
+  --arka-yazisi: none;
+}
+
 .kart-arkasi-serif {
   --arka-gorseli: url("../img/arka-serif.svg");
   --arka-yazisi: none;
@@ -1153,6 +1202,21 @@ article {
 .salon-bati {
   --salon-gorseli: url("../img/salon-bati.webp");
   --salon-arka: url("../img/salon-bati-arka.webp");
+}
+
+.salon-disko {
+  --salon-gorseli: url("../img/salon-disko.webp");
+  --salon-arka: url("../img/salon-disko-arka.webp");
+}
+
+.salon-oda {
+  --salon-gorseli: url("../img/salon-oda.webp");
+  --salon-arka: url("../img/salon-oda-arka.webp");
+}
+
+.salon-buzul {
+  --salon-gorseli: url("../img/salon-buzul.webp");
+  --salon-arka: url("../img/salon-buzul-arka.webp");
 }
 
 .salon-sunucu {
@@ -1255,10 +1319,24 @@ article {
   --cuha-animasyonu: none;
 }
 
-/* Neon yağmur ve atari halısı (araclar/cuha-animasyon-svg.py); halı hareketsizdir */
+/* Neon yağmur, kum tepeleri, hazine haritası ve atari halısı (araclar/cuha-animasyon-svg.py); halı hareketsizdir */
 .cuha-yagmur {
   --cuha-rengi: #10122e;
   --cuha-gorseli: url("../img/cuha-yagmur.svg");
+  --cuha-boyutu: cover;
+  --cuha-animasyonu: none;
+}
+
+.cuha-kum {
+  --cuha-rengi: #a07033;
+  --cuha-gorseli: url("../img/cuha-kum.svg");
+  --cuha-boyutu: cover;
+  --cuha-animasyonu: none;
+}
+
+.cuha-harita {
+  --cuha-rengi: #b89a63;
+  --cuha-gorseli: url("../img/cuha-harita.svg");
   --cuha-boyutu: cover;
   --cuha-animasyonu: none;
 }
@@ -2308,6 +2386,12 @@ article {
 
 .set-parcasi.sahip .set-parca-durumu {
   color: var(--kazanc);
+}
+
+.set-hediyesi .set-parca-adi,
+.set-hediyesi:not(.sahip) .set-parca-durumu {
+  color: var(--neon);
+  font-weight: 600;
 }
 
 .set-eski-fiyat {
@@ -5167,6 +5251,14 @@ body::after {
 
   .cuha-yagmur {
     --cuha-gorseli: url("../img/cuha-yagmur-durgun.svg");
+  }
+
+  .cuha-kum {
+    --cuha-gorseli: url("../img/cuha-kum-durgun.svg");
+  }
+
+  .cuha-harita {
+    --cuha-gorseli: url("../img/cuha-harita-durgun.svg");
   }
 
   .cuha-kar {

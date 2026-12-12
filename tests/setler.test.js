@@ -53,3 +53,34 @@ test('tam_set_yeniden_alinamaz', () => {
   const durum = setDurumu(set, katalog, set.urunler, {});
   assert.equal(setAlmaSonucu(durum, 500, set.urunler).hata, 'zaten-sahip');
 });
+
+// Hediyeli set (ör. Matrix): hediye bedavadır, setin fiyatını değiştirmez
+const hediyeliKatalog = [...katalog, { id: 'dagitim-a', kategori: 'dagitim', fiyat: 90 }];
+const hediyeliSet = { ...set, hediye: 'dagitim-a' };
+
+test('hediye_fiyati_degistirmez_ve_birlikte_gelir', () => {
+  const durum = setDurumu(hediyeliSet, hediyeliKatalog, ['salon-a'], {});
+  assert.equal(durum.fiyat, setDurumu(set, katalog, ['salon-a'], {}).fiyat);
+  assert.equal(durum.hediye.id, 'dagitim-a');
+  assert.equal(durum.hediyeBekliyorMu, true);
+  const sonuc = setAlmaSonucu(durum, 167, ['salon-a']);
+  assert.equal(sonuc.yeniBilet, 0);
+  assert.deepEqual(sonuc.yeniEnvanter, ['salon-a', 'yuz-a', 'arka-a', 'cuha-a', 'dagitim-a']);
+});
+
+test('set_zaten_tamamsa_hediye_bedava_alinir', () => {
+  const durum = setDurumu(hediyeliSet, hediyeliKatalog, set.urunler, {});
+  assert.equal(durum.fiyat, 0);
+  const sonuc = setAlmaSonucu(durum, 0, set.urunler);
+  assert.equal(sonuc.basarili, true);
+  assert.equal(sonuc.yeniBilet, 0);
+  assert.deepEqual(sonuc.yeniEnvanter, [...set.urunler, 'dagitim-a']);
+});
+
+test('hediye_iki_kez_verilmez', () => {
+  const envanter = [...set.urunler, 'dagitim-a'];
+  const durum = setDurumu(hediyeliSet, hediyeliKatalog, envanter, {});
+  assert.equal(durum.hediyeBekliyorMu, false);
+  assert.equal(setAlmaSonucu(durum, 500, envanter).hata, 'zaten-sahip');
+  assert.equal(setDurumu(set, katalog, [], {}).hediye, null);
+});

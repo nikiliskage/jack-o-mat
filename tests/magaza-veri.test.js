@@ -8,8 +8,8 @@ const katalog = JSON.parse(readFileSync(new URL('../data/magaza.json', import.me
 const KATEGORILER = ['kartYuzu', 'kartArkasi', 'cuha', 'efekt', 'salon', 'dagitim'];
 
 test('magaza_verisi_gecerli', () => {
-  assert.equal(katalog.length, 77);
-  assert.equal(new Set(katalog.map((u) => u.id)).size, 77);
+  assert.equal(katalog.length, 88);
+  assert.equal(new Set(katalog.map((u) => u.id)).size, 88);
   for (const urun of katalog) {
     assert.ok(KATEGORILER.includes(urun.kategori), urun.id);
     assert.equal(typeof urun.ad, 'string');
@@ -25,7 +25,7 @@ test('magaza_verisi_gecerli', () => {
 });
 
 test('fiyatlar_olceklendi', () => {
-  // Saatte ~940 bilet kazanan iyi oyuncu bütün mağazayı ~5,5-6 saatte açar (önceki fiyatların 4 katı, 5'e yuvarlı)
+  // Saatte ~940 bilet kazanan iyi oyuncu bütün mağazayı ~6-6,5 saatte açar (önceki fiyatların 4 katı, 5'e yuvarlı)
   const fiyat = Object.fromEntries(katalog.map((u) => [u.id, u.fiyat]));
   assert.deepEqual(
     [fiyat['yuz-neon'], fiyat['yuz-altin'], fiyat['arka-synthwave'], fiyat['arka-uzayli'], fiyat['arka-ejderha']],
@@ -41,7 +41,7 @@ test('fiyatlar_olceklendi', () => {
   );
   const ucretliler = katalog.filter((u) => !u.ucretsizMi);
   const toplam = ucretliler.reduce((t, u) => t + u.fiyat, 0);
-  assert.ok(toplam >= 5000 && toplam <= 5600, `toplam ${toplam}`);
+  assert.ok(toplam >= 5000 && toplam <= 6300, `toplam ${toplam}`);
   for (const urun of ucretliler) assert.ok(urun.fiyat >= 25 && urun.fiyat % 5 === 0, `${urun.id}: ${urun.fiyat}`);
 });
 
@@ -83,14 +83,16 @@ test('her_dagitim_stilinin_animasyonu_var', () => {
 
 test('kategori_urun_sayilari', () => {
   const sayilar = Object.fromEntries(KATEGORILER.map((k) => [k, katalog.filter((u) => u.kategori === k).length]));
-  assert.deepEqual(sayilar, { kartYuzu: 13, kartArkasi: 13, cuha: 14, efekt: 12, salon: 13, dagitim: 12 });
+  assert.deepEqual(sayilar, { kartYuzu: 16, kartArkasi: 16, cuha: 16, efekt: 12, salon: 16, dagitim: 12 });
+  // Mağaza geniş ekranda 4 sütundur: her kategori satırları tam doldurur
+  for (const [kategori, sayi] of Object.entries(sayilar)) assert.equal(sayi % 4, 0, kategori);
 });
 
 // data/setler.json: her set dört kategoriden birer ürün içerir ve hiçbir ürün iki sette geçmez
 test('setler_gecerli', () => {
   const setler = JSON.parse(readFileSync(new URL('../data/setler.json', import.meta.url), 'utf-8'));
-  assert.equal(setler.length, 8);
-  assert.equal(new Set(setler.map((s) => s.id)).size, 8);
+  assert.equal(setler.length, 12);
+  assert.equal(new Set(setler.map((s) => s.id)).size, 12);
   for (const set of setler) {
     assert.ok(set.ad && set.aciklama, set.id);
     const kategoriler = set.urunler.map((id) => katalog.find((u) => u.id === id)?.kategori);
@@ -98,6 +100,10 @@ test('setler_gecerli', () => {
   }
   const hepsi = setler.flatMap((s) => s.urunler);
   assert.equal(new Set(hepsi).size, hepsi.length);
+  // Hediye, setin dört parçasından biri değil ayrı bir üründür
+  const hediyeler = setler.filter((s) => s.hediye).map((s) => [s.id, s.hediye]);
+  assert.deepEqual(hediyeler, [['set-matrix', 'dagitim-matrix']]);
+  assert.equal(katalog.find((u) => u.id === 'dagitim-matrix').kategori, 'dagitim');
 });
 
 // Her ürünün bir görünümü olmalı: CSS'te sınıfı ya da efektler.js'te dalı.

@@ -1,9 +1,10 @@
-"""Masa çuhası SVG'leri üretir: disko pisti, okyanus, neon ızgara, kar, neon yağmur ve atari halısı.
+"""Masa çuhası SVG'leri üretir: disko pisti, okyanus, neon ızgara, kar, neon yağmur, kum tepeleri,
+hazine haritası ve atari halısı.
 
 Animasyonlar SVG'nin kendi içindedir (SMIL), bu yüzden CSS arka planı olarak da oynar.
 Her biri için bir de "-durgun" sürüm üretilir (hareket azaltma tercihi için ilk kare).
 
-Kullanım: python araclar/cuha-animasyon-svg.py   -> img/cuha-{disko,okyanus,izgara,kar,yagmur}[-durgun].svg
+Kullanım: python araclar/cuha-animasyon-svg.py   -> img/cuha-{disko,okyanus,izgara,kar,yagmur,kum,harita}[-durgun].svg
                                            ve img/cuha-hali.svg (halı hareketsizdir)
 """
 import math
@@ -146,6 +147,70 @@ def yagmur(durgun, tohum=7):
     return svg("".join(parcalar), "#10122e", gen, yuk)
 
 
+def kum(durgun, tohum=30):
+    """Kum tepeleri: üst üste binen kumul sırtları; rüzgâr kum tanelerini yana sürükler."""
+    rnd = random.Random(tohum)
+    gen, yuk = 96, 60
+    parcalar = []
+    tonlar = ["#b98a45", "#ad7d3b", "#a07033", "#93642c", "#865826", "#784d20"]
+    for sira, ton in enumerate(tonlar):
+        taban, faz = 4 + sira * 10, rnd.uniform(0, 6.28)
+        for x in range(0, gen, 2):
+            y = round(taban + math.sin(x / gen * 2 * math.pi * (1 + sira % 2) + faz) * 4)
+            parcalar.append(f'<rect x="{x}" y="{y}" width="2" height="{yuk - y}" fill="{ton}"/>')
+            parcalar.append(f'<rect x="{x}" y="{y}" width="2" height="1" fill="#d9ae63" opacity="0.7"/>')
+    for _ in range(34):
+        x, y = rnd.randrange(gen), rnd.randrange(yuk)
+        if durgun:
+            parcalar.append(f'<rect x="{x}" y="{y}" width="2" height="1" fill="#f3d596" opacity="0.6"/>')
+            continue
+        sure = rnd.uniform(3, 6)
+        parcalar.append(
+            f'<rect x="-3" y="{y}" width="2" height="1" fill="#f3d596" opacity="0.6">'
+            f'<animate attributeName="x" values="-3;{gen + 2}" dur="{sure:.1f}s" begin="-{rnd.uniform(0, sure):.1f}s" '
+            f'repeatCount="indefinite"/></rect>')
+    return svg("".join(parcalar), "#c2944e", gen, yuk)
+
+
+def harita(durgun, tohum=4):
+    """Hazine haritası: eski parşömende adalar, kesik çizgili rota ve sırayla yanan bir kırmızı X."""
+    rnd = random.Random(tohum)
+    gen, yuk = 120, 75
+    parcalar = []
+    for _ in range(90):  # parşömen lekeleri
+        parcalar.append(f'<rect x="{rnd.randrange(gen)}" y="{rnd.randrange(yuk)}" width="{rnd.choice([1, 2, 3])}" height="1" '
+                        f'fill="{rnd.choice(["#a98a55", "#c9ab74"])}" opacity="0.6"/>')
+    for mx, my, rx, ry in ((20, 18, 13, 9), (101, 20, 12, 10), (18, 56, 11, 8), (99, 57, 14, 9)):  # adalar
+        kara = set()
+        for y in range(my - ry - 2, my + ry + 3):
+            for x in range(mx - rx - 2, mx + rx + 3):
+                aci = math.atan2(y - my, x - mx)
+                sinir = 1 + 0.16 * math.sin(aci * 3 + mx) + 0.1 * math.sin(aci * 5 + my)
+                if ((x - mx) / rx) ** 2 + ((y - my) / ry) ** 2 < sinir:
+                    kara.add((x, y))
+        # Önce kıyı rengiyle satır şeritleri, üstüne bir piksel içeriden kara rengi
+        ic = {(x, y) for x, y in kara if all((x + dx, y + dy) in kara for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))}
+        for bolge, renk in ((kara, "#5c4020"), (ic, "#94874a")):
+            for y in sorted({y for _, y in bolge}):
+                xler = [x for x, yy in bolge if yy == y]
+                parcalar.append(f'<rect x="{min(xler)}" y="{y}" width="{max(xler) - min(xler) + 1}" height="1" fill="{renk}"/>')
+        for dx in () if (mx, my) == (99, 57) else (-4, 1, 5):  # dağ işaretleri (hazinenin adasında yok)
+            parcalar.append(f'<path d="M{mx + dx - 2} {my + 2}h1v-1h1v-1h1v1h1v1h1" fill="none" stroke="#5c4020" stroke-width="0.8"/>')
+    for t in range(0, 41):  # rota: sol üst adadan sağ alttaki X'e
+        if t % 2:
+            continue
+        o = t / 40
+        x, y = round(30 + 62 * o), round(22 + 32 * o + math.sin(o * 2 * math.pi) * 9)
+        yanma = "" if durgun else (
+            f'<animate attributeName="fill" values="#5c4020;#b3261e;#5c4020" keyTimes="0;{0.02 + o * 0.8:.2f};{0.06 + o * 0.8:.2f}" '
+            f'dur="5s" calcMode="discrete" repeatCount="indefinite"/>')
+        parcalar.append(f'<rect x="{x}" y="{y}" width="2" height="1" fill="#5c4020">{yanma}</rect>')
+    for i in range(7):  # X işareti
+        parcalar.append(f'<rect x="{96 + i}" y="{54 + i}" width="2" height="1" fill="#b3261e"/>'
+                        f'<rect x="{102 - i}" y="{54 + i}" width="2" height="1" fill="#b3261e"/>')
+    return svg("".join(parcalar), "#b89a63", gen, yuk)
+
+
 def hali(tohum=85):
     """Atari halısı: 90'ların atari salonlarındaki gibi koyu zemine saçılmış renkli şekiller."""
     rnd = random.Random(tohum)
@@ -179,7 +244,7 @@ def hali(tohum=85):
 
 
 if __name__ == "__main__":
-    for ad, uretici in (("disko", disko), ("okyanus", okyanus), ("izgara", izgara), ("kar", kar), ("yagmur", yagmur)):
+    for ad, uretici in (("disko", disko), ("okyanus", okyanus), ("izgara", izgara), ("kar", kar), ("yagmur", yagmur), ("kum", kum), ("harita", harita)):
         for durgun in (False, True):
             yol = f"img/cuha-{ad}{'-durgun' if durgun else ''}.svg"
             with open(yol, "w", encoding="utf-8", newline="\n") as dosya:

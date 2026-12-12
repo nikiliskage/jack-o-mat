@@ -170,7 +170,8 @@ export const SET_INDIRIMI_YUZDE = 10;
 
 /**
  * Bir setin oyuncuya göre durumu: eksik parçalar, onların normal ve indirimli fiyatı (yukarı yuvarlanır)
- * ve dört parçanın da kuşanılı olup olmadığı. Sahip olunan parçalar fiyata girmez.
+ * ve dört parçanın da kuşanılı olup olmadığı. Sahip olunan parçalar fiyata girmez. Setin hediyesi varsa
+ * (ör. Matrix'te dağıtım stili) fiyatı değiştirmez; oyuncuda yoksa hediyeBekliyorMu true olur.
  */
 export function setDurumu(set, katalog, envanter, kusanilan) {
   const urunler = set.urunler.map((id) => katalog.find((urun) => urun.id === id));
@@ -178,21 +179,27 @@ export function setDurumu(set, katalog, envanter, kusanilan) {
   const normalFiyat = eksikler.reduce((toplam, urun) => toplam + urun.fiyat, 0);
   const fiyat = Math.ceil((normalFiyat * (100 - SET_INDIRIMI_YUZDE)) / 100);
   const kusanildiMi = urunler.every((urun) => kusanilan[urun.kategori] === urun.id);
-  return { urunler, eksikler, normalFiyat, fiyat, kusanildiMi };
+  const hediye = katalog.find((urun) => urun.id === set.hediye) ?? null;
+  const hediyeBekliyorMu = hediye !== null && !envanter.includes(hediye.id);
+  return { urunler, eksikler, normalFiyat, fiyat, kusanildiMi, hediye, hediyeBekliyorMu };
 }
 
-/** Setin eksik parçalarını birlikte almaya çalışır: ya hepsi alınır ya hiçbiri. Depoya yazmaz. */
+/**
+ * Setin eksik parçalarını (ve varsa hediyesini) birlikte almaya çalışır: ya hepsi alınır ya hiçbiri.
+ * Parçaları tek tek toplamış oyuncu da bekleyen hediyeyi 0 bilete alabilir. Depoya yazmaz.
+ */
 export function setAlmaSonucu(durum, bilet, envanter) {
-  if (durum.eksikler.length === 0) {
+  if (durum.eksikler.length === 0 && !durum.hediyeBekliyorMu) {
     return { basarili: false, yeniBilet: bilet, yeniEnvanter: envanter, hata: 'zaten-sahip' };
   }
   if (bilet < durum.fiyat) {
     return { basarili: false, yeniBilet: bilet, yeniEnvanter: envanter, hata: 'yetersiz-bilet' };
   }
+  const alinanlar = durum.hediyeBekliyorMu ? [...durum.eksikler, durum.hediye] : durum.eksikler;
   return {
     basarili: true,
     yeniBilet: bilet - durum.fiyat,
-    yeniEnvanter: [...envanter, ...durum.eksikler.map((urun) => urun.id)],
+    yeniEnvanter: [...envanter, ...alinanlar.map((urun) => urun.id)],
     hata: '',
   };
 }

@@ -8,7 +8,7 @@ bölümü buraya bağlanır).
 `img/logo.svg`, `img/logo-acik.svg`, `img/logo-hijack.svg`, `img/logo-hijack-acik.svg`, `img/favicon.svg`,
 `img/ikon-jeton.svg`, `img/ikon-bilet.svg`, `img/ikon-hijack.svg`, `img/ikon-oyuncu.svg`, `img/ikon-oyuncu-acik.svg`,
 `img/arka-synthwave.svg`, `img/arka-uzayli.svg`, `img/arka-ejderha.svg`, `img/arka-roket.svg`,
-`img/arka-zar.svg`, `img/arka-amblem.svg`, `img/arka-serif.svg` ve 12 HiJack hack simgesi (`img/hack-*.svg`)
+`img/arka-zar.svg`, `img/arka-amblem.svg`, `img/arka-serif.svg`, `img/arka-ahtapot.svg`, `img/arka-goz.svg`, `img/arka-korsan.svg` ve 12 HiJack hack simgesi (`img/hack-*.svg`)
 
 - Her biri `araclar/sprite/*.txt` dosyasında harflerle çizilmiş bir piksel ızgarasıdır
   (her harf bir renk, `.` saydam). Izgaralar Claude Code ile birlikte, özgün olarak tasarlandı;
@@ -52,6 +52,9 @@ Ortak prompt kalıbı (salonlar):
 | salon-misir.webp | an ancient Egyptian temple hall / huge stone columns, burning torches, golden cat statues | salon-misir_00003 |
 | salon-korsan.webp | the deck of a pirate ship at night on the sea / masts and ropes, lanterns, full moon, treasure chests | salon-korsan_00002 |
 | salon-sunucu.webp | a retro underground computer server room at night / tall black server racks with rows of tiny blinking green lights, old green phosphor CRT monitors with blank glowing screens, bundles of cables, dark green haze | salon-sunucu_00001 |
+| salon-disko.webp | a 1970s disco nightclub / a large mirror ball hanging from the ceiling, colorful light beams in pink cyan yellow and purple, big loudspeakers, glowing wall panels | salon-disko_00002 |
+| salon-oda.webp | a cozy 1990s teenager bedroom at night / a bunk bed, an old CRT television with a blank glowing screen, shelves with toys and cartridges, a lava lamp, a window with the moon, green and teal tones | salon-oda_00003 |
+| salon-buzul.webp | a frozen glacier camp in the arctic at night / green and purple northern lights in the sky, tall blue ice walls, snow covered tents with warm lantern light, stars | salon-buzul_00002 |
 
 Oyun sayfası arka planları (`img/salon-*-arka.webp`): Blackjack ve HiJack sayfalarında masa CSS ile
 çizildiği için salonun masasız bir sürümü kullanılır. Aynı model, 1344×768, salon başına 3 deneme;
@@ -65,7 +68,7 @@ Prompt kalıbı (yukarıdaki tablodaki {SAHNE} / {AYRINTI} ile):
 > center, limited color palette, crisp hard pixel edges, no playing cards, no text, no letters, no people
 
 Seçilenler: salon2-neon_00003, -casino_00001, -uzay_00001, -sahil_00003, -cati_00001, -magara_00001,
--denizalti_00003, -dag_00003, -bati_00003, -tokyo_00003, -misir_00002, -korsan_00002, -sunucu_00002 (bunda zemin ışığı "soft green spotlight", palet "black and green").
+-denizalti_00003, -dag_00003, -bati_00003, -tokyo_00003, -misir_00002, -korsan_00002, -sunucu_00002 (bunda zemin ışığı "soft green spotlight", palet "black and green"), -disko_00001, -oda_00002, -buzul_00002.
 
 404 görseli (`img/404.webp`) prompt'u: *pixel art, 16-bit retro video game background, a dark empty
 1980s arcade hall at night, a single old arcade cabinet in the center with a blank dark glowing screen,
@@ -80,7 +83,7 @@ CSS ile yavaşça kaydırılır.
 
 `img/arka-matrix.svg` ve `img/cuha-matrix.svg` (ve `-durgun` sürümleri) `araclar/matrix-svg.py` ile,
 `img/arka-plazma.svg`, `img/arka-alev.svg`, `img/arka-tunel.svg` (ve `-durgun` sürümleri)
-`araclar/arka-animasyon-svg.py` ile (Sinyal yok: `img/arka-parazit.svg` dahil), `img/cuha-kar.svg`, `img/cuha-disko.svg`, `img/cuha-okyanus.svg`, `img/cuha-izgara.svg`, `img/cuha-yagmur.svg`, `img/cuha-hali.svg` (hareketsiz)
+`araclar/arka-animasyon-svg.py` ile (Sinyal yok: `img/arka-parazit.svg` dahil), `img/cuha-kar.svg`, `img/cuha-disko.svg`, `img/cuha-okyanus.svg`, `img/cuha-izgara.svg`, `img/cuha-yagmur.svg`, `img/cuha-kum.svg`, `img/cuha-harita.svg`, `img/cuha-hali.svg` (hareketsiz)
 (ve `-durgun` sürümleri) `araclar/cuha-animasyon-svg.py` ile koddan üretildi; AI görsel modeli kullanılmadı.
 Kuzey ışıkları ve ahşap çuhalar yalnızca CSS gradyanıdır.
 

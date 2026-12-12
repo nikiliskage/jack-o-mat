@@ -217,8 +217,9 @@ satılırsa anlamsızlaşır. Kullanıcı ayrı bir kozmetik para birimi istedi.
 
 > *Güncelleme (2026-12-11, oyuncu isteği):* fiyatlar 4 katına çıkarıldı (5'e yuvarlı; toplam 5310 bilet).
 >
-> *Güncelleme (2026-12-12, oyuncu isteği):* 5 yeni ürün ve 8 uyumlu set (`data/setler.json`); setin eksik
-> parçaları %10 indirimle birlikte alınır. Toplam 77 ürün, 5600 bilet.
+> *Güncelleme (2026-12-12, oyuncu isteği):* 16 yeni ürün ve 12 uyumlu set (`data/setler.json`); setin eksik
+> parçaları %10 indirimle birlikte alınır. Matrix seti
+> Matrix dağıtımını hediye eder. Toplam 88 ürün (her kategori 4'ün katı), 6230 bilet.
 > Benzetimde temel stratejiyle 250'lik bahis el başına 2,35, 50'lik bahis 0,50 bilet getiriyor; saatte
 > ~400 elle iyi oynayan biri her şeyi ~5,5–6 saatte açar (önceki fiyatlarla ~1,4 saat).
 
