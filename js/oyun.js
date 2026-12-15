@@ -3,7 +3,7 @@
 import { desteHazirla, kartCek, gerekirseKaristir, cevrimdisiMi } from './api.js';
 import { oyunMotoruOlustur } from './oyun-motoru.js';
 import { kartElemaniOlustur, kartiAc } from './kart-cizim.js';
-import { elDegeri, bahisiSinirla, doubleYapilabilirMi, sifirlamaCezasi, BAHIS_ADIMI } from './kurallar.js';
+import { elDegeri, bahisiSinirla, sifirlamaCezasi, BAHIS_ADIMI } from './kurallar.js';
 import { bakiyeAl, biletAl, sonBahisAl, oyuncuAdiAl, bakiyeyiSifirla } from './depo.js';
 import { adYoksaSor, AD_OLAYI } from './ad-sor.js';
 import { ustBariGuncelle } from './ortak.js';
@@ -19,7 +19,9 @@ const ogeler = {
   masaAlani: document.querySelector('.masa-alani'),
   masa: $('masa'),
   krupiyeEli: $('krupiyeEli'),
+  oyuncuElleri: $('oyuncuElleri'),
   oyuncuEli: $('oyuncuEli'),
+  oyuncuEli2: $('oyuncuEli2'),
   krupiyeToplam: $('krupiyeToplam'),
   oyuncuToplam: $('oyuncuToplam'),
   sonucBandi: $('sonucBandi'),
@@ -37,12 +39,15 @@ const ogeler = {
   dur: $('durDugmesi'),
   ikiyeKatla: $('ikiyeKatlaDugmesi'),
   dagit: $('dagitDugmesi'),
+  bol: $('bolDugmesi'),
 };
 
 const motor = oyunMotoruOlustur({ kartCek, gerekirseKaristir });
 let desteHazirMi = false;
 let kapaliKartElemani = null;
 let dagitimSirasi = 0; // ilk dağıtımda kartlar sırayla (150 ms arayla) uçar
+let temizlemeZamanlayici = null;
+const MASA_TEMIZLEME_MS = 2900; // el sonucu ve kutlama görüldükten sonra kartlar kalkar
 
 // ---------------------------------------------------------------------------
 // Ekranı güncelleyen yardımcılar
@@ -54,25 +59,55 @@ function sonucYaz(metin, { yanipSon = false, tur = '' } = {}) {
   ogeler.sonucBandi.dataset.tur = tur;
 }
 
+const elKutusu = (sira) => (sira === 1 ? ogeler.oyuncuEli2 : ogeler.oyuncuEli);
+
 function toplamlariGuncelle() {
   ogeler.oyuncuToplam.textContent = String(elDegeri(motor.oyuncuKartlari).toplam);
+  // Split: her elin toplamı kendi kartlarının üstünde; sırası gelen el vurgulanır
+  const eller = motor.eller;
+  const bolunmus = eller.length > 1;
+  ogeler.oyuncuElleri.classList.toggle('bolunmus', bolunmus);
+  ogeler.oyuncuEli2.hidden = !bolunmus;
+  eller.forEach((el, sira) => {
+    const kutu = elKutusu(sira);
+    kutu.dataset.toplam = String(elDegeri(el.kartlar).toplam);
+    const oynaniyor = ['OYUNCU', 'DAGITIM'].includes(motor.durum);
+    kutu.classList.toggle('aktif-el', bolunmus && oynaniyor && sira === motor.aktifElSirasi);
+    kutu.classList.toggle('el-bitti', bolunmus && !oynaniyor);
+  });
   // Krupiyenin kapalı kartı varken yalnızca açık kartının değeri gösterilir
   const krupiyeKartlari = motor.krupiyeKapaliMi ? motor.krupiyeKartlari.slice(0, 1) : motor.krupiyeKartlari;
   ogeler.krupiyeToplam.textContent = String(elDegeri(krupiyeKartlari).toplam);
 }
 
 function masayiTemizle() {
+  clearTimeout(temizlemeZamanlayici);
+  ogeler.masa.classList.remove('temizleniyor');
   ogeler.krupiyeEli.replaceChildren();
   ogeler.oyuncuEli.replaceChildren();
+  ogeler.oyuncuEli2.replaceChildren();
+  for (const kutu of [ogeler.oyuncuEli, ogeler.oyuncuEli2]) kutu.classList.remove('aktif-el', 'el-bitti');
   kapaliKartElemani = null;
   dagitimSirasi = 0;
   ogeler.masaAlani.querySelector('.efekt-katmani')?.remove();
   ogeler.masaAlani.classList.remove('efekt-kayip', 'efekt-sars', 'efekt-neon');
-  toplamlariGuncelle();
+  // Masa boş: biten elin toplamları ve split görünümü de kalkar
+  ogeler.oyuncuElleri.classList.remove('bolunmus');
+  ogeler.oyuncuEli2.hidden = true;
+  ogeler.oyuncuToplam.textContent = '0';
+  ogeler.krupiyeToplam.textContent = '0';
 }
 
 function cevrimdisiBandiniGuncelle() {
   ogeler.cevrimdisiBandi.hidden = !cevrimdisiMi();
+}
+
+// Oyuncunun sırası: split olduysa hangi elin oynandığı da yazılır
+function oyuncuSirasiniYaz() {
+  if (motor.durum !== 'OYUNCU') return;
+  const hamleler = motor.bolunebilirMi ? 'kart çek (A), dur (S) ya da split (F)' : 'kart çek (A) ya da dur (S)';
+  const kim = motor.eller.length > 1 ? `${motor.aktifElSirasi + 1}. el` : 'Senin sıran';
+  sonucYaz(`${kim}: ${hamleler}`);
 }
 
 function hataGoster(metin) {
@@ -114,13 +149,23 @@ function butonlariGuncelle() {
   ogeler.dagit.disabled = !bahisAcik;
   ogeler.kartCek.disabled = !oyuncuSirasi;
   ogeler.dur.disabled = !oyuncuSirasi;
-  ogeler.ikiyeKatla.disabled =
-    !oyuncuSirasi || !doubleYapilabilirMi(motor.oyuncuKartlari.length, motor.bahis, bakiye);
+  ogeler.ikiyeKatla.disabled = !oyuncuSirasi || !motor.katlanabilirMi;
+  ogeler.bol.disabled = !oyuncuSirasi || !motor.bolunebilirMi;
+  // Sıradaki hamle yanıp söner: el başlamadıysa Dağıt, bölünebilirse Split
+  ogeler.dagit.classList.toggle('cagiriyor', bahisAcik);
+  ogeler.bol.classList.toggle('cagiriyor', !ogeler.bol.disabled);
   ogeler.bakiyeSifirla.disabled = motor.mesgulMu || !['BAHIS', 'SONUC'].includes(motor.durum);
   ogeler.bakiyeSifirla.classList.toggle('dikkat', bakiye < BAHIS_ADIMI);
 }
 
-function sonucMetni({ sonuc, blackjackMi, net, bilet }) {
+const SONUC_ADI = { kazanc: 'kazandı', kayip: 'kaybetti', berabere: 'berabere' };
+
+function sonucMetni({ sonuc, blackjackMi, net, bilet, kayitlar }) {
+  if (kayitlar.length > 1) {
+    const eller = kayitlar.map((kayit, sira) => `${sira + 1}. el ${SONUC_ADI[kayit.sonuc]}`).join(', ');
+    const jeton = net > 0 ? `+${sayiBicimi.format(net)}` : net < 0 ? `-${sayiBicimi.format(-net)}` : '±0';
+    return `${eller} · ${jeton} jeton${bilet > 0 ? `, +${bilet} bilet` : ''}`;
+  }
   if (sonuc === 'kazanc') {
     const baslik = blackjackMi ? 'BLACKJACK!' : 'Kazandın!';
     return `${baslik} +${sayiBicimi.format(net)} jeton, +${bilet} bilet`;
@@ -142,10 +187,21 @@ motor.dinle((olay) => {
       eleman.style.setProperty('--gecikme', `${gecikme}ms`);
       setTimeout(() => sesCal('kart'), gecikme);
       if (olay.kapaliMi) kapaliKartElemani = eleman;
-      (olay.kime === 'oyuncu' ? ogeler.oyuncuEli : ogeler.krupiyeEli).append(eleman);
+      (olay.kime === 'oyuncu' ? elKutusu(olay.el) : ogeler.krupiyeEli).append(eleman);
       toplamlariGuncelle();
       break;
     }
+    case 'bolundu':
+      // İkinci kart, kartı yeniden dağıtmadan ikinci ele taşınır
+      ogeler.oyuncuEli2.append(ogeler.oyuncuEli.lastElementChild);
+      sesCal('ikiyeKatla');
+      toplamlariGuncelle();
+      oyuncuSirasiniYaz();
+      break;
+    case 'aktifEl':
+      toplamlariGuncelle();
+      oyuncuSirasiniYaz();
+      break;
     case 'krupiyeAcildi':
       if (kapaliKartElemani) kartiAc(kapaliKartElemani, olay.kart);
       sesCal('cevir');
@@ -159,7 +215,7 @@ motor.dinle((olay) => {
         ogeler.masaBahis.textContent = sayiBicimi.format(motor.bahis);
         ustBariGuncelle();
       } else if (olay.durum === 'OYUNCU') {
-        sonucYaz('Senin sıran: kart çek (A) ya da dur (S)');
+        oyuncuSirasiniYaz();
       } else if (olay.durum === 'KRUPIYE') {
         sonucYaz('Krupiye oynuyor…');
       } else if (olay.durum === 'BAHIS') {
@@ -199,8 +255,14 @@ function sonucBittiginde(olay) {
   sonucYaz(sonucMetni(olay), { tur: olay.sonuc });
   sonucEfektiOynat(ogeler.masaAlani, { ...olay, efekt: kusanilanEfekt() });
   const sonucSesi = { kazanc: 'kazan', kayip: 'kaybet', berabere: 'berabere' };
-  const battiMi = olay.sonuc === 'kayip' && olay.kayit?.oyuncuToplam > 21;
-  sesCal(olay.blackjackMi ? 'blackjack' : battiMi ? 'bat' : sonucSesi[olay.sonuc]);
+  sesCal(olay.blackjackMi ? 'blackjack' : olay.battiMi ? 'bat' : sonucSesi[olay.sonuc]);
+  toplamlariGuncelle();
+  // Sonuç görüldükten sonra kartlar masadan kalkar; yeni el dağıtılırsa beklenmez
+  clearTimeout(temizlemeZamanlayici);
+  temizlemeZamanlayici = setTimeout(() => {
+    ogeler.masa.classList.add('temizleniyor');
+    temizlemeZamanlayici = setTimeout(masayiTemizle, hareketAzMi() ? 0 : 420);
+  }, MASA_TEMIZLEME_MS);
   if (bakiyeAl() < BAHIS_ADIMI) {
     sonucYaz('Bakiyen bitti — Bakiyeyi sıfırla', { tur: 'kayip' });
     // Odak, hamle bitip butonlar yeniden etkinleşince verilir
@@ -255,10 +317,11 @@ ogeler.ikiyeKatla.addEventListener('click', () => {
   sesCal('ikiyeKatla');
   motor.ikiyeKatla();
 });
+ogeler.bol.addEventListener('click', () => motor.bol());
 ogeler.tekrarDene.addEventListener('click', () => {
   hatayiGizle();
   if (!desteHazirMi) masayiHazirla();
-  else if (motor.durum === 'KRUPIYE') motor.dur();
+  else motor.devamEt();
 });
 
 ogeler.bakiyeSifirla.addEventListener('click', () => {
@@ -280,8 +343,8 @@ ogeler.bakiyeSifirla.addEventListener('click', () => {
   sonucYaz('Bakiyen 1000 jetona sıfırlandı. BAHSİNİ KOY', { yanipSon: true });
 });
 
-// Klavye kısayolları: A = kart çek, S = dur, D = ikiye katla, Space (ya da Enter) = dağıt.
-// A-S-D yan yana ve Space başparmağın altında: oyun tek elle oynanır.
+// Klavye kısayolları: A = kart çek, S = dur, D = ikiye katla, F = split, Space (ya da Enter) = dağıt.
+// A-S-D-F yan yana ve Space başparmağın altında: oyun tek elle oynanır.
 document.addEventListener('keydown', (olay) => {
   if (olay.repeat || olay.ctrlKey || olay.metaKey || olay.altKey) return;
   if (document.querySelector('dialog[open]')) return; // ad penceresi açıkken oyun tuşları çalışmaz
@@ -289,7 +352,7 @@ document.addEventListener('keydown', (olay) => {
   const yaziAlaniMi = ['INPUT', 'TEXTAREA', 'SELECT'].includes(hedef.tagName);
   const tus = olay.key.toLocaleLowerCase('tr');
 
-  const harfDugmeleri = { a: ogeler.kartCek, s: ogeler.dur, d: ogeler.ikiyeKatla };
+  const harfDugmeleri = { a: ogeler.kartCek, s: ogeler.dur, d: ogeler.ikiyeKatla, f: ogeler.bol };
   if (!yaziAlaniMi && harfDugmeleri[tus]) {
     olay.preventDefault();
     if (!harfDugmeleri[tus].disabled) harfDugmeleri[tus].click();

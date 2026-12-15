@@ -14,7 +14,7 @@ const gecmis = [
 
 test('istatistik', () => {
   assert.deepEqual(istatistikHesapla(gecmis), {
-    toplamEl: 5, kazanc: 3, kayip: 1, berabere: 1, kazanmaOrani: 60, netKazanc: 25, toplamBilet: 5,
+    toplamEl: 5, kazanc: 3, kayip: 1, berabere: 1, kazanmaOrani: 60, netKazanc: 25,
   });
 });
 

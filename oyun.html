@@ -102,7 +102,11 @@
         </div>
 
         <div class="masa-el">
-          <div id="oyuncuEli" class="el-kartlari" role="group" aria-label="Senin kartların"></div>
+          <!-- Split olunca ikinci el görünür; sırası gelen el vurgulanır -->
+          <div id="oyuncuElleri" class="oyuncu-elleri">
+            <div id="oyuncuEli" class="el-kartlari" role="group" aria-label="Senin kartların"></div>
+            <div id="oyuncuEli2" class="el-kartlari" role="group" aria-label="Senin ikinci elin" hidden></div>
+          </div>
           <p class="el-baslik"><span id="oyuncuAdi">Oyuncu</span> <span id="oyuncuToplam" class="toplam">0</span></p>
         </div>
       </div>
@@ -133,6 +137,7 @@
           <button id="durDugmesi" class="dugme" type="button" disabled>Dur <kbd>S</kbd></button>
           <button id="ikiyeKatlaDugmesi" class="dugme" type="button" disabled>İkiye Katla <kbd>D</kbd></button>
           <button id="dagitDugmesi" class="dugme dugme-birincil dugme-dagit" type="button" disabled>Dağıt <kbd>Space</kbd></button>
+          <button id="bolDugmesi" class="dugme dugme-bol" type="button" disabled>Split <kbd>F</kbd></button>
         </div>
         <p class="ipucu">Sanal jeton · gerçek para yok</p>
       </article>

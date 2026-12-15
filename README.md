@@ -26,7 +26,7 @@ yerel bir desteyle kesintisiz sürer.
 | Sayfa | Ne var? |
 |---|---|
 | [index.html](index.html) | Atari açılışı ve mod seçimi, iki oyun modunun vitrini (`article` kartlarında temel kurallar ve animasyonlu sahneler), Blackjack / HiJack / genel özet |
-| [oyun.html](oyun.html) | Oyun masası: bahis (50'nin katları; sayı alanı + kaydırıcı + 50/100/250/MAX), Kart Çek / Dur / İkiye Katla, krupiye ve oyuncu elleri, toplamlar, sonuç mesajı, bakiyeyi sıfırlama, klavye kısayolları (A, S, D, Space; tek elle oynanır) |
+| [oyun.html](oyun.html) | Oyun masası: bahis (50'nin katları; sayı alanı + kaydırıcı + 50/100/250/MAX), Kart Çek / Dur / İkiye Katla / Split, krupiye ve oyuncu elleri, toplamlar, sonuç mesajı, bakiyeyi sıfırlama, klavye kısayolları (A, S, D, F, Space; tek elle oynanır) |
 | [hijack.html](hijack.html) | **HiJack**: Balatro'dan esinlenen roguelike 21 modu; 6 kat, puan hedefleri, kara market ve hack'ler, patron katları |
 | [ogretici.html](ogretici.html) | Öğretici: Blackjack ve HiJack sekmeleri; adım adım anlatım, `article` bölümleri hâlinde kurallar, HiJack kat tablosu ve hack listesi (oyun verisinden üretilir) |
 | [magaza.html](magaza.html) | Bilet mağazası: birbirine uyan 12 set ve 6 kategoride 88 kozmetik (kart yüzü, kart arkası, çuha, kazanma efekti, salon, dağıtım stili) |
@@ -52,9 +52,14 @@ Görüntüler `node araclar/ekran-goruntusu.mjs` ile (Edge, görünmez mod) örn
 ## Oyun kuralları
 
 - 6 desteli "ayakkabı". As 1 ya da 11 sayılır (eli en iyi yapacak şekilde); J, Q, K 10 sayılır.
-- Krupiye 16 ve altında kart çeker, 17 ve üstünde (yumuşak 17 dahil) durur. Açık kartı As ya da 10
-  ise blackjack'i hemen kontrol edilir.
-- Blackjack 3:2, normal kazanç 1:1 öder; beraberlikte bahis iade edilir.
+- Krupiye 16 ve altında kart çeker, 17 ve üstünde (yumuşak 17 dahil) durur. Kapalı kartını oyuncu elini
+  oynayınca açar; blackjack'i varsa o zaman kazanır (dağıtımda erken bakılmaz).
+- Blackjack 3:2, normal kazanç 1:1 öder; beraberlikte bahis iade edilir. Krupiye blackjack yaparsa ikiye
+  katlama ve split için eklenen jetonlar iade edilir, yalnızca ilk bahis kaybedilir.
+- Split: ilk iki kartın değeri aynıysa (8-8, K-10) el bir kez ikiye bölünür ve eller sırayla oynanır; bölünen
+  elde ikiye katlanabilir. As bölünürse her ele tek kart gelir; bölünen elde 21 blackjack sayılmaz. Her el
+  skorlarda ayrı satırdır.
+- El bitip sonuç görülünce kartlar masadan kalkar; sıradaki hamle (Dağıt ya da Split) yanıp söner.
 - Başlangıç bakiyesi 1000 sanal jeton; bahisler 50'nin katlarıdır (en az 50). Bakiye bitince "Bakiyeyi sıfırla" önerilir.
 - Oyun yarıda kalırsa (sayfa yenilenir ya da kapanırsa) o el kayıp sayılır.
 
@@ -98,7 +103,7 @@ Görüntüler `node araclar/ekran-goruntusu.mjs` ile (Edge, görünmez mod) örn
     da çalışır, ama önbellek başlığı göndermediği için Chrome güncellenen JS dosyalarının eskisini
     kullanabilir; o durumda Ctrl+Shift+R ile yenileyin)
 - **Testler** (Node 22+): `npm test` — kurallar, bahis/bilet hesapları, localStorage, API ve oyun
-  akışı, HiJack ve istatistikler için 152 test. Kurulacak paket yoktur.
+  akışı, HiJack ve istatistikler için 163 test. Kurulacak paket yoktur.
 
 ## Gereksinimlerin karşılandığı yerler
 
@@ -121,33 +126,33 @@ satırın hâlâ doğru yeri gösterdiğini denetler.
 | CSS | CSS değişkenleri (:root) | [css/style.css:11](css/style.css#L11) | `:root {` |
 | CSS | Flexbox (menü) | [css/style.css:406](css/style.css#L406) | `display: flex;` |
 | CSS | CSS Grid (masa) | [css/style.css:1411](css/style.css#L1411) | `display: grid;` |
-| CSS | Geniş ekranda masa + yan sütun düzeni | [css/style.css:5172](css/style.css#L5172) | `grid-template-columns: minmax(0, 1fr) 360px;` |
-| CSS | CSS Grid (skor/istatistik kartları) | [css/style.css:1945](css/style.css#L1945) | `grid-template-columns: repeat(4, 1fr);` |
-| CSS | Kırılma noktası: tablet (1024px) | [css/style.css:2046](css/style.css#L2046) | `@media (max-width: 1024px)` |
-| CSS | Kırılma noktası: telefon (600px) | [css/style.css:2060](css/style.css#L2060) | `@media (max-width: 600px)` |
-| CSS | Mobilde açılıp kapanan menü | [css/style.css:4992](css/style.css#L4992) | `.ana-menu.acik {` |
+| CSS | Geniş ekranda masa + yan sütun düzeni | [css/style.css:5250](css/style.css#L5250) | `grid-template-columns: minmax(0, 1fr) 360px;` |
+| CSS | CSS Grid (skor/istatistik kartları) | [css/style.css:2023](css/style.css#L2023) | `grid-template-columns: repeat(4, 1fr);` |
+| CSS | Kırılma noktası: tablet (1024px) | [css/style.css:2124](css/style.css#L2124) | `@media (max-width: 1024px)` |
+| CSS | Kırılma noktası: telefon (600px) | [css/style.css:2138](css/style.css#L2138) | `@media (max-width: 600px)` |
+| CSS | Mobilde açılıp kapanan menü | [css/style.css:5070](css/style.css#L5070) | `.ana-menu.acik {` |
 | CSS | Geçiş (transition) | [css/style.css:701](css/style.css#L701) | `transition: transform var(--gecis-hizli), box-shadow var(--gecis-hizli), background` |
-| CSS | Animasyon: kart dağıtma @keyframes | [css/style.css:3633](css/style.css#L3633) | `@keyframes kart-dagit` |
+| CSS | Animasyon: kart dağıtma @keyframes | [css/style.css:3711](css/style.css#L3711) | `@keyframes kart-dagit` |
 | CSS | Animasyon: kapalı kartın çevrilmesi | [css/style.css:759](css/style.css#L759) | `.kart.kapali .kart-ic {` |
 | CSS | :hover durumu | [css/style.css:704](css/style.css#L704) | `.dugme:hover {` |
 | CSS | :focus-visible durumu | [css/style.css:353](css/style.css#L353) | `:focus-visible {` |
 | CSS | Karanlık/açık tema renkleri | [css/style.css:50](css/style.css#L50) | `.tema-acik {` |
-| CSS | prefers-reduced-motion | [css/style.css:5448](css/style.css#L5448) | `@media (prefers-reduced-motion: reduce)` |
+| CSS | prefers-reduced-motion | [css/style.css:1721](css/style.css#L1721) | `@media (prefers-reduced-motion: reduce)` |
 | JS: DOM | Harici .js, ES modülü (satır içi olay yok) | [oyun.html:15](oyun.html#L15) | `<script type="module" src="js/oyun.js">` |
-| JS: DOM | addEventListener: click | [js/oyun.js:251](js/oyun.js#L251) | `ogeler.dagit.addEventListener('click', dagit);` |
+| JS: DOM | addEventListener: click | [js/oyun.js:313](js/oyun.js#L313) | `ogeler.dagit.addEventListener('click', dagit);` |
 | JS: DOM | addEventListener: submit | [js/iletisim.js:33](js/iletisim.js#L33) | `form.addEventListener('submit'` |
 | JS: DOM | addEventListener: input | [js/skorlar.js:142](js/skorlar.js#L142) | `$('oyuncuArama').addEventListener('input'` |
 | JS: DOM | addEventListener: change | [js/skorlar.js:141](js/skorlar.js#L141) | `$('sonucFiltresi').addEventListener('change'` |
-| JS: DOM | addEventListener: keydown (A / S / D / Space) | [js/oyun.js:285](js/oyun.js#L285) | `document.addEventListener('keydown'` |
+| JS: DOM | addEventListener: keydown (A / S / D / F / Space) | [js/oyun.js:348](js/oyun.js#L348) | `document.addEventListener('keydown'` |
 | JS: DOM | JSON verisinden createElement ile öğe (mağaza) | [js/magaza.js:77](js/magaza.js#L77) | `const kart = olustur('article', 'urun-karti');` |
 | JS: DOM | Diziden createElement ile tablo satırı (skorlar) | [js/skorlar.js:33](js/skorlar.js#L33) | `const satir = document.createElement('tr');` |
-| JS: DOM | Arama ve filtreleme | [js/istatistik.js:22](js/istatistik.js#L22) | `export function gecmisiSuz(` |
+| JS: DOM | Arama ve filtreleme | [js/istatistik.js:21](js/istatistik.js#L21) | `export function gecmisiSuz(` |
 | JS: DOM | classList ile görünüm (tema) | [js/ortak.js:74](js/ortak.js#L74) | `kok.classList.toggle('tema-acik', acikOlacak);` |
 | JS: DOM | classList ile görünüm (menü) | [js/ortak.js:43](js/ortak.js#L43) | `menu.classList.toggle('acik', acikMi);` |
 | JS: Veri | fetch + async/await (API) | [js/api.js:28](js/api.js#L28) | `const yanit = await fetch(adres, { signal: denetleyici.signal });` |
 | JS: Veri | fetch ile yerel JSON (çevrimdışı deste) | [js/api.js:57](js/api.js#L57) | `const yanit = await fetch('data/deste.json');` |
-| JS: Veri | Yükleniyor göstergesi | [js/oyun.js:176](js/oyun.js#L176) | `ogeler.yukleniyor.hidden = !olay.mesgul;` |
-| JS: Veri | Hata durumu ekranda | [js/oyun.js:183](js/oyun.js#L183) | `hataGoster('Kart çekilemedi.` |
+| JS: Veri | Yükleniyor göstergesi | [js/oyun.js:232](js/oyun.js#L232) | `ogeler.yukleniyor.hidden = !olay.mesgul;` |
+| JS: Veri | Hata durumu ekranda | [js/oyun.js:239](js/oyun.js#L239) | `hataGoster('Kart çekilemedi.` |
 | JS: Veri | localStorage (tek modül) | [js/depo.js:52](js/depo.js#L52) | `depo.setItem(anahtar, metin);` |
 | JS: Form | Gönderimde preventDefault ile doğrulama | [js/iletisim.js:34](js/iletisim.js#L34) | `olay.preventDefault();` |
 | JS: Form | Hata mesajı ilgili alanın yanında | [js/iletisim.js:39](js/iletisim.js#L39) | `hataAlani(ad).textContent = hatalar[ad];` |
@@ -157,26 +162,31 @@ satırın hâlâ doğru yeri gösterdiğini denetler.
 | Oyun | 6 desteli shoe | [js/api.js:8](js/api.js#L8) | `export const DESTE_SAYISI = 6;` |
 | Oyun | As 1 ya da 11 | [js/kurallar.js:47](js/kurallar.js#L47) | `export function elDegeri(` |
 | Oyun | Krupiye 17'de durur | [js/kurallar.js:74](js/kurallar.js#L74) | `export function krupiyeCekmeli(kartlar, esik = 17` |
-| Oyun | Blackjack 3:2, kazanç 1:1, beraberlik iade | [js/kurallar.js:104](js/kurallar.js#L104) | `if (sonuc === 'kazanc') return blackjackMi` |
+| Oyun | Blackjack 3:2, kazanç 1:1, beraberlik iade | [js/kurallar.js:107](js/kurallar.js#L107) | `if (sonuc === 'kazanc') return blackjackMi` |
+| Oyun | Split: aynı değerde iki kart bölünür | [js/kurallar.js:79](js/kurallar.js#L79) | `export function bolunebilirMi(` |
+| Oyun | Split ile iki el sırayla oynanır | [js/oyun-motoru.js:274](js/oyun-motoru.js#L274) | `async function bol() {` |
+| Oyun | Krupiye blackjack'i el sonunda; katlama ve split jetonu iade | [js/oyun-motoru.js:69](js/oyun-motoru.js#L69) | `function eliHesapla(el, sira, krupiyeBJ) {` |
+| Oyun | El bitince masa temizlenir, sıradaki hamle yanıp söner | [js/oyun.js:155](js/oyun.js#L155) | `ogeler.dagit.classList.toggle('cagiriyor', bahisAcik);` |
 | Oyun | Fisher-Yates karıştırma | [js/kurallar.js:13](js/kurallar.js#L13) | `export function karistir(` |
 | Oyun | deck_id localStorage'da | [js/api.js:50](js/api.js#L50) | `deckIdYaz(deckId);` |
 | Oyun | Çevrimdışı bildirimi | [oyun.html:84](oyun.html#L84) | `Sunucuya ulaşılamadı, çevrimdışı desteyle oynanıyor` |
-| Oyun | Bakiye bitince sıfırlama önerisi | [js/oyun.js:205](js/oyun.js#L205) | `sonucYaz('Bakiyen bitti — Bakiyeyi sıfırla'` |
+| Oyun | Bakiye bitince sıfırlama önerisi | [js/oyun.js:267](js/oyun.js#L267) | `sonucYaz('Bakiyen bitti — Bakiyeyi sıfırla'` |
 | Oyun | Oyuncu adı: açılışta ya da oyun sayfasında sorulur, üst bardaki rozetten değiştirilir (localStorage) | [js/ad-sor.js:21](js/ad-sor.js#L21) | `oyuncuAdiYaz(ad);` |
 | Erişilebilirlik | aria-live sonuç bölgesi | [oyun.html:97](oyun.html#L97) | `aria-live="polite">Masa hazırlanıyor` |
 | Erişilebilirlik | İçeriğe atla bağlantısı | [index.html:18](index.html#L18) | `<a class="icerige-atla" href="#ana">` |
-| Ekstra | Kazanma oranı seviyesi (soğuk/ılık/sıcak/ateş) | [js/istatistik.js:64](js/istatistik.js#L64) | `export function oranSeviyesi(` |
+| Ekstra | Kazanma oranı seviyesi (soğuk/ılık/sıcak/ateş) | [js/istatistik.js:63](js/istatistik.js#L63) | `export function oranSeviyesi(` |
 | Ekstra | Ana sayfa açılış animasyonu | [js/acilis.js:56](js/acilis.js#L56) | `export function acilisOynat(` |
 | Ekstra | 8-bit ses efektleri (Web Audio API, dosyasız) | [js/ses.js:203](js/ses.js#L203) | `export function sesCal(` |
 | Ekstra | Oyun modlarına özgün müzik (adım sıralayıcı) | [js/muzik.js:196](js/muzik.js#L196) | `export function muzikCal(` |
-| Ekstra | Bakiye sıfırlamanın bilet bedeli | [js/kurallar.js:153](js/kurallar.js#L153) | `export function sifirlamaCezasi(` |
-| Ekstra | Dağıtım stili (kartların masaya geliş animasyonu) | [css/style.css:3319](css/style.css#L3319) | `.dagitim-firildak {` |
+| Ekstra | Bakiye sıfırlamanın bilet bedeli | [js/kurallar.js:156](js/kurallar.js#L156) | `export function sifirlamaCezasi(` |
+| Ekstra | Skorlarda bakiye sıfırlama sayısı | [js/skorlar.js:65](js/skorlar.js#L65) | `$('istSifirlama').textContent` |
+| Ekstra | Dağıtım stili (kartların masaya geliş animasyonu) | [css/style.css:3397](css/style.css#L3397) | `.dagitim-firildak {` |
 | HiJack | Puanlama (taban, hack bonusları, ×2, Seri) | [js/hijack-kurallar.js:87](js/hijack-kurallar.js#L87) | `export function elPuani(` |
 | HiJack | Kara market (sahip olunmayan 3 hack) | [js/hijack-kurallar.js:143](js/hijack-kurallar.js#L143) | `export function marketSunumu(` |
 | HiJack | DOM'suz koşu durum makinesi | [js/hijack-kosu.js:35](js/hijack-kosu.js#L35) | `export function kosuOlustur(` |
 | HiJack | Ödül yalnızca koşu sonunda (bilet + en iyi koşu) | [js/hijack-kosu.js:94](js/hijack-kosu.js#L94) | `function kosuyuBitir(son) {` |
-| HiJack | Hack kartları createElement ile | [js/hijack.js:317](js/hijack.js#L317) | `const kart = olustur('article', 'urun-karti hack-karti');` |
-| HiJack | Klavye: A / S / D / Space | [js/hijack.js:548](js/hijack.js#L548) | `document.addEventListener('keydown'` |
+| HiJack | Hack kartları createElement ile | [js/hijack.js:346](js/hijack.js#L346) | `const kart = olustur('article', 'urun-karti hack-karti');` |
+| HiJack | Klavye: A / S / D / Space | [js/hijack.js:577](js/hijack.js#L577) | `document.addEventListener('keydown'` |
 | Erişilebilirlik | Hamburger menüde aria-expanded | [js/ortak.js:44](js/ortak.js#L44) | `dugme.setAttribute('aria-expanded', String(acikMi));` |
 
 Ek denetimler:
@@ -215,6 +225,7 @@ Ek denetimler:
 | `bj_formTaslak` | İletişim formu taslağı |
 | `bj_bilet`, `bj_envanter`, `bj_kusanilan` | Bilet, satın alınan ve kuşanılan kozmetikler |
 | `bj_sonBahis`, `bj_aktifEl` | Son bahis, yarım kalan el |
+| `bj_sifirlamaSayisi` | Bakiyenin kaç kez sıfırlandığı (skorlarda gösterilir) |
 | `bj_hijackEnIyi`, `bj_hijackGecmis` | HiJack'te en iyi koşu ve koşu geçmişi (en çok 100 koşu) |
 | `bj_hijackSecenekler`, `bj_hijackAktif` | HiJack başlangıç hack üçlüsü ve süren koşunun özeti (yarıda bırakılanı yakalamak için) |
 
@@ -273,7 +284,7 @@ Ayrıca sessionStorage'da `bj_acilisGoruldu` tutulur: açılış ekranı her otu
 - **Karanlık/açık tema**, sistem temasına uyum, hatırlanan tercih.
 - **Yarım kalan el** kayıp sayılır (sayfa yenilenerek kaybeden el kaçırılamaz).
 - **HiJack roguelike modu** (yukarıda): Balatro'dan esinlenen kat/market/hack döngüsü.
-- **Otomatik testler** (`node --test`, 152 test) ve denetim betikleri.
+- **Otomatik testler** (`node --test`, 163 test) ve denetim betikleri.
 
 ## Tarayıcı desteği ve sınırlamalar
 

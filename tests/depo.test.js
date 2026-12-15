@@ -5,7 +5,7 @@ import {
   yaz, bakiyeAl, bakiyeYaz, enYuksekBakiyeAl, gecmisAl, gecmiseEkle,
   envanterAl, envantereEkle, kusanilanAl, biletAl, biletYaz, bakiyeyiSifirla,
   oyuncuAdiAl, oyuncuAdiYaz, UCRETSIZ_URUNLER, VARSAYILAN_KUSANILAN,
-  _testIcinSifirla, _testIcinHamYaz,
+  sifirlamaSayisiAl, _testIcinSifirla, _testIcinHamYaz,
 } from '../js/depo.js';
 
 beforeEach(() => _testIcinSifirla());
@@ -70,4 +70,11 @@ test('sifirlama_biletin_yarisini_alir_envanter_kalir', () => {
 test('oyuncu_adi_kirpilir', () => {
   oyuncuAdiYaz('  ' + 'a'.repeat(30));
   assert.equal(oyuncuAdiAl().length, 20);
+});
+
+test('sifirlama_sayilir', () => {
+  assert.equal(sifirlamaSayisiAl(), 0);
+  bakiyeyiSifirla();
+  bakiyeyiSifirla();
+  assert.equal(sifirlamaSayisiAl(), 2);
 });

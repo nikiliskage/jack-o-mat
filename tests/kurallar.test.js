@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  elDegeri, blackjackMi, krupiyeCekmeli, krupiyeKontrolEtmeli, sonucBelirle, odemeHesapla,
+  elDegeri, blackjackMi, krupiyeCekmeli, bolunebilirMi, sonucBelirle, odemeHesapla,
 } from '../js/kurallar.js';
 
 // Kısa yardımcı: k('ACE') -> Maça Ası, k('10','HEARTS') -> Kupa 10
@@ -43,13 +43,6 @@ test('krupiye_16da_ceker_17de_durur', () => {
   assert.equal(krupiyeCekmeli(el('ACE', 5)), true);
 });
 
-test('peek', () => {
-  assert.equal(krupiyeKontrolEtmeli(k('ACE')), true);
-  assert.equal(krupiyeKontrolEtmeli(k('KING')), true);
-  assert.equal(krupiyeKontrolEtmeli(k('10')), true);
-  assert.equal(krupiyeKontrolEtmeli(k('9')), false);
-});
-
 test('sonuclar', () => {
   assert.deepEqual(sonucBelirle(el(10, 6, 6), el(10, 6, 6)), { sonuc: 'kayip', blackjackMi: false });
   assert.deepEqual(sonucBelirle(el(10, 10), el(10, 6, 6)), { sonuc: 'kazanc', blackjackMi: false });
@@ -77,4 +70,17 @@ test('krupiye_esigi', () => {
   assert.equal(krupiyeCekmeli(el(10, 6), 16), false);
   assert.equal(krupiyeCekmeli(el(10, 7), 18), true);
   assert.equal(krupiyeCekmeli(el('ACE', 6), 17, { asDegeri: 1 }), true);
+});
+
+test('bolunebilir', () => {
+  assert.equal(bolunebilirMi(el(8, 8)), true);
+  assert.equal(bolunebilirMi(el('KING', 10)), true);
+  assert.equal(bolunebilirMi(el('ACE', 'ACE')), true);
+  assert.equal(bolunebilirMi(el(9, 8)), false);
+  assert.equal(bolunebilirMi(el(8, 8, 8)), false);
+});
+
+test('bolunmus_elde_21_blackjack_degil', () => {
+  assert.deepEqual(sonucBelirle(el('ACE', 'KING'), el(10, 9), { bolunmusMu: true }), { sonuc: 'kazanc', blackjackMi: false });
+  assert.deepEqual(sonucBelirle(el('ACE', 'KING'), el('ACE', 'QUEEN'), { bolunmusMu: true }), { sonuc: 'kayip', blackjackMi: false });
 });

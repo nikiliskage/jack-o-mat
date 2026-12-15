@@ -1,7 +1,7 @@
 // skorlar.js — skorlar.html: Blackjack el geçmişi ve HiJack koşu geçmişi, iki sekmede.
 // Satırlar createElement ile oluşturulur; sonuç filtresi (change) ve oyuncu araması (input) birlikte uygulanır.
 import {
-  gecmisAl, gecmisiTemizle, enYuksekBakiyeAl, oyuncuAdiAl, hijackGecmisAl, hijackGecmisiTemizle, hijackEnIyiAl,
+  gecmisAl, gecmisiTemizle, enYuksekBakiyeAl, oyuncuAdiAl, sifirlamaSayisiAl, hijackGecmisAl, hijackGecmisiTemizle, hijackEnIyiAl,
 } from './depo.js';
 import { istatistikHesapla, gecmisiSuz, oranSeviyesi, hijackIstatistik, hijackGecmisiSuz } from './istatistik.js';
 import { oranGoster } from './efektler.js';
@@ -41,7 +41,7 @@ function satirOlustur(kayit) {
   const sonucHucresi = document.createElement('td');
   const rozet = document.createElement('span');
   rozet.className = `rozet rozet-${kayit.sonuc}`;
-  rozet.textContent = (SONUC_ADLARI[kayit.sonuc] ?? '—') + (kayit.blackjackMi ? ' · BJ' : '');
+  rozet.textContent = (SONUC_ADLARI[kayit.sonuc] ?? '—') + (kayit.blackjackMi ? ' · BJ' : '') + (kayit.bolunduMu ? ' · Split' : '');
   sonucHucresi.append(rozet);
   satir.append(
     sonucHucresi,
@@ -62,7 +62,7 @@ function istatistikleriYaz(gecmis) {
   }
   $('istEnYuksek').textContent = sayiBicimi.format(enYuksekBakiyeAl());
   $('istNet').textContent = isaretli(ist.netKazanc);
-  $('istBilet').textContent = sayiBicimi.format(ist.toplamBilet);
+  $('istSifirlama').textContent = `${sayiBicimi.format(sifirlamaSayisiAl())} kez`;
 }
 
 function tabloyuCiz() {

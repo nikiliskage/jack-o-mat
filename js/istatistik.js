@@ -3,11 +3,10 @@
 
 /** Geçmişteki ellerin özet sayıları. Kazanma oranı: kazanç / toplam el (yüzde, tam sayı). */
 export function istatistikHesapla(gecmis) {
-  const sonuc = { toplamEl: gecmis.length, kazanc: 0, kayip: 0, berabere: 0, kazanmaOrani: 0, netKazanc: 0, toplamBilet: 0 };
+  const sonuc = { toplamEl: gecmis.length, kazanc: 0, kayip: 0, berabere: 0, kazanmaOrani: 0, netKazanc: 0 };
   for (const kayit of gecmis) {
     if (kayit.sonuc in sonuc) sonuc[kayit.sonuc]++;
     sonuc.netKazanc += Number(kayit.net) || 0;
-    sonuc.toplamBilet += Number(kayit.bilet) || 0;
   }
   if (sonuc.toplamEl > 0) sonuc.kazanmaOrani = Math.round((sonuc.kazanc / sonuc.toplamEl) * 100);
   return sonuc;

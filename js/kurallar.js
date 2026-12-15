@@ -75,14 +75,17 @@ export function krupiyeCekmeli(kartlar, esik = 17, secenek = {}) {
   return elDegeri(kartlar, secenek).toplam < esik;
 }
 
-/** Krupiyenin açık kartı As ya da 10 değerliyse dağıtımdan hemen sonra blackjack kontrol edilir. */
-export function krupiyeKontrolEtmeli(acikKart) {
-  return kartDegeri(acikKart.deger) >= 10;
+/** Split: ilk iki kartın değeri aynıysa (8-8, K-10) el ikiye bölünebilir. */
+export function bolunebilirMi(kartlar) {
+  return kartlar.length === 2 && kartDegeri(kartlar[0].deger) === kartDegeri(kartlar[1].deger);
 }
 
-/** Elin sonucu oyuncunun gözünden: kazanc / kayip / berabere. */
-export function sonucBelirle(oyuncuKartlari, krupiyeKartlari) {
-  const oyuncuBJ = blackjackMi(oyuncuKartlari);
+/**
+ * Elin sonucu oyuncunun gözünden: kazanc / kayip / berabere.
+ * Bölünmüş (split) elde As + 10 blackjack sayılmaz, düz 21'dir.
+ */
+export function sonucBelirle(oyuncuKartlari, krupiyeKartlari, { bolunmusMu = false } = {}) {
+  const oyuncuBJ = !bolunmusMu && blackjackMi(oyuncuKartlari);
   const krupiyeBJ = blackjackMi(krupiyeKartlari);
   if (oyuncuBJ && krupiyeBJ) return { sonuc: 'berabere', blackjackMi: false };
   if (oyuncuBJ) return { sonuc: 'kazanc', blackjackMi: true };

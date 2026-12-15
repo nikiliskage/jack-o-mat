@@ -1701,6 +1701,84 @@ article {
   font-size: 13px;
 }
 
+/* Blackjack: Dağıt solda, yanında Split */
+.oyun-sayfasi .dugme-dagit {
+  grid-column: span 2;
+}
+
+/* Sıradaki hamle: Dağıt (el başlamadan) ve Split (bölünebilirken) yanıp söner */
+@keyframes dugme-cagir {
+  50% {
+    filter: brightness(1.45);
+    box-shadow: 4px 4px 0 #000, 0 0 0 3px #ffe600, 0 0 16px #ffe600;
+  }
+}
+
+.dugme.cagiriyor:not(:disabled) {
+  animation: dugme-cagir 1s steps(2) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dugme.cagiriyor:not(:disabled) {
+    animation: none;
+    box-shadow: 4px 4px 0 #000, 0 0 0 3px #ffe600;
+  }
+}
+
+/* Split: iki el yan yana; kartlar yelpaze gibi üst üste biner, sırası gelen el öne çıkar */
+.oyuncu-elleri {
+  display: flex;
+  justify-content: center;
+  gap: var(--bosluk-6);
+}
+
+.oyuncu-elleri.bolunmus .el-kartlari {
+  position: relative;
+  flex-wrap: nowrap;
+  gap: 0;
+  margin-block: -5px; /* çerçeve masayı uzatmasın */
+  padding: 2px;
+  border: 3px dashed transparent;
+  opacity: 0.55;
+}
+
+.oyuncu-elleri.bolunmus .el-kartlari .kart + .kart {
+  margin-left: calc(var(--kart-genislik, 72px) * -0.55);
+}
+
+.oyuncu-elleri.bolunmus .el-kartlari.aktif-el {
+  border-color: #ffe600;
+  opacity: 1;
+}
+
+.oyuncu-elleri.bolunmus .el-kartlari.el-bitti {
+  opacity: 1;
+}
+
+/* Her elin toplamı kartlarının üstünde */
+.oyuncu-elleri.bolunmus .el-kartlari::before {
+  content: attr(data-toplam);
+  position: absolute;
+  top: calc(var(--bosluk-3) * -1 - 12px);
+  left: 50%;
+  z-index: 2;
+  min-width: 32px;
+  padding: 2px var(--bosluk-1);
+  transform: translateX(-50%);
+  background: #000;
+  color: #ffe600;
+  font-family: var(--font-baslik);
+  font-size: 10px;
+  text-align: center;
+}
+
+/* El bitince kartlar sönerek masadan kalkar */
+.masa.temizleniyor .el-kartlari .kart {
+  opacity: 0;
+  transform: translateY(-12px);
+  transition: opacity 0.4s steps(4), transform 0.4s steps(4);
+}
+
 .ipucu {
   margin: 0;
   color: var(--soluk);

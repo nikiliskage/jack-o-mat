@@ -116,7 +116,13 @@ export function bakiyeyiSifirla() {
   const ceza = sifirlamaCezasi(bilet);
   biletYaz(bilet - ceza);
   bakiyeYaz(BASLANGIC_BAKIYESI);
+  yaz('bj_sifirlamaSayisi', sifirlamaSayisiAl() + 1);
   return ceza;
+}
+
+/** Bakiyenin kaç kez sıfırlandığı (skorlarda gösterilir). */
+export function sifirlamaSayisiAl() {
+  return sayiOku('bj_sifirlamaSayisi', 0);
 }
 
 export function biletAl() {

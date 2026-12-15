@@ -2,8 +2,12 @@
 // Durumlar: BAHIS -> DAGITIM -> OYUNCU -> KRUPIYE -> SONUC -> BAHIS
 // Kart çekme fonksiyonu dışarıdan verilir (sayfada api.js, testlerde sahte kuyruk).
 // Arayüz, dinle() ile olaylara abone olur ve ekranı günceller.
+//
+// Krupiyenin blackjack'ine dağıtımda bakılmaz: oyuncu elini oynar, krupiye kapalı kartını sonda açar.
+// Krupiye blackjack yaptıysa ikiye katlama ve split için eklenen jetonlar iade edilir; yalnızca ilk bahis gider.
+// Split: ilk iki kart aynı değerdeyse el bir kez ikiye bölünür, eller sırayla oynanır.
 import {
-  elDegeri, blackjackMi, krupiyeCekmeli, krupiyeKontrolEtmeli, sonucBelirle,
+  elDegeri, blackjackMi, krupiyeCekmeli, sonucBelirle, bolunebilirMi,
   odemeHesapla, bahisiSinirla, doubleYapilabilirMi, kazanilanBilet,
 } from './kurallar.js';
 import {
@@ -14,11 +18,17 @@ import {
 export function oyunMotoruOlustur({ kartCek, gerekirseKaristir, simdi = () => new Date() }) {
   let durum = 'BAHIS';
   let mesgul = false; // bir hamle sürerken (kart beklenirken) yeni hamle kabul edilmez
-  let oyuncu = [];
+  let eller = []; // oyuncunun elleri: { kartlar, bahis }; split olunca iki el
+  let aktif = 0; // sırası gelen elin numarası
+  let ilkBahis = 0; // dağıtımdaki bahis (katlama ve split eklemeden önce)
   let krupiye = [];
   let krupiyeKapali = true;
-  let toplamBahis = 0;
   const dinleyiciler = [];
+
+  const aktifEl = () => eller[aktif];
+  const toplamBahis = () => eller.reduce((toplam, el) => toplam + el.bahis, 0);
+  const bolunduMu = () => eller.length > 1;
+  const elToplami = (el) => elDegeri(el.kartlar).toplam;
 
   function yay(olay) {
     for (const dinleyici of dinleyiciler) dinleyici(olay);
@@ -33,9 +43,14 @@ export function oyunMotoruOlustur({ kartCek, gerekirseKaristir, simdi = () => ne
     return oyuncuAdiAl() || 'Oyuncu';
   }
 
-  function kartEkle(kime, kart, kapaliMi = false) {
-    (kime === 'oyuncu' ? oyuncu : krupiye).push(kart);
-    yay({ tur: 'kart', kime, kart, kapaliMi });
+  function oyuncuyaKartVer(kart, el = aktif) {
+    eller[el].kartlar.push(kart);
+    yay({ tur: 'kart', kime: 'oyuncu', el, kart, kapaliMi: false });
+  }
+
+  function krupiyeyeKartVer(kart, kapaliMi = false) {
+    krupiye.push(kart);
+    yay({ tur: 'kart', kime: 'krupiye', kart, kapaliMi });
   }
 
   function kapaliKartiAc() {
@@ -44,43 +59,103 @@ export function oyunMotoruOlustur({ kartCek, gerekirseKaristir, simdi = () => ne
     yay({ tur: 'krupiyeAcildi', kart: krupiye[1] });
   }
 
+  function bahsiKaydet() {
+    aktifElYaz({ bahis: toplamBahis(), tarih: simdi().toISOString() });
+    yay({ tur: 'bahis', bahis: toplamBahis() });
+  }
+
+  // Bir elin ödemesi. Krupiye blackjack'inde batmamış ellerde yalnızca ilk bahis kaybedilir:
+  // ilk elin katlama farkı ve split ile açılan elin bahsi geri verilir (berabere sayılır).
+  function eliHesapla(el, sira, krupiyeBJ) {
+    const { sonuc, blackjackMi: bjMi } = sonucBelirle(el.kartlar, krupiye, { bolunmusMu: bolunduMu() });
+    if (krupiyeBJ && sonuc === 'kayip' && elToplami(el) <= 21) {
+      if (sira > 0) return { sonuc: 'berabere', bjMi: false, odeme: el.bahis };
+      return { sonuc, bjMi: false, odeme: el.bahis - ilkBahis };
+    }
+    return { sonuc, bjMi, odeme: odemeHesapla(el.bahis, sonuc, bjMi) };
+  }
+
   // El biter: ödeme, bilet ve geçmiş depoya HEMEN yazılır (animasyonu beklemez).
+  // Split olduysa her el geçmişe ayrı bir satır olarak yazılır.
   function bitir() {
     kapaliKartiAc();
-    const { sonuc, blackjackMi: bjMi } = sonucBelirle(oyuncu, krupiye);
-    const odeme = odemeHesapla(toplamBahis, sonuc, bjMi);
-    const bilet = kazanilanBilet(toplamBahis, sonuc, bjMi);
-    const yeniBakiye = bakiyeAl() + odeme;
-    bakiyeYaz(yeniBakiye);
-    biletYaz(biletAl() + bilet);
-    const kayit = {
-      id: `${simdi().getTime()}-${Math.random().toString(36).slice(2, 7)}`,
-      tarih: simdi().toISOString(),
-      oyuncu: oyuncuAdi(),
-      bahis: toplamBahis,
-      sonuc,
-      blackjackMi: bjMi,
-      bilet,
-      oyuncuToplam: elDegeri(oyuncu).toplam,
-      krupiyeToplam: elDegeri(krupiye).toplam,
-      net: odeme - toplamBahis,
-      bakiyeSonra: yeniBakiye,
-    };
-    gecmiseEkle(kayit);
+    const krupiyeBJ = blackjackMi(krupiye);
+    let bakiye = bakiyeAl();
+    let toplamOdeme = 0;
+    let toplamBilet = 0;
+    const kayitlar = eller.map((el, sira) => {
+      const { sonuc, bjMi, odeme } = eliHesapla(el, sira, krupiyeBJ);
+      const bilet = kazanilanBilet(el.bahis, sonuc, bjMi);
+      bakiye += odeme;
+      toplamOdeme += odeme;
+      toplamBilet += bilet;
+      return {
+        id: `${simdi().getTime()}-${Math.random().toString(36).slice(2, 7)}`,
+        tarih: simdi().toISOString(),
+        oyuncu: oyuncuAdi(),
+        bahis: el.bahis,
+        sonuc,
+        blackjackMi: bjMi,
+        bolunduMu: bolunduMu(),
+        bilet,
+        oyuncuToplam: elToplami(el),
+        krupiyeToplam: elDegeri(krupiye).toplam,
+        net: odeme - el.bahis,
+        bakiyeSonra: bakiye,
+      };
+    });
+    bakiyeYaz(bakiye);
+    biletYaz(biletAl() + toplamBilet);
+    for (const kayit of kayitlar) gecmiseEkle(kayit);
     aktifElSil();
     durumuAyarla('SONUC');
-    yay({ tur: 'sonuc', sonuc, blackjackMi: bjMi, odeme, net: kayit.net, bilet, kayit });
+
+    const net = toplamOdeme - toplamBahis();
+    const sonuc = kayitlar.length === 1 ? kayitlar[0].sonuc : net > 0 ? 'kazanc' : net < 0 ? 'kayip' : 'berabere';
+    yay({
+      tur: 'sonuc',
+      sonuc,
+      blackjackMi: kayitlar.length === 1 && kayitlar[0].blackjackMi,
+      odeme: toplamOdeme,
+      net,
+      bilet: toplamBilet,
+      kayitlar,
+      kayit: kayitlar[kayitlar.length - 1],
+      battiMi: kayitlar.every((kayit) => kayit.oyuncuToplam > 21),
+    });
   }
 
   // Krupiye kapalı kartını açar, 17'ye ulaşana kadar çeker ve eli bitirir.
+  // Bütün eller battıysa krupiye kart çekmez.
   async function krupiyeOyna() {
     durumuAyarla('KRUPIYE');
     kapaliKartiAc();
-    while (krupiyeCekmeli(krupiye)) {
+    const herkesBatti = eller.every((el) => elToplami(el) > 21);
+    while (!herkesBatti && krupiyeCekmeli(krupiye)) {
       const [kart] = await kartCek(1);
-      kartEkle('krupiye', kart);
+      krupiyeyeKartVer(kart);
     }
     bitir();
+  }
+
+  // Sıradaki ele geçer. Split'in ikinci eli tek kartla bekler; sırası gelince ikinci kartı alır.
+  // As bölündüyse her el tek kart alır ve kendiliğinden biter. Eller bitince krupiye oynar.
+  async function sonrakiEl() {
+    while (aktif < eller.length - 1) {
+      aktif += 1;
+      yay({ tur: 'aktifEl', sira: aktif });
+      const el = aktifEl();
+      if (el.kartlar.length < 2) {
+        const [kart] = await kartCek(1);
+        oyuncuyaKartVer(kart);
+      }
+      if (!el.aslarBolundu && elToplami(el) < 21) return;
+    }
+    if (eller.length === 1 && elToplami(eller[0]) > 21) {
+      bitir(); // tek el battı: krupiye oynamaz
+      return;
+    }
+    await krupiyeOyna();
   }
 
   // Her hamle bu sarmalayıcıdan geçer: meşgulken ikinci çağrı yok sayılır, hata olay olur.
@@ -107,22 +182,23 @@ export function oyunMotoruOlustur({ kartCek, gerekirseKaristir, simdi = () => ne
       async () => {
         yay({ tur: 'mesgul', mesgul: true });
         bakiyeYaz(bakiye - bahis);
-        toplamBahis = bahis;
+        eller = [{ kartlar: [], bahis }];
+        ilkBahis = bahis;
+        aktif = 0;
         aktifElYaz({ bahis, tarih: simdi().toISOString() });
         sonBahisYaz(bahis);
-        oyuncu = [];
         krupiye = [];
         krupiyeKapali = true;
         durumuAyarla('DAGITIM');
 
         const [o1, k1, o2, k2] = await kartCek(4);
-        kartEkle('oyuncu', o1);
-        kartEkle('krupiye', k1);
-        kartEkle('oyuncu', o2);
-        kartEkle('krupiye', k2, true);
+        oyuncuyaKartVer(o1);
+        krupiyeyeKartVer(k1);
+        oyuncuyaKartVer(o2);
+        krupiyeyeKartVer(k2, true);
 
-        // Krupiyenin açık kartı As/10 ise blackjack kontrolü; oyuncu blackjack'i de eli bitirir
-        if ((krupiyeKontrolEtmeli(k1) && blackjackMi(krupiye)) || blackjackMi(oyuncu)) {
+        // Yalnızca oyuncunun blackjack'i eli hemen bitirir; krupiyeninki sonda açılır
+        if (blackjackMi(eller[0].kartlar)) {
           bitir();
           return;
         }
@@ -130,9 +206,9 @@ export function oyunMotoruOlustur({ kartCek, gerekirseKaristir, simdi = () => ne
       },
       () => {
         // Dağıtım başarısız: hiç kart gelmedi, bahis iade edilir
-        bakiyeYaz(bakiyeAl() + toplamBahis);
+        bakiyeYaz(bakiyeAl() + bahis);
         aktifElSil();
-        oyuncu = [];
+        eller = [];
         krupiye = [];
         durumuAyarla('BAHIS');
       },
@@ -143,10 +219,8 @@ export function oyunMotoruOlustur({ kartCek, gerekirseKaristir, simdi = () => ne
     await hamle(['OYUNCU'], async () => {
       yay({ tur: 'mesgul', mesgul: true });
       const [kart] = await kartCek(1);
-      kartEkle('oyuncu', kart);
-      const toplam = elDegeri(oyuncu).toplam;
-      if (toplam > 21) bitir();
-      else if (toplam === 21) await krupiyeOyna();
+      oyuncuyaKartVer(kart);
+      if (elToplami(aktifEl()) >= 21) await sonrakiEl(); // battı ya da tam 21: el kendiliğinden biter
     });
   }
 
@@ -154,22 +228,66 @@ export function oyunMotoruOlustur({ kartCek, gerekirseKaristir, simdi = () => ne
   async function dur() {
     await hamle(['OYUNCU', 'KRUPIYE'], async () => {
       yay({ tur: 'mesgul', mesgul: true });
-      await krupiyeOyna();
+      if (durum === 'KRUPIYE') await krupiyeOyna();
+      else await sonrakiEl();
     });
   }
 
-  async function ikiyeKatla() {
-    if (!doubleYapilabilirMi(oyuncu.length, toplamBahis, bakiyeAl())) return;
+  /** Kart çekilemediği için yarım kalan adımı sürdürür (Tekrar dene düğmesi). */
+  async function devamEt() {
+    if (durum === 'KRUPIYE') {
+      await dur();
+      return;
+    }
+    if (durum !== 'OYUNCU' || aktifEl().kartlar.length >= 2) return;
     await hamle(['OYUNCU'], async () => {
       yay({ tur: 'mesgul', mesgul: true });
+      const [kart] = await kartCek(1);
+      oyuncuyaKartVer(kart);
+      if (aktifEl().aslarBolundu || elToplami(aktifEl()) >= 21) await sonrakiEl();
+    });
+  }
+
+  function katlanabilirMi() {
+    const el = aktifEl();
+    return durum === 'OYUNCU' && !el.aslarBolundu && doubleYapilabilirMi(el.kartlar.length, el.bahis, bakiyeAl());
+  }
+
+  function bolunebilir() {
+    return durum === 'OYUNCU' && eller.length === 1 && bolunebilirMi(eller[0].kartlar) && bakiyeAl() >= eller[0].bahis;
+  }
+
+  async function ikiyeKatla() {
+    if (!katlanabilirMi()) return;
+    await hamle(['OYUNCU'], async () => {
+      yay({ tur: 'mesgul', mesgul: true });
+      const el = aktifEl();
       const [kart] = await kartCek(1); // önce kart; çekilemezse bahis değişmez
-      bakiyeYaz(bakiyeAl() - toplamBahis);
-      toplamBahis *= 2;
-      aktifElYaz({ bahis: toplamBahis, tarih: simdi().toISOString() });
-      yay({ tur: 'bahis', bahis: toplamBahis });
-      kartEkle('oyuncu', kart);
-      if (elDegeri(oyuncu).toplam > 21) bitir();
-      else await krupiyeOyna();
+      bakiyeYaz(bakiyeAl() - el.bahis);
+      el.bahis *= 2;
+      bahsiKaydet();
+      oyuncuyaKartVer(kart);
+      await sonrakiEl();
+    });
+  }
+
+  async function bol() {
+    if (!bolunebilir()) return;
+    await hamle(['OYUNCU'], async () => {
+      yay({ tur: 'mesgul', mesgul: true });
+      const [ilk, ikinci] = eller[0].kartlar;
+      const aslar = ilk.deger === 'ACE';
+      bakiyeYaz(bakiyeAl() - eller[0].bahis);
+      eller = [
+        { kartlar: [ilk], bahis: eller[0].bahis, aslarBolundu: aslar },
+        { kartlar: [ikinci], bahis: eller[0].bahis, aslarBolundu: aslar },
+      ];
+      aktif = 0;
+      bahsiKaydet();
+      yay({ tur: 'bolundu' });
+      const [kart] = await kartCek(1);
+      oyuncuyaKartVer(kart, 0);
+      if (aslar || elToplami(eller[0]) >= 21) await sonrakiEl();
     });
   }
 
@@ -180,10 +298,10 @@ export function oyunMotoruOlustur({ kartCek, gerekirseKaristir, simdi = () => ne
       } catch {
         /* karıştırılamadıysa mevcut desteyle devam */
       }
-      oyuncu = [];
+      eller = [];
+      aktif = 0;
       krupiye = [];
       krupiyeKapali = true;
-      toplamBahis = 0;
       durumuAyarla('BAHIS');
     });
   }
@@ -213,15 +331,21 @@ export function oyunMotoruOlustur({ kartCek, gerekirseKaristir, simdi = () => ne
   return {
     get durum() { return durum; },
     get mesgulMu() { return mesgul; },
-    get oyuncuKartlari() { return [...oyuncu]; },
+    get oyuncuKartlari() { return eller.length ? [...aktifEl().kartlar] : []; },
+    get eller() { return eller.map((el) => ({ kartlar: [...el.kartlar], bahis: el.bahis })); },
+    get aktifElSirasi() { return aktif; },
     get krupiyeKartlari() { return [...krupiye]; },
     get krupiyeKapaliMi() { return krupiyeKapali; },
-    get bahis() { return toplamBahis; },
+    get bahis() { return toplamBahis(); },
+    get katlanabilirMi() { return katlanabilirMi(); },
+    get bolunebilirMi() { return bolunebilir(); },
     dinle(fonksiyon) { dinleyiciler.push(fonksiyon); },
     yeniEl,
     kartAl,
     dur,
     ikiyeKatla,
+    bol,
+    devamEt,
     siradakiEl,
     yarimKalanEliKapat,
   };

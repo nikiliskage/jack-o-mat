@@ -38,6 +38,7 @@ const ogeler = {
   onsezi: $('hjOnsezi'),
   onseziKarti: $('hjOnseziKarti'),
   masaAlani: document.querySelector('#hjMasaEkrani .masa-alani'),
+  masa: document.querySelector('#hjMasaEkrani .masa'),
   krupiyeEli: $('hjKrupiyeEli'),
   oyuncuEli: $('hjOyuncuEli'),
   krupiyeToplam: $('hjKrupiyeToplam'),
@@ -153,6 +154,7 @@ function butonlariGuncelle() {
   ogeler.dur.disabled = !oyuncuSirasi;
   ogeler.katla.disabled = !oyuncuSirasi || !kosu.ikiyeKatlanabilirMi;
   ogeler.dagit.disabled = kilitli || kosu?.durum !== 'HAZIR';
+  ogeler.dagit.classList.toggle('cagiriyor', !ogeler.dagit.disabled);
 }
 
 function toplamlariGuncelle() {
@@ -163,7 +165,33 @@ function toplamlariGuncelle() {
   ogeler.krupiyeToplam.textContent = String(elDegeri(gorunen, { asDegeri: kurallar.asDegeri }).toplam);
 }
 
+// El sonucu görüldükten sonra kartlar masadan kalkar (puan dökümü yan sütunda kalır)
+const MASA_TEMIZLEME_MS = 2900;
+let temizlemeZamanlayici = null;
+
+function kartlariKaldir() {
+  clearTimeout(temizlemeZamanlayici);
+  ogeler.masa.classList.remove('temizleniyor');
+  ogeler.krupiyeEli.replaceChildren();
+  ogeler.oyuncuEli.replaceChildren();
+  kapaliKartElemani = null;
+  gosterilenOyuncu = [];
+  gosterilenKrupiye = [];
+  krupiyeKapaliGorunuyor = false;
+  toplamlariGuncelle();
+}
+
+function kartlariSonraKaldir() {
+  clearTimeout(temizlemeZamanlayici);
+  temizlemeZamanlayici = setTimeout(() => {
+    ogeler.masa.classList.add('temizleniyor');
+    temizlemeZamanlayici = setTimeout(kartlariKaldir, hareketAzMi() ? 0 : 420);
+  }, MASA_TEMIZLEME_MS);
+}
+
 function masayiTemizle() {
+  clearTimeout(temizlemeZamanlayici);
+  ogeler.masa.classList.remove('temizleniyor');
   ogeler.krupiyeEli.replaceChildren();
   ogeler.oyuncuEli.replaceChildren();
   ogeler.dokum.replaceChildren();
@@ -271,6 +299,7 @@ async function hamleSonrasi() {
     kilitli = false;
     butonlariGuncelle();
     ogeler.dagit.focus({ preventScroll: true });
+    kartlariSonraKaldir();
     return;
   }
 
