@@ -54,15 +54,15 @@ function heroBaslat() {
 
 // --- HiJack kartının sahnesi: ilk kez bakana oyunu anlatır ---
 // Her kat: 1) bir el oynanır, 2) puan çubuğu dolar, 3) kat geçilir, 4) yuvaya hack düşer.
-// Eller HiJack'in gerçek puanlamasına uyar (Blackjack 50, tam 21 = 10 + 21 + 10).
+// Eller HiJack'in gerçek puanlamasına ve hedeflerine uyar (Blackjack 50; ikiye katlanmış tam 21 = (10 + 21 + 10) × 2).
 const apiKarti = (kod, deger, renk) => ({ kod, deger, renk, gorsel: `https://deckofcardsapi.com/static/img/${kod}.png` });
 const HIJACK_HIKAYESI = [
-  { kat: 1, hedef: 30, puan: 50, etiket: '+50 PUAN · BLACKJACK', hack: 'seri',
+  { kat: 1, hedef: 35, puan: 50, etiket: '+50 PUAN · BLACKJACK', hack: 'seri',
     kartlar: [apiKarti('AS', 'ACE', 'SPADES'), apiKarti('KH', 'KING', 'HEARTS')] },
-  { kat: 2, hedef: 40, puan: 41, etiket: '+41 PUAN · TAM 21', hack: 'sizinti',
+  { kat: 2, hedef: 50, puan: 82, etiket: '+82 PUAN · KATLA, TAM 21', hack: 'sizinti',
     kartlar: [apiKarti('7D', '7', 'DIAMONDS'), apiKarti('4S', '4', 'SPADES'), apiKarti('KC', 'KING', 'CLUBS')] },
-  { kat: 3, hedef: 50, puan: 50, etiket: '+50 PUAN · PATRON YENİLDİ', hack: 'yumusak22',
-    kartlar: [apiKarti('AC', 'ACE', 'CLUBS'), apiKarti('QD', 'QUEEN', 'DIAMONDS')] },
+  { kat: 3, hedef: 70, puan: 82, etiket: '+82 PUAN · PATRON YENİLDİ', hack: 'yumusak22',
+    kartlar: [apiKarti('6C', '6', 'CLUBS'), apiKarti('5H', '5', 'HEARTS'), apiKarti('KD', 'KING', 'DIAMONDS')] },
 ];
 
 function hsAdimiYak(sira) {

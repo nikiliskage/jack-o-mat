@@ -68,6 +68,10 @@ tests/hijack-kurallar.test.js, tests/hijack-kosu.test.js
   *(Güncelleme 2026-12-11: ilk değerler 40, 55, 70, 85, 105, 130 idi; oyuncu testi "çok zor" dedi,
   benzetimde 3. kata ulaşma ~%16'ydı. Yeni değerlerle basit bir bot koşuların ~%84'ünde 1. katı,
   ~%48'inde 3. katı geçiyor, ~%10'unda koşuyu bitiriyor.)*
+  *(Güncelleme 2026-12-17: hack'ler ve hack kaldırma eklendikten sonra oyun kolaylaştı; oyuncular "çerez" dedi.
+  araclar/hijack-benzetim.mjs ile ölçüldü: iyi oynayan bot koşuların %35'ini bitirip ortalama 81 bilet alıyordu.
+  Hedefler **35, 50, 70, 90, 110, 135** oldu: iyi bot 1. katı %83, 3. katı %50, koşuların %9'unu geçiyor,
+  ortalama 38 bilet; basit bot %80 / %38 / %2, ortalama 24 bilet. Kat ödülleri değişmedi.)*
 - Koşu başında rastgele 3 hack sunulur; oyuncu birini ücretsiz seçer ve koşu o hack'le başlar
   (oyuncu isteğiyle eklendi).
 - 6. katı geçmek = koşuyu kazanmak.

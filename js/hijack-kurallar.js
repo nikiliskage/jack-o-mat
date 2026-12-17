@@ -6,7 +6,8 @@ import { elDegeri, karistir } from './kurallar.js';
 export const KAT_SAYISI = 6;
 export const YUVA_SAYISI = 4;
 export const TABAN_EL_SAYISI = 4;
-export const HEDEFLER = [30, 40, 50, 60, 70, 85]; // benzetimle ayarlandı (README: HiJack modu)
+// Benzetimle ayarlandı (araclar/hijack-benzetim.mjs): iyi oynayan bir oyuncu koşuların ~%8'ini bitirir
+export const HEDEFLER = [35, 50, 70, 90, 110, 135];
 
 /** Kuralları oyuncu lehine büken hack'ler (kara markette kredi ile alınır). */
 export const HACKLER = [
@@ -159,7 +160,7 @@ export function baslangicSecenekleri(kayitliIdler, rastgele = Math.random) {
 
 /**
  * Geçilen her katın bilet ödülü: katlar zorlaştıkça artar (3. ve 6. kat patron).
- * Ortalama bir koşu (~3,5 kat, 3–4 dakika) ~40 bilet getirir: dakikada ~12–15 bilet,
+ * Benzetimde iyi oynayan bir oyuncunun ortalama koşusu (~2,6 kat) ~38 bilet getirir,
  * Blackjack'te iyi oyunla (250'lik bahis) başa baş.
  */
 export const KAT_ODULLERI = [5, 10, 15, 20, 30, 40];

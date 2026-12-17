@@ -72,8 +72,9 @@ Görüntüler `node araclar/ekran-goruntusu.mjs` ile (Edge, görünmez mod) örn
 > özgüdür; Balatro'dan hiçbir içerik, görsel ya da ses kullanılmadı. Mod bilerek küçük tutuldu.
 
 - Jeton ve bahis yok. Koşu 6 kattan oluşur; her katta 4 el oynanır ve katın puan hedefi
-  (30, 40, 50, 60, 70, 85) geçilmelidir. Geçilemezse koşu biter. Hedefler, koşuları binlerce kez
-  oynatan bir benzetimle ayarlandı.
+  (35, 50, 70, 90, 110, 135) geçilmelidir. Geçilemezse koşu biter. Hedefler, koşuları binlerce kez
+  oynatan bir benzetimle ayarlandı ([araclar/hijack-benzetim.mjs](araclar/hijack-benzetim.mjs)): iyi oynayan
+  bir oyuncu 1. katı ~%83, 3. katı ~%50 olasılıkla geçer ve koşuların ~%9'unu bitirir.
 - Koşuya, rastgele sunulan üç hack'ten biri ücretsiz seçilerek başlanır. Seçenekler kaydedilir ve bir koşu
   normal bitene kadar değişmez; sayfayı yenileyerek daha iyi hack çekilemez. Yarıda bırakılan koşu
   (sayfa yenilenir ya da kapanırsa) bitmiş sayılır, bilet vermez ve skorlarda "yarıda bırakıldı" görünür.
@@ -86,8 +87,8 @@ Görüntüler `node araclar/ekran-goruntusu.mjs` ile (Edge, görünmez mod) örn
   İkinci Şans (katta ilk kayıp beraberlik sayılır), Ekstra El, Çöken Krupiye (krupiye batınca +20 puan),
   Kara Para (kat sonunda +3 kredi). Her hack'in kendi piksel simgesi var.
 - Patron katları: 3. kat *Açgözlü Krupiye* (krupiye 18'de durur), 6. kat *Tek As* (As yalnızca 1).
-- Ödül: geçilen katlar sırayla 5, 10, 15, 20, 30, 40 bilet; altı katın hepsi +60 (tam koşu 180). Ortalama
-  bir koşu ~40 bilet getirir, iyi Blackjack oyunuyla başa baş. En iyi koşu saklanır. Deste yereldir
+- Ödül: geçilen katlar sırayla 5, 10, 15, 20, 30, 40 bilet; altı katın hepsi +60 (tam koşu 180). İyi oynayan
+  birinin ortalama koşusu ~38 bilet getirir, iyi Blackjack oyunuyla başa baş. En iyi koşu saklanır. Deste yereldir
   (`data/deste.json`, 6 deste; "Klasik" kart yüzünde kartlar Deck of Cards'ın resimleriyle
   görünür, resim yüklenemezse CSS ile çizilir); koşu sayfa yenilenince sıfırlanır ve ödül yalnızca koşu sonunda verilir.
 - Koşu sonunda özet ekranı: kat kat puan/hedef çubukları, taşınan hack'ler, sayarak gelen bilet, rekor
@@ -125,6 +126,7 @@ Görüntüler `node araclar/ekran-goruntusu.mjs` ile (Edge, görünmez mod) örn
 | Önsezi ve Sızıntı kartları el dağıtılınca masaya gelip dönerek açılır | Önceden Önsezi el başlamadan da görünüyordu ve bir sonraki elin kartını gösterip kafa karıştırıyordu; Sızıntı'nın kartı baştan açık geldiği için "sızdığı" anlaşılmıyordu. Dönüş, hack'in o anda çalıştığını gösterir. Önsezi açılmadan hamle yapılamaz. |
 | Başlangıç hack'leri kaydedilir; yarıda bırakılan koşu bitmiş sayılır ve bilet vermez | Sayfayı yenileyerek daha iyi hack çekmek ya da kötü giden koşuyu silmek mümkün olmasın. |
 | Ödül yalnızca koşu sonunda; ortalama koşu Blackjack'le başa baş bilet getirir | İki mod birbirinin bilet kaynağı olarak "doğru seçim" hâline gelmesin; hangisi keyifliyse o oynansın. |
+| Hedefler 35, 50, 70, 90, 110, 135; tam koşu nadir bir başarı | İlk hedefler (40–130) "çok zor" bulununca 30–85'e indirildi. Sonra hack'ler ve hack kaldırma eklendikçe oyun güçlendi; benzetimde iyi oynayan bir bot koşuların %35'ini bitirip ortalama 81 bilet alıyordu, oyuncular da "çerez" dedi. Yeni hedeflerle 1. kat yine rahat (~%83), tam koşu ~%9, ortalama bilet ~38. |
 
 ### Genel
 
@@ -221,8 +223,8 @@ satırın hâlâ doğru yeri gösterdiğini denetler.
 | Ekstra | Bakiye sıfırlamanın bilet bedeli | [js/kurallar.js:156](js/kurallar.js#L156) | `export function sifirlamaCezasi(` |
 | Ekstra | Skorlarda bakiye sıfırlama sayısı | [js/skorlar.js:65](js/skorlar.js#L65) | `$('istSifirlama').textContent` |
 | Ekstra | Dağıtım stili (kartların masaya geliş animasyonu) | [css/style.css:3397](css/style.css#L3397) | `.dagitim-firildak {` |
-| HiJack | Puanlama (taban, hack bonusları, ×2, Seri) | [js/hijack-kurallar.js:87](js/hijack-kurallar.js#L87) | `export function elPuani(` |
-| HiJack | Kara market (sahip olunmayan 3 hack) | [js/hijack-kurallar.js:143](js/hijack-kurallar.js#L143) | `export function marketSunumu(` |
+| HiJack | Puanlama (taban, hack bonusları, ×2, Seri) | [js/hijack-kurallar.js:88](js/hijack-kurallar.js#L88) | `export function elPuani(` |
+| HiJack | Kara market (sahip olunmayan 3 hack) | [js/hijack-kurallar.js:144](js/hijack-kurallar.js#L144) | `export function marketSunumu(` |
 | HiJack | DOM'suz koşu durum makinesi | [js/hijack-kosu.js:35](js/hijack-kosu.js#L35) | `export function kosuOlustur(` |
 | HiJack | Ödül yalnızca koşu sonunda (bilet + en iyi koşu) | [js/hijack-kosu.js:94](js/hijack-kosu.js#L94) | `function kosuyuBitir(son) {` |
 | HiJack | Hack kartları createElement ile | [js/hijack.js:388](js/hijack.js#L388) | `const kart = olustur('article', 'urun-karti hack-karti');` |
@@ -231,6 +233,8 @@ satırın hâlâ doğru yeri gösterdiğini denetler.
 
 Ek denetimler:
 
+- `node araclar/hijack-benzetim.mjs` — HiJack'i iki botla (temel strateji / hack'leri iyi kullanan) binlerce kez
+  oynatır; katların geçilme oranını, tam koşu oranını ve ortalama bileti yazar. Hedefler buna göre ayarlandı.
 - `bash araclar/statik-kontrol.sh` — `innerHTML`, satır içi olay, `/` ile başlayan yol, satır içi stil,
   zorunlu etiketler ve `fetch`'in yalnızca `js/api.js`'te olduğunu tarar.
 - `python araclar/kontrast.py` — iki temanın renk çiftleri WCAG 4.5:1 kontrastını sağlar.

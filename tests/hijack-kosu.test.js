@@ -42,7 +42,7 @@ test('ilk_el', () => {
   assert.equal(kosu.krupiyeKartlari.length, 2);
   assert.equal(kosu.krupiyeKapaliMi, true);
   assert.equal(kosu.kat, 1);
-  assert.equal(kosu.hedef, 30);
+  assert.equal(kosu.hedef, 35);
 });
 
 test('kat_gecilir_markete_gecer', () => {
@@ -50,7 +50,7 @@ test('kat_gecilir_markete_gecer', () => {
   durarakOyna(kosu, 4);
   assert.equal(kosu.puan, 116);
   assert.equal(kosu.durum, 'MARKET');
-  assert.equal(kosu.kredi, 11); // 3 + floor((116 - 30) / 10)
+  assert.equal(kosu.kredi, 11); // 3 + floor((116 - 35) / 10)
   assert.equal(kosu.market.length, 3);
 });
 
@@ -295,9 +295,9 @@ test('kosu_sonu_ozeti_kat_kat_ve_rekor', () => {
   durarakOyna(ilk, 4);
   const [sonuc] = olaylar;
   assert.deepEqual(sonuc.katlar.map((k) => [k.kat, k.hedef, k.puan, k.gecildi, k.patron]), [
-    [1, 30, 116, true, false],
-    [2, 40, 116, true, false],
-    [3, 50, 0, false, true],
+    [1, 35, 116, true, false],
+    [2, 50, 116, true, false],
+    [3, 70, 0, false, true],
   ]);
   assert.deepEqual(sonuc.hackler, ['karaPara']);
   assert.equal(sonuc.yeniRekor, true);
