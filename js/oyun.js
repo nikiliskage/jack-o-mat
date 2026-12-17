@@ -176,18 +176,27 @@ function butonlariGuncelle() {
 
 const SONUC_ADI = { kazanc: 'kazandı', kayip: 'kaybetti', berabere: 'berabere' };
 
-function sonucMetni({ sonuc, blackjackMi, net, bilet, kayitlar }) {
+// Sonuç yazısı üst bardaki sayacın neden değiştiğini anlatır: bahis dağıtımda zaten düştüğü için
+// "geri gelen" jeton sayacın artışıdır; kâr ya da kayıp elin net sonucudur.
+function paraMetni({ odeme, net }) {
+  const bicim = (n) => sayiBicimi.format(n);
+  if (odeme === 0) return `masadaki ${bicim(-net)} jeton gitti`;
+  const fark = net > 0 ? ` (+${bicim(net)} kâr)` : net < 0 ? ` (${bicim(-net)} kayıp)` : '';
+  return `${bicim(odeme)} jeton geri geldi${fark}`;
+}
+
+function sonucMetni(olay) {
+  const { sonuc, blackjackMi, bilet, kayitlar } = olay;
+  const biletEki = bilet > 0 ? `, +${bilet} bilet` : '';
   if (kayitlar.length > 1) {
     const eller = kayitlar.map((kayit, sira) => `${sira + 1}. el ${SONUC_ADI[kayit.sonuc]}`).join(', ');
-    const jeton = net > 0 ? `+${sayiBicimi.format(net)}` : net < 0 ? `-${sayiBicimi.format(-net)}` : '±0';
-    return `${eller} · ${jeton} jeton${bilet > 0 ? `, +${bilet} bilet` : ''}`;
+    return `${eller} · ${paraMetni(olay)}${biletEki}`;
   }
-  if (sonuc === 'kazanc') {
-    const baslik = blackjackMi ? 'BLACKJACK!' : 'Kazandın!';
-    return `${baslik} +${sayiBicimi.format(net)} jeton, +${bilet} bilet`;
-  }
-  if (sonuc === 'berabere') return 'Berabere — bahis iade edildi';
-  return `Kaybettin (-${sayiBicimi.format(-net)} jeton)`;
+  if (sonuc === 'kazanc') return `${blackjackMi ? 'BLACKJACK!' : 'Kazandın!'} ${paraMetni(olay)}${biletEki}`;
+  if (sonuc === 'berabere') return `Berabere — ${paraMetni(olay)}`;
+  // Krupiye blackjack'inde ikiye katlarken eklenen jeton iade edilir
+  if (olay.odeme > 0) return `Kaybettin — katlarken eklediğin ${sayiBicimi.format(olay.odeme)} jeton geri geldi`;
+  return `Kaybettin — ${paraMetni(olay)}`;
 }
 
 // ---------------------------------------------------------------------------
@@ -252,8 +261,6 @@ function olayiGoster(olay) {
         hatayiGizle();
         masayiTemizle();
         sonucYaz('Kartlar dağıtılıyor…');
-        ogeler.masaBahis.textContent = sayiBicimi.format(motor.bahis);
-        ustBariGuncelle();
       } else if (olay.durum === 'OYUNCU') {
         oyuncuSirasiniYaz();
       } else if (olay.durum === 'KRUPIYE') {
@@ -264,14 +271,16 @@ function olayiGoster(olay) {
       toplamlariGuncelle();
       return 0;
     case 'bahis':
+      // Bahis masaya konunca bakiyeden düşer: sayaç kırmızı yanıp sayarak azalır
       ogeler.masaBahis.textContent = sayiBicimi.format(olay.bahis);
-      ustBariGuncelle();
+      ustSayaciCanlandir('ustBakiye', olay.bakiye + olay.eklenen, olay.bakiye);
       return 0;
     case 'sonuc':
       sonucBittiginde(olay);
       return 0;
     case 'hata':
       hataGoster('Kart çekilemedi. İnternet bağlantını kontrol edip tekrar dene.');
+      ustBariGuncelle(); // dağıtım olmadıysa bahis iade edildi
       return 0;
     default:
       return 0;
@@ -325,7 +334,8 @@ function sonucBittiginde(olay) {
   ustSayaciCanlandir('ustBilet', yeniBilet - olay.bilet, yeniBilet);
   bahisAlanlariniGuncelle();
   sonucYaz(sonucMetni(olay), { tur: olay.sonuc });
-  sonucEfektiOynat(ogeler.masaAlani, { ...olay, efekt: kusanilanEfekt() });
+  // Kutlama, üst bardaki sayaçla aynı miktarı (geri gelen jetonu) sayar; kâr alttaki yazıda
+  sonucEfektiOynat(ogeler.masaAlani, { ...olay, net: olay.odeme, efekt: kusanilanEfekt() });
   const sonucSesi = { kazanc: 'kazan', kayip: 'kaybet', berabere: 'berabere' };
   sesCal(olay.blackjackMi ? 'blackjack' : olay.battiMi ? 'bat' : sonucSesi[olay.sonuc]);
   toplamlariGuncelle();
@@ -467,7 +477,7 @@ function baslat() {
   $('oyuncuAdi').textContent = oyuncuAdiAl() || 'Oyuncu';
   const yarimKalan = motor.yarimKalanEliKapat();
   if (yarimKalan) {
-    sonucYaz(`Yarım kalan el kayıp sayıldı (-${sayiBicimi.format(yarimKalan.bahis)} jeton)`, { tur: 'kayip' });
+    sonucYaz(`Yarım kalan el kayıp sayıldı — masadaki ${sayiBicimi.format(yarimKalan.bahis)} jeton gitti`, { tur: 'kayip' });
   }
   ogeler.bahisSayi.value = String(sonBahisAl());
   bahisAlanlariniGuncelle();

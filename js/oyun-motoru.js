@@ -59,9 +59,10 @@ export function oyunMotoruOlustur({ kartCek, gerekirseKaristir, simdi = () => ne
     yay({ tur: 'krupiyeAcildi', kart: krupiye[1] });
   }
 
-  function bahsiKaydet() {
+  // Masadaki bahis değişti: arayüz, bakiyeden düşen jetonu (eklenen) ve kalan bakiyeyi gösterir
+  function bahsiKaydet(eklenen) {
     aktifElYaz({ bahis: toplamBahis(), tarih: simdi().toISOString() });
-    yay({ tur: 'bahis', bahis: toplamBahis() });
+    yay({ tur: 'bahis', bahis: toplamBahis(), eklenen, bakiye: bakiyeAl() });
   }
 
   // Bir elin ödemesi. Krupiye blackjack'inde batmamış ellerde yalnızca ilk bahis kaybedilir:
@@ -190,6 +191,7 @@ export function oyunMotoruOlustur({ kartCek, gerekirseKaristir, simdi = () => ne
         krupiye = [];
         krupiyeKapali = true;
         durumuAyarla('DAGITIM');
+        yay({ tur: 'bahis', bahis, eklenen: bahis, bakiye: bakiyeAl() });
 
         const [o1, k1, o2, k2] = await kartCek(4);
         oyuncuyaKartVer(o1);
@@ -263,9 +265,10 @@ export function oyunMotoruOlustur({ kartCek, gerekirseKaristir, simdi = () => ne
       yay({ tur: 'mesgul', mesgul: true });
       const el = aktifEl();
       const [kart] = await kartCek(1); // önce kart; çekilemezse bahis değişmez
-      bakiyeYaz(bakiyeAl() - el.bahis);
+      const eklenen = el.bahis;
+      bakiyeYaz(bakiyeAl() - eklenen);
       el.bahis *= 2;
-      bahsiKaydet();
+      bahsiKaydet(eklenen);
       oyuncuyaKartVer(kart);
       await sonrakiEl();
     });
@@ -283,7 +286,7 @@ export function oyunMotoruOlustur({ kartCek, gerekirseKaristir, simdi = () => ne
         { kartlar: [ikinci], bahis: eller[0].bahis, aslarBolundu: aslar },
       ];
       aktif = 0;
-      bahsiKaydet();
+      bahsiKaydet(eller[1].bahis);
       yay({ tur: 'bolundu' });
       const [kart] = await kartCek(1);
       oyuncuyaKartVer(kart, 0);

@@ -297,3 +297,14 @@ test('siradaki_el_bahise_doner', async () => {
   assert.equal(motor.durum, 'BAHIS');
   assert.equal(motor.oyuncuKartlari.length, 0);
 });
+
+test('bahis_olayi_dusen_jetonu_ve_bakiyeyi_bildirir', async () => {
+  const { motor, olaylar } = motorKur([5, 10, 6, 7, 10]);
+  await motor.yeniEl(100);
+  await motor.ikiyeKatla();
+  const bahisler = olaylar.filter((o) => o.tur === 'bahis').map(({ bahis, eklenen, bakiye }) => ({ bahis, eklenen, bakiye }));
+  assert.deepEqual(bahisler, [
+    { bahis: 100, eklenen: 100, bakiye: 900 },
+    { bahis: 200, eklenen: 100, bakiye: 800 },
+  ]);
+});
