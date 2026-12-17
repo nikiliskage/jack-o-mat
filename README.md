@@ -95,6 +95,44 @@ Görüntüler `node araclar/ekran-goruntusu.mjs` ile (Edge, görünmez mod) örn
 - Kurallar saf fonksiyonlar ([js/hijack-kurallar.js](js/hijack-kurallar.js)), koşu akışı DOM'suz bir
   durum makinesi ([js/hijack-kosu.js](js/hijack-kosu.js)), arayüz [js/hijack.js](js/hijack.js).
 
+## Tasarım kararları: neden böyle?
+
+İki mod aynı masayı ve aynı kart kurallarını paylaşır, ama farklı bir deneyim için tasarlandı:
+**Blackjack sakin ve gerilimli** (her kart tek tek açılır), **HiJack hızlı bir koşu**. Aşağıdaki farkların
+çoğu bu iki hedeften gelir. Bir kısmı, oyunu deneyen arkadaşların geri bildirimiyle sonradan değişti.
+
+### Blackjack
+
+| Karar | Neden |
+|---|---|
+| Krupiyenin blackjack'ine dağıtımda bakılmaz, kapalı kart oyuncu elini oynayınca açılır | Erken bakışta el, oyuncu hiç oynamadan "krupiye kazandı" diye bitiyordu; geri bildirimde en çok bu şaşırttı. Sonda açılınca gerilim de sonda kalır. |
+| Krupiye blackjack yaparsa ikiye katlama ve eli bölme için eklenen jetonlar geri verilir | Oyuncu krupiyenin blackjack'ini bilmeden ek bahis koyar; yalnızca ilk bahsin gitmesi bunu adil kılar. |
+| Eli böl yalnızca bir kez; As bölününce her ele tek kart; bölünen elde 21 blackjack değildir | Casinolardaki yaygın kurallar. Bir kez bölmek ekrana iki elin sığmasını ve sonucun anlaşılır kalmasını sağlar. |
+| Kartlar tek tek gelir, krupiye kartlarını aralıkla çeker, sonuç son karttan sonra yazılır | Oyun motoru eli anında bitirdiği için "Kaybettin" yazısı kartlar masaya gelmeden çıkıyordu. Ekran artık olayları sırayla gösterir; kartlar gelirken hamle yapılamaz, oyuncu gördüğü masaya göre karar verir. |
+| El bitince masa temizlenir, sıradaki hamle (Dağıt ya da Eli Böl) yanıp söner | Biten elin kartları yeni elle karışmaz; oyuncu sırada ne yapacağını aramaz. |
+| Bahisler 50'nin katı, bir elden en çok 5 bilet (blackjack'te 10) | "Hep bütün parayı bas" en kârlı yol olmasın; bilet kazanmak bahsin büyüklüğüne değil oyuna bağlı kalsın. |
+| Bakiyeyi sıfırlamak biletlerin yarısına mal olur; skorlarda kaç kez sıfırlandığı yazar | "Hepsini bas, kaybedince sıfırla" stratejisini cezalandırır. Önceden skorlarda "Toplam bilet" vardı; harcananları saymadığı için üst bardaki bilet sayısıyla karışıyordu, yerine sıfırlama sayısı kondu. |
+| Yarıda kalan el (sayfa yenilenir ya da kapanırsa) kayıp sayılır | Kötü gelen eli sayfayı yenileyerek iptal etmek mümkün olmasın. |
+
+### HiJack
+
+| Karar | Neden |
+|---|---|
+| Kartlar hızlı gelir, krupiye bekletmeden çeker | HiJack kısa bir koşu: 6 kat, katta 4 el. Gerilim tek tek kartlarda değil, katın hedefinde ve hack seçimlerinde. Blackjack'teki yavaş tempo burada bilerek uygulanmadı. |
+| Eli böl HiJack'te yok | Kat başına el sayısı ve puan hedefleri tek elli oyun için benzetimle ayarlandı. Bölmek bir katta oynanan el sayısını ikiye katlayıp hedefleri anlamsızlaştırır. Seri, İkinci Şans gibi hack'ler de "bir el" üzerine kurulu. |
+| Krupiyenin blackjack'i zaten el sonunda açılır | Bu mod baştan böyle tasarlandı; Blackjack sonradan buna uyduruldu. |
+| Deste Deck of Cards API'den değil, yerel dosyadan gelir | Önsezi hack'i sıradaki kartı gösterir; bunun için destenin sırasını bilmek gerekir. API kartı çekmeden göstermez. |
+| Önsezi ve Sızıntı kartları el dağıtılınca masaya gelip dönerek açılır | Önceden Önsezi el başlamadan da görünüyordu ve bir sonraki elin kartını gösterip kafa karıştırıyordu; Sızıntı'nın kartı baştan açık geldiği için "sızdığı" anlaşılmıyordu. Dönüş, hack'in o anda çalıştığını gösterir. Önsezi açılmadan hamle yapılamaz. |
+| Başlangıç hack'leri kaydedilir; yarıda bırakılan koşu bitmiş sayılır ve bilet vermez | Sayfayı yenileyerek daha iyi hack çekmek ya da kötü giden koşuyu silmek mümkün olmasın. |
+| Ödül yalnızca koşu sonunda; ortalama koşu Blackjack'le başa baş bilet getirir | İki mod birbirinin bilet kaynağı olarak "doğru seçim" hâline gelmesin; hangisi keyifliyse o oynansın. |
+
+### Genel
+
+| Karar | Neden |
+|---|---|
+| Sunucu yok; bakiye, bilet ve skorlar tarayıcıda (localStorage) | Ders statik bir site istiyor. Sonucu da kabul edildi: veriler F12'den değiştirilebilir ve krupiyenin kapalı kartı ağ isteğinde görünür. Jetonlar sanal olduğu için bu bir risk değil; gerçek parayla oynanan bir oyunda hesap sunucuda yapılırdı. |
+| Kurallar ekrandan ayrı, saf fonksiyonlar; oyun akışı DOM'suz durum makineleri | Kurallar tarayıcı açmadan test edilir (163 test). HiJack, Blackjack'in el hesabını ve kart çizimini yeniden kullanır. |
+
 ## Nasıl çalıştırılır?
 
 - **Canlı:** yukarıdaki site bağlantısı.
