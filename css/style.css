@@ -2871,8 +2871,8 @@ article {
   box-shadow: 0 0 0 3px #00e5ff;
 }
 
-.onsezi-karti .kart-ic {
-  animation: onsezi-cevir 3.6s steps(6) infinite;
+.onsezi-karti .kart.onsezi-acik .kart-ic {
+  animation: onsezi-cevir 3.6s steps(6) 0.6s infinite;
 }
 
 /* Çoğunlukla açık durur ki kart okunabilsin; kısa süre kapanır */

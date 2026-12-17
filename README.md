@@ -81,7 +81,7 @@ Görüntüler `node araclar/ekran-goruntusu.mjs` ile (Edge, görünmez mod) örn
 - Kat geçilince **Kara Market** açılır: kredi = 3 + hedefin her 10 puan aşımı için 1. Market 3 rastgele
   **hack** sunar; en çok 4 hack taşınır. Marketin üstünde elindeki hack'ler açıklamalarıyla durur;
   yenisine yer açmak için biri kaldırılır, marketten çıkmadan geri alınabilir.
-- 12 hack: Sızıntı (krupiyenin kapalı kartı görünür), Önsezi (sıradaki kart masanın sağında kapanıp açılarak görünür), Yumuşak 22,
+- 12 hack: Sızıntı (krupiyenin kapalı kartı dağıtılınca dönüp açılır), Önsezi (el dağıtılınca sıradaki kart masanın sağına gelip açılır, ara ara kapanıp açılır), Yumuşak 22,
   As Fabrikası, Resim Gücü, Kırmızı Alarm, Seri (×2.5'e kadar çarpan), Yorgun Krupiye (16'da durur),
   İkinci Şans (katta ilk kayıp beraberlik sayılır), Ekstra El, Çöken Krupiye (krupiye batınca +20 puan),
   Kara Para (kat sonunda +3 kredi). Her hack'in kendi piksel simgesi var.
@@ -187,8 +187,8 @@ satırın hâlâ doğru yeri gösterdiğini denetler.
 | HiJack | Kara market (sahip olunmayan 3 hack) | [js/hijack-kurallar.js:143](js/hijack-kurallar.js#L143) | `export function marketSunumu(` |
 | HiJack | DOM'suz koşu durum makinesi | [js/hijack-kosu.js:35](js/hijack-kosu.js#L35) | `export function kosuOlustur(` |
 | HiJack | Ödül yalnızca koşu sonunda (bilet + en iyi koşu) | [js/hijack-kosu.js:94](js/hijack-kosu.js#L94) | `function kosuyuBitir(son) {` |
-| HiJack | Hack kartları createElement ile | [js/hijack.js:346](js/hijack.js#L346) | `const kart = olustur('article', 'urun-karti hack-karti');` |
-| HiJack | Klavye: A / S / D / Space | [js/hijack.js:577](js/hijack.js#L577) | `document.addEventListener('keydown'` |
+| HiJack | Hack kartları createElement ile | [js/hijack.js:388](js/hijack.js#L388) | `const kart = olustur('article', 'urun-karti hack-karti');` |
+| HiJack | Klavye: A / S / D / Space | [js/hijack.js:619](js/hijack.js#L619) | `document.addEventListener('keydown'` |
 | Erişilebilirlik | Hamburger menüde aria-expanded | [js/ortak.js:44](js/ortak.js#L44) | `dugme.setAttribute('aria-expanded', String(acikMi));` |
 
 Ek denetimler:

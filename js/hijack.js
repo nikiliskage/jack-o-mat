@@ -107,6 +107,7 @@ function enIyiyiYaz() {
     : 'Henüz koşu yok.';
 }
 
+/** HUD'u yazar; Önsezi kartı yeni geliyorsa açılmasına kalan süreyi döndürür. */
 function hudGuncelle() {
   ogeler.kat.textContent = String(kosu.kat);
   ogeler.hedef.textContent = String(kosu.hedef);
@@ -134,18 +135,49 @@ function hudGuncelle() {
   ogeler.patron.hidden = !patron;
   if (patron) ogeler.patron.textContent = `PATRON · ${patron.ad}: ${patron.aciklama}`;
 
-  onseziyiGuncelle();
+  return onseziyiGuncelle();
 }
 
-// Önsezi: sıradaki kart masanın sağında durur; kapanıp açılması CSS animasyonudur (bkz. .onsezi-karti)
+// Kartın masaya oturma süresi (kuşanılan dağıtım stiline göre; hareket azaltılmışsa 0)
+function kartSuresi(eleman) {
+  if (hareketAzMi()) return 0;
+  return (parseFloat(getComputedStyle(eleman).animationDuration) || 0) * 1000;
+}
+
+// Kapalı gelen kart yerine oturunca döner
+function otururkenAc(eleman, kart, gecikme, sonra = () => {}) {
+  setTimeout(() => {
+    if (!eleman.isConnected) return;
+    kartiAc(eleman, kart);
+    sesCal('cevir');
+    sonra();
+  }, gecikme + kartSuresi(eleman) + (hareketAzMi() ? 0 : 120));
+}
+
+// Önsezi: yalnızca el oynanırken görünür. Dağıtınca masanın sağına kapalı gelir ve döner; kart çekilince
+// yenisi kapalı gelip döner, el bitince kalkar. Açıldıktan sonra ara ara kapanıp açılır (bkz. .onsezi-karti).
+let gosterilenOnsezi = null;
+
 function onseziyiGuncelle() {
-  const sonraki = kosu.sonrakiKart;
+  const sonraki = kosu.durum === 'OYUNCU' ? kosu.sonrakiKart : null;
   ogeler.onsezi.hidden = !sonraki;
   ogeler.onsezi.closest('.masa').classList.toggle('onsezi-var', Boolean(sonraki));
-  if (!sonraki) return;
-  const eleman = kartElemaniOlustur(sonraki, { kartYuzu: kusanilanKartYuzu() });
-  eleman.setAttribute('aria-label', `Önsezi: sıradaki kart ${kartAdi(sonraki)}`);
+  if (!sonraki) {
+    gosterilenOnsezi = null;
+    ogeler.onseziKarti.replaceChildren();
+    return 0;
+  }
+  if (sonraki === gosterilenOnsezi) return 0; // aynı kart: yeniden çevrilmez
+  gosterilenOnsezi = sonraki;
+  const eleman = kartElemaniOlustur(sonraki, { kapaliMi: true, kartYuzu: kusanilanKartYuzu() });
+  eleman.classList.add('dagit');
+  eleman.setAttribute('aria-label', 'Önsezi: sıradaki kart');
   ogeler.onseziKarti.replaceChildren(eleman);
+  otururkenAc(eleman, sonraki, 0, () => {
+    eleman.classList.add('onsezi-acik');
+    eleman.setAttribute('aria-label', `Önsezi: sıradaki kart ${kartAdi(sonraki)}`);
+  });
+  return hareketAzMi() ? 0 : kartSuresi(eleman) + 470; // dönüşü de bekle
 }
 
 function butonlariGuncelle() {
@@ -226,21 +258,29 @@ function sonrakiAdim() {
 
 function olayiIsle(olay) {
   if (olay.tur === 'kart') {
-    // Sızıntı hack'i varsa kapalı kart baştan açık dağıtılır
-    const kapaliMi = olay.kapaliMi && !kosu.kapaliKartGorunurMu;
-    const eleman = kartElemaniOlustur(olay.kart, { kapaliMi, kartYuzu: kusanilanKartYuzu() });
+    // Sızıntı hack'i varsa kapalı kart da kapalı gelir, masaya oturunca döner (oyuncu sızdığını görür)
+    const sizdiriliyor = olay.kapaliMi && kosu.kapaliKartGorunurMu;
+    const eleman = kartElemaniOlustur(olay.kart, { kapaliMi: olay.kapaliMi, kartYuzu: kusanilanKartYuzu() });
     eleman.classList.add('dagit');
-    if (olay.kapaliMi && !kapaliMi) eleman.classList.add('sizdirilmis');
     const gecikme = sonrakiAdim();
     eleman.style.setProperty('--gecikme', `${gecikme}ms`);
-    if (kapaliMi) kapaliKartElemani = eleman;
+    if (olay.kapaliMi && !sizdiriliyor) kapaliKartElemani = eleman;
     (olay.kime === 'oyuncu' ? ogeler.oyuncuEli : ogeler.krupiyeEli).append(eleman);
     setTimeout(() => {
       (olay.kime === 'oyuncu' ? gosterilenOyuncu : gosterilenKrupiye).push(olay.kart);
-      if (kapaliMi) krupiyeKapaliGorunuyor = true;
+      if (olay.kapaliMi) krupiyeKapaliGorunuyor = true;
       sesCal('kart');
       toplamlariGuncelle();
     }, gecikme);
+    if (sizdiriliyor) {
+      eleman.classList.add('sizdirilmis');
+      otururkenAc(eleman, olay.kart, gecikme, () => {
+        krupiyeKapaliGorunuyor = false;
+        toplamlariGuncelle();
+      });
+      // Oyuncunun sırası kart dönünce gelir
+      if (!hareketAzMi()) siradakiGecikme = Math.max(siradakiGecikme, gecikme + kartSuresi(eleman) + 500);
+    }
   } else if (olay.tur === 'krupiyeAcildi') {
     const eleman = kapaliKartElemani;
     if (!eleman) return;
@@ -270,9 +310,11 @@ function hamleYap(islem) {
 
 async function hamleSonrasi() {
   const { elSonu, katSonu, kosuSonu } = bekleyenOlaylar;
-  hudGuncelle();
+  const onseziBekle = hudGuncelle();
 
   if (!elSonu) {
+    // Önsezi kartı açılmadan hamle yapılmaz: oyuncu sıradaki kartı görerek karar verir
+    if (onseziBekle) await new Promise((coz) => setTimeout(coz, onseziBekle));
     kilitli = false;
     sonucYaz('Kart çek (A), dur (S) ya da ikiye katla (D)');
     butonlariGuncelle();
