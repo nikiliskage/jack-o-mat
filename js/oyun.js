@@ -2,7 +2,7 @@
 // bu dosya yalnızca butonları, klavyeyi, bahis alanlarını ve ekrandaki kartları yönetir.
 import { desteHazirla, kartCek, gerekirseKaristir, cevrimdisiMi } from './api.js';
 import { oyunMotoruOlustur } from './oyun-motoru.js';
-import { kartElemaniOlustur, kartiAc } from './kart-cizim.js';
+import { kartElemaniOlustur, kartiAc, gorseliOnYukle } from './kart-cizim.js';
 import { elDegeri, bahisiSinirla, sifirlamaCezasi, BAHIS_ADIMI } from './kurallar.js';
 import { bakiyeAl, biletAl, sonBahisAl, oyuncuAdiAl, bakiyeyiSifirla } from './depo.js';
 import { adYoksaSor, AD_OLAYI } from './ad-sor.js';
@@ -329,6 +329,8 @@ motor.dinle((olay) => {
     butonlariGuncelle();
     return;
   }
+  // Kart çekildiği anda görseli inmeye başlar (ekrana gelmesi temposuyla biraz sonra)
+  if (olay.tur === 'kart') gorseliOnYukle(olay.kart);
   kuyruk.push(olay);
   if (!kuyrukCalisiyor) kuyruguIsle();
 });

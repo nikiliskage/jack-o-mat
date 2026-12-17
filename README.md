@@ -93,7 +93,7 @@ Görüntüler `node araclar/ekran-goruntusu.mjs` ile (Edge, görünmez mod) örn
 - Ödül: geçilen katlar sırayla 5, 10, 15, 20, 30, 40 bilet; altı katın hepsi +60 (tam koşu 180). İyi oynayan
   birinin ortalama koşusu ~38 bilet getirir, iyi Blackjack oyunuyla başa baş. En iyi koşu saklanır. Deste yereldir
   (`data/deste.json`, 6 deste; "Klasik" kart yüzünde kartlar Deck of Cards'ın resimleriyle
-  görünür, resim yüklenemezse CSS ile çizilir); koşu sayfa yenilenince sıfırlanır ve ödül yalnızca koşu sonunda verilir.
+  görünür; resim yüklenene kadar ve yüklenemezse kart CSS ile çizilir); koşu sayfa yenilenince sıfırlanır ve ödül yalnızca koşu sonunda verilir.
 - Koşu sonunda özet ekranı: kat kat puan/hedef çubukları, taşınan hack'ler, sayarak gelen bilet, rekor
   kırıldıysa "YENİ REKOR" rozeti; 6/6'da arkada kazanma efekti.
 - Kurallar saf fonksiyonlar ([js/hijack-kurallar.js](js/hijack-kurallar.js)), koşu akışı DOM'suz bir
@@ -167,7 +167,7 @@ satırın hâlâ doğru yeri gösterdiğini denetler.
 | HTML | Doğrulama nitelikli form: required + minlength | [iletisim.html:87](iletisim.html#L87) | `required minlength="2"` |
 | HTML | Doğrulama nitelikli form: type="email" | [iletisim.html:92](iletisim.html#L92) | `type="email"` |
 | HTML | Görsellerde anlamlı alt metin | [404.html:75](404.html#L75) | `alt="Karanlık bir atari salonunda` |
-| HTML | Kart görsellerinde alt metin ("Maça Ası", "Kupa 10") | [js/kart-cizim.js:52](js/kart-cizim.js#L52) | `gorsel.alt = kartAdi(kart);` |
+| HTML | Kart görsellerinde alt metin ("Maça Ası", "Kupa 10") | [js/kart-cizim.js:67](js/kart-cizim.js#L67) | `gorsel.alt = kartAdi(kart);` |
 | CSS | Tek harici stil dosyası | [index.html:12](index.html#L12) | `<link rel="stylesheet" href="css/style.css">` |
 | CSS | CSS değişkenleri (:root) | [css/style.css:11](css/style.css#L11) | `:root {` |
 | CSS | Flexbox (menü) | [css/style.css:406](css/style.css#L406) | `display: flex;` |
@@ -185,11 +185,11 @@ satırın hâlâ doğru yeri gösterdiğini denetler.
 | CSS | Karanlık/açık tema renkleri | [css/style.css:50](css/style.css#L50) | `.tema-acik {` |
 | CSS | prefers-reduced-motion | [css/style.css:1721](css/style.css#L1721) | `@media (prefers-reduced-motion: reduce)` |
 | JS: DOM | Harici .js, ES modülü (satır içi olay yok) | [oyun.html:15](oyun.html#L15) | `<script type="module" src="js/oyun.js">` |
-| JS: DOM | addEventListener: click | [js/oyun.js:395](js/oyun.js#L395) | `ogeler.dagit.addEventListener('click', dagit);` |
+| JS: DOM | addEventListener: click | [js/oyun.js:404](js/oyun.js#L404) | `ogeler.dagit.addEventListener('click', dagit);` |
 | JS: DOM | addEventListener: submit | [js/iletisim.js:33](js/iletisim.js#L33) | `form.addEventListener('submit'` |
 | JS: DOM | addEventListener: input | [js/skorlar.js:142](js/skorlar.js#L142) | `$('oyuncuArama').addEventListener('input'` |
 | JS: DOM | addEventListener: change | [js/skorlar.js:141](js/skorlar.js#L141) | `$('sonucFiltresi').addEventListener('change'` |
-| JS: DOM | addEventListener: keydown (A / S / D / F / Space) | [js/oyun.js:430](js/oyun.js#L430) | `document.addEventListener('keydown'` |
+| JS: DOM | addEventListener: keydown (A / S / D / F / Space) | [js/oyun.js:439](js/oyun.js#L439) | `document.addEventListener('keydown'` |
 | JS: DOM | JSON verisinden createElement ile öğe (mağaza) | [js/magaza.js:77](js/magaza.js#L77) | `const kart = olustur('article', 'urun-karti');` |
 | JS: DOM | Diziden createElement ile tablo satırı (skorlar) | [js/skorlar.js:33](js/skorlar.js#L33) | `const satir = document.createElement('tr');` |
 | JS: DOM | Arama ve filtreleme | [js/istatistik.js:21](js/istatistik.js#L21) | `export function gecmisiSuz(` |
@@ -197,8 +197,8 @@ satırın hâlâ doğru yeri gösterdiğini denetler.
 | JS: DOM | classList ile görünüm (menü) | [js/ortak.js:43](js/ortak.js#L43) | `menu.classList.toggle('acik', acikMi);` |
 | JS: Veri | fetch + async/await (API) | [js/api.js:28](js/api.js#L28) | `const yanit = await fetch(adres, { signal: denetleyici.signal });` |
 | JS: Veri | fetch ile yerel JSON (çevrimdışı deste) | [js/api.js:57](js/api.js#L57) | `const yanit = await fetch('data/deste.json');` |
-| JS: Veri | Yükleniyor göstergesi | [js/oyun.js:321](js/oyun.js#L321) | `ogeler.yukleniyor.hidden = !olay.mesgul;` |
-| JS: Veri | Hata durumu ekranda | [js/oyun.js:282](js/oyun.js#L282) | `hataGoster('Kart çekilemedi.` |
+| JS: Veri | Yükleniyor göstergesi | [js/oyun.js:328](js/oyun.js#L328) | `ogeler.yukleniyor.hidden = !olay.mesgul;` |
+| JS: Veri | Hata durumu ekranda | [js/oyun.js:285](js/oyun.js#L285) | `hataGoster('Kart çekilemedi.` |
 | JS: Veri | localStorage (tek modül) | [js/depo.js:52](js/depo.js#L52) | `depo.setItem(anahtar, metin);` |
 | JS: Form | Gönderimde preventDefault ile doğrulama | [js/iletisim.js:34](js/iletisim.js#L34) | `olay.preventDefault();` |
 | JS: Form | Hata mesajı ilgili alanın yanında | [js/iletisim.js:39](js/iletisim.js#L39) | `hataAlani(ad).textContent = hatalar[ad];` |
@@ -216,7 +216,7 @@ satırın hâlâ doğru yeri gösterdiğini denetler.
 | Oyun | Fisher-Yates karıştırma | [js/kurallar.js:13](js/kurallar.js#L13) | `export function karistir(` |
 | Oyun | deck_id localStorage'da | [js/api.js:50](js/api.js#L50) | `deckIdYaz(deckId);` |
 | Oyun | Çevrimdışı bildirimi | [oyun.html:84](oyun.html#L84) | `Sunucuya ulaşılamadı, çevrimdışı desteyle oynanıyor` |
-| Oyun | Bakiye bitince sıfırlama önerisi | [js/oyun.js:349](js/oyun.js#L349) | `sonucYaz('Bakiyen bitti — Bakiyeyi sıfırla'` |
+| Oyun | Bakiye bitince sıfırlama önerisi | [js/oyun.js:358](js/oyun.js#L358) | `sonucYaz('Bakiyen bitti — Bakiyeyi sıfırla'` |
 | Oyun | Oyuncu adı: açılışta ya da oyun sayfasında sorulur, üst bardaki rozetten değiştirilir (localStorage) | [js/ad-sor.js:21](js/ad-sor.js#L21) | `oyuncuAdiYaz(ad);` |
 | Erişilebilirlik | aria-live sonuç bölgesi | [oyun.html:97](oyun.html#L97) | `aria-live="polite">Masa hazırlanıyor` |
 | Erişilebilirlik | İçeriğe atla bağlantısı | [index.html:18](index.html#L18) | `<a class="icerige-atla" href="#ana">` |
@@ -231,8 +231,8 @@ satırın hâlâ doğru yeri gösterdiğini denetler.
 | HiJack | Kara market (sahip olunmayan 3 hack) | [js/hijack-kurallar.js:144](js/hijack-kurallar.js#L144) | `export function marketSunumu(` |
 | HiJack | DOM'suz koşu durum makinesi | [js/hijack-kosu.js:35](js/hijack-kosu.js#L35) | `export function kosuOlustur(` |
 | HiJack | Ödül yalnızca koşu sonunda (bilet + en iyi koşu) | [js/hijack-kosu.js:94](js/hijack-kosu.js#L94) | `function kosuyuBitir(son) {` |
-| HiJack | Hack kartları createElement ile | [js/hijack.js:388](js/hijack.js#L388) | `const kart = olustur('article', 'urun-karti hack-karti');` |
-| HiJack | Klavye: A / S / D / Space | [js/hijack.js:619](js/hijack.js#L619) | `document.addEventListener('keydown'` |
+| HiJack | Hack kartları createElement ile | [js/hijack.js:389](js/hijack.js#L389) | `const kart = olustur('article', 'urun-karti hack-karti');` |
+| HiJack | Klavye: A / S / D / Space | [js/hijack.js:620](js/hijack.js#L620) | `document.addEventListener('keydown'` |
 | Erişilebilirlik | Hamburger menüde aria-expanded | [js/ortak.js:44](js/ortak.js#L44) | `dugme.setAttribute('aria-expanded', String(acikMi));` |
 
 Ek denetimler:
@@ -259,6 +259,8 @@ Ek denetimler:
 - API 6 saniyede yanıt vermezse ya da hata dönerse oyun [data/deste.json](data/deste.json)'daki
   52 karttan 6 deste oluşturur, Fisher-Yates ile karıştırır ve kesintisiz sürer. Ekranda
   "Sunucuya ulaşılamadı, çevrimdışı desteyle oynanıyor" yazar; kartlar CSS ile çizilir.
+- Kart resimleri kart çekildiği anda indirilmeye başlar. İnternet yavaşsa kart, resmi gelene kadar CSS ile
+  çizilmiş hâliyle (değer ve simge) görünür, resim inince yerine geçer; kart hiçbir an boş görünmez.
 
 ## localStorage
 

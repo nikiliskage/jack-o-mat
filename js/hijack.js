@@ -5,7 +5,7 @@ import { yerelDesteYukle } from './api.js';
 import { karistir, cokluDesteOlustur, elDegeri } from './kurallar.js';
 import { HACKLER, YUVA_SAYISI, KAT_SAYISI, oyuncuToplami, baslangicSecenekleri } from './hijack-kurallar.js';
 import { kosuOlustur, yarimKalanKosuyuKapat } from './hijack-kosu.js';
-import { kartElemaniOlustur, kartiAc, kartAdi } from './kart-cizim.js';
+import { kartElemaniOlustur, kartiAc, kartAdi, gorseliOnYukle } from './kart-cizim.js';
 import { biletAl, hijackEnIyiAl, hijackSeceneklerAl, hijackSeceneklerYaz } from './depo.js';
 import { kusanilanKartYuzu, kusanilanEfekt } from './kozmetik.js';
 import { sonucEfektiOynat, ustSayaciCanlandir, hareketAzMi, sayacArtir } from './efektler.js';
@@ -258,6 +258,7 @@ function sonrakiAdim() {
 
 function olayiIsle(olay) {
   if (olay.tur === 'kart') {
+    gorseliOnYukle(olay.kart);
     // Sızıntı hack'i varsa kapalı kart da kapalı gelir, masaya oturunca döner (oyuncu sızdığını görür)
     const sizdiriliyor = olay.kapaliMi && kosu.kapaliKartGorunurMu;
     const eleman = kartElemaniOlustur(olay.kart, { kapaliMi: olay.kapaliMi, kartYuzu: kusanilanKartYuzu() });

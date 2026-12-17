@@ -1,6 +1,7 @@
 // kart-cizim.js — Bir kart nesnesinden ekrandaki kart elemanını oluşturur.
-// "Klasik" kart yüzünde API'nin görseli kullanılır; görsel yoksa ya da yüklenemezse
-// kart CSS ile çizilir (değer + ♠♥♦♣). Bütün metinler textContent ile yazılır.
+// "Klasik" kart yüzünde API'nin görseli kullanılır. Görsel yüklenene kadar (yavaş internet) ve
+// hiç yüklenemezse kart CSS ile çizilir (değer + ♠♥♦♣): kart hiçbir an boş görünmez.
+// Bütün metinler textContent ile yazılır.
 
 const RENK_ADLARI = { SPADES: 'Maça', HEARTS: 'Kupa', DIAMONDS: 'Karo', CLUBS: 'Sinek' };
 const RENK_SEMBOLLERI = { SPADES: '♠', HEARTS: '♥', DIAMONDS: '♦', CLUBS: '♣' };
@@ -44,19 +45,38 @@ function cssYuzunuDoldur(onYuz, kart) {
   onYuz.classList.add('css-yuz');
 }
 
-// Ön yüzü kart yüzü tercihine göre doldurur
+// Kart görselleri önceden istenir: kart çekildiği anda indirme başlar, masaya gelince çoğu zaman hazırdır
+const onYuklenenler = new Map();
+
+/** Kartın görselini (varsa) arka planda indirmeye başlar. */
+export function gorseliOnYukle(kart) {
+  if (!kart?.gorsel || onYuklenenler.has(kart.gorsel) || typeof Image === 'undefined') return;
+  const gorsel = new Image();
+  gorsel.src = kart.gorsel;
+  onYuklenenler.set(kart.gorsel, gorsel);
+}
+
+// Ön yüzü kart yüzü tercihine göre doldurur. Klasik yüzde görsel hazır değilse kart önce CSS ile
+// çizilir, görsel yüklenince yerine geçer; yüklenemezse CSS çizimi kalır.
 function onYuzuDoldur(onYuz, kart, kartYuzu) {
-  if (kartYuzu === 'yuz-klasik' && kart.gorsel) {
-    const gorsel = document.createElement('img');
-    gorsel.src = kart.gorsel;
-    gorsel.alt = kartAdi(kart);
-    gorsel.draggable = false;
-    // API görseli yüklenemezse aynı kartı CSS ile çiz
-    gorsel.addEventListener('error', () => cssYuzunuDoldur(onYuz, kart));
+  if (kartYuzu !== 'yuz-klasik' || !kart.gorsel) {
+    cssYuzunuDoldur(onYuz, kart);
+    return;
+  }
+  const gorsel = document.createElement('img');
+  gorsel.alt = kartAdi(kart);
+  gorsel.draggable = false;
+  const gorseliKoy = () => {
     onYuz.replaceChildren(gorsel);
+    onYuz.classList.remove('css-yuz');
     onYuz.classList.add('gorsel-yuz');
+  };
+  gorsel.src = kart.gorsel;
+  if (gorsel.complete && gorsel.naturalWidth) {
+    gorseliKoy();
   } else {
     cssYuzunuDoldur(onYuz, kart);
+    gorsel.addEventListener('load', gorseliKoy, { once: true });
   }
 }
 
