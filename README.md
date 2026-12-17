@@ -26,7 +26,7 @@ yerel bir desteyle kesintisiz sürer.
 | Sayfa | Ne var? |
 |---|---|
 | [index.html](index.html) | Atari açılışı ve mod seçimi, iki oyun modunun vitrini (`article` kartlarında temel kurallar ve animasyonlu sahneler), Blackjack / HiJack / genel özet |
-| [oyun.html](oyun.html) | Oyun masası: bahis (50'nin katları; sayı alanı + kaydırıcı + 50/100/250/MAX), Kart Çek / Dur / İkiye Katla / Split, krupiye ve oyuncu elleri, toplamlar, sonuç mesajı, bakiyeyi sıfırlama, klavye kısayolları (A, S, D, F, Space; tek elle oynanır) |
+| [oyun.html](oyun.html) | Oyun masası: bahis (50'nin katları; sayı alanı + kaydırıcı + 50/100/250/MAX), Kart Çek / Dur / İkiye Katla / Eli Böl, krupiye ve oyuncu elleri, toplamlar, sonuç mesajı, bakiyeyi sıfırlama, klavye kısayolları (A, S, D, F, Space; tek elle oynanır) |
 | [hijack.html](hijack.html) | **HiJack**: Balatro'dan esinlenen roguelike 21 modu; 6 kat, puan hedefleri, kara market ve hack'ler, patron katları |
 | [ogretici.html](ogretici.html) | Öğretici: Blackjack ve HiJack sekmeleri; adım adım anlatım, `article` bölümleri hâlinde kurallar, HiJack kat tablosu ve hack listesi (oyun verisinden üretilir) |
 | [magaza.html](magaza.html) | Bilet mağazası: birbirine uyan 12 set ve 6 kategoride 88 kozmetik (kart yüzü, kart arkası, çuha, kazanma efekti, salon, dağıtım stili) |
@@ -55,11 +55,11 @@ Görüntüler `node araclar/ekran-goruntusu.mjs` ile (Edge, görünmez mod) örn
 - Krupiye 16 ve altında kart çeker, 17 ve üstünde (yumuşak 17 dahil) durur. Kapalı kartını oyuncu elini
   oynayınca açar; blackjack'i varsa o zaman kazanır (dağıtımda erken bakılmaz).
 - Blackjack 3:2, normal kazanç 1:1 öder; beraberlikte bahis iade edilir. Krupiye blackjack yaparsa ikiye
-  katlama ve split için eklenen jetonlar iade edilir, yalnızca ilk bahis kaybedilir.
-- Split: ilk iki kartın değeri aynıysa (8-8, K-10) el bir kez ikiye bölünür ve eller sırayla oynanır; bölünen
+  katlama ve eli bölme için eklenen jetonlar iade edilir, yalnızca ilk bahis kaybedilir.
+- Eli böl (split): ilk iki kartın değeri aynıysa (8-8, K-10) el bir kez ikiye bölünür ve eller sırayla oynanır; bölünen
   elde ikiye katlanabilir. As bölünürse her ele tek kart gelir; bölünen elde 21 blackjack sayılmaz. Her el
   skorlarda ayrı satırdır.
-- El bitip sonuç görülünce kartlar masadan kalkar; sıradaki hamle (Dağıt ya da Split) yanıp söner.
+- El bitip sonuç görülünce kartlar masadan kalkar; sıradaki hamle (Dağıt ya da Eli Böl) yanıp söner.
 - Başlangıç bakiyesi 1000 sanal jeton; bahisler 50'nin katlarıdır (en az 50). Bakiye bitince "Bakiyeyi sıfırla" önerilir.
 - Oyun yarıda kalırsa (sayfa yenilenir ya da kapanırsa) o el kayıp sayılır.
 
@@ -163,9 +163,9 @@ satırın hâlâ doğru yeri gösterdiğini denetler.
 | Oyun | As 1 ya da 11 | [js/kurallar.js:47](js/kurallar.js#L47) | `export function elDegeri(` |
 | Oyun | Krupiye 17'de durur | [js/kurallar.js:74](js/kurallar.js#L74) | `export function krupiyeCekmeli(kartlar, esik = 17` |
 | Oyun | Blackjack 3:2, kazanç 1:1, beraberlik iade | [js/kurallar.js:107](js/kurallar.js#L107) | `if (sonuc === 'kazanc') return blackjackMi` |
-| Oyun | Split: aynı değerde iki kart bölünür | [js/kurallar.js:79](js/kurallar.js#L79) | `export function bolunebilirMi(` |
-| Oyun | Split ile iki el sırayla oynanır | [js/oyun-motoru.js:274](js/oyun-motoru.js#L274) | `async function bol() {` |
-| Oyun | Krupiye blackjack'i el sonunda; katlama ve split jetonu iade | [js/oyun-motoru.js:69](js/oyun-motoru.js#L69) | `function eliHesapla(el, sira, krupiyeBJ) {` |
+| Oyun | Eli böl (split): aynı değerde iki kart bölünür | [js/kurallar.js:79](js/kurallar.js#L79) | `export function bolunebilirMi(` |
+| Oyun | Bölünen iki el sırayla oynanır | [js/oyun-motoru.js:274](js/oyun-motoru.js#L274) | `async function bol() {` |
+| Oyun | Krupiye blackjack'i el sonunda; katlama ve bölme jetonu iade | [js/oyun-motoru.js:69](js/oyun-motoru.js#L69) | `function eliHesapla(el, sira, krupiyeBJ) {` |
 | Oyun | El bitince masa temizlenir, sıradaki hamle yanıp söner | [js/oyun.js:155](js/oyun.js#L155) | `ogeler.dagit.classList.toggle('cagiriyor', bahisAcik);` |
 | Oyun | Fisher-Yates karıştırma | [js/kurallar.js:13](js/kurallar.js#L13) | `export function karistir(` |
 | Oyun | deck_id localStorage'da | [js/api.js:50](js/api.js#L50) | `deckIdYaz(deckId);` |

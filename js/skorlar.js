@@ -41,7 +41,7 @@ function satirOlustur(kayit) {
   const sonucHucresi = document.createElement('td');
   const rozet = document.createElement('span');
   rozet.className = `rozet rozet-${kayit.sonuc}`;
-  rozet.textContent = (SONUC_ADLARI[kayit.sonuc] ?? '—') + (kayit.blackjackMi ? ' · BJ' : '') + (kayit.bolunduMu ? ' · Split' : '');
+  rozet.textContent = (SONUC_ADLARI[kayit.sonuc] ?? '—') + (kayit.blackjackMi ? ' · BJ' : '') + (kayit.bolunduMu ? ' · Bölünmüş' : '');
   sonucHucresi.append(rozet);
   satir.append(
     sonucHucresi,

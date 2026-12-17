@@ -105,7 +105,7 @@ function cevrimdisiBandiniGuncelle() {
 // Oyuncunun sırası: split olduysa hangi elin oynandığı da yazılır
 function oyuncuSirasiniYaz() {
   if (motor.durum !== 'OYUNCU') return;
-  const hamleler = motor.bolunebilirMi ? 'kart çek (A), dur (S) ya da split (F)' : 'kart çek (A) ya da dur (S)';
+  const hamleler = motor.bolunebilirMi ? 'kart çek (A), dur (S) ya da eli böl (F)' : 'kart çek (A) ya da dur (S)';
   const kim = motor.eller.length > 1 ? `${motor.aktifElSirasi + 1}. el` : 'Senin sıran';
   sonucYaz(`${kim}: ${hamleler}`);
 }
@@ -151,7 +151,7 @@ function butonlariGuncelle() {
   ogeler.dur.disabled = !oyuncuSirasi;
   ogeler.ikiyeKatla.disabled = !oyuncuSirasi || !motor.katlanabilirMi;
   ogeler.bol.disabled = !oyuncuSirasi || !motor.bolunebilirMi;
-  // Sıradaki hamle yanıp söner: el başlamadıysa Dağıt, bölünebilirse Split
+  // Sıradaki hamle yanıp söner: el başlamadıysa Dağıt, bölünebilirse Eli Böl
   ogeler.dagit.classList.toggle('cagiriyor', bahisAcik);
   ogeler.bol.classList.toggle('cagiriyor', !ogeler.bol.disabled);
   ogeler.bakiyeSifirla.disabled = motor.mesgulMu || !['BAHIS', 'SONUC'].includes(motor.durum);
@@ -343,7 +343,7 @@ ogeler.bakiyeSifirla.addEventListener('click', () => {
   sonucYaz('Bakiyen 1000 jetona sıfırlandı. BAHSİNİ KOY', { yanipSon: true });
 });
 
-// Klavye kısayolları: A = kart çek, S = dur, D = ikiye katla, F = split, Space (ya da Enter) = dağıt.
+// Klavye kısayolları: A = kart çek, S = dur, D = ikiye katla, F = eli böl, Space (ya da Enter) = dağıt.
 // A-S-D-F yan yana ve Space başparmağın altında: oyun tek elle oynanır.
 document.addEventListener('keydown', (olay) => {
   if (olay.repeat || olay.ctrlKey || olay.metaKey || olay.altKey) return;
