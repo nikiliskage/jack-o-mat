@@ -60,7 +60,8 @@ Görüntüler `node araclar/ekran-goruntusu.mjs` ile (Edge, görünmez mod) örn
   elde ikiye katlanabilir. As bölünürse her ele tek kart gelir; bölünen elde 21 blackjack sayılmaz. Her el
   skorlarda ayrı satırdır.
 - Kartlar masaya sırayla gelir; krupiye kapalı kartını kısa bir bekleyişten sonra açar ve kartlarını tek tek çeker.
-  Sonuç, son kart masaya oturduktan sonra yazılır; kartlar gelirken hamle yapılamaz.
+  Sonuç, son kart masaya oturduktan sonra yazılır; kartlar gelirken hamle yapılamaz. 21'i geçince el hemen
+  kaybedilir: krupiye beklenmez, kapalı kartı bekletilmeden açılır ve "Battın (22)" yazar.
 - El bitip sonuç görülünce kartlar masadan kalkar; sıradaki hamle (Dağıt ya da Eli Böl) yanıp söner.
 - Başlangıç bakiyesi 1000 sanal jeton; bahisler 50'nin katlarıdır (en az 50). Bakiye bitince "Bakiyeyi sıfırla" önerilir.
 - Bahis dağıtımda bakiyeden düşer ve masada "Masada: N jeton" olarak görünür (ikiye katlama ve eli bölmede eklenen de).

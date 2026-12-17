@@ -189,13 +189,16 @@ function sonucMetni(olay) {
   const { sonuc, blackjackMi, bilet, kayitlar } = olay;
   const biletEki = bilet > 0 ? `, +${bilet} bilet` : '';
   if (kayitlar.length > 1) {
-    const eller = kayitlar.map((kayit, sira) => `${sira + 1}. el ${SONUC_ADI[kayit.sonuc]}`).join(', ');
+    const eller = kayitlar
+      .map((kayit, sira) => `${sira + 1}. el ${kayit.oyuncuToplam > 21 ? 'battı' : SONUC_ADI[kayit.sonuc]}`)
+      .join(', ');
     return `${eller} · ${paraMetni(olay)}${biletEki}`;
   }
   if (sonuc === 'kazanc') return `${blackjackMi ? 'BLACKJACK!' : 'Kazandın!'} ${paraMetni(olay)}${biletEki}`;
   if (sonuc === 'berabere') return `Berabere — ${paraMetni(olay)}`;
   // Krupiye blackjack'inde ikiye katlarken eklenen jeton iade edilir
   if (olay.odeme > 0) return `Kaybettin — katlarken eklediğin ${sayiBicimi.format(olay.odeme)} jeton geri geldi`;
+  if (olay.battiMi) return `Battın (${olay.kayit.oyuncuToplam}) — ${paraMetni(olay)}`;
   return `Kaybettin — ${paraMetni(olay)}`;
 }
 
@@ -254,7 +257,7 @@ function olayiGoster(olay) {
       gorunen.kapali = false;
       sesCal('cevir');
       toplamlariGuncelle();
-      return TEMPO.acilisSonrasi;
+      return battiBekliyor() ? 250 : TEMPO.acilisSonrasi;
     case 'durum':
       gorunen.durum = olay.durum;
       if (olay.durum === 'DAGITIM') {
@@ -263,7 +266,7 @@ function olayiGoster(olay) {
         sonucYaz('Kartlar dağıtılıyor…');
       } else if (olay.durum === 'OYUNCU') {
         oyuncuSirasiniYaz();
-      } else if (olay.durum === 'KRUPIYE') {
+      } else if (olay.durum === 'KRUPIYE' && !battiBekliyor()) {
         sonucYaz('Krupiye oynuyor…');
       } else if (olay.durum === 'BAHIS') {
         sonucYaz('BAHSİNİ KOY', { yanipSon: true });
@@ -287,10 +290,14 @@ function olayiGoster(olay) {
   }
 }
 
+// Oyuncu battıysa el zaten kaybedildi: krupiyenin kartı gerilimsiz açılır, sonuç hemen yazılır
+const battiBekliyor = () => kuyruk.some((olay) => olay.tur === 'sonuc' && olay.battiMi);
+
 // Bazı olaylardan önce beklenir: krupiye kartını açmadan önce ve sonuçtan önce
 function oncesindeBekle(olay) {
-  if (olay.tur === 'krupiyeAcildi') return TEMPO.acilisOncesi;
-  if (olay.tur === 'sonuc') return TEMPO.sonucOncesi;
+  const batti = battiBekliyor() || (olay.tur === 'sonuc' && olay.battiMi);
+  if (olay.tur === 'krupiyeAcildi') return batti ? 0 : TEMPO.acilisOncesi;
+  if (olay.tur === 'sonuc') return batti ? 0 : TEMPO.sonucOncesi;
   return 0;
 }
 
