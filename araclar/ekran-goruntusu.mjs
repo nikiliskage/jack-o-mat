@@ -38,7 +38,8 @@ const ORNEK_VERI = `
 
 const SAYFALAR = [
   { ad: 'anasayfa', yol: 'index.html', bekleme: 3200 },
-  { ad: 'oyun', yol: 'oyun.html', bekleme: 2500, islem: "document.getElementById('dagitDugmesi').click()", islemSonrasi: 2500 },
+  // Kartlar dağıtılıp sıra oyuncuya geçtiği an (sonuç ve kutlama henüz yok)
+  { ad: 'oyun', yol: 'oyun.html', bekleme: 2500, islem: "document.getElementById('dagitDugmesi').click()", islemSonrasi: 1500 },
   { ad: 'hijack', yol: 'hijack.html', bekleme: 1500, islem: "document.querySelector('#hjBaslangicSecimi button').click(); setTimeout(() => document.getElementById('hjDagit').click(), 300)", islemSonrasi: 2500 },
   { ad: 'ogretici', yol: 'ogretici.html#hijack', bekleme: 800 },
   { ad: 'magaza', yol: 'magaza.html', bekleme: 1500 },
@@ -111,6 +112,11 @@ async function main() {
       for (const sayfa of SAYFALAR) {
         await git(KOK + sayfa.yol);
         await bekle(sayfa.bekleme);
+        // Sunucu kapalıysa tarayıcının hata sayfası README'ye girmesin
+        const baslik = (await gonder('Runtime.evaluate', { expression: 'document.title', returnByValue: true })).result.result.value;
+        if (!String(baslik).includes('JACK-O-MAT')) {
+          throw new Error(`${KOK + sayfa.yol} açılmadı ("${baslik}"). Yerel sunucu çalışıyor mu? (python araclar/sunucu.py)`);
+        }
         if (sayfa.islem) {
           await gonder('Runtime.evaluate', { expression: sayfa.islem });
           await bekle(sayfa.islemSonrasi);
