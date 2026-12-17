@@ -45,9 +45,24 @@ const ogeler = {
 const motor = oyunMotoruOlustur({ kartCek, gerekirseKaristir });
 let desteHazirMi = false;
 let kapaliKartElemani = null;
-let dagitimSirasi = 0; // ilk dağıtımda kartlar sırayla (150 ms arayla) uçar
 let temizlemeZamanlayici = null;
 const MASA_TEMIZLEME_MS = 2900; // el sonucu ve kutlama görüldükten sonra kartlar kalkar
+
+// Masanın temposu (ms). Motor eli anında bitirir; ekran olayları sıraya alıp bu aralıklarla gösterir,
+// böylece sonuç ancak kartlar masaya oturduktan sonra yazılır.
+const TEMPO = {
+  dagitimArasi: 180, // dağıtımda kartlar arası
+  acilisOncesi: 550, // krupiye kapalı kartını açmadan önce bekler
+  acilisSonrasi: 450, // açılan kart görülsün
+  krupiyeKarti: 750, // krupiyenin çektiği her kart arası
+  sonucOncesi: 350, // son karttan sonra sonuç yazısına kadar
+};
+
+// Ekranda görünen masa: motorun durumu değil, şu ana kadar gösterilen kartlar (toplamlar bundan hesaplanır)
+const gorunen = { eller: [[]], krupiye: [], kapali: false, aktif: 0, durum: 'BAHIS' };
+const kuyruk = [];
+let kuyrukCalisiyor = false;
+let sonGosterilenKart = null; // dağıtımın son kartı yerine oturmadan oyuncuya sıra gelmez
 
 // ---------------------------------------------------------------------------
 // Ekranı güncelleyen yardımcılar
@@ -62,21 +77,21 @@ function sonucYaz(metin, { yanipSon = false, tur = '' } = {}) {
 const elKutusu = (sira) => (sira === 1 ? ogeler.oyuncuEli2 : ogeler.oyuncuEli);
 
 function toplamlariGuncelle() {
-  ogeler.oyuncuToplam.textContent = String(elDegeri(motor.oyuncuKartlari).toplam);
-  // Split: her elin toplamı kendi kartlarının üstünde; sırası gelen el vurgulanır
-  const eller = motor.eller;
+  const { eller, aktif } = gorunen;
+  ogeler.oyuncuToplam.textContent = String(elDegeri(eller[aktif] ?? []).toplam);
+  // Eli böl: her elin toplamı kendi kartlarının üstünde; sırası gelen el vurgulanır
   const bolunmus = eller.length > 1;
   ogeler.oyuncuElleri.classList.toggle('bolunmus', bolunmus);
   ogeler.oyuncuEli2.hidden = !bolunmus;
+  const oynaniyor = ['OYUNCU', 'DAGITIM'].includes(gorunen.durum);
   eller.forEach((el, sira) => {
     const kutu = elKutusu(sira);
-    kutu.dataset.toplam = String(elDegeri(el.kartlar).toplam);
-    const oynaniyor = ['OYUNCU', 'DAGITIM'].includes(motor.durum);
-    kutu.classList.toggle('aktif-el', bolunmus && oynaniyor && sira === motor.aktifElSirasi);
+    kutu.dataset.toplam = String(elDegeri(el).toplam);
+    kutu.classList.toggle('aktif-el', bolunmus && oynaniyor && sira === aktif);
     kutu.classList.toggle('el-bitti', bolunmus && !oynaniyor);
   });
   // Krupiyenin kapalı kartı varken yalnızca açık kartının değeri gösterilir
-  const krupiyeKartlari = motor.krupiyeKapaliMi ? motor.krupiyeKartlari.slice(0, 1) : motor.krupiyeKartlari;
+  const krupiyeKartlari = gorunen.kapali ? gorunen.krupiye.slice(0, 1) : gorunen.krupiye;
   ogeler.krupiyeToplam.textContent = String(elDegeri(krupiyeKartlari).toplam);
 }
 
@@ -88,7 +103,7 @@ function masayiTemizle() {
   ogeler.oyuncuEli2.replaceChildren();
   for (const kutu of [ogeler.oyuncuEli, ogeler.oyuncuEli2]) kutu.classList.remove('aktif-el', 'el-bitti');
   kapaliKartElemani = null;
-  dagitimSirasi = 0;
+  Object.assign(gorunen, { eller: [[]], krupiye: [], kapali: false, aktif: 0 });
   ogeler.masaAlani.querySelector('.efekt-katmani')?.remove();
   ogeler.masaAlani.classList.remove('efekt-kayip', 'efekt-sars', 'efekt-neon');
   // Masa boş: biten elin toplamları ve split görünümü de kalkar
@@ -104,9 +119,9 @@ function cevrimdisiBandiniGuncelle() {
 
 // Oyuncunun sırası: split olduysa hangi elin oynandığı da yazılır
 function oyuncuSirasiniYaz() {
-  if (motor.durum !== 'OYUNCU') return;
+  if (gorunen.durum !== 'OYUNCU') return;
   const hamleler = motor.bolunebilirMi ? 'kart çek (A), dur (S) ya da eli böl (F)' : 'kart çek (A) ya da dur (S)';
-  const kim = motor.eller.length > 1 ? `${motor.aktifElSirasi + 1}. el` : 'Senin sıran';
+  const kim = gorunen.eller.length > 1 ? `${gorunen.aktif + 1}. el` : 'Senin sıran';
   sonucYaz(`${kim}: ${hamleler}`);
 }
 
@@ -131,14 +146,15 @@ function bahisAlanlariniGuncelle() {
 }
 
 function bahisAktifMi() {
-  return desteHazirMi && !motor.mesgulMu && ['BAHIS', 'SONUC'].includes(motor.durum) && bakiyeAl() >= BAHIS_ADIMI;
+  return desteHazirMi && !motor.mesgulMu && !kuyrukCalisiyor && ['BAHIS', 'SONUC'].includes(motor.durum) && bakiyeAl() >= BAHIS_ADIMI;
 }
 
 // Her durumda yalnızca geçerli butonlar aktiftir; kart beklenirken hepsi pasif.
 function butonlariGuncelle() {
   const bakiye = bakiyeAl();
   const bahisAcik = bahisAktifMi();
-  const oyuncuSirasi = !motor.mesgulMu && motor.durum === 'OYUNCU';
+  // Kartlar ekrana gelirken hamle yapılamaz: oyuncu gördüğü masaya göre karar verir
+  const oyuncuSirasi = !motor.mesgulMu && !kuyrukCalisiyor && motor.durum === 'OYUNCU';
 
   ogeler.bahisSayi.disabled = !bahisAcik;
   ogeler.bahisKaydirici.disabled = !bahisAcik;
@@ -154,7 +170,7 @@ function butonlariGuncelle() {
   // Sıradaki hamle yanıp söner: el başlamadıysa Dağıt, bölünebilirse Eli Böl
   ogeler.dagit.classList.toggle('cagiriyor', bahisAcik);
   ogeler.bol.classList.toggle('cagiriyor', !ogeler.bol.disabled);
-  ogeler.bakiyeSifirla.disabled = motor.mesgulMu || !['BAHIS', 'SONUC'].includes(motor.durum);
+  ogeler.bakiyeSifirla.disabled = motor.mesgulMu || kuyrukCalisiyor || !['BAHIS', 'SONUC'].includes(motor.durum);
   ogeler.bakiyeSifirla.classList.toggle('dikkat', bakiye < BAHIS_ADIMI);
 }
 
@@ -178,36 +194,60 @@ function sonucMetni({ sonuc, blackjackMi, net, bilet, kayitlar }) {
 // Motor olayları
 // ---------------------------------------------------------------------------
 
-motor.dinle((olay) => {
+const uyu = (ms) => new Promise((coz) => setTimeout(coz, ms));
+
+// Kartın masaya oturma süresi (kuşanılan dağıtım stiline göre değişir; hareket azaltılmışsa 0)
+function kartSuresi(eleman) {
+  if (hareketAzMi()) return 0;
+  return (parseFloat(getComputedStyle(eleman).animationDuration) || 0) * 1000;
+}
+
+// Bir olayı ekrana yansıtır; ardından beklenecek süreyi döndürür
+function olayiGoster(olay) {
   switch (olay.tur) {
     case 'kart': {
       const eleman = kartElemaniOlustur(olay.kart, { kapaliMi: olay.kapaliMi, kartYuzu: kusanilanKartYuzu() });
       eleman.classList.add('dagit');
-      const gecikme = motor.durum === 'DAGITIM' ? dagitimSirasi++ * 150 : 0;
-      eleman.style.setProperty('--gecikme', `${gecikme}ms`);
-      setTimeout(() => sesCal('kart'), gecikme);
-      if (olay.kapaliMi) kapaliKartElemani = eleman;
-      (olay.kime === 'oyuncu' ? elKutusu(olay.el) : ogeler.krupiyeEli).append(eleman);
+      sonGosterilenKart = eleman;
+      sesCal('kart');
+      if (olay.kapaliMi) {
+        kapaliKartElemani = eleman;
+        gorunen.kapali = true;
+      }
+      if (olay.kime === 'oyuncu') {
+        (gorunen.eller[olay.el] ??= []).push(olay.kart);
+        elKutusu(olay.el).append(eleman);
+      } else {
+        gorunen.krupiye.push(olay.kart);
+        ogeler.krupiyeEli.append(eleman);
+      }
       toplamlariGuncelle();
-      break;
+      if (gorunen.durum === 'DAGITIM') return TEMPO.dagitimArasi;
+      if (olay.kime === 'krupiye') return Math.max(kartSuresi(eleman), TEMPO.krupiyeKarti);
+      return kartSuresi(eleman);
     }
     case 'bolundu':
-      // İkinci kart, kartı yeniden dağıtmadan ikinci ele taşınır
+      // İkinci kart, yeniden dağıtılmadan ikinci ele taşınır
+      gorunen.eller = [[gorunen.eller[0][0]], [gorunen.eller[0][1]]];
+      gorunen.aktif = 0;
       ogeler.oyuncuEli2.append(ogeler.oyuncuEli.lastElementChild);
       sesCal('ikiyeKatla');
       toplamlariGuncelle();
       oyuncuSirasiniYaz();
-      break;
+      return 250;
     case 'aktifEl':
+      gorunen.aktif = olay.sira;
       toplamlariGuncelle();
       oyuncuSirasiniYaz();
-      break;
+      return 250;
     case 'krupiyeAcildi':
       if (kapaliKartElemani) kartiAc(kapaliKartElemani, olay.kart);
+      gorunen.kapali = false;
       sesCal('cevir');
       toplamlariGuncelle();
-      break;
+      return TEMPO.acilisSonrasi;
     case 'durum':
+      gorunen.durum = olay.durum;
       if (olay.durum === 'DAGITIM') {
         hatayiGizle();
         masayiTemizle();
@@ -221,28 +261,60 @@ motor.dinle((olay) => {
       } else if (olay.durum === 'BAHIS') {
         sonucYaz('BAHSİNİ KOY', { yanipSon: true });
       }
-      butonlariGuncelle();
-      break;
+      toplamlariGuncelle();
+      return 0;
     case 'bahis':
       ogeler.masaBahis.textContent = sayiBicimi.format(olay.bahis);
       ustBariGuncelle();
-      break;
-    case 'mesgul':
-      ogeler.masa.setAttribute('aria-busy', String(olay.mesgul));
-      ogeler.yukleniyor.hidden = !olay.mesgul;
-      butonlariGuncelle();
-      break;
+      return 0;
     case 'sonuc':
       sonucBittiginde(olay);
-      break;
+      return 0;
     case 'hata':
       hataGoster('Kart çekilemedi. İnternet bağlantını kontrol edip tekrar dene.');
-      butonlariGuncelle();
-      break;
+      return 0;
     default:
-      break;
+      return 0;
   }
-  cevrimdisiBandiniGuncelle();
+}
+
+// Bazı olaylardan önce beklenir: krupiye kartını açmadan önce ve sonuçtan önce
+function oncesindeBekle(olay) {
+  if (olay.tur === 'krupiyeAcildi') return TEMPO.acilisOncesi;
+  if (olay.tur === 'sonuc') return TEMPO.sonucOncesi;
+  return 0;
+}
+
+async function kuyruguIsle() {
+  kuyrukCalisiyor = true;
+  butonlariGuncelle();
+  while (kuyruk.length) {
+    const olay = kuyruk.shift();
+    // Dağıtım bitince son kart yerine oturmadan oyuncuya sıra gelmez
+    if (olay.tur === 'durum' && olay.durum === 'OYUNCU' && sonGosterilenKart) {
+      await uyu(Math.max(0, kartSuresi(sonGosterilenKart) - TEMPO.dagitimArasi));
+    }
+    const once = oncesindeBekle(olay);
+    if (once) await uyu(once);
+    const sonra = olayiGoster(olay);
+    cevrimdisiBandiniGuncelle();
+    if (sonra) await uyu(sonra);
+  }
+  kuyrukCalisiyor = false;
+  butonlariGuncelle();
+  oyuncuSirasiniYaz();
+}
+
+motor.dinle((olay) => {
+  // "Kart bekleniyor" göstergesi anında değişir; geri kalan her şey sırayla, temposuyla gösterilir
+  if (olay.tur === 'mesgul') {
+    ogeler.masa.setAttribute('aria-busy', String(olay.mesgul));
+    ogeler.yukleniyor.hidden = !olay.mesgul;
+    butonlariGuncelle();
+    return;
+  }
+  kuyruk.push(olay);
+  if (!kuyrukCalisiyor) kuyruguIsle();
 });
 
 function sonucBittiginde(olay) {

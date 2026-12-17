@@ -59,6 +59,8 @@ Görüntüler `node araclar/ekran-goruntusu.mjs` ile (Edge, görünmez mod) örn
 - Eli böl (split): ilk iki kartın değeri aynıysa (8-8, K-10) el bir kez ikiye bölünür ve eller sırayla oynanır; bölünen
   elde ikiye katlanabilir. As bölünürse her ele tek kart gelir; bölünen elde 21 blackjack sayılmaz. Her el
   skorlarda ayrı satırdır.
+- Kartlar masaya sırayla gelir; krupiye kapalı kartını kısa bir bekleyişten sonra açar ve kartlarını tek tek çeker.
+  Sonuç, son kart masaya oturduktan sonra yazılır; kartlar gelirken hamle yapılamaz.
 - El bitip sonuç görülünce kartlar masadan kalkar; sıradaki hamle (Dağıt ya da Eli Böl) yanıp söner.
 - Başlangıç bakiyesi 1000 sanal jeton; bahisler 50'nin katlarıdır (en az 50). Bakiye bitince "Bakiyeyi sıfırla" önerilir.
 - Oyun yarıda kalırsa (sayfa yenilenir ya da kapanırsa) o el kayıp sayılır.
@@ -139,11 +141,11 @@ satırın hâlâ doğru yeri gösterdiğini denetler.
 | CSS | Karanlık/açık tema renkleri | [css/style.css:50](css/style.css#L50) | `.tema-acik {` |
 | CSS | prefers-reduced-motion | [css/style.css:1721](css/style.css#L1721) | `@media (prefers-reduced-motion: reduce)` |
 | JS: DOM | Harici .js, ES modülü (satır içi olay yok) | [oyun.html:15](oyun.html#L15) | `<script type="module" src="js/oyun.js">` |
-| JS: DOM | addEventListener: click | [js/oyun.js:313](js/oyun.js#L313) | `ogeler.dagit.addEventListener('click', dagit);` |
+| JS: DOM | addEventListener: click | [js/oyun.js:385](js/oyun.js#L385) | `ogeler.dagit.addEventListener('click', dagit);` |
 | JS: DOM | addEventListener: submit | [js/iletisim.js:33](js/iletisim.js#L33) | `form.addEventListener('submit'` |
 | JS: DOM | addEventListener: input | [js/skorlar.js:142](js/skorlar.js#L142) | `$('oyuncuArama').addEventListener('input'` |
 | JS: DOM | addEventListener: change | [js/skorlar.js:141](js/skorlar.js#L141) | `$('sonucFiltresi').addEventListener('change'` |
-| JS: DOM | addEventListener: keydown (A / S / D / F / Space) | [js/oyun.js:348](js/oyun.js#L348) | `document.addEventListener('keydown'` |
+| JS: DOM | addEventListener: keydown (A / S / D / F / Space) | [js/oyun.js:420](js/oyun.js#L420) | `document.addEventListener('keydown'` |
 | JS: DOM | JSON verisinden createElement ile öğe (mağaza) | [js/magaza.js:77](js/magaza.js#L77) | `const kart = olustur('article', 'urun-karti');` |
 | JS: DOM | Diziden createElement ile tablo satırı (skorlar) | [js/skorlar.js:33](js/skorlar.js#L33) | `const satir = document.createElement('tr');` |
 | JS: DOM | Arama ve filtreleme | [js/istatistik.js:21](js/istatistik.js#L21) | `export function gecmisiSuz(` |
@@ -151,8 +153,8 @@ satırın hâlâ doğru yeri gösterdiğini denetler.
 | JS: DOM | classList ile görünüm (menü) | [js/ortak.js:43](js/ortak.js#L43) | `menu.classList.toggle('acik', acikMi);` |
 | JS: Veri | fetch + async/await (API) | [js/api.js:28](js/api.js#L28) | `const yanit = await fetch(adres, { signal: denetleyici.signal });` |
 | JS: Veri | fetch ile yerel JSON (çevrimdışı deste) | [js/api.js:57](js/api.js#L57) | `const yanit = await fetch('data/deste.json');` |
-| JS: Veri | Yükleniyor göstergesi | [js/oyun.js:232](js/oyun.js#L232) | `ogeler.yukleniyor.hidden = !olay.mesgul;` |
-| JS: Veri | Hata durumu ekranda | [js/oyun.js:239](js/oyun.js#L239) | `hataGoster('Kart çekilemedi.` |
+| JS: Veri | Yükleniyor göstergesi | [js/oyun.js:312](js/oyun.js#L312) | `ogeler.yukleniyor.hidden = !olay.mesgul;` |
+| JS: Veri | Hata durumu ekranda | [js/oyun.js:274](js/oyun.js#L274) | `hataGoster('Kart çekilemedi.` |
 | JS: Veri | localStorage (tek modül) | [js/depo.js:52](js/depo.js#L52) | `depo.setItem(anahtar, metin);` |
 | JS: Form | Gönderimde preventDefault ile doğrulama | [js/iletisim.js:34](js/iletisim.js#L34) | `olay.preventDefault();` |
 | JS: Form | Hata mesajı ilgili alanın yanında | [js/iletisim.js:39](js/iletisim.js#L39) | `hataAlani(ad).textContent = hatalar[ad];` |
@@ -166,11 +168,11 @@ satırın hâlâ doğru yeri gösterdiğini denetler.
 | Oyun | Eli böl (split): aynı değerde iki kart bölünür | [js/kurallar.js:79](js/kurallar.js#L79) | `export function bolunebilirMi(` |
 | Oyun | Bölünen iki el sırayla oynanır | [js/oyun-motoru.js:274](js/oyun-motoru.js#L274) | `async function bol() {` |
 | Oyun | Krupiye blackjack'i el sonunda; katlama ve bölme jetonu iade | [js/oyun-motoru.js:69](js/oyun-motoru.js#L69) | `function eliHesapla(el, sira, krupiyeBJ) {` |
-| Oyun | El bitince masa temizlenir, sıradaki hamle yanıp söner | [js/oyun.js:155](js/oyun.js#L155) | `ogeler.dagit.classList.toggle('cagiriyor', bahisAcik);` |
+| Oyun | El bitince masa temizlenir, sıradaki hamle yanıp söner | [js/oyun.js:171](js/oyun.js#L171) | `ogeler.dagit.classList.toggle('cagiriyor', bahisAcik);` |
 | Oyun | Fisher-Yates karıştırma | [js/kurallar.js:13](js/kurallar.js#L13) | `export function karistir(` |
 | Oyun | deck_id localStorage'da | [js/api.js:50](js/api.js#L50) | `deckIdYaz(deckId);` |
 | Oyun | Çevrimdışı bildirimi | [oyun.html:84](oyun.html#L84) | `Sunucuya ulaşılamadı, çevrimdışı desteyle oynanıyor` |
-| Oyun | Bakiye bitince sıfırlama önerisi | [js/oyun.js:267](js/oyun.js#L267) | `sonucYaz('Bakiyen bitti — Bakiyeyi sıfırla'` |
+| Oyun | Bakiye bitince sıfırlama önerisi | [js/oyun.js:339](js/oyun.js#L339) | `sonucYaz('Bakiyen bitti — Bakiyeyi sıfırla'` |
 | Oyun | Oyuncu adı: açılışta ya da oyun sayfasında sorulur, üst bardaki rozetten değiştirilir (localStorage) | [js/ad-sor.js:21](js/ad-sor.js#L21) | `oyuncuAdiYaz(ad);` |
 | Erişilebilirlik | aria-live sonuç bölgesi | [oyun.html:97](oyun.html#L97) | `aria-live="polite">Masa hazırlanıyor` |
 | Erişilebilirlik | İçeriğe atla bağlantısı | [index.html:18](index.html#L18) | `<a class="icerige-atla" href="#ana">` |
