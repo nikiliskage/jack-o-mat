@@ -51,11 +51,12 @@ const MASA_TEMIZLEME_MS = 2900; // el sonucu ve kutlama görüldükten sonra kar
 // Masanın temposu (ms). Motor eli anında bitirir; ekran olayları sıraya alıp bu aralıklarla gösterir,
 // böylece sonuç ancak kartlar masaya oturduktan sonra yazılır.
 const TEMPO = {
-  dagitimArasi: 180, // dağıtımda kartlar arası
-  acilisOncesi: 550, // krupiye kapalı kartını açmadan önce bekler
-  acilisSonrasi: 450, // açılan kart görülsün
-  krupiyeKarti: 750, // krupiyenin çektiği her kart arası
-  sonucOncesi: 350, // son karttan sonra sonuç yazısına kadar
+  dagitimArasi: 130, // dağıtımda kartlar arası
+  acilisOncesi: 350, // krupiye kapalı kartını açmadan önce bekler
+  acilisSonrasi: 300, // açılan kart görülsün
+  krupiyeKarti: 500, // krupiyenin çektiği her kart arası
+  sonucOncesi: 200, // son karttan sonra sonuç yazısına kadar
+  kartOturmaEnCok: 300, // uzun dağıtım stillerinde bile oyuncu bundan fazla beklemez
 };
 
 // Ekranda görünen masa: motorun durumu değil, şu ana kadar gösterilen kartlar (toplamlar bundan hesaplanır)
@@ -211,7 +212,8 @@ const uyu = (ms) => new Promise((coz) => setTimeout(coz, ms));
 // Kartın masaya oturma süresi (kuşanılan dağıtım stiline göre değişir; hareket azaltılmışsa 0)
 function kartSuresi(eleman) {
   if (hareketAzMi()) return 0;
-  return (parseFloat(getComputedStyle(eleman).animationDuration) || 0) * 1000;
+  const sure = (parseFloat(getComputedStyle(eleman).animationDuration) || 0) * 1000;
+  return Math.min(sure, TEMPO.kartOturmaEnCok);
 }
 
 // Bir olayı ekrana yansıtır; ardından beklenecek süreyi döndürür
